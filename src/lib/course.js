@@ -64,6 +64,21 @@ export function splitDay(md) {
   return { lec: lec.join('\n\n'), ex: ex.join('\n\n'), rf: rf.join('\n\n') };
 }
 
+/** Mã các bài tập có đánh số trong đoạn Markdown: `**Bài tập 3.2:**` → '3.2'. */
+export const exerciseIds = md =>
+  md.split(/\n{2,}/).map(b => b.trim().match(/^\*\*(?:Bài tập|Bài kiểm tra) (\d+\.\d+)/)).filter(Boolean).map(m => m[1]);
+
+/** Bảng đáp án → { '3.2': 'nội dung đáp án' }. Chỉ lấy dòng có cột đầu là mã bài dạng số.số. */
+export function answersOf(md) {
+  const out = {};
+  for (const ln of md.split('\n')) {
+    if (!ln.startsWith('|')) continue;
+    const [k, ...rest] = ln.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(c => c.trim());
+    if (/^\d+\.\d+$/.test(k)) out[k] = rest.join(' · ');
+  }
+  return out;
+}
+
 /** Các cặp `chữ Hàn (nghĩa tiếng Việt)` trong bài → dùng làm thẻ ôn và thẻ phản xạ. */
 export function pairsOf(md) {
   const t = stripBrackets(md).replace(/\*\*/g, '');

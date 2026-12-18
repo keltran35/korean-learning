@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parse, splitDay, pairsOf, PLAN } from '../src/lib/course.js';
+import { parse, splitDay, pairsOf, exerciseIds, answersOf, PLAN } from '../src/lib/course.js';
 import { loadCourse, contentFiles, contentDir } from './helpers.js';
 
 const course = parse(loadCourse());
@@ -63,6 +63,34 @@ describe('giai đoạn và buổi học', () => {
       const p = splitDay(d.md);
       expect(p.lec || p.ex || p.rf, d.label).toBeTruthy();
     }
+  });
+});
+
+describe('bài tập và đáp án', () => {
+  const answers = answersOf(course.refs.find(r => r.title.startsWith('Đáp án'))?.md || '');
+  const ids = course.days.flatMap(d => exerciseIds(splitDay(d.md).ex).map(id => ({ id, d })));
+
+  it('buổi nào cũng có phần Bài tập (**Bài tập**, **Áp dụng** hoặc **Bài kiểm tra**)', () => {
+    const missing = course.days.filter(d => !splitDay(d.md).ex).map(d => d.label);
+    expect(missing).toEqual([]);
+  });
+
+  it('mã bài tập không trùng nhau', () => {
+    const seen = new Map();
+    for (const { id, d } of ids) {
+      expect(seen.get(id), `Bài ${id} ở ${d.label} trùng với ${seen.get(id)}`).toBeUndefined();
+      seen.set(id, d.label);
+    }
+  });
+
+  it('bài tập có đánh số nào cũng có đáp án trong 22-dap-an.md', () => {
+    const missing = ids.filter(({ id }) => !answers[id]).map(({ id, d }) => `${id} (${d.label})`);
+    expect(missing).toEqual([]);
+  });
+
+  it('dòng đáp án nào cũng trỏ tới một bài tập có thật', () => {
+    const known = new Set(ids.map(x => x.id));
+    expect(Object.keys(answers).filter(k => !known.has(k))).toEqual([]);
   });
 });
 

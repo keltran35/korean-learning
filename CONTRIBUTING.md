@@ -57,7 +57,8 @@ Phiên âm để trong ngoặc vuông có dấu `\`: `학교 \[학꾜\]`. App s�
 - Ví dụ dùng tên và hoàn cảnh chung chung, không dùng thông tin thật của ai.
 - Giải thích bằng tiếng Việt tự nhiên, ngắn gọn; ưu tiên mẹo dành riêng cho người Việt.
 - Mỗi buổi vừa đủ khoảng 30 phút. Thêm nội dung thì cân nhắc bớt chỗ khác.
-- Nếu thêm bài tập, thêm đáp án vào `content/22-dap-an.md`.
+- Buổi nào cũng phải có phần bài tập: `**Bài tập <tuần>.<số>:**` (vd. `**Bài tập 3.2:**`, tuần 1–2 dùng `1.<ngày>`), `**Bài kiểm tra <tuần>.<số>:**`, hoặc `**Áp dụng:**` cho bài nói tự do.
+- Bài có đánh số thì phải có một dòng đáp án cùng mã trong `content/22-dap-an.md` (bài đọc to ghi "tự so với audio", bài tự do ghi "Gợi ý: …"). App hiện đáp án ngay dưới bài, còn `npm test` báo lỗi nếu thiếu.
 - Nội dung bạn đóng góp được phát hành theo CC BY-NC 4.0 (xem `LICENSE`).
 
 ## Sửa code

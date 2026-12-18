@@ -1,6 +1,6 @@
 // Nội dung 5 phần của một buổi học. Mỗi hàm vẽ vào `box` và trả về hàm dọn dẹp.
 import { esc } from '../lib/util.js';
-import { splitDay, pairsOf, phrasesOf } from '../lib/course.js';
+import { splitDay, pairsOf, phrasesOf, exerciseIds, answersOf } from '../lib/course.js';
 import { state } from '../state.js';
 import { mdNode } from '../ui/dom.js';
 import { say } from '../ui/speech.js';
@@ -81,17 +81,38 @@ function review(box, day, prev) {
   bindCards(box);
 }
 
-function exercises(box, day, parts) {
-  box.innerHTML = head('Bài tập', 'Làm bằng cả tay và miệng: viết ra rồi đọc to.');
+/** Đáp án theo mã bài, đọc một lần từ mục "Đáp án" trong Tài liệu. */
+let answerMap = null;
+const answers = () =>
+  (answerMap ??= answersOf(state.course.refs.find(r => /^Đáp án/.test(r.title))?.md || ''));
+
+function exercises(box, day, parts, pairs) {
+  box.innerHTML = head('Bài tập', 'Làm bằng cả tay và miệng: viết ra rồi đọc to. Làm xong mới mở đáp án.');
   if (parts.ex) box.append(mdNode(parts.ex));
-  else box.insertAdjacentHTML('beforeend', '<p>Hôm nay cả bài là phần luyện: làm theo nội dung ở mục Bài giảng.</p>');
-  const refs = state.course.refs;
-  const topik = refs.findIndex(r => /^Ngân hàng/.test(r.title));
-  const answers = refs.findIndex(r => /^Đáp án/.test(r.title));
+  else box.insertAdjacentHTML('beforeend', '<p>Hôm nay làm theo nội dung ở mục Bài giảng, rồi luyện thêm bên dưới.</p>');
+
+  // Đáp án ngay dưới bài, ẩn cho tới khi người học mở ra.
+  const ids = exerciseIds(parts.ex).filter(id => answers()[id]);
+  if (ids.length) {
+    const det = document.createElement('details');
+    det.className = 'answers';
+    det.innerHTML = '<summary>Xem đáp án</summary>';
+    det.append(mdNode(`| Bài | Đáp án |\n| --- | --- |\n${ids.map(id => `| ${id} | ${answers()[id]} |`).join('\n')}`));
+    box.append(det);
+  }
+
+  // Luyện thêm tự động từ các cặp "chữ Hàn (nghĩa)" trong bài.
+  if (pairs.length >= 3) {
+    const pick = [...pairs].sort(() => Math.random() - 0.5).slice(0, 8);
+    box.insertAdjacentHTML('beforeend', `<h3>Luyện thêm: dịch nhanh</h3>
+      <p class="hint ph-hint">Nhìn nghĩa, nói và viết câu tiếng Hàn ra giấy, rồi chạm thẻ để kiểm tra.</p>${cardsHTML(pick)}`);
+    bindCards(box);
+  }
+
+  const topik = state.course.refs.findIndex(r => /^Ngân hàng/.test(r.title));
   box.insertAdjacentHTML('beforeend', `<div class="acts gap-top">
     <a class="btn" href="#write-${day.n}">Luyện viết chữ trong bài</a>
-    ${day.n >= 15 && topik >= 0 ? `<a class="btn" href="#ref-${topik}">Câu hỏi dạng TOPIK</a>` : ''}
-    ${answers >= 0 ? `<a class="btn" href="#ref-${answers}">Xem đáp án</a>` : ''}</div>`);
+    ${day.n >= 15 && topik >= 0 ? `<a class="btn" href="#ref-${topik}">Câu hỏi dạng TOPIK</a>` : ''}</div>`);
 }
 
 function flashcards(box, day, pairs) {
@@ -111,7 +132,7 @@ export function renderPanel(j, day, prev, box) {
       box.innerHTML = head('Bài giảng', 'Đọc giải thích, đọc to mọi ví dụ ít nhất 3 lần. Chạm chữ Hàn để nghe.');
       box.append(mdNode(parts.lec || day.md));
       break;
-    case 2: exercises(box, day, parts); break;
+    case 2: exercises(box, day, parts, pairs); break;
     case 3: {
       box.innerHTML = head('Phản xạ', 'Không cần đúng hoàn hảo, quan trọng là nói ra miệng nhanh.');
       if (parts.rf) box.append(mdNode(parts.rf));

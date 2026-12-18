@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { md2html, inl } from '../src/lib/markdown.js';
-import { parse, splitDay, pairsOf, itemsFor, stripBrackets } from '../src/lib/course.js';
+import { parse, splitDay, pairsOf, itemsFor, stripBrackets, exerciseIds, answersOf } from '../src/lib/course.js';
 import { spoken, syllable } from '../src/lib/hangul.js';
 import { S, JAMO, strokeLength } from '../src/lib/strokes.js';
 
@@ -52,6 +52,14 @@ describe('course', () => {
   it('lấy cặp chữ Hàn – nghĩa', () => {
     expect(pairsOf(c.days[0].md)).toEqual([{ ko: '우유', vi: 'sữa' }]);
     expect(pairsOf('(으)세요')).toEqual([]);
+  });
+  it('lấy mã bài tập có đánh số', () => {
+    const ex = '**Bài tập 3.2:** điền\n\n- a\n\n**Bài tập 1.14 (đọc to):** x\n\n**Bài kiểm tra 12.1:** dịch\n\n**Áp dụng:** nói';
+    expect(exerciseIds(ex)).toEqual(['3.2', '1.14', '12.1']);
+  });
+  it('đọc bảng đáp án theo mã bài, bỏ dòng tiêu đề và câu TOPIK', () => {
+    const md = '| Bài | Đáp án |\n| --- | --- |\n| 3.2 | 이에요 \\[x\\] |\n| T1 | ② | vì |';
+    expect(answersOf(md)).toEqual({ '3.2': '이에요 \\[x\\]' });
   });
   it('bỏ phiên âm trong ngoặc vuông khi lấy từ luyện viết', () => {
     expect(stripBrackets('학교 \\[학꾜\\]')).not.toContain('꾜');
