@@ -1,0 +1,23 @@
+import { esc } from '../lib/util.js';
+import { state } from '../state.js';
+import { mdNode, $ } from '../ui/dom.js';
+import { enter, view } from '../ui/shell.js';
+
+const firstLine = md => (md.split('\n').find(l => l.trim() && !/^[|#]/.test(l)) || '').replace(/[*\\]/g, '').slice(0, 90);
+
+export function showLibrary() {
+  enter('lib');
+  view().innerHTML = `<section class="band"><div class="wrap narrow"><h1>Tài liệu</h1>
+    <p class="lead">Phần tham khảo dùng chung cho mọi buổi.</p>
+    <div class="libs">${state.course.refs.map(r => `<a href="#ref-${r.id}">${esc(r.title)}<span>${esc(firstLine(r.md))}</span></a>`).join('')}</div>
+  </div></section>`;
+}
+
+export function showRef(id) {
+  const r = state.course.refs[id];
+  if (!r) return showLibrary();
+  enter('lib');
+  view().innerHTML = `<article class="band"><div class="wrap narrow"><a class="back" href="#lib">‹ Tài liệu</a>
+    <h1>${esc(r.title)}</h1><div id="lesson"></div></div></article>`;
+  $('#lesson').append(mdNode(r.md));
+}

@@ -1,0 +1,41 @@
+// Điều hướng theo #hash. Link nội bộ được xử lý trực tiếp, không phụ thuộc sự kiện hashchange.
+import { state } from './state.js';
+import { showHome } from './views/home.js';
+import { showPath } from './views/path.js';
+import { showDay } from './views/day.js';
+import { showWrite } from './views/write.js';
+import { showLibrary, showRef } from './views/library.js';
+
+const ROUTES = [
+  [/^day-(\d+)$/, m => showDay(+m[1])],
+  [/^write(?:-(\d+))?$/, m => showWrite(m[1] ? +m[1] : null)],
+  [/^path$/, () => showPath()],
+  [/^lib$/, () => showLibrary()],
+  [/^ref-(\d+)$/, m => showRef(+m[1])],
+];
+
+let current = location.hash.slice(1);
+
+export function route(next) {
+  current = typeof next === 'string' ? next : location.hash.slice(1);
+  if (!state.course) return;
+  for (const [re, show] of ROUTES) {
+    const m = current.match(re);
+    if (m) return show(m);
+  }
+  showHome();
+}
+
+export function initRouter() {
+  const onUrl = () => { if (location.hash.slice(1) !== current) route(); };
+  addEventListener('hashchange', onUrl);
+  addEventListener('popstate', onUrl);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    e.preventDefault();
+    const h = a.getAttribute('href').slice(1);
+    try { history.pushState(null, '', h ? '#' + h : location.pathname + location.search); } catch { /* bỏ qua */ }
+    route(h);
+  });
+}

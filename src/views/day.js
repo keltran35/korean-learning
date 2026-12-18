@@ -1,0 +1,121 @@
+// Màn hình một buổi học: đồng hồ 30 phút chia 5 phần + nội dung từng phần.
+import { esc } from '../lib/util.js';
+import { weekOf, PLAN } from '../lib/course.js';
+import { state, setDone, setSlow } from '../state.js';
+import { $, toast, reduceMotion } from '../ui/dom.js';
+import { enter, onLeave, view } from '../ui/shell.js';
+import { renderPanel } from './panels.js';
+import { showHome } from './home.js';
+
+const TOTAL = PLAN.reduce((a, p) => a + p[1], 0) * 60;
+const startOf = j => PLAN.slice(0, j).reduce((a, p) => a + p[1] * 60, 0);
+const phaseAt = s => { let a = 0; for (let j = 0; j < PLAN.length; j++) { a += PLAN[j][1] * 60; if (s < a) return j; } return PLAN.length - 1; };
+const mmss = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+/** Đồng hồ giữ nguyên khi chuyển sang màn hình khác. */
+const T = { day: null, acc: 0, t0: 0, run: false };
+const elapsed = () => T.acc + (T.run ? (Date.now() - T.t0) / 1000 : 0);
+
+export function showDay(n) {
+  const { days } = state.course;
+  const i = days.findIndex(x => x.n === n);
+  if (i < 0) return showHome();
+  enter('path');
+  const d = days[i], prev = days[i - 1], next = days[i + 1];
+
+  view().innerHTML = `<article class="band"><div class="wrap narrow">
+    <a class="back" href="#path">‹ Lộ trình</a>
+    <p class="hint">Tuần ${weekOf(d)} · ${esc(d.phase.name)}</p><h1>${esc(d.label)}</h1><p class="lead">${esc(d.title)}</p>
+    <div class="timer">
+      <div class="trow"><span><b id="tClock">${mmss(TOTAL)}</b> <span class="hint" id="tPhase">Sẵn sàng</span></span>
+        <span class="acts"><button class="btn pri" id="tGo" type="button">Bắt đầu</button>
+        <button class="btn" id="tSkip" type="button">Phần tiếp ›</button>
+        <button class="btn" id="tReset" type="button">Đặt lại</button></span></div>
+      <div class="plan" role="tablist">${PLAN.map(([t, m], j) => `<div role="tab" tabindex="0" data-j="${j}"><i><b></b></i>${t} ${m}′</div>`).join('')}</div>
+    </div>
+    <div class="trow tools-row"><span class="hint">Chạm vào một phần ở trên để mở nội dung của phần đó.</span>
+      <button class="btn ${state.slow ? 'on' : ''}" id="slowBtn" type="button">Đọc chậm</button></div>
+    <div id="panel" class="panel"></div>
+    <div class="endbox"><button class="btn" id="nextPanel" type="button">Sang phần tiếp ›</button>
+      <button class="btn" id="doneBtn" type="button"></button></div>
+    <div class="pn">${prev ? `<a class="btn" href="#day-${prev.n}">‹ ${esc(prev.label)}</a>` : '<span></span>'}
+      ${next ? `<a class="btn" href="#day-${next.n}">${esc(next.label)} ›</a>` : ''}</div>
+  </div></article>`;
+
+  // Nút đọc chậm + hoàn thành
+  $('#slowBtn').onclick = e => { setSlow(!state.slow); e.currentTarget.classList.toggle('on', state.slow); };
+  const paintDone = () => {
+    const isDone = state.done.has(d.n), b = $('#doneBtn');
+    b.className = 'btn ' + (isDone ? 'on' : 'pri');
+    b.textContent = isDone ? 'Đã hoàn thành ✓' : 'Hoàn thành buổi này';
+  };
+  $('#doneBtn').onclick = () => {
+    setDone(d.n, !state.done.has(d.n));
+    if (state.done.has(d.n)) toast(next ? `Xong ${d.label}. Buổi sau: ${next.label}.` : 'Bạn đã đi hết lộ trình!');
+    paintDone();
+  };
+  paintDone();
+
+  // Các phần của buổi học
+  if (T.day !== d.n && !T.run) { T.day = d.n; T.acc = 0; }
+  const segs = [...view().querySelectorAll('.plan b')], tabs = [...view().querySelectorAll('.plan [data-j]')];
+  let sel = -1, lastPhase = -1, stopPanel = () => {};
+  const open = (j, scroll) => {
+    if (j === sel) return;
+    stopPanel(); sel = j;
+    tabs.forEach((t, k) => { t.classList.toggle('sel', k === j); t.setAttribute('aria-selected', String(k === j)); });
+    stopPanel = renderPanel(j, d, prev, $('#panel'));
+    $('#nextPanel').hidden = j >= PLAN.length - 1;
+    if (scroll) $('#panel').scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
+
+  const tick = () => {
+    const own = T.day === d.n, s = own ? Math.min(TOTAL, elapsed()) : 0;
+    $('#tClock').textContent = mmss(TOTAL - s);
+    let a = 0, label = 'Sẵn sàng';
+    PLAN.forEach(([t, m], j) => {
+      segs[j].style.width = Math.max(0, Math.min(1, (s - a * 60) / (m * 60))) * 100 + '%';
+      if (s >= a * 60 && s < (a + m) * 60 && (T.run || s > 0) && own) label = t;
+      a += m;
+    });
+    if (s >= TOTAL) {
+      label = 'Xong 30 phút';
+      if (T.run) { T.acc = TOTAL; T.run = false; toast('Hết 30 phút. Nhớ bấm “Hoàn thành buổi này”.'); }
+    }
+    if (!own && T.run) label = 'Đồng hồ đang chạy ở buổi khác';
+    $('#tPhase').textContent = label;
+    $('#tGo').textContent = own && T.run ? 'Tạm dừng' : 'Bắt đầu';
+    // Đồng hồ chạy sang phần mới thì mở nội dung phần đó.
+    if (own && T.run) { const p = phaseAt(s); if (p !== lastPhase) { lastPhase = p; open(p, false); } }
+  };
+
+  const timing = () => T.day === d.n && (T.run || T.acc > 0);
+  const goTo = (j, scroll) => {
+    if (timing()) { T.acc = startOf(j); if (T.run) T.t0 = Date.now(); lastPhase = j; }
+    open(j, scroll); tick();
+  };
+
+  $('#tGo').onclick = () => {
+    if (T.day !== d.n) { T.day = d.n; T.acc = 0; T.run = false; }
+    if (T.run) { T.acc = elapsed(); T.run = false; }
+    else { if (T.acc >= TOTAL) T.acc = 0; T.t0 = Date.now(); T.run = true; lastPhase = -1; }
+    tick();
+  };
+  $('#tReset').onclick = () => { T.day = d.n; T.acc = 0; T.run = false; open(0); tick(); };
+  $('#tSkip').onclick = () => {
+    const cur = timing() ? phaseAt(elapsed()) : sel;
+    if (cur >= PLAN.length - 1) { if (timing()) { T.acc = TOTAL; tick(); } return; }
+    goTo(cur + 1, false);
+  };
+  $('#nextPanel').onclick = () => goTo(Math.min(PLAN.length - 1, sel + 1), true);
+  tabs.forEach(el => {
+    const f = () => goTo(+el.dataset.j, false);
+    el.onclick = f;
+    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } };
+  });
+
+  open(T.day === d.n && T.acc > 0 ? phaseAt(elapsed()) : 0);
+  tick();
+  const iv = setInterval(tick, 1000);
+  onLeave(() => { clearInterval(iv); stopPanel(); });
+}

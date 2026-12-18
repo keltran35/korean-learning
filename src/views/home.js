@@ -1,0 +1,60 @@
+import { esc } from '../lib/util.js';
+import { itemsFor, weekOf, PLAN } from '../lib/course.js';
+import { S, strokeLength } from '../lib/strokes.js';
+import { state, today } from '../state.js';
+import { $, dpr, reduceMotion } from '../ui/dom.js';
+import { enter, onLeave, view } from '../ui/shell.js';
+import { paper, jamoPath, jamoNumbers, textGlyphs, COLORS } from '../ui/canvas.js';
+import { say } from '../ui/speech.js';
+import { dayRow } from './parts.js';
+
+export function showHome() {
+  enter('home');
+  const { days } = state.course;
+  const d = today(), total = days.length, doneCount = days.filter(x => state.done.has(x.n)).length, wk = weekOf(d);
+  const it = itemsFor(d), glyph = it.jamo[0] || it.words[0] || '한';
+
+  view().innerHTML = `<section class="band hero"><div class="wrap hero-g">
+    <div>
+      <p class="kick">Tuần ${wk} · ${esc(d.phase.name)}</p>
+      <h1>${esc(d.label)}</h1><p class="sub">${esc(d.title)}</p>
+      <div class="acts"><a class="btn pri" href="#day-${d.n}">Vào bài hôm nay</a><a class="btn" href="#write-${d.n}">Luyện viết</a></div>
+      <div class="prog"><div class="bar"><i style="width:${((doneCount / total) * 100).toFixed(1)}%"></i></div>
+        <span>${doneCount}/${total} buổi đã xong</span></div>
+    </div>
+    <div class="pic"><canvas id="heroCv" role="img" aria-label="Thứ tự nét chữ ${esc(glyph)}"></canvas>
+      <small>Chạm vào chữ để nghe · ${S[glyph] ? 'thứ tự nét' : 'chữ trong bài'}</small></div>
+  </div></section>
+  <section class="band"><div class="wrap narrow">
+    <h2>Tuần ${wk}</h2><div class="rows">${days.filter(x => weekOf(x) === wk).map(x => dayRow(x, d)).join('')}</div>
+    <h2>Một buổi 30 phút</h2>
+    <div class="plan">${PLAN.map(([t, m]) => `<div><i></i>${t}<br>${m}′</div>`).join('')}</div>
+  </div></section>`;
+
+  const cv = $('#heroCv'), sz = Math.round(cv.getBoundingClientRect().width) || 260;
+  cv.width = sz * dpr; cv.height = sz * dpr;
+  const x = cv.getContext('2d');
+  cv.onclick = () => say(glyph);
+
+  if (S[glyph]) {
+    // Hoạt ảnh thứ tự nét lặp lại.
+    const total = S[glyph].reduce((a, s) => a + strokeLength(s), 0);
+    let t0 = performance.now(), raf = 0;
+    const frame = now => {
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      paper(x, sz, sz, sz, 1);
+      x.lineCap = x.lineJoin = 'round'; x.lineWidth = sz * 0.07;
+      x.strokeStyle = '#e6ece9'; jamoPath(x, glyph, sz, 0, Infinity);
+      const p = reduceMotion ? Infinity : ((now - t0) / 1000) * 90;
+      x.strokeStyle = COLORS.teal; jamoPath(x, glyph, sz, 0, p);
+      jamoNumbers(x, glyph, sz);
+      if (!reduceMotion) { if (p > total + 90) t0 = now; raf = requestAnimationFrame(frame); }
+    };
+    raf = requestAnimationFrame(frame);
+    onLeave(() => cancelAnimationFrame(raf));
+  } else {
+    const draw = () => { x.setTransform(dpr, 0, 0, dpr, 0, 0); paper(x, sz, sz, sz, 1); x.fillStyle = COLORS.teal; textGlyphs(x, glyph[0], sz, 'fill'); };
+    draw();
+    document.fonts?.load('400 40px "Noto Sans KR"', glyph).then(draw, () => {});
+  }
+}

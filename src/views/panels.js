@@ -1,0 +1,125 @@
+// Nội dung 5 phần của một buổi học. Mỗi hàm vẽ vào `box` và trả về hàm dọn dẹp.
+import { esc } from '../lib/util.js';
+import { splitDay, pairsOf, phrasesOf } from '../lib/course.js';
+import { state } from '../state.js';
+import { mdNode } from '../ui/dom.js';
+import { say } from '../ui/speech.js';
+
+const head = (title, hint) =>
+  `<h2 class="ph-title">${title}</h2><p class="hint ph-hint">${hint}</p>`;
+
+const koButtons = list => list.map(p => `<button class="ko" type="button">${esc(p.ko)}</button>`).join(' · ');
+
+/** Thẻ hai mặt: hiện nghĩa tiếng Việt, chạm để xem chữ Hàn và nghe. */
+function cardsHTML(list) {
+  return `<div class="cards">${list.map(p => `<button type="button" class="card" data-ko="${esc(p.ko)}">
+    <span>${esc(p.vi)}</span><b hidden>${esc(p.ko)}</b><small>Nói to rồi chạm để xem</small></button>`).join('')}</div>`;
+}
+function bindCards(root) {
+  root.querySelectorAll('.card').forEach(c => (c.onclick = () => {
+    const b = c.querySelector('b'), s = c.querySelector('small');
+    if (b.hidden) { b.hidden = false; s.textContent = 'Chạm lần nữa để nghe lại'; }
+    say(c.dataset.ko);
+  }));
+}
+
+/**
+ * Luyện phản xạ: có nghĩa → hiện tiếng Việt, 3 giây để nói, rồi đọc đáp án;
+ * không có nghĩa → đọc câu, người học nói đuổi theo trong 3 giây.
+ */
+function drill(el, items) {
+  const withMeaning = !!items[0]?.vi;
+  el.innerHTML = `<div class="drill">
+    <p class="dq">${withMeaning
+      ? 'Thấy nghĩa tiếng Việt → nói to câu tiếng Hàn trước khi vạch đỏ chạy hết (3 giây). Sau đó nghe đáp án.'
+      : 'Nghe câu tiếng Hàn → nói đuổi theo ngay trong 3 giây.'}</p>
+    <p class="da"></p><div class="dbar"><i></i></div>
+    <div class="acts center"><button class="btn pri" data-a="go" type="button">Bắt đầu luyện</button>
+      <button class="btn" data-a="next" type="button">Câu tiếp</button></div>
+    <p class="hint dcount">${items.length} câu</p></div>`;
+  const q = el.querySelector('.dq'), a = el.querySelector('.da'), bar = el.querySelector('.dbar i'),
+    count = el.querySelector('.dcount'), goBtn = el.querySelector('[data-a=go]');
+  let i = -1, timer = 0, running = false;
+
+  const runBar = ms => {
+    bar.style.transition = 'none'; bar.style.width = '0';
+    void bar.offsetWidth;
+    bar.style.transition = `width ${ms}ms linear`; bar.style.width = '100%';
+  };
+  const show = () => {
+    clearTimeout(timer);
+    i = (i + 1) % items.length;
+    const it = items[i];
+    q.textContent = it.vi || it.ko; a.textContent = ''; count.textContent = `${i + 1}/${items.length}`;
+    if (!it.vi) say(it.ko);
+    runBar(3000);
+    timer = setTimeout(() => {
+      if (it.vi) { a.textContent = it.ko; say(it.ko); }
+      if (running) timer = setTimeout(show, 2600);
+    }, 3000);
+  };
+  goBtn.onclick = () => {
+    running = !running;
+    goBtn.textContent = running ? 'Dừng' : 'Bắt đầu luyện';
+    running ? show() : clearTimeout(timer);
+  };
+  el.querySelector('[data-a=next]').onclick = show;
+  return () => { running = false; clearTimeout(timer); };
+}
+
+function review(box, day, prev) {
+  if (!prev) {
+    box.innerHTML = head('Ôn bài cũ', 'Buổi đầu tiên chưa có bài cũ: thay bằng ghi âm “bản gốc”.') +
+      `<div class="md"><p>Mở ghi âm trên điện thoại, đọc to 1 lượt rồi lưu tên “Ngày 1”. Ngày 14 bạn ghi lại và so sánh.</p>
+      <p class="big">${koButtons([...'아어오우으이애에'].map(ko => ({ ko })))}</p></div>`;
+    return;
+  }
+  const pairs = pairsOf(prev.md).slice(0, 8);
+  box.innerHTML = head('Ôn bài cũ', `Từ ${esc(prev.label)}: nhìn nghĩa, nói to tiếng Hàn, rồi chạm thẻ để kiểm tra.`) +
+    (pairs.length ? cardsHTML(pairs) : `<div class="md"><p>${koButtons(phrasesOf(prev.md).slice(0, 14))}</p></div>`) +
+    `<p><a href="#day-${prev.n}">Mở lại ${esc(prev.label)}</a></p>`;
+  bindCards(box);
+}
+
+function exercises(box, day, parts) {
+  box.innerHTML = head('Bài tập', 'Làm bằng cả tay và miệng: viết ra rồi đọc to.');
+  if (parts.ex) box.append(mdNode(parts.ex));
+  else box.insertAdjacentHTML('beforeend', '<p>Hôm nay cả bài là phần luyện: làm theo nội dung ở mục Bài giảng.</p>');
+  const refs = state.course.refs;
+  const topik = refs.findIndex(r => /^Ngân hàng/.test(r.title));
+  const answers = refs.findIndex(r => /^Đáp án/.test(r.title));
+  box.insertAdjacentHTML('beforeend', `<div class="acts gap-top">
+    <a class="btn" href="#write-${day.n}">Luyện viết chữ trong bài</a>
+    ${day.n >= 15 && topik >= 0 ? `<a class="btn" href="#ref-${topik}">Câu hỏi dạng TOPIK</a>` : ''}
+    ${answers >= 0 ? `<a class="btn" href="#ref-${answers}">Xem đáp án</a>` : ''}</div>`);
+}
+
+function flashcards(box, day, pairs) {
+  const pick = (pairs.length ? pairs : phrasesOf(day.md)).slice(0, 5);
+  box.innerHTML = head('Flashcard', 'Chép các thẻ này vào Anki hoặc sổ: mặt trước tiếng Việt, mặt sau tiếng Hàn. Ngày mai chúng xuất hiện ở phần Ôn bài cũ.') +
+    (pick[0]?.vi ? cardsHTML(pick) : `<div class="md"><p>${koButtons(pick)}</p></div>`);
+  bindCards(box);
+}
+
+/** Vẽ phần thứ j (theo PLAN) của buổi `day` vào `box`. Trả về hàm dọn dẹp. */
+export function renderPanel(j, day, prev, box) {
+  const parts = splitDay(day.md), pairs = pairsOf(day.md);
+  box.innerHTML = '';
+  switch (j) {
+    case 0: review(box, day, prev); break;
+    case 1:
+      box.innerHTML = head('Bài giảng', 'Đọc giải thích, đọc to mọi ví dụ ít nhất 3 lần. Chạm chữ Hàn để nghe.');
+      box.append(mdNode(parts.lec || day.md));
+      break;
+    case 2: exercises(box, day, parts); break;
+    case 3: {
+      box.innerHTML = head('Phản xạ', 'Không cần đúng hoàn hảo, quan trọng là nói ra miệng nhanh.');
+      if (parts.rf) box.append(mdNode(parts.rf));
+      const w = document.createElement('div');
+      box.append(w);
+      return drill(w, pairs.length >= 4 ? pairs : phrasesOf(day.md));
+    }
+    default: flashcards(box, day, pairs);
+  }
+  return () => {};
+}
