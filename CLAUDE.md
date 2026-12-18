@@ -14,7 +14,8 @@
 - `src/lib/`: logic thuần, không đụng DOM, có test trong `tests/lib.test.js`. `course.js` parse giáo trình và chia 5 phần của buổi học (`PLAN`); `levels.js` định nghĩa cấp, kỹ năng, mã buổi (`cap-1:15`, URL `#day-cap-1-15`); `strokes.js` chứa thứ tự nét Hangul (ô 100×100).
 - `src/views/`: mỗi màn hình một file; gọi `enter(tab)` khi mở, `onLeave(fn)` để dọn timer/animation. `panels.js` vẽ nội dung 5 phần của buổi học.
 - `src/router.js`: điều hướng theo `#hash`, tự bắt click link nội bộ (không chỉ dựa vào `hashchange`, vì một số webview chặn).
-- `src/state.js`: tiến độ lưu localStorage (`kh_done` = mã buổi, `kh_level`, `kh_ok`, `kh_slow`); tự chuyển `kh_done` dạng số cũ sang mã buổi. Không có backend.
+- `src/state.js`: tiến độ lưu localStorage (`kh_profile` = { level, skills, minutes }, `kh_done` = mã buổi, `kh_ok`, `kh_slow`); tự chuyển `kh_done` dạng số cũ sang mã buổi, người dùng cũ được tạo hồ sơ mặc định. Chưa có hồ sơ thì router đưa về `#start`. Không có backend.
+- `src/lib/plan.js`: `planFor(phút)` co giãn 5 phần buổi học (15/30/45), `buildPath` xen bài đào sâu kỹ năng vào sau mỗi tuần.
 - `public/sw.js`: service worker, network-first cho app, cache-first cho `assets/` có hash và Google Fonts.
 
 ## Quy tắc

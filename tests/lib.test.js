@@ -3,6 +3,7 @@ import { md2html, inl } from '../src/lib/markdown.js';
 import { parse, splitDay, pairsOf, itemsFor, stripBrackets, exerciseIds, answersOf } from '../src/lib/course.js';
 import { spoken, syllable } from '../src/lib/hangul.js';
 import { LEVELS, parseSlug, daySlug, migrateDone } from '../src/lib/levels.js';
+import { planFor, normalizeProfile, buildPath } from '../src/lib/plan.js';
 import { S, JAMO, strokeLength } from '../src/lib/strokes.js';
 
 describe('markdown', () => {
@@ -94,6 +95,44 @@ describe('cấp độ', () => {
   it('mã cấp và thư mục không trùng', () => {
     expect(new Set(LEVELS.map(l => l.id)).size).toBe(LEVELS.length);
     expect(new Set(LEVELS.map(l => l.dir)).size).toBe(LEVELS.length);
+  });
+});
+
+describe('lộ trình cá nhân', () => {
+  const sum = p => p.reduce((a, x) => a + x[1], 0);
+  it('co giãn 5 phần đúng tổng số phút, phần nào cũng ≥ 1 phút', () => {
+    for (const m of [15, 30, 45, 10, 60]) {
+      const p = planFor(m);
+      expect(p).toHaveLength(5);
+      expect(sum(p), `${m} phút`).toBe(m);
+      for (const [, x] of p) expect(x).toBeGreaterThanOrEqual(1);
+    }
+    expect(planFor(30).map(x => x[1])).toEqual([5, 10, 7, 6, 2]);
+    expect(planFor(15).map(x => x[1])).toEqual([3, 5, 3, 3, 1]);
+  });
+  it('chuẩn hoá hồ sơ lạ về mặc định hợp lệ', () => {
+    expect(normalizeProfile()).toEqual({ level: 'cap-1', skills: [], minutes: 30 });
+    expect(normalizeProfile({ level: 'cap-2', skills: ['Nói', 'Bay', 'Nghe'], minutes: 7 }))
+      .toEqual({ level: 'cap-2', skills: ['Nghe', 'Nói'], minutes: 30 });
+  });
+  it('chèn bài đào sâu của kỹ năng đã chọn sau mỗi tuần', () => {
+    const days = Array.from({ length: 14 }, (_, i) => ({ id: `d${i + 1}`, n: i + 1 }));
+    const tracks = [
+      { skill: 'Nghe', lessons: [{ id: 'nghe1' }, { id: 'nghe2' }, { id: 'nghe3' }] },
+      { skill: 'Đọc', lessons: [{ id: 'doc1' }] },
+    ];
+    const ids = buildPath(days, tracks, ['Nghe']).map(x => x.id);
+    expect(ids.slice(6, 9)).toEqual(['d7', 'nghe1', 'd8']);
+    expect(ids.slice(-3)).toEqual(['d14', 'nghe2', 'nghe3']);
+    expect(ids).not.toContain('doc1');
+    // Không chọn kỹ năng hoặc chưa có bài đào sâu → giữ nguyên các buổi chính
+    expect(buildPath(days, tracks, []).map(x => x.id)).toEqual(days.map(d => d.id));
+    expect(buildPath(days, undefined, ['Nói'])).toEqual(days);
+  });
+  it('buổi kéo dài nhiều ngày vẫn tính đúng ranh giới tuần', () => {
+    const days = [{ id: 'a', n: 6 }, { id: 'b', n: 7, end: 9 }, { id: 'c', n: 10 }];
+    const ids = buildPath(days, [{ skill: 'Đọc', lessons: [{ id: 'x' }, { id: 'y' }] }], ['Đọc']).map(x => x.id);
+    expect(ids).toEqual(['a', 'b', 'x', 'c', 'y']);
   });
 });
 

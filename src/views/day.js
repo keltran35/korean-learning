@@ -1,16 +1,18 @@
-// Màn hình một buổi học: đồng hồ 30 phút chia 5 phần + nội dung từng phần.
+// Màn hình một buổi học: đồng hồ (15/30/45 phút theo hồ sơ) chia 5 phần + nội dung từng phần.
 import { esc } from '../lib/util.js';
-import { weekOf, PLAN } from '../lib/course.js';
+import { weekOf } from '../lib/course.js';
+import { planFor, planCols } from '../lib/plan.js';
 import { daySlug } from '../lib/levels.js';
-import { state, setDone, setSlow, findDay } from '../state.js';
+import { state, setDone, setSlow, findDay, profile } from '../state.js';
 import { $, toast, reduceMotion } from '../ui/dom.js';
 import { enter, onLeave, view } from '../ui/shell.js';
 import { renderPanel } from './panels.js';
 import { showHome } from './home.js';
 
-const TOTAL = PLAN.reduce((a, p) => a + p[1], 0) * 60;
-const startOf = j => PLAN.slice(0, j).reduce((a, p) => a + p[1] * 60, 0);
-const phaseAt = s => { let a = 0; for (let j = 0; j < PLAN.length; j++) { a += PLAN[j][1] * 60; if (s < a) return j; } return PLAN.length - 1; };
+// Kế hoạch 5 phần của buổi, tính lại mỗi lần mở buổi theo số phút trong hồ sơ.
+let P = planFor(30), TOTAL = 30 * 60;
+const startOf = j => P.slice(0, j).reduce((a, p) => a + p[1] * 60, 0);
+const phaseAt = s => { let a = 0; for (let j = 0; j < P.length; j++) { a += P[j][1] * 60; if (s < a) return j; } return P.length - 1; };
 const mmss = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 /** Đồng hồ giữ nguyên khi chuyển sang màn hình khác. */
@@ -24,6 +26,8 @@ export function showDay(ref) {
   if (i < 0) return showHome();
   enter('path');
   const d = days[i], prev = days[i - 1], next = days[i + 1];
+  P = planFor(profile().minutes);
+  TOTAL = P.reduce((a, p) => a + p[1], 0) * 60;
 
   view().innerHTML = `<article class="band"><div class="wrap narrow">
     <a class="back" href="#path">‹ Lộ trình</a>
@@ -33,7 +37,7 @@ export function showDay(ref) {
         <span class="acts"><button class="btn pri" id="tGo" type="button">Bắt đầu</button>
         <button class="btn" id="tSkip" type="button">Phần tiếp ›</button>
         <button class="btn" id="tReset" type="button">Đặt lại</button></span></div>
-      <div class="plan" role="tablist">${PLAN.map(([t, m], j) => `<div role="tab" tabindex="0" data-j="${j}"><i><b></b></i>${t} ${m}′</div>`).join('')}</div>
+      <div class="plan" role="tablist" style="${planCols(P)}">${P.map(([t, m], j) => `<div role="tab" tabindex="0" data-j="${j}"><i><b></b></i>${t} ${m}′</div>`).join('')}</div>
     </div>
     <div class="trow tools-row"><span class="hint">Chạm vào một phần ở trên để mở nội dung của phần đó.</span>
       <button class="btn ${state.slow ? 'on' : ''}" id="slowBtn" type="button">Đọc chậm</button></div>
@@ -67,7 +71,7 @@ export function showDay(ref) {
     stopPanel(); sel = j;
     tabs.forEach((t, k) => { t.classList.toggle('sel', k === j); t.setAttribute('aria-selected', String(k === j)); });
     stopPanel = renderPanel(j, d, prev, $('#panel'));
-    $('#nextPanel').hidden = j >= PLAN.length - 1;
+    $('#nextPanel').hidden = j >= P.length - 1;
     if (scroll) $('#panel').scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
   };
 
@@ -75,14 +79,14 @@ export function showDay(ref) {
     const own = T.day === d.id, s = own ? Math.min(TOTAL, elapsed()) : 0;
     $('#tClock').textContent = mmss(TOTAL - s);
     let a = 0, label = 'Sẵn sàng';
-    PLAN.forEach(([t, m], j) => {
+    P.forEach(([t, m], j) => {
       segs[j].style.width = Math.max(0, Math.min(1, (s - a * 60) / (m * 60))) * 100 + '%';
       if (s >= a * 60 && s < (a + m) * 60 && (T.run || s > 0) && own) label = t;
       a += m;
     });
     if (s >= TOTAL) {
-      label = 'Xong 30 phút';
-      if (T.run) { T.acc = TOTAL; T.run = false; toast('Hết 30 phút. Nhớ bấm “Hoàn thành buổi này”.'); }
+      label = `Xong ${TOTAL / 60} phút`;
+      if (T.run) { T.acc = TOTAL; T.run = false; toast(`Hết ${TOTAL / 60} phút. Nhớ bấm “Hoàn thành buổi này”.`); }
     }
     if (!own && T.run) label = 'Đồng hồ đang chạy ở buổi khác';
     $('#tPhase').textContent = label;
@@ -106,10 +110,10 @@ export function showDay(ref) {
   $('#tReset').onclick = () => { T.day = d.id; T.acc = 0; T.run = false; open(0); tick(); };
   $('#tSkip').onclick = () => {
     const cur = timing() ? phaseAt(elapsed()) : sel;
-    if (cur >= PLAN.length - 1) { if (timing()) { T.acc = TOTAL; tick(); } return; }
+    if (cur >= P.length - 1) { if (timing()) { T.acc = TOTAL; tick(); } return; }
     goTo(cur + 1, false);
   };
-  $('#nextPanel').onclick = () => goTo(Math.min(PLAN.length - 1, sel + 1), true);
+  $('#nextPanel').onclick = () => goTo(Math.min(P.length - 1, sel + 1), true);
   tabs.forEach(el => {
     const f = () => goTo(+el.dataset.j, false);
     el.onclick = f;

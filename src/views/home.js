@@ -1,8 +1,9 @@
 import { esc } from '../lib/util.js';
-import { itemsFor, weekOf, PLAN } from '../lib/course.js';
+import { itemsFor, weekOf } from '../lib/course.js';
+import { planFor, planCols } from '../lib/plan.js';
 import { daySlug, levelById } from '../lib/levels.js';
 import { S, strokeLength } from '../lib/strokes.js';
-import { state, today } from '../state.js';
+import { state, today, profile } from '../state.js';
 import { $, dpr, reduceMotion } from '../ui/dom.js';
 import { enter, onLeave, view } from '../ui/shell.js';
 import { paper, jamoPath, jamoNumbers, textGlyphs, COLORS } from '../ui/canvas.js';
@@ -14,6 +15,7 @@ export function showHome() {
   const { days } = state.course;
   const d = today(), total = days.length, doneCount = days.filter(x => state.done.has(x.id)).length, wk = weekOf(d);
   const it = itemsFor(d), glyph = it.jamo[0] || it.words[0] || '한';
+  const plan = planFor(profile().minutes);
 
   view().innerHTML = `<section class="band hero"><div class="wrap hero-g">
     <div>
@@ -28,8 +30,9 @@ export function showHome() {
   </div></section>
   <section class="band"><div class="wrap narrow">
     <h2>Tuần ${wk}</h2><div class="rows">${days.filter(x => weekOf(x) === wk).map(x => dayRow(x, d)).join('')}</div>
-    <h2>Một buổi 30 phút</h2>
-    <div class="plan">${PLAN.map(([t, m]) => `<div><i></i>${t}<br>${m}′</div>`).join('')}</div>
+    <h2>Một buổi ${plan.reduce((a, p) => a + p[1], 0)} phút</h2>
+    <div class="plan" style="${planCols(plan)}">${plan.map(([t, m]) => `<div><i></i>${t}<br>${m}′</div>`).join('')}</div>
+    <p class="hint"><a href="#start">Đổi cấp độ, kỹ năng hoặc thời lượng</a></p>
   </div></section>`;
 
   const cv = $('#heroCv'), sz = Math.round(cv.getBoundingClientRect().width) || 260;

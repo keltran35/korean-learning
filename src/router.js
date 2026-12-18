@@ -5,6 +5,8 @@ import { showPath } from './views/path.js';
 import { showDay } from './views/day.js';
 import { showWrite } from './views/write.js';
 import { showLibrary, showRef } from './views/library.js';
+import { showStart } from './views/start.js';
+import { showMe } from './views/me.js';
 import { parseSlug } from './lib/levels.js';
 
 // Buổi học: #day-cap-1-15 (dạng cũ #day-15 vẫn mở được, hiểu là Sơ cấp 1).
@@ -14,6 +16,8 @@ const ROUTES = [
   [/^path$/, () => showPath()],
   [/^lib$/, () => showLibrary()],
   [/^ref-(\d+)$/, m => showRef(+m[1])],
+  [/^start$/, () => showStart()],
+  [/^me$/, () => showMe()],
 ];
 
 let current = location.hash.slice(1);
@@ -21,11 +25,19 @@ let current = location.hash.slice(1);
 export function route(next) {
   current = typeof next === 'string' ? next : location.hash.slice(1);
   if (!state.course) return;
+  // Lần đầu mở app: chọn cấp độ, kỹ năng, thời lượng trước khi học.
+  if (!state.profile) return showStart();
   for (const [re, show] of ROUTES) {
     const m = current.match(re);
     if (m) return show(m);
   }
   showHome();
+}
+
+/** Chuyển sang màn hình khác bằng code (giống bấm link). */
+export function go(hash) {
+  try { history.pushState(null, '', hash ? '#' + hash : location.pathname + location.search); } catch { /* bỏ qua */ }
+  route(hash);
 }
 
 export function initRouter() {
@@ -37,8 +49,6 @@ export function initRouter() {
     // Ctrl/⌘/Shift-click hoặc chuột giữa: để trình duyệt tự mở tab mới.
     if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    const h = a.getAttribute('href').slice(1);
-    try { history.pushState(null, '', h ? '#' + h : location.pathname + location.search); } catch { /* bỏ qua */ }
-    route(h);
+    go(a.getAttribute('href').slice(1));
   });
 }

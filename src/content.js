@@ -5,6 +5,7 @@
 // Trong mỗi thư mục, file được gộp theo thứ tự tên file.
 import { parse } from './lib/course.js';
 import { DEFAULT_LEVEL, levelById } from './lib/levels.js';
+import { state } from './state.js';
 
 const refFiles = import.meta.glob('../content/tai-lieu/*.md', { query: '?raw', import: 'default', eager: true });
 const levelFiles = import.meta.glob('../content/cap-*/*.md', { query: '?raw', import: 'default' });
@@ -39,4 +40,10 @@ export async function loadCourse(id) {
   shared ??= parse(refsMarkdown).refs;
   const refs = [...own.refs, ...shared].map((r, i) => ({ ...r, id: i }));
   return { level: lv.id, phases: own.phases, days: own.days, refs };
+}
+
+/** Nạp cấp `id` làm giáo trình đang học (bỏ qua nếu đã nạp sẵn). */
+export async function openLevel(id) {
+  if (state.course?.level === id) return;
+  state.course = await loadCourse(id);
 }
