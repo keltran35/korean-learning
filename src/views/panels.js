@@ -1,8 +1,12 @@
 // Nội dung 5 phần của một buổi học. Mỗi hàm vẽ vào `box` và trả về hàm dọn dẹp.
 import { esc } from '../lib/util.js';
 import { splitDay, pairsOf, phrasesOf, exerciseIds, answersOf } from '../lib/course.js';
+import { daySlug } from '../lib/levels.js';
 import { state } from '../state.js';
 import { mdNode } from '../ui/dom.js';
+
+/** Câu hỏi dạng TOPIK bắt đầu có ích từ tuần 3 của Sơ cấp 1 (sau phần phát âm). */
+const topikReady = d => d.level !== 'cap-0' && (d.level !== 'cap-1' || d.n >= 15);
 import { say } from '../ui/speech.js';
 
 const head = (title, hint) =>
@@ -77,14 +81,13 @@ function review(box, day, prev) {
   const pairs = pairsOf(prev.md).slice(0, 8);
   box.innerHTML = head('Ôn bài cũ', `Từ ${esc(prev.label)}: nhìn nghĩa, nói to tiếng Hàn, rồi chạm thẻ để kiểm tra.`) +
     (pairs.length ? cardsHTML(pairs) : `<div class="md"><p>${koButtons(phrasesOf(prev.md).slice(0, 14))}</p></div>`) +
-    `<p><a href="#day-${prev.n}">Mở lại ${esc(prev.label)}</a></p>`;
+    `<p><a href="#day-${daySlug(prev)}">Mở lại ${esc(prev.label)}</a></p>`;
   bindCards(box);
 }
 
-/** Đáp án theo mã bài, đọc một lần từ mục "Đáp án" trong Tài liệu. */
-let answerMap = null;
+/** Đáp án theo mã bài, đọc một lần từ mục "Đáp án" của cấp đang học. */
 const answers = () =>
-  (answerMap ??= answersOf(state.course.refs.find(r => /^Đáp án/.test(r.title))?.md || ''));
+  (state.course.answers ??= answersOf(state.course.refs.find(r => /^Đáp án/.test(r.title))?.md || ''));
 
 function exercises(box, day, parts, pairs) {
   box.innerHTML = head('Bài tập', 'Làm bằng cả tay và miệng: viết ra rồi đọc to. Làm xong mới mở đáp án.');
@@ -111,8 +114,8 @@ function exercises(box, day, parts, pairs) {
 
   const topik = state.course.refs.findIndex(r => /^Ngân hàng/.test(r.title));
   box.insertAdjacentHTML('beforeend', `<div class="acts gap-top">
-    <a class="btn" href="#write-${day.n}">Luyện viết chữ trong bài</a>
-    ${day.n >= 15 && topik >= 0 ? `<a class="btn" href="#ref-${topik}">Câu hỏi dạng TOPIK</a>` : ''}</div>`);
+    <a class="btn" href="#write-${daySlug(day)}">Luyện viết chữ trong bài</a>
+    ${topikReady(day) && topik >= 0 ?`<a class="btn" href="#ref-${topik}">Câu hỏi dạng TOPIK</a>` : ''}</div>`);
 }
 
 function flashcards(box, day, pairs) {

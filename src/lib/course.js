@@ -1,15 +1,18 @@
 // Đọc giáo trình Markdown thành dữ liệu: giai đoạn, buổi học, tài liệu tham khảo.
 import { S } from './strokes.js';
 import { hangulRun } from './hangul.js';
+import { DEFAULT_LEVEL, dayId } from './levels.js';
 
 /** 5 phần của một buổi 30 phút: [tên, số phút]. */
 export const PLAN = [['Ôn bài cũ', 5], ['Bài giảng', 10], ['Bài tập', 7], ['Phản xạ', 6], ['Flashcard', 2]];
 
 /**
  * - `## Tuần …: Tên` mở một giai đoạn, `### Ngày N – Tên` (hoặc `Ngày N–M`) mở một buổi.
+ * - Dòng `Kỹ năng: A, B` ngay dưới tiêu đề buổi → `d.skills` (không hiện trong bài).
  * - Mọi `## …` khác là một mục tài liệu tham khảo.
+ * `level` là mã cấp của giáo trình đang đọc; mỗi buổi có `d.id = 'cap-1:15'`.
  */
-export function parse(md) {
+export function parse(md, level = DEFAULT_LEVEL) {
   const phases = [], refs = [], days = [];
   let phase = null, cur = null, m;
   for (const ln of md.replace(/\r/g, '').split('\n')) {
@@ -27,9 +30,14 @@ export function parse(md) {
       continue;
     }
     if (phase && (m = ln.match(/^### Ngày (\d+)(?:[–-](\d+))? – (.*)/))) {
-      const d = { n: +m[1], end: m[2] ? +m[2] : +m[1], title: m[3].trim(), md: [], phase };
+      const d = { n: +m[1], end: m[2] ? +m[2] : +m[1], title: m[3].trim(), md: [], phase, level, id: dayId(level, +m[1]), skills: [] };
       d.label = m[2] ? `Ngày ${m[1]}–${m[2]}` : `Ngày ${m[1]}`;
       phase.days.push(d); days.push(d); cur = d.md; continue;
+    }
+    const last = days.at(-1);
+    if (last && cur === last.md && !cur.some(l => l.trim()) && (m = ln.match(/^Kỹ năng:\s*(.+)/))) {
+      last.skills = m[1].split(',').map(s => s.trim()).filter(Boolean);
+      continue;
     }
     if (cur) cur.push(ln);
   }

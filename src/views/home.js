@@ -1,5 +1,6 @@
 import { esc } from '../lib/util.js';
 import { itemsFor, weekOf, PLAN } from '../lib/course.js';
+import { daySlug, levelById } from '../lib/levels.js';
 import { S, strokeLength } from '../lib/strokes.js';
 import { state, today } from '../state.js';
 import { $, dpr, reduceMotion } from '../ui/dom.js';
@@ -11,14 +12,14 @@ import { dayRow } from './parts.js';
 export function showHome() {
   enter('home');
   const { days } = state.course;
-  const d = today(), total = days.length, doneCount = days.filter(x => state.done.has(x.n)).length, wk = weekOf(d);
+  const d = today(), total = days.length, doneCount = days.filter(x => state.done.has(x.id)).length, wk = weekOf(d);
   const it = itemsFor(d), glyph = it.jamo[0] || it.words[0] || '한';
 
   view().innerHTML = `<section class="band hero"><div class="wrap hero-g">
     <div>
-      <p class="kick">Tuần ${wk} · ${esc(d.phase.name)}</p>
+      <p class="kick">${esc(levelById(d.level).name)} · Tuần ${wk} · ${esc(d.phase.name)}</p>
       <h1>${esc(d.label)}</h1><p class="sub">${esc(d.title)}</p>
-      <div class="acts"><a class="btn pri" href="#day-${d.n}">Vào bài hôm nay</a><a class="btn" href="#write-${d.n}">Luyện viết</a></div>
+      <div class="acts"><a class="btn pri" href="#day-${daySlug(d)}">Vào bài hôm nay</a><a class="btn" href="#write-${daySlug(d)}">Luyện viết</a></div>
       <div class="prog"><div class="bar"><i style="width:${((doneCount / total) * 100).toFixed(1)}%"></i></div>
         <span>${doneCount}/${total} buổi đã xong</span></div>
     </div>

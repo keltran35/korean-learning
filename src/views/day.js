@@ -1,7 +1,8 @@
 // Màn hình một buổi học: đồng hồ 30 phút chia 5 phần + nội dung từng phần.
 import { esc } from '../lib/util.js';
 import { weekOf, PLAN } from '../lib/course.js';
-import { state, setDone, setSlow } from '../state.js';
+import { daySlug } from '../lib/levels.js';
+import { state, setDone, setSlow, findDay } from '../state.js';
 import { $, toast, reduceMotion } from '../ui/dom.js';
 import { enter, onLeave, view } from '../ui/shell.js';
 import { renderPanel } from './panels.js';
@@ -16,9 +17,10 @@ const mmss = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.
 const T = { day: null, acc: 0, t0: 0, run: false };
 const elapsed = () => T.acc + (T.run ? (Date.now() - T.t0) / 1000 : 0);
 
-export function showDay(n) {
+/** `ref` = { level, n } đọc từ URL. */
+export function showDay(ref) {
   const { days } = state.course;
-  const i = days.findIndex(x => x.n === n);
+  const i = days.indexOf(findDay(ref));
   if (i < 0) return showHome();
   enter('path');
   const d = days[i], prev = days[i - 1], next = days[i + 1];
@@ -38,26 +40,26 @@ export function showDay(n) {
     <div id="panel" class="panel"></div>
     <div class="endbox"><button class="btn" id="nextPanel" type="button">Sang phần tiếp ›</button>
       <button class="btn" id="doneBtn" type="button"></button></div>
-    <div class="pn">${prev ? `<a class="btn" href="#day-${prev.n}">‹ ${esc(prev.label)}</a>` : '<span></span>'}
-      ${next ? `<a class="btn" href="#day-${next.n}">${esc(next.label)} ›</a>` : ''}</div>
+    <div class="pn">${prev ? `<a class="btn" href="#day-${daySlug(prev)}">‹ ${esc(prev.label)}</a>` : '<span></span>'}
+      ${next ? `<a class="btn" href="#day-${daySlug(next)}">${esc(next.label)} ›</a>` : ''}</div>
   </div></article>`;
 
   // Nút đọc chậm + hoàn thành
   $('#slowBtn').onclick = e => { setSlow(!state.slow); e.currentTarget.classList.toggle('on', state.slow); };
   const paintDone = () => {
-    const isDone = state.done.has(d.n), b = $('#doneBtn');
+    const isDone = state.done.has(d.id), b = $('#doneBtn');
     b.className = 'btn ' + (isDone ? 'on' : 'pri');
     b.textContent = isDone ? 'Đã hoàn thành ✓' : 'Hoàn thành buổi này';
   };
   $('#doneBtn').onclick = () => {
-    setDone(d.n, !state.done.has(d.n));
-    if (state.done.has(d.n)) toast(next ? `Xong ${d.label}. Buổi sau: ${next.label}.` : 'Bạn đã đi hết lộ trình!');
+    setDone(d.id, !state.done.has(d.id));
+    if (state.done.has(d.id)) toast(next ? `Xong ${d.label}. Buổi sau: ${next.label}.` : 'Bạn đã đi hết lộ trình!');
     paintDone();
   };
   paintDone();
 
   // Các phần của buổi học
-  if (T.day !== d.n && !T.run) { T.day = d.n; T.acc = 0; }
+  if (T.day !== d.id && !T.run) { T.day = d.id; T.acc = 0; }
   const segs = [...view().querySelectorAll('.plan b')], tabs = [...view().querySelectorAll('.plan [data-j]')];
   let sel = -1, lastPhase = -1, stopPanel = () => {};
   const open = (j, scroll) => {
@@ -70,7 +72,7 @@ export function showDay(n) {
   };
 
   const tick = () => {
-    const own = T.day === d.n, s = own ? Math.min(TOTAL, elapsed()) : 0;
+    const own = T.day === d.id, s = own ? Math.min(TOTAL, elapsed()) : 0;
     $('#tClock').textContent = mmss(TOTAL - s);
     let a = 0, label = 'Sẵn sàng';
     PLAN.forEach(([t, m], j) => {
@@ -89,19 +91,19 @@ export function showDay(n) {
     if (own && T.run) { const p = phaseAt(s); if (p !== lastPhase) { lastPhase = p; open(p, false); } }
   };
 
-  const timing = () => T.day === d.n && (T.run || T.acc > 0);
+  const timing = () => T.day === d.id && (T.run || T.acc > 0);
   const goTo = (j, scroll) => {
     if (timing()) { T.acc = startOf(j); if (T.run) T.t0 = Date.now(); lastPhase = j; }
     open(j, scroll); tick();
   };
 
   $('#tGo').onclick = () => {
-    if (T.day !== d.n) { T.day = d.n; T.acc = 0; T.run = false; }
+    if (T.day !== d.id) { T.day = d.id; T.acc = 0; T.run = false; }
     if (T.run) { T.acc = elapsed(); T.run = false; }
     else { if (T.acc >= TOTAL) T.acc = 0; T.t0 = Date.now(); T.run = true; lastPhase = -1; }
     tick();
   };
-  $('#tReset').onclick = () => { T.day = d.n; T.acc = 0; T.run = false; open(0); tick(); };
+  $('#tReset').onclick = () => { T.day = d.id; T.acc = 0; T.run = false; open(0); tick(); };
   $('#tSkip').onclick = () => {
     const cur = timing() ? phaseAt(elapsed()) : sel;
     if (cur >= PLAN.length - 1) { if (timing()) { T.acc = TOTAL; tick(); } return; }
@@ -114,7 +116,7 @@ export function showDay(n) {
     el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } };
   });
 
-  open(T.day === d.n && T.acc > 0 ? phaseAt(elapsed()) : 0);
+  open(T.day === d.id && T.acc > 0 ? phaseAt(elapsed()) : 0);
   tick();
   const iv = setInterval(tick, 1000);
   onLeave(() => { clearInterval(iv); stopPanel(); });

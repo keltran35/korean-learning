@@ -1,0 +1,3 @@
+# Luôn dùng LF cho file văn bản, kể cả khi máy Windows bật core.autocrlf.
+* text=auto eol=lf
+*.png binary

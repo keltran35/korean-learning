@@ -5,10 +5,12 @@ import { showPath } from './views/path.js';
 import { showDay } from './views/day.js';
 import { showWrite } from './views/write.js';
 import { showLibrary, showRef } from './views/library.js';
+import { parseSlug } from './lib/levels.js';
 
+// Buổi học: #day-cap-1-15 (dạng cũ #day-15 vẫn mở được, hiểu là Sơ cấp 1).
 const ROUTES = [
-  [/^day-(\d+)$/, m => showDay(+m[1])],
-  [/^write(?:-(\d+))?$/, m => showWrite(m[1] ? +m[1] : null)],
+  [/^day-((?:cap-\d+-)?\d+)$/, m => showDay(parseSlug(m[1]))],
+  [/^write(?:-((?:cap-\d+-)?\d+))?$/, m => showWrite(m[1] ? parseSlug(m[1]) : null)],
   [/^path$/, () => showPath()],
   [/^lib$/, () => showLibrary()],
   [/^ref-(\d+)$/, m => showRef(+m[1])],
@@ -32,7 +34,8 @@ export function initRouter() {
   addEventListener('popstate', onUrl);
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
+    // Ctrl/⌘/Shift-click hoặc chuột giữa: để trình duyệt tự mở tab mới.
+    if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     const h = a.getAttribute('href').slice(1);
     try { history.pushState(null, '', h ? '#' + h : location.pathname + location.search); } catch { /* bỏ qua */ }

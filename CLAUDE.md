@@ -10,11 +10,11 @@
 
 ## Kiến trúc
 
-- `content/*.md`: giáo trình, gộp theo thứ tự tên file (`src/content.js`). `## Tuần …: Tên` mở giai đoạn, `### Ngày N – Tên` mở buổi, `## …` khác là tài liệu tham khảo. Quy ước đầy đủ trong CONTRIBUTING.md.
-- `src/lib/`: logic thuần, không đụng DOM, có test trong `tests/lib.test.js`. `course.js` parse giáo trình và chia 5 phần của buổi học (`PLAN`); `strokes.js` chứa thứ tự nét Hangul (ô 100×100).
+- `content/<cấp>/*.md`: giáo trình từng cấp (danh sách cấp trong `src/lib/levels.js`), mỗi cấp tải riêng (lazy) và có mục Đáp án riêng; `content/tai-lieu/`: tài liệu dùng chung. Gộp theo thứ tự tên file (`src/content.js`). `## Tuần …: Tên` mở giai đoạn, `### Ngày N – Tên` mở buổi (N đếm lại từ 1 mỗi cấp), `## …` khác là tài liệu tham khảo. Quy ước đầy đủ trong CONTRIBUTING.md.
+- `src/lib/`: logic thuần, không đụng DOM, có test trong `tests/lib.test.js`. `course.js` parse giáo trình và chia 5 phần của buổi học (`PLAN`); `levels.js` định nghĩa cấp, kỹ năng, mã buổi (`cap-1:15`, URL `#day-cap-1-15`); `strokes.js` chứa thứ tự nét Hangul (ô 100×100).
 - `src/views/`: mỗi màn hình một file; gọi `enter(tab)` khi mở, `onLeave(fn)` để dọn timer/animation. `panels.js` vẽ nội dung 5 phần của buổi học.
 - `src/router.js`: điều hướng theo `#hash`, tự bắt click link nội bộ (không chỉ dựa vào `hashchange`, vì một số webview chặn).
-- `src/state.js`: tiến độ lưu localStorage (`kh_done`, `kh_ok`, `kh_slow`). Không có backend.
+- `src/state.js`: tiến độ lưu localStorage (`kh_done` = mã buổi, `kh_level`, `kh_ok`, `kh_slow`); tự chuyển `kh_done` dạng số cũ sang mã buổi. Không có backend.
 - `public/sw.js`: service worker, network-first cho app, cache-first cho `assets/` có hash và Google Fonts.
 
 ## Quy tắc
@@ -24,4 +24,4 @@
 - Chuỗi từ nội dung chèn vào HTML phải qua `esc()` hoặc `textContent`.
 - Phải dùng tốt ở màn hình 360px và chế độ tối; giọng đọc dùng Web Speech API (`ko-KR`).
 - Ví dụ trong giáo trình dùng tên chung chung (vd. "Lan"), không dùng thông tin cá nhân thật.
-- Thêm bài tập thì thêm đáp án vào `content/22-dap-an.md`.
+- Thêm bài tập có đánh số thì thêm đáp án cùng mã vào mục Đáp án của cấp đó (vd. `content/cap-1-so-cap-1/22-dap-an.md`).

@@ -2,7 +2,7 @@
 import { esc } from '../lib/util.js';
 import { itemsFor } from '../lib/course.js';
 import { S, JAMO, strokeLength } from '../lib/strokes.js';
-import { state, today, markOk } from '../state.js';
+import { state, today, markOk, findDay } from '../state.js';
 import { $, dpr, reduceMotion, toast } from '../ui/dom.js';
 import { enter, onLeave, view } from '../ui/shell.js';
 import { paper, jamoPath, jamoNumbers, textGlyphs, COLORS } from '../ui/canvas.js';
@@ -12,11 +12,13 @@ const W = { mode: 'all', set: 'jamo', list: JAMO, idx: 0, strokes: [], cur: null
 const current = () => W.list[W.idx];
 const isJamo = () => W.set === 'jamo' && !!S[current()];
 
-export function showWrite(n) {
+/** `ref` = { level, n } đọc từ URL, hoặc null để lấy buổi hôm nay. */
+export function showWrite(ref) {
   enter('write');
-  const d = (n && state.course.days.find(x => x.n === n)) || today();
+  const d = findDay(ref) || today();
   const it = itemsFor(d);
-  const early = d.n <= 6 && it.jamo.length > 0;
+  // Mấy buổi đầu (học chữ cái) thì mở sẵn danh sách chữ cái của buổi.
+  const early = (d.level === 'cap-0' || d.n <= 6) && it.jamo.length > 0;
   const lists = { day: it.jamo.length ? it.jamo : JAMO, all: JAMO, words: it.words };
   W.mode = early || !it.words.length ? (early ? 'day' : 'all') : 'words';
 

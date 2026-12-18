@@ -16,13 +16,16 @@ Chỉ sửa vài chữ trong giáo trình? Bạn có thể bấm nút ✏️ nga
 
 ## Sửa nội dung giáo trình
 
-Mỗi file trong `content/` là một phần, sắp xếp theo tên file:
+Giáo trình chia theo cấp độ. Mỗi cấp là một thư mục trong `content/`, file trong thư mục được gộp theo thứ tự tên file:
 
-| File | Nội dung |
+| Thư mục | Nội dung |
 | --- | --- |
-| `00-`…`02-` | Tài liệu đầu sách: Tổng quan, Lộ trình, Đề TOPIK |
-| `10-`…`15-` | Các giai đoạn học, mỗi file 2 tuần |
-| `20-`…`22-` | Tài liệu cuối sách: Ngân hàng câu hỏi, Công cụ phản xạ, Đáp án |
+| `cap-0-nhap-mon/` | Nhập môn: học bảng chữ cái (sắp có) |
+| `cap-1-so-cap-1/` | Sơ cấp 1 (TOPIK I cấp 1): `00-`, `01-` Tổng quan, Lộ trình; `10-`…`15-` các giai đoạn, mỗi file 2 tuần; `20-` Ngân hàng câu hỏi; `22-` Đáp án |
+| `cap-2-so-cap-2/` … `cap-4-trung-cap-2/` | Sơ cấp 2, Trung cấp 1–2 (sắp có) |
+| `tai-lieu/` | Tài liệu dùng chung mọi cấp: Đề TOPIK, Công cụ phản xạ |
+
+Danh sách cấp (tên, mô tả, tên thư mục) nằm trong `src/lib/levels.js`. Trong mỗi cấp, số `Ngày N` đếm lại từ 1. Cấp nào cũng phải có một mục `## Đáp án …` riêng.
 
 ### Quy ước định dạng
 
@@ -33,6 +36,8 @@ Mỗi file trong `content/` là một phần, sắp xếp theo tên file:
 
 ### Ngày 1 – Tên buổi                ← mở một buổi; dấu gạch giữa là "–" (en dash)
 ### Ngày 78–82 – Tên buổi           ← một mục kéo dài nhiều ngày
+Kỹ năng: Ngữ pháp, Nói              ← tuỳ chọn, ngay dưới tiêu đề buổi; chọn trong:
+                                       Phát âm, Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết
 
 Nội dung bài giảng...
 
@@ -41,7 +46,7 @@ Nội dung bài giảng...
 **Phản xạ:** ...                    ← vào phần Phản xạ
 ```
 
-Mọi `## Tiêu đề` không bắt đầu bằng "Tuần" sẽ thành một mục trong tab **Tài liệu**.
+Mọi `## Tiêu đề` không bắt đầu bằng "Tuần" sẽ thành một mục trong tab **Tài liệu**: tài liệu riêng của cấp hiện trước, tài liệu dùng chung (`tai-lieu/`) hiện sau.
 
 **Để app tự tạo thẻ ôn và thẻ phản xạ**, viết từ/câu theo dạng `chữ Hàn (nghĩa tiếng Việt)`:
 
@@ -58,7 +63,7 @@ Phiên âm để trong ngoặc vuông có dấu `\`: `학교 \[학꾜\]`. App s�
 - Giải thích bằng tiếng Việt tự nhiên, ngắn gọn; ưu tiên mẹo dành riêng cho người Việt.
 - Mỗi buổi vừa đủ khoảng 30 phút. Thêm nội dung thì cân nhắc bớt chỗ khác.
 - Buổi nào cũng phải có phần bài tập: `**Bài tập <tuần>.<số>:**` (vd. `**Bài tập 3.2:**`, tuần 1–2 dùng `1.<ngày>`), `**Bài kiểm tra <tuần>.<số>:**`, hoặc `**Áp dụng:**` cho bài nói tự do.
-- Bài có đánh số thì phải có một dòng đáp án cùng mã trong `content/22-dap-an.md` (bài đọc to ghi "tự so với audio", bài tự do ghi "Gợi ý: …"). App hiện đáp án ngay dưới bài, còn `npm test` báo lỗi nếu thiếu.
+- Bài có đánh số thì phải có một dòng đáp án cùng mã trong mục Đáp án của cấp đó (vd. `content/cap-1-so-cap-1/22-dap-an.md`) (bài đọc to ghi "tự so với audio", bài tự do ghi "Gợi ý: …"). App hiện đáp án ngay dưới bài, còn `npm test` báo lỗi nếu thiếu.
 - Nội dung bạn đóng góp được phát hành theo CC BY-NC 4.0 (xem `LICENSE`).
 
 ## Sửa code

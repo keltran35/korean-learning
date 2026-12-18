@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { md2html, inl } from '../src/lib/markdown.js';
 import { parse, splitDay, pairsOf, itemsFor, stripBrackets, exerciseIds, answersOf } from '../src/lib/course.js';
 import { spoken, syllable } from '../src/lib/hangul.js';
+import { LEVELS, parseSlug, daySlug, migrateDone } from '../src/lib/levels.js';
 import { S, JAMO, strokeLength } from '../src/lib/strokes.js';
 
 describe('markdown', () => {
@@ -64,6 +65,35 @@ describe('course', () => {
   it('bỏ phiên âm trong ngoặc vuông khi lấy từ luyện viết', () => {
     expect(stripBrackets('학교 \\[학꾜\\]')).not.toContain('꾜');
     expect(itemsFor({ md: '학교 \\[학꾜\\] ㅏ' })).toEqual({ jamo: ['ㅏ'], words: ['학교'] });
+  });
+});
+
+describe('cấp độ', () => {
+  it('gán mã buổi theo cấp và đọc nhãn kỹ năng ngay dưới tiêu đề', () => {
+    const c = parse('## Tuần 1: A\n### Ngày 1 – X\nKỹ năng: Nghe, Nói\n\nBài.\n### Ngày 2 – Y\nBài.\n\nKỹ năng: Đọc', 'cap-2');
+    expect(c.days.map(d => d.id)).toEqual(['cap-2:1', 'cap-2:2']);
+    expect(c.days[0].skills).toEqual(['Nghe', 'Nói']);
+    expect(c.days[0].md).toBe('Bài.');
+    // "Kỹ năng:" nằm giữa bài thì là nội dung bình thường
+    expect(c.days[1].skills).toEqual([]);
+    expect(c.days[1].md).toContain('Kỹ năng: Đọc');
+  });
+  it('mặc định là Sơ cấp 1', () => {
+    expect(parse('## Tuần 1: A\n### Ngày 3 – X\nB').days[0].id).toBe('cap-1:3');
+  });
+  it('đọc đoạn URL mới và cũ', () => {
+    expect(parseSlug('cap-0-4')).toEqual({ level: 'cap-0', n: 4 });
+    expect(parseSlug('15')).toEqual({ level: 'cap-1', n: 15 });
+    expect(parseSlug('abc')).toBeNull();
+    expect(daySlug({ level: 'cap-2', n: 7 })).toBe('cap-2-7');
+  });
+  it('chuyển tiến độ cũ (số buổi) sang mã buổi', () => {
+    expect(migrateDone([1, 2, 'cap-0:3', 2])).toEqual(['cap-1:1', 'cap-1:2', 'cap-0:3']);
+    expect(migrateDone(null)).toEqual([]);
+  });
+  it('mã cấp và thư mục không trùng', () => {
+    expect(new Set(LEVELS.map(l => l.id)).size).toBe(LEVELS.length);
+    expect(new Set(LEVELS.map(l => l.dir)).size).toBe(LEVELS.length);
   });
 });
 

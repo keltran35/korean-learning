@@ -39,7 +39,7 @@ Muốn đóng góp? Đọc [CONTRIBUTING.md](CONTRIBUTING.md).
 ### Cấu trúc
 
 ```
-content/          Giáo trình, mỗi file một giai đoạn hoặc một mục tài liệu (Markdown)
+content/          Giáo trình (Markdown): mỗi cấp một thư mục (cap-1-so-cap-1/…), tai-lieu/ dùng chung
 src/
   lib/            Logic thuần, có test: đọc giáo trình, Markdown, Hangul, dữ liệu thứ tự nét
   ui/             Tiện ích giao diện: DOM, giọng đọc, vẽ canvas, khung app
