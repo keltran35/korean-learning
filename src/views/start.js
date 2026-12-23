@@ -6,6 +6,7 @@ import { MINUTES } from '../lib/plan.js';
 import { hasContent, openLevel } from '../content.js';
 import { state, profile, setProfile } from '../state.js';
 import { $, toast } from '../ui/dom.js';
+import { backupHTML, bindBackup } from './backup.js';
 import { enter, view } from '../ui/shell.js';
 import { go } from '../router.js';
 
@@ -39,7 +40,9 @@ export function showStart() {
     <p class="hint">Buổi học vẫn đủ 5 phần (ôn, bài giảng, bài tập, phản xạ, flashcard), thời gian mỗi phần co giãn theo lựa chọn.</p>
 
     <div class="acts gap-top"><button class="btn pri" type="button" id="save">${first ? 'Bắt đầu học' : 'Lưu thay đổi'}</button></div>
+    ${first ? `<details class="answers gap-top"><summary>Đã học trên máy khác? Nhập tiến độ</summary>${backupHTML({ importOnly: true })}</details>` : ''}
   </div></section>`;
+  if (first) bindBackup(view());
 
   const paint = () => {
     for (const b of view().querySelectorAll('#lvls .choice')) mark(b, b.dataset.v === p.level);

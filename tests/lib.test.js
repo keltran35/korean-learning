@@ -7,6 +7,7 @@ import { planFor, normalizeProfile, buildPath } from '../src/lib/plan.js';
 import { S, JAMO, strokeLength } from '../src/lib/strokes.js';
 import { addDays, daysBetween, newCard, grade, nextLabel, addCards, queue, deckStats, newPerDay } from '../src/lib/srs.js';
 import { add, streak, lastDays, prune } from '../src/lib/stats.js';
+import { makeBackup, checkBackup, toCode, fromCode, daysSinceBackup, fileName, KEYS } from '../src/lib/backup.js';
 
 describe('markdown', () => {
   it('thoát HTML', () => {
@@ -253,5 +254,57 @@ describe('nhật ký và chuỗi ngày học', () => {
   });
   it('xoá nhật ký quá cũ', () => {
     expect(Object.keys(prune(log, '2026-03-03', 1))).toEqual(['2026-03-02', '2026-03-03']);
+  });
+});
+
+describe('sao lưu', () => {
+  const ls = {
+    kh_profile: { level: 'cap-1', skills: ['Nghe'], minutes: 30 },
+    kh_done: ['cap-1:1', 'cap-1:2'], kh_ok: ['가'], kh_slow: true,
+    kh_srs: { 물: { vi: 'nước', src: 'cap-1:1', due: '2026-03-02', ivl: 1, ease: 2.5, reps: 1, lapses: 0 } },
+    kh_log: { '2026-03-01': { m: 30, c: 1, n: 1, d: 1 } },
+    kh_theme: 'dark',
+  };
+  const b = makeBackup(k => ls[k], new Date('2026-03-01T10:00:00Z'));
+  it('chỉ lấy các khoá tiến độ', () => {
+    expect(Object.keys(b.data).sort()).toEqual([...KEYS].sort());
+    expect(b).toMatchObject({ app: 'han-ngu-30-phut', v: 1, at: '2026-03-01T10:00:00.000Z' });
+  });
+  it('xuất rồi nhập lại ra đúng dữ liệu, kèm tóm tắt', () => {
+    const r = checkBackup(JSON.parse(JSON.stringify(b)));
+    expect(r.data).toEqual(b.data);
+    expect(r.summary).toEqual({ level: 'Sơ cấp 1', done: 2, cards: 1, days: 1 });
+  });
+  it('mã tiến độ: nén rồi giải nén ra đúng bản sao lưu, chịu được xuống dòng khi dán', async () => {
+    const code = await toCode(b);
+    expect(code).toMatch(/^KH1\.[A-Za-z0-9_-]+$/);
+    const pasted = code.replace(/(.{20})/g, '$1\n ');
+    expect(await fromCode(pasted)).toEqual(b);
+  });
+  it('mã sai thì báo lỗi dễ hiểu', async () => {
+    await expect(fromCode('xin chào')).rejects.toThrow('không đúng dạng');
+    const code = await toCode(b);
+    await expect(fromCode(code.slice(0, 30))).rejects.toThrow('Mã bị thiếu');
+  });
+  it('từ chối file không phải sao lưu, phiên bản mới hơn hoặc rỗng', () => {
+    expect(() => checkBackup({ foo: 1 })).toThrow('không phải bản sao lưu');
+    expect(() => checkBackup({ ...b, v: 99 })).toThrow('phiên bản app mới hơn');
+    expect(() => checkBackup({ ...b, data: { kh_theme: 'dark' } })).toThrow('không có dữ liệu');
+  });
+  it('bỏ dữ liệu hỏng, chuyển kh_done dạng số cũ', () => {
+    const r = checkBackup({ ...b, data: {
+      kh_done: [3, 'cap-1:4', null], kh_slow: 'có',
+      kh_srs: { 물: ls.kh_srs.물, 밥: { vi: 'cơm', due: 'mai' }, 산: 'núi' },
+      kh_log: { hôm_qua: { m: 1 }, '2026-03-01': { m: 2 } },
+    } });
+    expect(r.data.kh_done).toEqual(['cap-1:3', 'cap-1:4']);
+    expect(r.data.kh_slow).toBeUndefined();
+    expect(Object.keys(r.data.kh_srs)).toEqual(['물']);
+    expect(Object.keys(r.data.kh_log)).toEqual(['2026-03-01']);
+  });
+  it('số ngày từ lần sao lưu, tên file', () => {
+    expect(daysSinceBackup(null)).toBe(Infinity);
+    expect(daysSinceBackup('2026-03-01T10:00:00Z', new Date('2026-03-15T11:00:00Z'))).toBe(14);
+    expect(fileName(new Date(2026, 2, 5))).toBe('han-ngu-2026-03-05.json');
   });
 });

@@ -1,5 +1,5 @@
 // Lượt ôn thẻ: hiện nghĩa tiếng Việt → người học nói/viết tiếng Hàn → lật thẻ, nghe → tự chấm 4 mức.
-// Dùng ở tab Ôn thẻ và phần "Ôn bài cũ" của buổi học. Trả về hàm dọn dẹp.
+// Dùng ở tab Flashcard và phần "Ôn bài cũ" của buổi học. Trả về hàm dọn dẹp.
 import { esc } from '../lib/util.js';
 import { GRADES, nextLabel } from '../lib/srs.js';
 import { state, gradeCard, today0 } from '../state.js';
@@ -17,7 +17,7 @@ export function reviewer(el, keys, onDone = () => {}) {
 
   const finish = () => {
     el.innerHTML = `<div class="rv rv-end"><p class="rv-big">Xong lượt ôn!</p>
-      <p class="hint">${done} lần chấm thẻ. Thẻ nào bạn nhớ tốt sẽ được hẹn gặp lại thưa dần.</p></div>`;
+      <p class="hint">${done} lần chấm flashcard. Flashcard nào bạn nhớ tốt sẽ được hẹn gặp lại thưa dần.</p></div>`;
     onDone();
   };
 
@@ -26,13 +26,13 @@ export function reviewer(el, keys, onDone = () => {}) {
     const ko = q[0], c = state.srs[ko];
     shown = false;
     el.innerHTML = `<div class="rv">
-      <p class="hint rv-count">Còn ${q.length} thẻ</p>
+      <p class="hint rv-count">Còn ${q.length} flashcard</p>
       <div class="rv-card">
         <p class="rv-vi">${esc(c.vi)}</p>
-        <p class="hint rv-ask">Nói to (hoặc viết ra) câu tiếng Hàn, rồi lật thẻ.</p>
+        <p class="hint rv-ask">Nói to (hoặc viết ra) câu tiếng Hàn, rồi lật flashcard.</p>
         <p class="rv-ko" hidden><button class="ko" type="button">${esc(ko)}</button></p>
       </div>
-      <div class="acts center rv-flip"><button class="btn pri" type="button" data-a="flip">Lật thẻ</button></div>
+      <div class="acts center rv-flip"><button class="btn pri" type="button" data-a="flip">Lật flashcard</button></div>
       <div class="rv-grades" hidden>${GRADES.map(([g, label], i) => `<button class="btn rv-${g}" type="button" data-g="${g}">
         <b>${label}</b><small>${nextLabel(c, g, today0())}</small><kbd>${i + 1}</kbd></button>`).join('')}</div>
     </div>`;

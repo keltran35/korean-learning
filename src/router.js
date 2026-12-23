@@ -18,7 +18,7 @@ const ROUTES = [
   [/^lib$/, () => showLibrary()],
   [/^ref-(\d+)$/, m => showRef(+m[1])],
   [/^start$/, () => showStart()],
-  [/^me$/, () => showMe()],
+  [/^me(?:-(sao-luu))?$/, m => showMe(m[1])],
   [/^review$/, () => showReview()],
 ];
 

@@ -3,8 +3,9 @@ import { itemsFor, weekOf } from '../lib/course.js';
 import { planFor, planCols } from '../lib/plan.js';
 import { daySlug, levelById } from '../lib/levels.js';
 import { S, strokeLength } from '../lib/strokes.js';
-import { state, today, profile, reviewQueue, today0 } from '../state.js';
+import { state, today, profile, reviewQueue, today0, lastBackup } from '../state.js';
 import { streak, dayLog } from '../lib/stats.js';
+import { daysSinceBackup } from '../lib/backup.js';
 import { $, dpr, reduceMotion } from '../ui/dom.js';
 import { enter, onLeave, view } from '../ui/shell.js';
 import { paper, jamoPath, jamoNumbers, textGlyphs, COLORS } from '../ui/canvas.js';
@@ -18,6 +19,9 @@ export function showHome() {
   const it = itemsFor(d), glyph = it.jamo[0] || it.words[0] || '한';
   const plan = planFor(profile().minutes);
   const due = reviewQueue().length, st = streak(state.log, today0()), mins = dayLog(state.log, today0()).m;
+  // Nhắc sao lưu khi đã có kha khá tiến độ mà 14 ngày chưa sao lưu.
+  const sinceBackup = daysSinceBackup(lastBackup());
+  const remindBackup = state.done.size >= 3 && sinceBackup >= 14;
   const streakText = st.count
     ? `Chuỗi ${st.count} ngày${st.today ? '' : ' · học hôm nay để giữ chuỗi'}`
     : 'Bắt đầu chuỗi ngày học từ hôm nay';
@@ -26,7 +30,7 @@ export function showHome() {
     <div>
       <p class="kick">${esc(levelById(d.level).name)} · Tuần ${wk} · ${esc(d.phase.name)}</p>
       <h1>${esc(d.label)}</h1><p class="sub">${esc(d.title)}</p>
-      <div class="acts"><a class="btn pri" href="#day-${daySlug(d)}">Vào bài hôm nay</a>${due ? `<a class="btn" href="#review">Ôn ${due} thẻ</a>` : ''}<a class="btn" href="#write-${daySlug(d)}">Luyện viết</a></div>
+      <div class="acts"><a class="btn pri" href="#day-${daySlug(d)}">Vào bài hôm nay</a>${due ? `<a class="btn" href="#review">Ôn ${due} flashcard</a>` : ''}<a class="btn" href="#write-${daySlug(d)}">Luyện viết</a></div>
       <div class="prog"><div class="bar"><i style="width:${((doneCount / total) * 100).toFixed(1)}%"></i></div>
         <span>${doneCount}/${total} buổi đã xong · hôm nay ${mins}/${profile().minutes} phút</span>
         <span>${streakText}</span></div>
@@ -39,6 +43,7 @@ export function showHome() {
     <h2>Một buổi ${plan.reduce((a, p) => a + p[1], 0)} phút</h2>
     <div class="plan" style="${planCols(plan)}">${plan.map(([t, m]) => `<div><i></i>${t}<br>${m}′</div>`).join('')}</div>
     <p class="hint"><a href="#start">Đổi cấp độ, kỹ năng hoặc thời lượng</a></p>
+    ${remindBackup ? `<p class="note">${Number.isFinite(sinceBackup) ? `Đã ${sinceBackup} ngày bạn chưa sao lưu tiến độ.` : 'Bạn chưa sao lưu tiến độ lần nào.'} <a href="#me-sao-luu">Sao lưu ngay ›</a></p>` : ''}
   </div></section>`;
 
   const cv = $('#heroCv'), sz = Math.round(cv.getBoundingClientRect().width) || 260;

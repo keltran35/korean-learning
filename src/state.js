@@ -3,6 +3,7 @@ import { migrateDone } from './lib/levels.js';
 import { buildPath, normalizeProfile } from './lib/plan.js';
 import { addCards, grade, queue, isNew, dayKey, newPerDay } from './lib/srs.js';
 import { add, dayLog, prune } from './lib/stats.js';
+import { KEYS, makeBackup } from './lib/backup.js';
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -103,3 +104,22 @@ export const today = () => {
 
 /** Tìm buổi theo đoạn URL đã đọc ({ level, n }); chỉ tìm trong cấp đang nạp. */
 export const findDay = ref => (ref && ref.level === state.course.level ? state.course.days.find(d => d.n === ref.n) : null);
+
+// ---- Sao lưu / chuyển máy
+
+/** Bản sao lưu toàn bộ tiến độ trên máy này; ghi lại thời điểm để nhắc sao lưu định kỳ. */
+export function backupNow() {
+  const b = makeBackup(k => store.get(k, undefined));
+  store.set('kh_backup', b.at);
+  return b;
+}
+
+/** Thời điểm sao lưu gần nhất (ISO) hoặc null. */
+export const lastBackup = () => store.get('kh_backup', null);
+
+/** Ghi đè tiến độ bằng dữ liệu đã kiểm tra (checkBackup). Gọi xong thì tải lại trang. */
+export function restore(data) {
+  for (const k of KEYS) { try { localStorage.removeItem(k); } catch { /* bỏ qua */ } }
+  for (const [k, v] of Object.entries(data)) store.set(k, v);
+  store.set('kh_backup', new Date().toISOString());
+}

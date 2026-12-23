@@ -82,13 +82,13 @@ function review(box, day, prev) {
   // Có thẻ đến hạn trong bộ ôn → ôn theo lịch SRS (tối đa 15 thẻ cho vừa phần đầu buổi).
   const keys = reviewQueue().slice(0, 15);
   if (keys.length) {
-    box.innerHTML = head('Ôn bài cũ', `${keys.length} thẻ đến hạn hôm nay. Nhìn nghĩa, nói to tiếng Hàn, lật thẻ rồi tự chấm.`);
+    box.innerHTML = head('Ôn bài cũ', `${keys.length} flashcard đến hạn hôm nay. Nhìn nghĩa, nói to tiếng Hàn, lật flashcard rồi tự chấm.`);
     const w = document.createElement('div');
     box.append(w);
     return reviewer(w, keys);
   }
   const pairs = pairsOf(prev.md).slice(0, 8);
-  box.innerHTML = head('Ôn bài cũ', `Từ ${esc(prev.label)}: nhìn nghĩa, nói to tiếng Hàn, rồi chạm thẻ để kiểm tra.`) +
+  box.innerHTML = head('Ôn bài cũ', `Từ ${esc(prev.label)}: nhìn nghĩa, nói to tiếng Hàn, rồi chạm flashcard để kiểm tra.`) +
     (pairs.length ? cardsHTML(pairs) : `<div class="md"><p>${koButtons(phrasesOf(prev.md).slice(0, 14))}</p></div>`) +
     `<p><a href="#day-${daySlug(prev)}">Mở lại ${esc(prev.label)}</a></p>`;
   bindCards(box);
@@ -117,7 +117,7 @@ function exercises(box, day, parts, pairs) {
   if (pairs.length >= 3) {
     const pick = [...pairs].sort(() => Math.random() - 0.5).slice(0, 8);
     box.insertAdjacentHTML('beforeend', `<h3>Luyện thêm: dịch nhanh</h3>
-      <p class="hint ph-hint">Nhìn nghĩa, nói và viết câu tiếng Hàn ra giấy, rồi chạm thẻ để kiểm tra.</p>${cardsHTML(pick)}`);
+      <p class="hint ph-hint">Nhìn nghĩa, nói và viết câu tiếng Hàn ra giấy, rồi chạm flashcard để kiểm tra.</p>${cardsHTML(pick)}`);
     bindCards(box);
   }
 
@@ -130,21 +130,21 @@ function exercises(box, day, parts, pairs) {
 function flashcards(box, day) {
   const cards = cardsOf(day.md);
   if (!cards.length) {
-    box.innerHTML = head('Flashcard', 'Buổi này không có cặp "chữ Hàn (nghĩa)" để làm thẻ. Đọc to lại các cụm dưới đây.') +
+    box.innerHTML = head('Flashcard', 'Buổi này không có cặp "chữ Hàn (nghĩa)" để làm flashcard. Đọc to lại các cụm dưới đây.') +
       `<div class="md"><p>${koButtons(phrasesOf(day.md).slice(0, 10))}</p></div>`;
     return;
   }
   const draw = () => {
     const missing = cards.filter(p => !state.srs[p.ko]).length;
-    box.innerHTML = head('Flashcard', 'Thẻ của buổi này: mặt trước tiếng Việt, mặt sau tiếng Hàn. Trong bộ ôn, app tự hẹn ngày gặp lại: nhớ tốt thì thưa dần, quên thì gặp lại sớm.') +
+    box.innerHTML = head('Flashcard', 'Flashcard của buổi này: mặt trước tiếng Việt, mặt sau tiếng Hàn. Trong bộ ôn, app tự hẹn ngày gặp lại: nhớ tốt thì thưa dần, quên thì gặp lại sớm.') +
       `<div class="acts">${missing
-        ? `<button class="btn pri" type="button" id="addDeck">Thêm ${missing} thẻ vào bộ ôn</button>`
-        : '<span class="hint">Tất cả thẻ của buổi này đã có trong bộ ôn.</span>'}
-        <a class="btn" href="#review">Mở tab Ôn thẻ</a></div>
-      <p class="hint">Bấm “Hoàn thành buổi này” cũng tự thêm các thẻ này.</p>` + cardsHTML(cards);
+        ? `<button class="btn pri" type="button" id="addDeck">Thêm ${missing} flashcard vào bộ ôn</button>`
+        : '<span class="hint">Tất cả flashcard của buổi này đã có trong bộ ôn.</span>'}
+        <a class="btn" href="#review">Mở tab Ôn flashcard</a></div>
+      <p class="hint">Bấm “Hoàn thành buổi này” cũng tự thêm các flashcard này.</p>` + cardsHTML(cards);
     bindCards(box);
     const b = box.querySelector('#addDeck');
-    if (b) b.onclick = () => { toast(`Đã thêm ${addToDeck(cards, day.id)} thẻ vào bộ ôn.`); draw(); };
+    if (b) b.onclick = () => { toast(`Đã thêm ${addToDeck(cards, day.id)} flashcard vào bộ ôn.`); draw(); };
   };
   draw();
 }

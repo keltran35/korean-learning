@@ -74,7 +74,7 @@ export function showDay(ref) {
     setDone(d.id, !state.done.has(d.id));
     if (state.done.has(d.id)) {
       const added = addToDeck(cardsOf(d.md), d.id);
-      const cards = added ? ` Thêm ${added} thẻ vào bộ ôn.` : '';
+      const cards = added ? ` Thêm ${added} flashcard vào bộ ôn.` : '';
       toast((next ? `Xong ${d.label}.${cards} Buổi sau: ${next.label}.` : `Bạn đã đi hết lộ trình!${cards}`));
     }
     paintDone();
