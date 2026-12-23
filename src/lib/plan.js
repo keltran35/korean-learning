@@ -37,17 +37,27 @@ export function normalizeProfile(p = {}) {
 /**
  * Thứ tự học của một cấp: các buổi chính, xen bài đào sâu của kỹ năng đã chọn.
  * - `tracks`: [{ skill, lessons: [...] }], mỗi bài đào sâu cũng là một buổi có `id`.
- * - Sau buổi cuối của mỗi tuần (ngày 7, 14, …) chèn 1 bài cho mỗi kỹ năng đã chọn,
- *   theo thứ tự trong SKILLS. Bài còn dư thì xếp cuối lộ trình.
+ * - Bài có `after` (dòng "Sau ngày: N") xếp ngay sau buổi chính chứa ngày N
+ *   (N vượt buổi cuối thì xếp sau buổi cuối).
+ * - Bài không có `after`: sau buổi cuối của mỗi tuần (ngày 7, 14, …) chèn 1 bài cho mỗi kỹ năng.
+ * Nhiều bài cùng chỗ thì theo thứ tự kỹ năng trong SKILLS. Bài còn dư xếp cuối lộ trình.
  */
 export function buildPath(days, tracks = [], skills = []) {
-  const queues = SKILLS.filter(s => skills.includes(s))
-    .map(s => [...(tracks.find(t => t.skill === s)?.lessons || [])])
-    .filter(q => q.length);
-  const out = [];
+  const chosen = SKILLS.filter(s => skills.includes(s)).map(s => tracks.find(t => t.skill === s)?.lessons || []);
+  // Buổi chính cuối cùng bắt đầu không muộn hơn ngày `after` (buổi 78–82 chứa ngày 80).
+  const anchorOf = after => days.reduce((k, d, i) => (d.n <= after ? i : k), -1);
+  const anchored = new Map();
+  for (const lessons of chosen) {
+    for (const l of lessons.filter(x => x.after != null)) {
+      const k = anchorOf(l.after);
+      anchored.set(k, [...(anchored.get(k) || []), l]);
+    }
+  }
+  const queues = chosen.map(ls => ls.filter(x => x.after == null)).filter(q => q.length);
+  const out = [...(anchored.get(-1) || [])];
   const drain = () => { for (const q of queues) if (q.length) out.push(q.shift()); };
   days.forEach((d, i) => {
-    out.push(d);
+    out.push(d, ...(anchored.get(i) || []));
     const next = days[i + 1];
     if (!next || Math.ceil(next.n / 7) !== Math.ceil(d.n / 7)) drain();
   });

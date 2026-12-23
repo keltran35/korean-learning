@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { md2html, inl } from '../src/lib/markdown.js';
-import { parse, splitDay, pairsOf, itemsFor, stripBrackets, exerciseIds, answersOf } from '../src/lib/course.js';
+import { weekOf, parse, splitDay, pairsOf, itemsFor, stripBrackets, exerciseIds, answersOf } from '../src/lib/course.js';
 import { spoken, syllable } from '../src/lib/hangul.js';
 import { LEVELS, parseSlug, daySlug, migrateDone } from '../src/lib/levels.js';
 import { planFor, normalizeProfile, buildPath } from '../src/lib/plan.js';
@@ -87,10 +87,14 @@ describe('cấp độ', () => {
     expect(parse('## Tuần 1: A\n### Ngày 3 – X\nB').days[0].id).toBe('cap-1:3');
   });
   it('đọc đoạn URL mới và cũ', () => {
-    expect(parseSlug('cap-0-4')).toEqual({ level: 'cap-0', n: 4 });
-    expect(parseSlug('15')).toEqual({ level: 'cap-1', n: 15 });
+    expect(parseSlug('cap-0-4')).toEqual({ level: 'cap-0', track: null, n: 4 });
+    expect(parseSlug('15')).toEqual({ level: 'cap-1', track: null, n: 15 });
     expect(parseSlug('abc')).toBeNull();
     expect(daySlug({ level: 'cap-2', n: 7 })).toBe('cap-2-7');
+    // Bài đào sâu kỹ năng
+    expect(parseSlug('cap-1-phat-am-3')).toEqual({ level: 'cap-1', track: 'phat-am', n: 3 });
+    expect(parseSlug('cap-1-bay-3')).toBeNull();
+    expect(daySlug({ level: 'cap-1', track: 'nghe', n: 2 })).toBe('cap-1-nghe-2');
   });
   it('chuyển tiến độ cũ (số buổi) sang mã buổi', () => {
     expect(migrateDone([1, 2, 'cap-0:3', 2])).toEqual(['cap-1:1', 'cap-1:2', 'cap-0:3']);
@@ -361,5 +365,67 @@ Giới thiệu, không phải câu hỏi:
     expect(nearestAvailable('cap-3', ['cap-0', 'cap-1'])).toBe('cap-1');
     expect(nearestAvailable('cap-1', ['cap-0', 'cap-1'])).toBe('cap-1');
     expect(nearestAvailable('cap-0', ['cap-1'])).toBe('cap-1');
+  });
+});
+
+describe('bài đào sâu kỹ năng', () => {
+  const md = `## Tuần 1: Giai đoạn
+
+### Ngày 1 – Một
+
+Nội dung.
+
+### Ngày 7 – Bảy
+
+Nội dung.
+
+### Ngày 8 – Tám
+
+Nội dung.
+
+## Kỹ năng: Nghe
+
+Giới thiệu kỹ năng.
+
+### Bài 1 – Nghe số
+Sau ngày: 7
+
+🔊 하나, 둘, 셋
+
+**Bài tập Nghe 1:** Nghe và ghi số.
+
+### Bài 2 – Không có mốc
+
+Bài không ghi "Sau ngày".
+
+## Đáp án
+
+| Bài | Đáp án |
+| --- | --- |
+| Nghe 1 | 1, 2, 3 |
+`;
+  const c = parse(md, 'cap-1');
+  const [l1, l2] = c.tracks[0].lessons;
+  it('đọc nhóm kỹ năng, bài, mốc "Sau ngày", không lẫn vào buổi chính hay tài liệu', () => {
+    expect(c.days.map(d => d.n)).toEqual([1, 7, 8]);
+    expect(c.refs.map(r => r.title)).toEqual(['Đáp án']);
+    expect(c.tracks.map(t => [t.skill, t.key, t.intro])).toEqual([['Nghe', 'nghe', 'Giới thiệu kỹ năng.']]);
+    expect(l1).toMatchObject({ n: 1, id: 'cap-1:nghe-1', track: 'nghe', skill: 'Nghe', label: 'Nghe · Bài 1', after: 7, week: 1 });
+    expect(l1.md).not.toContain('Sau ngày');
+    expect(l2.after).toBeNull();
+    expect(weekOf(l1)).toBe(1);
+  });
+  it('mã bài tập dạng "Nghe 1" và đáp án tương ứng', () => {
+    expect(exerciseIds(splitDay(l1.md).ex)).toEqual(['Nghe 1']);
+    expect(answersOf(c.refs[0].md)).toEqual({ 'Nghe 1': '1, 2, 3' });
+  });
+  it('bài có mốc "Sau ngày" xếp ngay sau buổi đó, bài không có mốc xếp theo tuần', () => {
+    const ids = buildPath(c.days, c.tracks, ['Nghe']).map(x => x.id);
+    expect(ids).toEqual(['cap-1:1', 'cap-1:7', 'cap-1:nghe-1', 'cap-1:nghe-2', 'cap-1:8']);
+  });
+  it('mốc nằm trong buổi kéo dài nhiều ngày hoặc vượt buổi cuối', () => {
+    const days = [{ id: 'a', n: 1 }, { id: 'b', n: 78, end: 82 }, { id: 'c', n: 83 }];
+    const tracks = [{ skill: 'Đọc', lessons: [{ id: 'x', after: 80 }, { id: 'y', after: 99 }] }];
+    expect(buildPath(days, tracks, ['Đọc']).map(x => x.id)).toEqual(['a', 'b', 'x', 'c', 'y']);
   });
 });

@@ -17,8 +17,8 @@ export function initSpeech() {
     speechSynthesis.addEventListener('voiceschanged', loadVoices);
   } catch { /* trình duyệt không có Web Speech */ }
   document.addEventListener('click', e => {
-    const b = e.target.closest('button.ko');
-    if (b) say(b.textContent);
+    const b = e.target.closest('button.ko, button[data-say]');
+    if (b) say(b.dataset.say || b.textContent);
   });
 }
 

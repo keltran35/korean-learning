@@ -30,7 +30,7 @@ export const hasContent = id => levelDirs.includes(levelById(id)?.dir);
 let shared = null;
 
 /**
- * Nạp giáo trình một cấp: { level, phases, days, refs }.
+ * Nạp giáo trình một cấp: { level, phases, days, tracks, refs }.
  * `refs` = tài liệu riêng của cấp (Tổng quan, Đáp án…) rồi tới tài liệu dùng chung.
  * Cấp chưa có nội dung thì dùng cấp mặc định.
  */
@@ -39,7 +39,7 @@ export async function loadCourse(id) {
   const own = parse(await levelMarkdown(lv.dir), lv.id);
   shared ??= parse(refsMarkdown).refs;
   const refs = [...own.refs, ...shared].map((r, i) => ({ ...r, id: i }));
-  return { level: lv.id, phases: own.phases, days: own.days, refs };
+  return { level: lv.id, phases: own.phases, days: own.days, tracks: own.tracks, refs };
 }
 
 /** Nạp cấp `id` làm giáo trình đang học (bỏ qua nếu đã nạp sẵn). */

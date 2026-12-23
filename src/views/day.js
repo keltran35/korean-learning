@@ -3,7 +3,7 @@ import { esc } from '../lib/util.js';
 import { weekOf, cardsOf } from '../lib/course.js';
 import { planFor, planCols } from '../lib/plan.js';
 import { daySlug } from '../lib/levels.js';
-import { state, setDone, setSlow, findDay, profile, addToDeck, logStudy } from '../state.js';
+import { state, setDone, setSlow, findDay, neighbours, profile, addToDeck, logStudy } from '../state.js';
 import { $, toast, reduceMotion } from '../ui/dom.js';
 import { enter, onLeave, view } from '../ui/shell.js';
 import { renderPanel } from './panels.js';
@@ -34,19 +34,20 @@ function account() {
 }
 const resetWall = () => { T.wall = 0; T.logged = 0; };
 
-/** `ref` = { level, n } đọc từ URL. */
+/** `ref` = { level, track, n } đọc từ URL. */
 export function showDay(ref) {
-  const { days } = state.course;
-  const i = days.indexOf(findDay(ref));
-  if (i < 0) return showHome();
+  const d = findDay(ref);
+  if (!d) return showHome();
   enter('path');
-  const d = days[i], prev = days[i - 1], next = days[i + 1];
+  const { prev, next } = neighbours(d);
+  const kick = d.track ? `Đào sâu kỹ năng · ${esc(d.skill)} · Tuần ${weekOf(d)}` : `Tuần ${weekOf(d)} · ${esc(d.phase.name)}`;
   P = planFor(profile().minutes);
   TOTAL = P.reduce((a, p) => a + p[1], 0) * 60;
 
   view().innerHTML = `<article class="band"><div class="wrap narrow">
     <a class="back" href="#path">‹ Lộ trình</a>
-    <p class="hint">Tuần ${weekOf(d)} · ${esc(d.phase.name)}</p><h1>${esc(d.label)}</h1><p class="lead">${esc(d.title)}</p>
+    <p class="hint">${kick}</p><h1>${esc(d.label)}</h1><p class="lead">${esc(d.title)}</p>
+    ${d.skills.length ? `<p class="tags">${d.skills.map(s => `<span>${esc(s)}</span>`).join('')}</p>` : ''}
     <div class="timer">
       <div class="trow"><span><b id="tClock">${mmss(TOTAL)}</b> <span class="hint" id="tPhase">Sẵn sàng</span></span>
         <span class="acts"><button class="btn pri" id="tGo" type="button">Bắt đầu</button>

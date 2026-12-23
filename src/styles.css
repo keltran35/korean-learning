@@ -159,3 +159,10 @@ button.ko:focus-visible{outline:2px solid var(--red)}
 .quiz-opts .choice b{font-size:15px;color:var(--mut)}.quiz-opts .choice span{font-size:17px;color:var(--ink)}
 .quiz-res{margin-top:0}
 @media(max-width:420px){.timer .acts{gap:6px}.timer .acts .btn{padding:0 11px;font-size:14px}}
+/* bài đào sâu, khối nghe */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.tags span{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--hi)}
+.row.deep .n{border-style:dashed;border-color:var(--hi);color:var(--hi)}
+.listen{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:12px 0;padding:10px 12px;border:1px dashed var(--line);border-radius:12px}
+.listen details{flex:1 1 160px}.listen summary{cursor:pointer;color:var(--mut);font-size:14px}
+.listen details p{margin:6px 0 0}

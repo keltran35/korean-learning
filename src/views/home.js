@@ -3,7 +3,7 @@ import { itemsFor, weekOf } from '../lib/course.js';
 import { planFor, planCols } from '../lib/plan.js';
 import { daySlug, levelById } from '../lib/levels.js';
 import { S, strokeLength } from '../lib/strokes.js';
-import { state, today, profile, reviewQueue, today0, lastBackup } from '../state.js';
+import { state, today, path, profile, reviewQueue, today0, lastBackup } from '../state.js';
 import { streak, dayLog } from '../lib/stats.js';
 import { daysSinceBackup } from '../lib/backup.js';
 import { $, dpr, reduceMotion } from '../ui/dom.js';
@@ -14,8 +14,7 @@ import { dayRow } from './parts.js';
 
 export function showHome() {
   enter('home');
-  const { days } = state.course;
-  const d = today(), total = days.length, doneCount = days.filter(x => state.done.has(x.id)).length, wk = weekOf(d);
+  const steps = path(), d = today(), total = steps.length, doneCount = steps.filter(x => state.done.has(x.id)).length, wk = weekOf(d);
   const it = itemsFor(d), glyph = it.jamo[0] || it.words[0] || '한';
   const plan = planFor(profile().minutes);
   const due = reviewQueue().length, st = streak(state.log, today0()), mins = dayLog(state.log, today0()).m;
@@ -39,7 +38,7 @@ export function showHome() {
       <small>Chạm vào chữ để nghe · ${S[glyph] ? 'thứ tự nét' : 'chữ trong bài'}</small></div>
   </div></section>
   <section class="band"><div class="wrap narrow">
-    <h2>Tuần ${wk}</h2><div class="rows">${days.filter(x => weekOf(x) === wk).map(x => dayRow(x, d)).join('')}</div>
+    <h2>Tuần ${wk}</h2><div class="rows">${steps.filter(x => weekOf(x) === wk).map(x => dayRow(x, d)).join('')}</div>
     <h2>Một buổi ${plan.reduce((a, p) => a + p[1], 0)} phút</h2>
     <div class="plan" style="${planCols(plan)}">${plan.map(([t, m]) => `<div><i></i>${t}<br>${m}′</div>`).join('')}</div>
     <p class="hint"><a href="#start">Đổi cấp độ, kỹ năng hoặc thời lượng</a></p>

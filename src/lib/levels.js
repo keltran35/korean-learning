@@ -15,19 +15,27 @@ export const DEFAULT_LEVEL = 'cap-1';
 /** 7 kỹ năng có thể chọn để đào sâu. */
 export const SKILLS = ['Phát âm', 'Từ vựng', 'Ngữ pháp', 'Nghe', 'Đọc', 'Nói', 'Viết'];
 
+/** Mã kỹ năng dùng trong URL và mã buổi: 'Nghe' → 'nghe', 'Phát âm' → 'phat-am'. */
+export const SKILL_KEYS = { 'Phát âm': 'phat-am', 'Từ vựng': 'tu-vung', 'Ngữ pháp': 'ngu-phap', Nghe: 'nghe', 'Đọc': 'doc', 'Nói': 'noi', 'Viết': 'viet' };
+export const skillByKey = key => SKILLS.find(s => SKILL_KEYS[s] === key);
+
 export const levelById = id => LEVELS.find(l => l.id === id);
 export const levelByDir = dir => LEVELS.find(l => l.dir === dir);
 
 /** Mã buổi học dùng để lưu tiến độ: 'cap-1:15'. */
 export const dayId = (level, n) => `${level}:${n}`;
 
-/** Đoạn dùng trong URL: 'cap-1-15' (#day-cap-1-15, #write-cap-1-15). */
-export const daySlug = d => `${d.level}-${d.n}`;
+/** Mã bài đào sâu kỹ năng: 'cap-1:nghe-3'. */
+export const lessonId = (level, skill, n) => `${level}:${SKILL_KEYS[skill]}-${n}`;
 
-/** Đọc lại đoạn URL thành { level, n }; dạng cũ chỉ có số ('15') thuộc cấp mặc định. */
+/** Đoạn dùng trong URL: 'cap-1-15' (#day-cap-1-15); bài đào sâu: 'cap-1-nghe-3'. */
+export const daySlug = d => (d.track ? `${d.level}-${d.track}-${d.n}` : `${d.level}-${d.n}`);
+
+/** Đọc lại đoạn URL thành { level, track, n }; dạng cũ chỉ có số ('15') thuộc cấp mặc định. */
 export function parseSlug(s) {
-  const m = String(s).match(/^(?:(cap-\d+)-)?(\d+)$/);
-  return m ? { level: m[1] || DEFAULT_LEVEL, n: +m[2] } : null;
+  const m = String(s).match(/^(?:(cap-\d+)-)?(?:([a-z]+(?:-[a-z]+)*)-)?(\d+)$/);
+  if (!m || (m[2] && !skillByKey(m[2]))) return null;
+  return { level: m[1] || DEFAULT_LEVEL, track: m[2] || null, n: +m[3] };
 }
 
 /** Tiến độ cũ lưu số buổi (15) → mã mới ('cap-1:15'). Giá trị đã đúng dạng thì giữ nguyên. */

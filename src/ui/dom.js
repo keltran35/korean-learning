@@ -42,6 +42,31 @@ export function mdNode(md) {
   const d = document.createElement('div');
   d.className = 'md';
   d.innerHTML = md2html(md);
+  listenBlocks(d);
   wrapKorean(d);
   return d;
+}
+
+/** Phần app đọc to: bỏ chú thích (trong ngoặc), nhãn đầu đoạn ("Đoạn 1:") và vai (남자:, 여자:). */
+export const sayable = text => text.replace(/\([^)]*\)/g, ' ').replace(/^[^가-힣]*/, '').replace(/(남자|여자)\s*:\s*/g, '').trim();
+
+/** Đoạn bắt đầu bằng 🔊 là bài nghe: thay bằng nút "Nghe" (app đọc to), chữ giấu trong "Xem chữ". */
+function listenBlocks(root) {
+  for (const p of [...root.querySelectorAll('p')]) {
+    if (!p.textContent.trimStart().startsWith('🔊')) continue;
+    const text = p.textContent.replace(/^\s*🔊\s*/, '');
+    const box = document.createElement('div');
+    box.className = 'listen';
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'btn'; btn.textContent = '🔊 Nghe';
+    btn.dataset.say = sayable(text);
+    const det = document.createElement('details');
+    const sum = document.createElement('summary');
+    sum.textContent = 'Xem chữ';
+    const body = document.createElement('p');
+    body.textContent = text;
+    det.append(sum, body);
+    box.append(btn, det);
+    p.replaceWith(box);
+  }
 }

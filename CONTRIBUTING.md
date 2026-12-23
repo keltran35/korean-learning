@@ -22,7 +22,7 @@ Giáo trình chia theo cấp độ. Mỗi cấp là một thư mục trong `cont
 | Thư mục | Nội dung |
 | --- | --- |
 | `cap-0-nhap-mon/` | Nhập môn: học bảng chữ cái, 2 tuần; `00-` Tổng quan, `10-` các buổi, `22-` Đáp án |
-| `cap-1-so-cap-1/` | Sơ cấp 1 (TOPIK I cấp 1): `00-`, `01-` Tổng quan, Lộ trình; `10-`…`15-` các giai đoạn, mỗi file 2 tuần; `20-` Ngân hàng câu hỏi; `22-` Đáp án |
+| `cap-1-so-cap-1/` | Sơ cấp 1 (TOPIK I cấp 1): `00-`, `01-` Tổng quan, Lộ trình; `10-`…`15-` các giai đoạn, mỗi file 2 tuần; `20-` Ngân hàng câu hỏi; `22-` Đáp án; `30-`…`36-` bài đào sâu 7 kỹ năng |
 | `cap-2-so-cap-2/` … `cap-4-trung-cap-2/` | Sơ cấp 2, Trung cấp 1–2 (sắp có) |
 | `tai-lieu/` | Tài liệu dùng chung mọi cấp: Đề TOPIK, Công cụ phản xạ |
 | `xep-lop/` | Ngân hàng câu hỏi bài test xếp lớp (quy ước soạn câu ghi ngay đầu file) |
@@ -48,7 +48,24 @@ Nội dung bài giảng...
 **Phản xạ:** ...                    ← vào phần Phản xạ
 ```
 
-Mọi `## Tiêu đề` không bắt đầu bằng "Tuần" sẽ thành một mục trong tab **Tài liệu**: tài liệu riêng của cấp hiện trước, tài liệu dùng chung (`tai-lieu/`) hiện sau.
+**Bài đào sâu kỹ năng** (mỗi kỹ năng một file, vd. `33-ky-nang-nghe.md`):
+
+```markdown
+## Kỹ năng: Nghe                     ← tên kỹ năng đúng như trong danh sách 7 kỹ năng
+
+### Bài 3 – Nghe một ngày            ← đánh số từ 1 trong mỗi kỹ năng
+Sau ngày: 35                         ← bắt buộc: bài được xếp ngay sau buổi Ngày 35,
+                                       chỉ dùng kiến thức đã học đến buổi đó
+
+**Bài tập Nghe 3:** ...              ← mã bài tập = tên kỹ năng + số bài, đáp án cùng mã
+
+🔊 Đoạn 1: 저는 아침에 커피를 마셔요.   ← đoạn nghe: app hiện nút Nghe, giấu chữ tới khi bấm "Xem chữ";
+                                       chỉ đọc phần tiếng Hàn (bỏ nhãn "Đoạn 1:", vai 남자:/여자:, chú thích trong ngoặc)
+```
+
+Người học chọn kỹ năng nào thì bài của kỹ năng đó mới xuất hiện trong lộ trình.
+
+Mọi `## Tiêu đề` không bắt đầu bằng "Tuần" (hoặc "Kỹ năng:") sẽ thành một mục trong tab **Tài liệu**: tài liệu riêng của cấp hiện trước, tài liệu dùng chung (`tai-lieu/`) hiện sau.
 
 **Để app tự tạo thẻ ôn và thẻ phản xạ**, viết từ/câu theo dạng `chữ Hàn (nghĩa tiếng Việt)`:
 

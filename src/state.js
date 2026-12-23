@@ -102,8 +102,20 @@ export const today = () => {
   return p.find(d => !state.done.has(d.id)) || p.at(-1);
 };
 
-/** Tìm buổi theo đoạn URL đã đọc ({ level, n }); chỉ tìm trong cấp đang nạp. */
-export const findDay = ref => (ref && ref.level === state.course.level ? state.course.days.find(d => d.n === ref.n) : null);
+/** Tìm buổi (hoặc bài đào sâu) theo đoạn URL đã đọc ({ level, track, n }); chỉ tìm trong cấp đang nạp. */
+export function findDay(ref) {
+  if (!ref || ref.level !== state.course.level) return null;
+  const list = ref.track ? state.course.tracks?.find(t => t.key === ref.track)?.lessons || [] : state.course.days;
+  return list.find(d => d.n === ref.n) || null;
+}
+
+/** Buổi trước / sau theo lộ trình riêng; bài không nằm trong lộ trình thì theo nhóm của nó. */
+export function neighbours(d) {
+  const p = path();
+  let list = p.includes(d) ? p : d.track ? state.course.tracks.find(t => t.key === d.track).lessons : state.course.days;
+  const i = list.indexOf(d);
+  return { prev: list[i - 1], next: list[i + 1] };
+}
 
 // ---- Sao lưu / chuyển máy
 

@@ -34,7 +34,7 @@ export function showStart(level) {
     <p class="hint">Đọc được chữ Hàn nhưng chưa học ngữ pháp thì chọn Sơ cấp 1. Chưa chắc? <a href="#test">Làm bài test xếp lớp</a> (5–10 phút).</p>
 
     <h2>2. Kỹ năng muốn đào sâu</h2>
-    <p class="hint">Chọn bao nhiêu cũng được, hoặc bỏ trống. Mỗi kỹ năng thêm khoảng 1 bài đào sâu mỗi tuần vào lộ trình. Các bài này đang được soạn và sẽ tự xuất hiện khi có.</p>
+    <p class="hint">Chọn bao nhiêu cũng được, hoặc bỏ trống. Mỗi kỹ năng thêm 8 bài đào sâu, xếp ngay sau buổi học có kiến thức nền của bài đó. Hiện có ở Sơ cấp 1; các cấp khác đang được soạn.</p>
     <div class="seg" id="skills">${SKILLS.map(s => `<button type="button" class="btn" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>
 
     <h2>3. Mỗi ngày học bao lâu?</h2>

@@ -11,10 +11,11 @@ import { showReview } from './views/review.js';
 import { showTest } from './views/test.js';
 import { parseSlug } from './lib/levels.js';
 
-// Buổi học: #day-cap-1-15 (dạng cũ #day-15 vẫn mở được, hiểu là Sơ cấp 1).
+// Buổi học: #day-cap-1-15, bài đào sâu: #day-cap-1-nghe-3 (dạng cũ #day-15 vẫn mở được, hiểu là Sơ cấp 1).
+const SLUG = '((?:cap-\\d+-)?(?:[a-z]+(?:-[a-z]+)*-)?\\d+)';
 const ROUTES = [
-  [/^day-((?:cap-\d+-)?\d+)$/, m => showDay(parseSlug(m[1]))],
-  [/^write(?:-((?:cap-\d+-)?\d+))?$/, m => showWrite(m[1] ? parseSlug(m[1]) : null)],
+  [new RegExp(`^day-${SLUG}$`), m => showDay(parseSlug(m[1]))],
+  [new RegExp(`^write(?:-${SLUG})?$`), m => showWrite(m[1] ? parseSlug(m[1]) : null)],
   [/^path$/, () => showPath()],
   [/^lib$/, () => showLibrary()],
   [/^ref-(\d+)$/, m => showRef(+m[1])],

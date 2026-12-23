@@ -84,16 +84,37 @@ describe.each(levelDirs())('cấp %s', dir => {
     });
   });
 
+  describe('bài đào sâu kỹ năng', () => {
+    const last = course.days.at(-1);
+    it.each(course.tracks.map(t => [t.skill, t]))('%s: bài đánh số từ 1, liên tục, có tên, nội dung và mốc "Sau ngày" hợp lệ', (_, t) => {
+      expect(t.lessons.length).toBeGreaterThan(0);
+      t.lessons.forEach((l, i) => {
+        expect(l.n, l.label).toBe(i + 1);
+        expect(l.title, l.label).toBeTruthy();
+        expect(l.md.length, `${l.label} không có nội dung`).toBeGreaterThan(20);
+        expect(l.after, `${l.label} thiếu dòng "Sau ngày: N"`).toBeGreaterThanOrEqual(1);
+        expect(l.after, l.label).toBeLessThanOrEqual(last.end);
+      });
+      const afters = t.lessons.map(l => l.after);
+      expect(afters, 'mốc "Sau ngày" phải tăng dần theo số bài').toEqual([...afters].sort((a, b) => a - b));
+    });
+    it('mỗi kỹ năng chỉ có một nhóm bài', () => {
+      const skills = course.tracks.map(t => t.skill);
+      expect(new Set(skills).size).toBe(skills.length);
+    });
+  });
+
   describe('bài tập và đáp án', () => {
     const answers = answersOf(course.refs.find(r => r.title.startsWith('Đáp án'))?.md || '');
-    const ids = course.days.flatMap(d => exerciseIds(splitDay(d.md).ex).map(id => ({ id, d })));
+    const lessons = course.tracks.flatMap(t => t.lessons);
+    const ids = [...course.days, ...lessons].flatMap(d => exerciseIds(splitDay(d.md).ex).map(id => ({ id, d })));
 
     it('có mục Đáp án riêng của cấp', () => {
       expect(course.refs.some(r => r.title.startsWith('Đáp án'))).toBe(true);
     });
 
     it('buổi nào cũng có phần Bài tập (**Bài tập**, **Áp dụng** hoặc **Bài kiểm tra**)', () => {
-      const missing = course.days.filter(d => !splitDay(d.md).ex).map(d => d.label);
+      const missing = [...course.days, ...lessons].filter(d => !splitDay(d.md).ex).map(d => d.label);
       expect(missing).toEqual([]);
     });
 
