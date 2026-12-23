@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Ứng dụng web học tiếng Hàn sơ cấp (PWA), lộ trình 12 tuần bám TOPIK I, người học và người đóng góp là người Việt.
+Ứng dụng web học tiếng Hàn (PWA) theo cấp độ từ Nhập môn tới Trung cấp (TOPIK I–II), người học và người đóng góp là người Việt.
 
 ## Lệnh
 
@@ -20,6 +20,7 @@
 - `src/lib/srs.js`: lịch ôn thẻ kiểu SM-2 rút gọn (4 mức Quên/Khó/Nhớ/Dễ), ngày dạng `YYYY-MM-DD` truyền vào để test; `src/lib/stats.js`: nhật ký, chuỗi ngày học. Thẻ lấy từ cặp `chữ Hàn (nghĩa)` của buổi (`cardsOf`), tự thêm khi bấm Hoàn thành; `src/ui/reviewer.js` là lượt ôn dùng chung cho tab Flashcard (`#review`) và phần Ôn bài cũ. Đồng hồ buổi học ghi số phút thật đã chạy vào `kh_log`.
 - `src/lib/backup.js`: sao lưu/chuyển máy, đóng gói các khoá `KEYS` thành file JSON hoặc mã `KH1.` (nén deflate bằng `CompressionStream`, base64url); `checkBackup` làm sạch và từ chối dữ liệu lạ. Thêm khoá tiến độ mới thì thêm vào `KEYS` và kiểm tra trong `checkBackup`. Giao diện ở `src/views/backup.js` (tab Tôi, `#me-sao-luu`, và màn chọn cấp lần đầu).
 - `src/lib/games.js`: mini-game của tab Luyện tập (`#practice`, `src/views/practice.js`; màn chơi `#game-<mã>`, `src/views/game.js`): tạo câu hỏi, đọc số Hán-Hàn (`sino`), điểm, thử thách hôm nay (`dailyGame`). Kho từ là `learnedCards()` trong state (flashcard + buổi đã xong); từ trả lời sai được hẹn ôn hôm nay (`reviewSoon`), thời gian chơi cộng vào `kh_log`. Điểm game cộng vào `xp` (danh hiệu `rankOf`, không giảm) và `coins` (đổi lấy đóng băng chuỗi `buyFreeze`); khi mở app `useFreezes` tự đánh dấu ngày quên học là `f: 1` trong `kh_log` nếu đủ đóng băng, `streak` coi ngày đó là nối chuỗi nhưng không đếm. Luyện viết (`#write`) nằm trong tab Luyện tập.
+- `src/lib/support.js` + `src/views/support.js`: báo lỗi/góp ý gửi thẳng vào Google Form bằng `fetch` `no-cors` (cấu hình `FEEDBACK`, lấy từ link điền sẵn của form bằng `fromPrefill`; chưa cấu hình thì mở issue GitHub điền sẵn), kèm phiên bản `__APP_VERSION__` từ `vite.config.js` và thông tin máy nếu người học đồng ý, không kèm tiến độ; và "Mời chủ sốp ly cà phê" ở tab Tôi (`#me-gop-y`, `#me-moi-cafe`). Thông tin nhận ủng hộ điền trong `DONATE`; để trống thì phần mời cà phê tự ẩn.
 - `src/lib/quiz.js` + `content/xep-lop/xep-lop.md`: bài test xếp lớp (`#test`, `src/views/test.js`). Nhóm `### Tên (cap-N)` kiểm tra cấp N, làm từ dễ lên và dừng ở nhóm đầu tiên đúng dưới 60%; cấp đề xuất chưa có nội dung thì lùi về cấp gần nhất đã có. `#test` và `#start-cap-N` (chọn sẵn cấp) mở được cả khi chưa có hồ sơ.
 - `public/sw.js`: service worker, network-first cho app, cache-first cho `assets/` có hash và Google Fonts.
 
@@ -31,3 +32,9 @@
 - Phải dùng tốt ở màn hình 360px và chế độ tối; giọng đọc dùng Web Speech API (`ko-KR`).
 - Ví dụ trong giáo trình dùng tên chung chung (vd. "Lan"), không dùng thông tin cá nhân thật.
 - Thêm bài tập có đánh số thì thêm đáp án cùng mã vào mục Đáp án của cấp đó (vd. `content/cap-1-so-cap-1/22-dap-an.md`).
+
+## Quy trình làm việc
+
+- **Nhánh**: tính năng mới viết thẳng trên `main`. Chỉ khi sửa lỗi mới chuyển sang nhánh `test`: dùng skill `fix-bug` (`.claude/skills/fix-bug/`), commit và push vào `test`, đưa vào `main` bằng pull request `test → main` do chủ repo duyệt.
+- **Trước khi commit** (sửa lỗi hay tính năng): chạy skill `senior-review` (`.claude/skills/senior-review/`) trên diff, sửa các vấn đề tìm được.
+- **Thêm hoặc đổi tính năng**: cập nhật README.md (phần giới thiệu, hướng dẫn người học, cấu trúc) và CLAUDE.md (kiến trúc, khoá localStorage) trong cùng commit.

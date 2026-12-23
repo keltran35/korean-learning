@@ -1,12 +1,17 @@
 # Hàn ngữ 30 phút
 
-Ứng dụng web học tiếng Hàn sơ cấp, mỗi ngày 30 phút, lộ trình 12 tuần bám đề TOPIK I.
+Ứng dụng web học tiếng Hàn cho người Việt, mỗi ngày 15–45 phút, đi theo cấp độ từ chưa biết chữ tới Trung cấp (TOPIK I–II).
 
-- 81 buổi học, mỗi buổi chia 5 phần: Ôn bài cũ → Bài giảng → Bài tập → Phản xạ → Flashcard
+- **Chọn cấp độ** hoặc làm **bài test xếp lớp**: Nhập môn (bảng chữ, 14 buổi) → Sơ cấp 1 (TOPIK I cấp 1, 81 buổi) → Sơ cấp 2 (TOPIK I cấp 2, đang soạn: tuần 1–4) → Trung cấp 1, 2 (TOPIK II, sắp có)
+- **Lộ trình riêng**: chọn kỹ năng muốn đào sâu (Phát âm, Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết) và số phút mỗi ngày; app chèn bài đào sâu vào đúng chỗ trong lộ trình
+- Mỗi buổi 5 phần: Ôn bài cũ → Bài giảng → Bài tập (xem đáp án tại chỗ) → Phản xạ → Flashcard
+- **Flashcard tự hẹn ngày ôn** (kiểu SM-2): học xong buổi là từ được thêm vào bộ thẻ
+- **Luyện tập**: luyện viết tay Hangul (tô mẫu, thứ tự nét, chấm điểm) và 4 mini-game ôn từ đã học: Nghe chọn đúng, Lật thẻ ghép đôi, Xếp câu, Đi chợ trả tiền
+- **Giữ thói quen**: mục tiêu phút mỗi ngày, chuỗi ngày học, thử thách game hằng ngày, điểm tích lũy và danh hiệu, đổi điểm lấy ❄️ đóng băng chuỗi
 - Chạm vào chữ Hàn để nghe phát âm (giọng đọc có sẵn của máy)
-- Luyện viết tay: tô theo mẫu, xem thứ tự nét bảng chữ cái Hangul, viết nhớ và chấm điểm
 - Cài lên màn hình chính điện thoại như một app, dùng được khi không có mạng
-- Tiến độ lưu trên chính thiết bị, không cần tài khoản
+- Tiến độ lưu trên chính thiết bị, không cần tài khoản; sao lưu hoặc chuyển sang máy khác bằng file hoặc mã
+- Báo lỗi, góp ý ngay trong app, và mời chủ sốp ly cà phê nếu thấy app có ích ☕
 
 ## Dành cho người học
 
@@ -18,10 +23,28 @@
 - iPhone: Settings › Accessibility › Spoken Content › Voices › Korean → tải *Yuna (Enhanced)*. Kiểm tra cả công tắc im lặng.
 - Android: Cài đặt › Chuyển văn bản thành giọng nói › cài dữ liệu giọng Tiếng Hàn.
 
+**Các tab**
+- *Hôm nay*: buổi học tiếp theo, số flashcard cần ôn, nút "Chơi 2 phút" (thử thách game hôm nay), chuỗi ngày học.
+- *Lộ trình*: toàn bộ buổi học và bài đào sâu của cấp đang học.
+- *Flashcard*: ôn các thẻ đến hạn, chấm Quên/Khó/Nhớ/Dễ.
+- *Luyện tập*: luyện viết tay và mini-game. Game chỉ dùng từ đã học; từ trả lời sai được hẹn ôn lại ngay hôm nay; thời gian chơi tính vào số phút học.
+- *Tôi*: đổi cấp/kỹ năng/số phút, thống kê 7 ngày, tài liệu, sao lưu, báo lỗi, góp ý và mời chủ sốp ly cà phê ☕.
+
+**Báo lỗi, góp ý**
+- Tab *Tôi › Báo lỗi & góp ý* (hoặc link cuối trang Hôm nay): chọn Báo lỗi hoặc Góp ý, viết vài dòng rồi bấm Gửi, không cần tài khoản. Có thể để lại Zalo/email nếu muốn được trả lời.
+- Nếu đồng ý, app gửi kèm phiên bản, cách mở (app hay trình duyệt), cỡ màn hình và trình duyệt; không bao giờ gửi tiến độ học.
+
+**Mời chủ sốp ly cà phê ☕**
+- App miễn phí. Nếu thấy có ích, vào *Tôi › Mời chủ sốp ly cà phê* để xem thông tin chuyển khoản.
+
+**Điểm và đóng băng chuỗi**
+- Mỗi lượt game cộng điểm vào tổng tích lũy để lên danh hiệu (🌱 Tập sự → 🌟 Huyền thoại Seoul).
+- Đổi 500 điểm lấy 1 ❄️ (giữ tối đa 2). Hôm nào quên học, app tự dùng ❄️ để chuỗi ngày học không bị mất. Đổi điểm không làm giảm danh hiệu.
+
 **Tiến độ được lưu thế nào**
 - Lưu ngay trên trình duyệt của thiết bị (localStorage), không gửi đi đâu.
-- Không đồng bộ giữa các máy. Trên iPhone, app ở màn hình chính và trang mở trong Safari lưu riêng nhau.
-- Xoá dữ liệu trình duyệt hoặc gỡ app sẽ mất tiến độ.
+- Không tự đồng bộ giữa các máy. Trên iPhone, app ở màn hình chính và trang mở trong Safari lưu riêng nhau.
+- Xoá dữ liệu trình duyệt hoặc gỡ app sẽ mất tiến độ. Vào tab *Tôi › Sao lưu* để tải file sao lưu hoặc chép mã chuyển máy (gồm tiến độ, flashcard, nhật ký, điểm game).
 
 ## Dành cho người phát triển
 
@@ -39,17 +62,33 @@ Muốn đóng góp? Đọc [CONTRIBUTING.md](CONTRIBUTING.md).
 ### Cấu trúc
 
 ```
-content/          Giáo trình (Markdown): mỗi cấp một thư mục (cap-1-so-cap-1/…), tai-lieu/ dùng chung
+content/          Giáo trình (Markdown): mỗi cấp một thư mục (cap-0-nhap-mon/, cap-1-so-cap-1/…) gồm buổi học,
+                  bài đào sâu kỹ năng (30-…36-ky-nang-*.md) và đáp án; tai-lieu/ dùng chung; xep-lop/ đề test xếp lớp
 src/
-  lib/            Logic thuần, có test: đọc giáo trình, Markdown, Hangul, dữ liệu thứ tự nét
-  ui/             Tiện ích giao diện: DOM, giọng đọc, vẽ canvas, khung app
-  views/          Các màn hình: Hôm nay, Lộ trình, Buổi học, Luyện viết, Tài liệu
+  lib/            Logic thuần, có test: giáo trình, cấp độ, lộ trình, flashcard (SRS), nhật ký/chuỗi ngày,
+                  sao lưu, test xếp lớp, mini-game, báo lỗi/ủng hộ, Markdown, Hangul, thứ tự nét
+  ui/             Tiện ích giao diện: DOM, giọng đọc, vẽ canvas, khung app, lượt ôn flashcard
+  views/          Các màn hình: Hôm nay, Lộ trình, Buổi học, Flashcard, Luyện tập, Game, Luyện viết, Tôi,
+                  Chọn cấp, Test xếp lớp, Sao lưu, Báo lỗi & ủng hộ, Tài liệu
   router.js       Điều hướng theo #hash
   state.js        Tiến độ học (localStorage)
   main.js         Điểm khởi động
 public/           manifest, service worker, icon (copy nguyên vào bản build)
 tests/            Test bằng Vitest
 ```
+
+### Hộp thư báo lỗi (Google Form)
+
+Báo lỗi/góp ý được gửi vào một Google Form của chủ repo (câu trả lời xem trong Google Trang tính của form). Cấu hình trong `FEEDBACK` ở `src/lib/support.js`:
+1. Tạo form 4 câu hỏi dạng *Đoạn* theo đúng thứ tự: Loại, Nội dung, Liên hệ, Thông tin máy.
+2. Menu ⋮ › *Lấy đường liên kết điền sẵn*, điền đại cả 4 ô, bấm *Lấy đường liên kết* và chép link.
+3. `fromPrefill(link)` trong `src/lib/support.js` đổi link đó thành cấu hình `FEEDBACK`. Chưa cấu hình thì app mở issue GitHub điền sẵn.
+
+### Nhánh và quy trình
+
+- `main`: bản đang chạy trên GitHub Pages. Tính năng mới của chủ repo viết thẳng trên `main`; người đóng góp khác gửi pull request, cần test qua và chủ repo duyệt.
+- `test`: chỉ dùng khi sửa lỗi. Sửa xong push vào `test`, rồi mở pull request `test → main`.
+- Thêm hoặc đổi tính năng thì cập nhật README này trong cùng thay đổi.
 
 ### Đưa lên GitHub Pages
 

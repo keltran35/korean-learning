@@ -1,4 +1,5 @@
-// Tab "Tôi": hồ sơ học, thói quen (chuỗi ngày, 7 ngày gần nhất), bộ flashcard, tiến độ theo cấp, tài liệu, sao lưu.
+// Tab "Tôi": hồ sơ học, thói quen (chuỗi ngày, 7 ngày gần nhất), bộ flashcard, tiến độ theo cấp, tài liệu, sao lưu,
+// báo lỗi/góp ý và mời chủ sốp cà phê.
 import { esc } from '../lib/util.js';
 import { LEVELS, levelById } from '../lib/levels.js';
 import { streak, lastDays } from '../lib/stats.js';
@@ -7,10 +8,11 @@ import { rankOf } from '../lib/games.js';
 import { state, profile, path, today, today0 } from '../state.js';
 import { enter, view } from '../ui/shell.js';
 import { backupHTML, bindBackup } from './backup.js';
+import { supportHTML, bindSupport } from './support.js';
 
 const WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
 
-/** `focus`: 'sao-luu' để cuộn tới khung sao lưu (#me-sao-luu). */
+/** `focus`: 'sao-luu' | 'gop-y' | 'moi-cafe' để cuộn tới khung tương ứng (#me-sao-luu, #me-gop-y, #me-moi-cafe). */
 export function showMe(focus) {
   enter('me');
   const p = profile(), lv = levelById(state.course.level);
@@ -49,7 +51,9 @@ export function showMe(focus) {
     <h2>Tài liệu</h2>
     <p><a href="#lib">Tổng quan, lộ trình, đáp án, đề TOPIK và công cụ luyện phản xạ ›</a></p>
     ${backupHTML()}
+    ${supportHTML()}
   </div></section>`;
   bindBackup(view());
-  if (focus === 'sao-luu') document.getElementById('sao-luu').scrollIntoView();
+  bindSupport(view());
+  if (focus) document.getElementById(focus)?.scrollIntoView();
 }

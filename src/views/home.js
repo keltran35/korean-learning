@@ -5,6 +5,7 @@ import { daySlug, levelById } from '../lib/levels.js';
 import { S, strokeLength } from '../lib/strokes.js';
 import { state, today, path, profile, reviewQueue, today0, lastBackup } from '../state.js';
 import { streak, dayLog } from '../lib/stats.js';
+import { donateReady } from '../lib/support.js';
 import { daysSinceBackup } from '../lib/backup.js';
 import { dailyGame, gameById } from '../lib/games.js';
 import { $, dpr, reduceMotion } from '../ui/dom.js';
@@ -49,6 +50,7 @@ export function showHome() {
     <div class="plan" style="${planCols(plan)}">${plan.map(([t, m]) => `<div><i></i>${t}<br>${m}′</div>`).join('')}</div>
     <p class="hint"><a href="#start">Đổi cấp độ, kỹ năng hoặc thời lượng</a></p>
     ${remindBackup ? `<p class="note">${Number.isFinite(sinceBackup) ? `Đã ${sinceBackup} ngày bạn chưa sao lưu tiến độ.` : 'Bạn chưa sao lưu tiến độ lần nào.'} <a href="#me-sao-luu">Sao lưu ngay ›</a></p>` : ''}
+    <p class="hint sp-foot"><a href="#me-gop-y">🐞 Báo lỗi · 💡 Góp ý</a>${donateReady() ? ' · <a href="#me-moi-cafe">☕ Mời chủ sốp ly cà phê</a>' : ''}</p>
   </div></section>`;
 
   const cv = $('#heroCv'), sz = Math.round(cv.getBoundingClientRect().width) || 260;
