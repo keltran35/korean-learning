@@ -14,8 +14,9 @@
 - `src/lib/`: logic thuần, không đụng DOM, có test trong `tests/lib.test.js`. `course.js` parse giáo trình và chia 5 phần của buổi học (`PLAN`); `levels.js` định nghĩa cấp, kỹ năng, mã buổi (`cap-1:15`, URL `#day-cap-1-15`); `strokes.js` chứa thứ tự nét Hangul (ô 100×100).
 - `src/views/`: mỗi màn hình một file; gọi `enter(tab)` khi mở, `onLeave(fn)` để dọn timer/animation. `panels.js` vẽ nội dung 5 phần của buổi học.
 - `src/router.js`: điều hướng theo `#hash`, tự bắt click link nội bộ (không chỉ dựa vào `hashchange`, vì một số webview chặn).
-- `src/state.js`: tiến độ lưu localStorage (`kh_profile` = { level, skills, minutes }, `kh_done` = mã buổi, `kh_ok`, `kh_slow`); tự chuyển `kh_done` dạng số cũ sang mã buổi, người dùng cũ được tạo hồ sơ mặc định. Chưa có hồ sơ thì router đưa về `#start`. Không có backend.
+- `src/state.js`: tiến độ lưu localStorage (`kh_profile` = { level, skills, minutes }, `kh_done` = mã buổi, `kh_ok`, `kh_slow`, `kh_srs` = bộ thẻ ôn theo chữ Hàn, `kh_log` = nhật ký theo ngày { m phút, c lượt chấm thẻ, n thẻ mới, d buổi xong }); tự chuyển `kh_done` dạng số cũ sang mã buổi, người dùng cũ được tạo hồ sơ mặc định. Chưa có hồ sơ thì router đưa về `#start`. Không có backend.
 - `src/lib/plan.js`: `planFor(phút)` co giãn 5 phần buổi học (15/30/45), `buildPath` xen bài đào sâu kỹ năng vào sau mỗi tuần.
+- `src/lib/srs.js`: lịch ôn thẻ kiểu SM-2 rút gọn (4 mức Quên/Khó/Nhớ/Dễ), ngày dạng `YYYY-MM-DD` truyền vào để test; `src/lib/stats.js`: nhật ký, chuỗi ngày học. Thẻ lấy từ cặp `chữ Hàn (nghĩa)` của buổi (`cardsOf`), tự thêm khi bấm Hoàn thành; `src/ui/reviewer.js` là lượt ôn dùng chung cho tab Ôn thẻ (`#review`) và phần Ôn bài cũ. Đồng hồ buổi học ghi số phút thật đã chạy vào `kh_log`.
 - `public/sw.js`: service worker, network-first cho app, cache-first cho `assets/` có hash và Google Fonts.
 
 ## Quy tắc

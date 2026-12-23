@@ -101,6 +101,9 @@ export function pairsOf(md) {
   return out;
 }
 
+/** Thẻ ôn (SRS) của một buổi: các cặp chữ Hàn – nghĩa, tối đa 20 để bộ thẻ không phình quá nhanh. */
+export const cardsOf = md => pairsOf(md).slice(0, 20);
+
 /** Các cụm chữ Hàn trong bài (khi bài không có cặp nghĩa). */
 export const phrasesOf = md => [...new Set(stripBrackets(md).match(hangulRun()) || [])].slice(0, 24).map(ko => ({ ko }));
 

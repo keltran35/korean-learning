@@ -1,6 +1,8 @@
 // Trạng thái dùng chung + tiến độ học, lưu trong localStorage của trình duyệt.
 import { migrateDone } from './lib/levels.js';
 import { buildPath, normalizeProfile } from './lib/plan.js';
+import { addCards, grade, queue, isNew, dayKey, newPerDay } from './lib/srs.js';
+import { add, dayLog, prune } from './lib/stats.js';
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -30,7 +32,43 @@ export const state = {
   /** Chữ/từ đã viết đạt từ 80 điểm */
   ok: new Set(store.get('kh_ok', [])),
   slow: store.get('kh_slow', false),
+  /** Bộ thẻ ôn: { 'chữ Hàn': { vi, due, ivl, ease, reps, lapses, src } } */
+  srs: store.get('kh_srs', {}),
+  /** Nhật ký học: { 'YYYY-MM-DD': { m: phút, c: thẻ đã ôn, n: thẻ mới, d: buổi xong } } */
+  log: store.get('kh_log', {}),
 };
+
+/** Ngày hôm nay theo giờ máy, 'YYYY-MM-DD'. */
+export const today0 = () => dayKey();
+
+/** Ghi thêm vào nhật ký hôm nay, vd. logStudy({ m: 1 }). */
+export function logStudy(delta) {
+  state.log = prune(add(state.log, today0(), delta), today0());
+  store.set('kh_log', state.log);
+}
+
+/** Thêm các cặp { ko, vi } vào bộ thẻ. Trả về số thẻ mới thêm. */
+export function addToDeck(pairs, src) {
+  const r = addCards(state.srs, pairs, src);
+  if (r.added) { state.srs = r.store; store.set('kh_srs', state.srs); }
+  return r.added;
+}
+
+/** Chấm thẻ `ko` với mức `g` ('again' | 'hard' | 'good' | 'easy'). */
+export function gradeCard(ko, g) {
+  const card = state.srs[ko];
+  if (!card) return;
+  const wasNew = isNew(card);
+  state.srs = { ...state.srs, [ko]: grade(card, g, today0()) };
+  store.set('kh_srs', state.srs);
+  logStudy({ c: 1, n: wasNew ? 1 : 0 });
+}
+
+/** Thẻ mới còn được học hôm nay (theo thời lượng trong hồ sơ). */
+export const newLeft = () => newPerDay(profile().minutes) - dayLog(state.log, today0()).n;
+
+/** Lượt ôn hôm nay: mã các thẻ đến hạn + thẻ mới còn trong giới hạn. */
+export const reviewQueue = () => queue(state.srs, today0(), newLeft());
 
 /** Hồ sơ đang dùng (chưa chọn thì dùng mặc định để vẫn hiện được giáo trình). */
 export const profile = () => state.profile || normalizeProfile();
@@ -40,8 +78,10 @@ export function setProfile(p) {
   store.set('kh_profile', state.profile);
 }
 export function setDone(id, on) {
+  const was = state.done.has(id);
   on ? state.done.add(id) : state.done.delete(id);
   store.set('kh_done', [...state.done]);
+  if (on && !was) logStudy({ d: 1 });
 }
 export function markOk(c) {
   state.ok.add(c);

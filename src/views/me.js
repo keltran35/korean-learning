@@ -1,13 +1,20 @@
-// Tab "Tôi": hồ sơ học (cấp, kỹ năng, thời lượng), tiến độ theo từng cấp, tài liệu.
+// Tab "Tôi": hồ sơ học, thói quen (chuỗi ngày, 7 ngày gần nhất), bộ thẻ, tiến độ theo cấp, tài liệu.
 import { esc } from '../lib/util.js';
 import { LEVELS, levelById } from '../lib/levels.js';
-import { state, profile, path, today } from '../state.js';
+import { streak, lastDays } from '../lib/stats.js';
+import { deckStats } from '../lib/srs.js';
+import { state, profile, path, today, today0 } from '../state.js';
 import { enter, view } from '../ui/shell.js';
+
+const WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
 
 export function showMe() {
   enter('me');
   const p = profile(), lv = levelById(state.course.level);
   const steps = path(), doneHere = steps.filter(d => state.done.has(d.id)).length;
+  const t = today0(), goal = p.minutes;
+  const st = streak(state.log, t), week = lastDays(state.log, t, 7), deck = deckStats(state.srs, t);
+  const sumM = week.reduce((a, x) => a + x.m, 0), sumC = week.reduce((a, x) => a + x.c, 0);
   // Số buổi đã xong ở mọi cấp (mã buổi dạng 'cap-1:15').
   const byLevel = LEVELS.map(l => [l, [...state.done].filter(id => id.startsWith(l.id + ':')).length]).filter(([, n]) => n);
 
@@ -21,6 +28,18 @@ export function showMe() {
       <dt>Tiến độ</dt><dd>${doneHere}/${steps.length} buổi · buổi tiếp theo: ${esc(today().label)}</dd>
     </dl>
     <div class="acts"><a class="btn pri" href="#start">Đổi lộ trình</a></div>
+    <h2>Thói quen học</h2>
+    <p>${st.count ? `<b>Chuỗi ${st.count} ngày</b>${st.today ? '' : ' · hôm nay chưa học, học một chút để giữ chuỗi'}` : 'Chưa có chuỗi ngày học. Học hôm nay để bắt đầu.'}</p>
+    <div class="week" role="img" aria-label="Số phút học 7 ngày gần nhất">${week.map(x => `
+      <div class="wk-col${x.key === t ? ' now' : ''}" title="${x.m} phút · ${x.c} thẻ">
+        <span class="wk-m">${x.m || ''}</span>
+        <i style="height:${Math.min(100, Math.round((x.m / goal) * 100))}%"></i>
+        <span class="wk-d">${WD[new Date(x.key + 'T00:00').getDay()]}</span>
+      </div>`).join('')}</div>
+    <p class="hint">Số phút đồng hồ buổi học đã chạy mỗi ngày; cột đầy là đạt mục tiêu ${goal} phút. 7 ngày qua: ${sumM} phút, ôn ${sumC} lượt thẻ.</p>
+    <h2>Bộ thẻ ôn</h2>
+    <p>${deck.total ? `${deck.total} thẻ · ${deck.learning} thẻ đang nhớ · ${deck.fresh} thẻ chưa học · ${deck.due} thẻ đến hạn hôm nay` : 'Chưa có thẻ. Hoàn thành một buổi học để thêm thẻ.'}</p>
+    ${deck.total ? '<div class="acts"><a class="btn" href="#review">Ôn thẻ</a></div>' : ''}
     ${byLevel.length > 1 ? `<h2>Đã học ở các cấp</h2><dl class="facts">${byLevel.map(([l, n]) => `<dt>${esc(l.name)}</dt><dd>${n} buổi</dd>`).join('')}</dl>` : ''}
     <h2>Tài liệu</h2>
     <p><a href="#lib">Tổng quan, lộ trình, đáp án, đề TOPIK và công cụ luyện phản xạ ›</a></p>

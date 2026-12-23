@@ -7,6 +7,7 @@ import { showWrite } from './views/write.js';
 import { showLibrary, showRef } from './views/library.js';
 import { showStart } from './views/start.js';
 import { showMe } from './views/me.js';
+import { showReview } from './views/review.js';
 import { parseSlug } from './lib/levels.js';
 
 // Buổi học: #day-cap-1-15 (dạng cũ #day-15 vẫn mở được, hiểu là Sơ cấp 1).
@@ -18,6 +19,7 @@ const ROUTES = [
   [/^ref-(\d+)$/, m => showRef(+m[1])],
   [/^start$/, () => showStart()],
   [/^me$/, () => showMe()],
+  [/^review$/, () => showReview()],
 ];
 
 let current = location.hash.slice(1);

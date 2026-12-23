@@ -3,7 +3,8 @@ import { itemsFor, weekOf } from '../lib/course.js';
 import { planFor, planCols } from '../lib/plan.js';
 import { daySlug, levelById } from '../lib/levels.js';
 import { S, strokeLength } from '../lib/strokes.js';
-import { state, today, profile } from '../state.js';
+import { state, today, profile, reviewQueue, today0 } from '../state.js';
+import { streak, dayLog } from '../lib/stats.js';
 import { $, dpr, reduceMotion } from '../ui/dom.js';
 import { enter, onLeave, view } from '../ui/shell.js';
 import { paper, jamoPath, jamoNumbers, textGlyphs, COLORS } from '../ui/canvas.js';
@@ -16,14 +17,19 @@ export function showHome() {
   const d = today(), total = days.length, doneCount = days.filter(x => state.done.has(x.id)).length, wk = weekOf(d);
   const it = itemsFor(d), glyph = it.jamo[0] || it.words[0] || '한';
   const plan = planFor(profile().minutes);
+  const due = reviewQueue().length, st = streak(state.log, today0()), mins = dayLog(state.log, today0()).m;
+  const streakText = st.count
+    ? `Chuỗi ${st.count} ngày${st.today ? '' : ' · học hôm nay để giữ chuỗi'}`
+    : 'Bắt đầu chuỗi ngày học từ hôm nay';
 
   view().innerHTML = `<section class="band hero"><div class="wrap hero-g">
     <div>
       <p class="kick">${esc(levelById(d.level).name)} · Tuần ${wk} · ${esc(d.phase.name)}</p>
       <h1>${esc(d.label)}</h1><p class="sub">${esc(d.title)}</p>
-      <div class="acts"><a class="btn pri" href="#day-${daySlug(d)}">Vào bài hôm nay</a><a class="btn" href="#write-${daySlug(d)}">Luyện viết</a></div>
+      <div class="acts"><a class="btn pri" href="#day-${daySlug(d)}">Vào bài hôm nay</a>${due ? `<a class="btn" href="#review">Ôn ${due} thẻ</a>` : ''}<a class="btn" href="#write-${daySlug(d)}">Luyện viết</a></div>
       <div class="prog"><div class="bar"><i style="width:${((doneCount / total) * 100).toFixed(1)}%"></i></div>
-        <span>${doneCount}/${total} buổi đã xong</span></div>
+        <span>${doneCount}/${total} buổi đã xong · hôm nay ${mins}/${profile().minutes} phút</span>
+        <span>${streakText}</span></div>
     </div>
     <div class="pic"><canvas id="heroCv" role="img" aria-label="Thứ tự nét chữ ${esc(glyph)}"></canvas>
       <small>Chạm vào chữ để nghe · ${S[glyph] ? 'thứ tự nét' : 'chữ trong bài'}</small></div>

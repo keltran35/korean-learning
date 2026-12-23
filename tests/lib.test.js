@@ -5,6 +5,8 @@ import { spoken, syllable } from '../src/lib/hangul.js';
 import { LEVELS, parseSlug, daySlug, migrateDone } from '../src/lib/levels.js';
 import { planFor, normalizeProfile, buildPath } from '../src/lib/plan.js';
 import { S, JAMO, strokeLength } from '../src/lib/strokes.js';
+import { addDays, daysBetween, newCard, grade, nextLabel, addCards, queue, deckStats, newPerDay } from '../src/lib/srs.js';
+import { add, streak, lastDays, prune } from '../src/lib/stats.js';
 
 describe('markdown', () => {
   it('thoát HTML', () => {
@@ -162,5 +164,94 @@ describe('thứ tự nét', () => {
         }
       }
     }
+  });
+});
+
+describe('thẻ ôn (SRS)', () => {
+  const T = '2026-03-01';
+  it('cộng/trừ ngày qua tháng, năm', () => {
+    expect(addDays('2026-02-27', 3)).toBe('2026-03-02');
+    expect(addDays('2026-01-01', -1)).toBe('2025-12-31');
+    expect(daysBetween('2026-03-01', '2026-03-31')).toBe(30);
+  });
+  it('khoảng ôn tăng dần khi nhớ', () => {
+    let c = newCard('xin chào');
+    c = grade(c, 'good', T); expect([c.ivl, c.due]).toEqual([1, '2026-03-02']);
+    c = grade(c, 'good', c.due); expect(c.ivl).toBe(3);
+    c = grade(c, 'good', c.due); expect(c.ivl).toBe(8); // round(3 × 2.5)
+    c = grade(c, 'easy', c.due); expect(c.ivl).toBeGreaterThan(20);
+    expect(c.ease).toBeCloseTo(2.65);
+  });
+  it('quên thì học lại từ đầu, hạn hôm nay, hệ số dễ giảm nhưng không dưới 1.3', () => {
+    let c = { ...newCard('a'), ivl: 30, reps: 5, ease: 1.4, due: T };
+    c = grade(c, 'again', T);
+    expect(c).toMatchObject({ ivl: 0, reps: 0, lapses: 1, due: T, ease: 1.3 });
+    expect(grade(c, 'good', T).ivl).toBe(1);
+  });
+  it('Khó < Nhớ < Dễ ở mọi giai đoạn', () => {
+    for (const c of [newCard('a'), { ...newCard('a'), reps: 1, ivl: 1, due: T }, { ...newCard('a'), reps: 4, ivl: 20, ease: 1.3, due: T }]) {
+      const [h, g, e] = ['hard', 'good', 'easy'].map(x => grade(c, x, T).ivl);
+      expect(h).toBeLessThanOrEqual(g);
+      expect(g).toBeLessThan(e);
+    }
+  });
+  it('không sửa thẻ gốc', () => {
+    const c = newCard('a');
+    grade(c, 'easy', T);
+    expect(c.reps).toBe(0);
+  });
+  it('nhãn lần gặp lại', () => {
+    const c = newCard('a');
+    expect(nextLabel(c, 'again', T)).toBe('hôm nay');
+    expect(nextLabel(c, 'easy', T)).toBe('4 ngày');
+    expect(nextLabel({ ...c, reps: 3, ivl: 100 }, 'good', T)).toBe('8 tháng');
+  });
+  it('thêm thẻ không trùng, bỏ cặp thiếu nghĩa', () => {
+    const { store, added } = addCards({}, [{ ko: '물', vi: 'nước' }, { ko: '물', vi: 'nước' }, { ko: '밥' }], 'cap-1:1');
+    expect(added).toBe(1);
+    expect(store['물']).toMatchObject({ vi: 'nước', src: 'cap-1:1' });
+    expect(addCards(store, [{ ko: '물', vi: 'khác' }]).added).toBe(0);
+  });
+  it('lượt ôn: thẻ quá hạn lâu nhất trước, rồi thẻ mới trong giới hạn', () => {
+    const store = {
+      가: { ...newCard('a'), reps: 1, ivl: 1, due: '2026-02-28' },
+      나: { ...newCard('b'), reps: 1, ivl: 1, due: '2026-02-20' },
+      다: { ...newCard('c'), reps: 1, ivl: 1, due: '2026-03-05' },
+      라: newCard('d'), 마: newCard('e'),
+    };
+    expect(queue(store, T, 1)).toEqual(['나', '가', '라']);
+    expect(queue(store, T, -2)).toEqual(['나', '가']);
+    expect(deckStats(store, T)).toEqual({ total: 5, fresh: 2, learning: 3, due: 2 });
+  });
+  it('số thẻ mới mỗi ngày theo thời lượng', () => {
+    expect([15, 30, 45].map(newPerDay)).toEqual([5, 10, 15]);
+  });
+});
+
+describe('nhật ký và chuỗi ngày học', () => {
+  const log = [['2026-03-01', { m: 10 }], ['2026-03-02', { c: 5 }], ['2026-03-03', { d: 1 }]]
+    .reduce((l, [k, v]) => add(l, k, v), {});
+  it('cộng dồn theo ngày', () => {
+    const l = add(add({}, '2026-03-01', { m: 1 }), '2026-03-01', { m: 2, c: 1 });
+    expect(l['2026-03-01']).toEqual({ m: 3, c: 1, n: 0, d: 0 });
+  });
+  it('chuỗi tính cả hôm nay', () => {
+    expect(streak(log, '2026-03-03')).toEqual({ count: 3, today: true });
+  });
+  it('hôm nay chưa học thì chuỗi vẫn giữ, kèm nhắc', () => {
+    expect(streak(log, '2026-03-04')).toEqual({ count: 3, today: false });
+  });
+  it('bỏ một ngày thì mất chuỗi', () => {
+    expect(streak(log, '2026-03-05').count).toBe(0);
+  });
+  it('7 ngày gần nhất, cũ → mới', () => {
+    const w = lastDays(log, '2026-03-03');
+    expect(w).toHaveLength(7);
+    expect(w[0].key).toBe('2026-02-25');
+    expect(w[6]).toMatchObject({ key: '2026-03-03', d: 1 });
+    expect(w[4].m).toBe(10);
+  });
+  it('xoá nhật ký quá cũ', () => {
+    expect(Object.keys(prune(log, '2026-03-03', 1))).toEqual(['2026-03-02', '2026-03-03']);
   });
 });

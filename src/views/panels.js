@@ -1,13 +1,14 @@
 // Nội dung 5 phần của một buổi học. Mỗi hàm vẽ vào `box` và trả về hàm dọn dẹp.
 import { esc } from '../lib/util.js';
-import { splitDay, pairsOf, phrasesOf, exerciseIds, answersOf } from '../lib/course.js';
+import { splitDay, pairsOf, phrasesOf, cardsOf, exerciseIds, answersOf } from '../lib/course.js';
 import { daySlug } from '../lib/levels.js';
-import { state } from '../state.js';
-import { mdNode } from '../ui/dom.js';
+import { state, reviewQueue, addToDeck } from '../state.js';
+import { mdNode, toast } from '../ui/dom.js';
+import { say } from '../ui/speech.js';
+import { reviewer } from '../ui/reviewer.js';
 
 /** Câu hỏi dạng TOPIK bắt đầu có ích từ tuần 3 của Sơ cấp 1 (sau phần phát âm). */
 const topikReady = d => d.level !== 'cap-0' && (d.level !== 'cap-1' || d.n >= 15);
-import { say } from '../ui/speech.js';
 
 const head = (title, hint) =>
   `<h2 class="ph-title">${title}</h2><p class="hint ph-hint">${hint}</p>`;
@@ -78,6 +79,14 @@ function review(box, day, prev) {
       <p class="big">${koButtons([...'아어오우으이애에'].map(ko => ({ ko })))}</p></div>`;
     return;
   }
+  // Có thẻ đến hạn trong bộ ôn → ôn theo lịch SRS (tối đa 15 thẻ cho vừa phần đầu buổi).
+  const keys = reviewQueue().slice(0, 15);
+  if (keys.length) {
+    box.innerHTML = head('Ôn bài cũ', `${keys.length} thẻ đến hạn hôm nay. Nhìn nghĩa, nói to tiếng Hàn, lật thẻ rồi tự chấm.`);
+    const w = document.createElement('div');
+    box.append(w);
+    return reviewer(w, keys);
+  }
   const pairs = pairsOf(prev.md).slice(0, 8);
   box.innerHTML = head('Ôn bài cũ', `Từ ${esc(prev.label)}: nhìn nghĩa, nói to tiếng Hàn, rồi chạm thẻ để kiểm tra.`) +
     (pairs.length ? cardsHTML(pairs) : `<div class="md"><p>${koButtons(phrasesOf(prev.md).slice(0, 14))}</p></div>`) +
@@ -118,11 +127,26 @@ function exercises(box, day, parts, pairs) {
     ${topikReady(day) && topik >= 0 ?`<a class="btn" href="#ref-${topik}">Câu hỏi dạng TOPIK</a>` : ''}</div>`);
 }
 
-function flashcards(box, day, pairs) {
-  const pick = (pairs.length ? pairs : phrasesOf(day.md)).slice(0, 5);
-  box.innerHTML = head('Flashcard', 'Chép các thẻ này vào Anki hoặc sổ: mặt trước tiếng Việt, mặt sau tiếng Hàn. Ngày mai chúng xuất hiện ở phần Ôn bài cũ.') +
-    (pick[0]?.vi ? cardsHTML(pick) : `<div class="md"><p>${koButtons(pick)}</p></div>`);
-  bindCards(box);
+function flashcards(box, day) {
+  const cards = cardsOf(day.md);
+  if (!cards.length) {
+    box.innerHTML = head('Flashcard', 'Buổi này không có cặp "chữ Hàn (nghĩa)" để làm thẻ. Đọc to lại các cụm dưới đây.') +
+      `<div class="md"><p>${koButtons(phrasesOf(day.md).slice(0, 10))}</p></div>`;
+    return;
+  }
+  const draw = () => {
+    const missing = cards.filter(p => !state.srs[p.ko]).length;
+    box.innerHTML = head('Flashcard', 'Thẻ của buổi này: mặt trước tiếng Việt, mặt sau tiếng Hàn. Trong bộ ôn, app tự hẹn ngày gặp lại: nhớ tốt thì thưa dần, quên thì gặp lại sớm.') +
+      `<div class="acts">${missing
+        ? `<button class="btn pri" type="button" id="addDeck">Thêm ${missing} thẻ vào bộ ôn</button>`
+        : '<span class="hint">Tất cả thẻ của buổi này đã có trong bộ ôn.</span>'}
+        <a class="btn" href="#review">Mở tab Ôn thẻ</a></div>
+      <p class="hint">Bấm “Hoàn thành buổi này” cũng tự thêm các thẻ này.</p>` + cardsHTML(cards);
+    bindCards(box);
+    const b = box.querySelector('#addDeck');
+    if (b) b.onclick = () => { toast(`Đã thêm ${addToDeck(cards, day.id)} thẻ vào bộ ôn.`); draw(); };
+  };
+  draw();
 }
 
 /** Vẽ phần thứ j (theo PLAN) của buổi `day` vào `box`. Trả về hàm dọn dẹp. */
@@ -130,7 +154,7 @@ export function renderPanel(j, day, prev, box) {
   const parts = splitDay(day.md), pairs = pairsOf(day.md);
   box.innerHTML = '';
   switch (j) {
-    case 0: review(box, day, prev); break;
+    case 0: return review(box, day, prev) || (() => {});
     case 1:
       box.innerHTML = head('Bài giảng', 'Đọc giải thích, đọc to mọi ví dụ ít nhất 3 lần. Chạm chữ Hàn để nghe.');
       box.append(mdNode(parts.lec || day.md));
@@ -143,7 +167,7 @@ export function renderPanel(j, day, prev, box) {
       box.append(w);
       return drill(w, pairs.length >= 4 ? pairs : phrasesOf(day.md));
     }
-    default: flashcards(box, day, pairs);
+    default: flashcards(box, day);
   }
   return () => {};
 }
