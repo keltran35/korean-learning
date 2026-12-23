@@ -12,7 +12,7 @@ import { REPO, TREATS, donateReady, safeLink, fromPrefill, formReady, formBody, 
 import { makeBackup, checkBackup, toCode, fromCode, daysSinceBackup, fileName, KEYS } from '../src/lib/backup.js';
 import {
   GAMES, cleanPool, choiceQuestions, matchTiles, sentenceQuestions, sameOrder, sino, fmtWon, priceQuestions, confusable,
-  comboPoints, matchScore, dailyGame, recordPlay, emptyGameStore, cleanGameStore,
+  comboPoints, matchScore, dailyGame, recordPlay, emptyGameStore, cleanGameStore, lockReason, playableGames,
   rankOf, buyFreeze, FREEZE_PRICE, FREEZE_MAX,
 } from '../src/lib/games.js';
 
@@ -531,6 +531,31 @@ describe('mini-game', () => {
     r = recordPlay(r.store, id, 30, day);
     expect(r).toMatchObject({ best: false, daily: false });
     expect(r.store).toEqual({ best: { [id]: 50 }, plays: 2, daily: day, xp: 80, coins: 80, freezes: 0 });
+  });
+
+  it('thử thách hôm nay chỉ chọn game đang chơi được', () => {
+    const all = GAMES.map(g => g.id);
+    // Kho chỉ có từ đơn, chưa có câu dài: Xếp câu bị khoá.
+    const words = ['물', '밥', '책', '집', '차', '꽃', '눈', '산'].map((ko, i) => ({ ko, vi: `nghĩa ${i}` }));
+    expect(lockReason('xep-cau', words)).not.toBe('');
+    expect(lockReason('di-cho', [])).toBe('');
+    expect(playableGames(words)).not.toContain('xep-cau');
+    expect(playableGames([])).toEqual(['di-cho']);
+    // Duyệt nhiều ngày: không ngày nào đề xuất game đang khoá.
+    const days = Array.from({ length: 60 }, (_, i) => `2026-03-${String((i % 28) + 1).padStart(2, '0')}-${i}`);
+    for (const d of days) {
+      expect(playableGames(words)).toContain(dailyGame(d, playableGames(words)));
+      expect(dailyGame(d, [])).toBeNull();
+      expect(dailyGame(d, ['di-cho'])).toBe('di-cho');
+    }
+    // Ngày nào game rơi vào vốn chơi được thì giữ nguyên, mở khoá thêm game không làm đổi thử thách.
+    for (const d of days) {
+      const full = dailyGame(d, all);
+      if (playableGames(words).includes(full)) expect(dailyGame(d, playableGames(words))).toBe(full);
+    }
+    // recordPlay dùng đúng game thử thách được truyền vào.
+    expect(recordPlay(emptyGameStore(), 'di-cho', 10, '2026-03-01', 'di-cho').daily).toBe(true);
+    expect(recordPlay(emptyGameStore(), 'nghe', 10, '2026-03-01', 'di-cho').daily).toBe(false);
   });
 
   it('điểm tích lũy, danh hiệu, đổi điểm lấy đóng băng', () => {

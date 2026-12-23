@@ -203,11 +203,31 @@ export function buyFreeze(store) {
 
 // ---- Kỷ lục, thử thách hôm nay
 
-/** Game của thử thách hôm nay: cố định theo ngày, đổi mỗi ngày. */
-export function dailyGame(day, ids = GAMES.map(g => g.id)) {
+/** Lý do game còn khoá (kho từ đã học chưa đủ), hoặc '' nếu chơi được. "Đi chợ" không cần từ đã học. */
+export function lockReason(id, pool) {
+  if (id === 'nghe' && !choiceQuestions(pool, 4).length) return 'Cần học thêm vài buổi để có đủ từ.';
+  if (id === 'lat-the' && !matchTiles(pool).tiles.length) return 'Cần học thêm vài buổi để có đủ từ.';
+  if (id === 'xep-cau' && cleanPool(pool).filter(isSentence).length < 3) return 'Cần học thêm vài buổi có câu ví dụ dài.';
+  return '';
+}
+
+/** Mã các game đang chơi được với kho từ `pool`. */
+export const playableGames = pool => GAMES.map(g => g.id).filter(id => !lockReason(id, pool));
+
+/**
+ * Game của thử thách hôm nay: cố định theo ngày, đổi mỗi ngày, chỉ chọn trong `playable`.
+ * Game rơi vào ngày đó đang khoá thì lấy game chơi được kế tiếp (theo thứ tự GAMES),
+ * nên mở khoá thêm game giữa ngày không làm đổi thử thách đã chọn. Không có game nào chơi được thì trả null.
+ */
+export function dailyGame(day, playable = GAMES.map(g => g.id)) {
   let h = 0;
   for (const ch of day) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return ids[h % ids.length];
+  const all = GAMES.map(g => g.id);
+  for (let k = 0; k < all.length; k++) {
+    const id = all[(h + k) % all.length];
+    if (playable.includes(id)) return id;
+  }
+  return null;
 }
 
 /**
@@ -217,16 +237,16 @@ export function dailyGame(day, ids = GAMES.map(g => g.id)) {
 export const emptyGameStore = () => ({ best: {}, plays: 0, daily: null, xp: 0, coins: 0, freezes: 0 });
 
 /**
- * Ghi một lượt chơi, cộng điểm vào tổng tích lũy và điểm tiêu được.
+ * Ghi một lượt chơi, cộng điểm vào tổng tích lũy và điểm tiêu được. `dailyId`: game của thử thách hôm nay.
  * Trả về { store, best (kỷ lục mới?), daily (vừa xong thử thách hôm nay?), rankUp (danh hiệu mới hoặc null) }.
  */
-export function recordPlay(store, id, score, today) {
+export function recordPlay(store, id, score, today, dailyId = dailyGame(today)) {
   const s = { ...emptyGameStore(), ...store, best: { ...(store?.best || {}) } };
   score = Math.max(0, Math.round(score) || 0);
   const best = score > (s.best[id] || 0);
   if (best) s.best[id] = score;
   s.plays = (s.plays || 0) + 1;
-  const daily = dailyGame(today) === id && s.daily !== today;
+  const daily = dailyId === id && s.daily !== today;
   if (daily) s.daily = today;
   const before = rankOf(s.xp);
   s.xp += score; s.coins += score;

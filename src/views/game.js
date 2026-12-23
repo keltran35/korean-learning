@@ -2,7 +2,7 @@
 import { esc } from '../lib/util.js';
 import {
   gameById, LIVES, choiceQuestions, matchTiles, sentenceQuestions, priceQuestions,
-  comboPoints, matchScore, sentencePoints, sameOrder, isSentence, cleanPool,
+  comboPoints, matchScore, sentencePoints, sameOrder, lockReason,
 } from '../lib/games.js';
 import { daySlug } from '../lib/levels.js';
 import { state, today, learnedCards, reviewSoon, savePlay, logPlay } from '../state.js';
@@ -12,19 +12,11 @@ import { showPractice } from './practice.js';
 
 const canSpeak = () => typeof speechSynthesis !== 'undefined';
 
-/** Lý do chưa chơi được game (thiếu từ đã học), hoặc '' nếu chơi được. */
-export function readiness(id, pool) {
-  if (id === 'nghe' && !choiceQuestions(pool, 4).length) return 'Cần học thêm vài buổi để có đủ từ.';
-  if (id === 'lat-the' && !matchTiles(pool).tiles.length) return 'Cần học thêm vài buổi để có đủ từ.';
-  if (id === 'xep-cau' && cleanPool(pool).filter(isSentence).length < 3) return 'Cần học thêm vài buổi có câu ví dụ dài.';
-  return '';
-}
-
 export function showGame(id) {
   const g = gameById(id);
   if (!g) return showPractice();
   enter('practice');
-  const pool = learnedCards(), why = readiness(id, pool);
+  const pool = learnedCards(), why = lockReason(id, pool);
 
   view().innerHTML = `<section class="band"><div class="wrap narrow">
     <a class="back" href="#practice">‹ Luyện tập</a>

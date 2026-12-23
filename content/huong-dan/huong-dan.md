@@ -121,7 +121,7 @@ Mỗi ngày app chỉ đưa thêm một ít thẻ mới (5 thẻ với 15 phút,
 - Game bị khoá khi bạn chưa học đủ từ. Xếp câu cần câu ví dụ dài, nên ở Sơ cấp 1 mở từ khoảng buổi 22.
 - Từ trả lời sai hiện trong mục **Cần ôn lại** ở màn kết quả, và (nếu đã có trong bộ Flashcard) được hẹn ôn lại ngay hôm nay.
 - Thời gian chơi được cộng vào số phút học hôm nay.
-- **Thử thách hôm nay:** mỗi ngày một game, chơi một lượt là xong.
+- **Thử thách hôm nay:** mỗi ngày một game (chỉ chọn trong các game bạn đã mở khoá), chơi một lượt là xong.
 
 **Điểm, danh hiệu, đóng băng chuỗi**
 
