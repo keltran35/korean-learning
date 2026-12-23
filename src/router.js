@@ -9,6 +9,8 @@ import { showStart } from './views/start.js';
 import { showMe } from './views/me.js';
 import { showReview } from './views/review.js';
 import { showTest } from './views/test.js';
+import { showPractice } from './views/practice.js';
+import { showGame } from './views/game.js';
 import { parseSlug } from './lib/levels.js';
 
 // Buổi học: #day-cap-1-15, bài đào sâu: #day-cap-1-nghe-3 (dạng cũ #day-15 vẫn mở được, hiểu là Sơ cấp 1).
@@ -23,6 +25,8 @@ const ROUTES = [
   [/^test$/, () => showTest()],
   [/^me(?:-(sao-luu))?$/, m => showMe(m[1])],
   [/^review$/, () => showReview()],
+  [/^practice$/, () => showPractice()],
+  [/^game-([a-z]+(?:-[a-z]+)*)$/, m => showGame(m[1])],
 ];
 
 let current = location.hash.slice(1);

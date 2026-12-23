@@ -5,10 +5,15 @@ import { spoken, syllable } from '../src/lib/hangul.js';
 import { LEVELS, parseSlug, daySlug, migrateDone } from '../src/lib/levels.js';
 import { planFor, normalizeProfile, buildPath } from '../src/lib/plan.js';
 import { S, JAMO, strokeLength } from '../src/lib/strokes.js';
-import { addDays, daysBetween, newCard, grade, nextLabel, addCards, queue, deckStats, newPerDay } from '../src/lib/srs.js';
-import { add, streak, lastDays, prune } from '../src/lib/stats.js';
+import { addDays, daysBetween, newCard, grade, nextLabel, addCards, queue, deckStats, newPerDay, dueToday } from '../src/lib/srs.js';
+import { add, streak, lastDays, prune, missedDays, applyFreezes } from '../src/lib/stats.js';
 import { parseQuiz, groupScore, placementResult, nearestAvailable } from '../src/lib/quiz.js';
 import { makeBackup, checkBackup, toCode, fromCode, daysSinceBackup, fileName, KEYS } from '../src/lib/backup.js';
+import {
+  GAMES, cleanPool, choiceQuestions, matchTiles, sentenceQuestions, sameOrder, sino, fmtWon, priceQuestions, confusable,
+  comboPoints, matchScore, dailyGame, recordPlay, emptyGameStore, cleanGameStore,
+  rankOf, buyFreeze, FREEZE_PRICE, FREEZE_MAX,
+} from '../src/lib/games.js';
 
 describe('markdown', () => {
   it('thoát HTML', () => {
@@ -239,7 +244,7 @@ describe('nhật ký và chuỗi ngày học', () => {
     .reduce((l, [k, v]) => add(l, k, v), {});
   it('cộng dồn theo ngày', () => {
     const l = add(add({}, '2026-03-01', { m: 1 }), '2026-03-01', { m: 2, c: 1 });
-    expect(l['2026-03-01']).toEqual({ m: 3, c: 1, n: 0, d: 0 });
+    expect(l['2026-03-01']).toEqual({ m: 3, c: 1, n: 0, d: 0, f: 0 });
   });
   it('chuỗi tính cả hôm nay', () => {
     expect(streak(log, '2026-03-03')).toEqual({ count: 3, today: true });
@@ -249,6 +254,21 @@ describe('nhật ký và chuỗi ngày học', () => {
   });
   it('bỏ một ngày thì mất chuỗi', () => {
     expect(streak(log, '2026-03-05').count).toBe(0);
+  });
+  it('đóng băng: đủ thì giữ chuỗi (ngày nghỉ không được đếm), thiếu thì không dùng', () => {
+    expect(missedDays(log, '2026-03-03')).toEqual([]);
+    expect(missedDays(log, '2026-03-04')).toEqual([]);
+    expect(missedDays(log, '2026-03-06')).toEqual(['2026-03-04', '2026-03-05']);
+    expect(missedDays({}, '2026-03-06')).toEqual([]);
+    const short = applyFreezes(log, '2026-03-06', 1);
+    expect(short).toEqual({ log, left: 1, used: [] });
+    const r = applyFreezes(log, '2026-03-06', 2);
+    expect(r.used).toEqual(['2026-03-04', '2026-03-05']);
+    expect(r.left).toBe(0);
+    expect(streak(r.log, '2026-03-06')).toEqual({ count: 3, today: false });
+    const next = add(r.log, '2026-03-06', { m: 5 });
+    expect(streak(next, '2026-03-06')).toEqual({ count: 4, today: true });
+    expect(applyFreezes(r.log, '2026-03-06', 2).used).toEqual([]);
   });
   it('7 ngày gần nhất, cũ → mới', () => {
     const w = lastDays(log, '2026-03-03');
@@ -268,6 +288,7 @@ describe('sao lưu', () => {
     kh_done: ['cap-1:1', 'cap-1:2'], kh_ok: ['가'], kh_slow: true,
     kh_srs: { 물: { vi: 'nước', src: 'cap-1:1', due: '2026-03-02', ivl: 1, ease: 2.5, reps: 1, lapses: 0 } },
     kh_log: { '2026-03-01': { m: 30, c: 1, n: 1, d: 1 } },
+    kh_game: { best: { nghe: 120 }, plays: 2, daily: '2026-03-01', xp: 240, coins: 40, freezes: 1 },
     kh_theme: 'dark',
   };
   const b = makeBackup(k => ls[k], new Date('2026-03-01T10:00:00Z'));
@@ -427,5 +448,117 @@ Bài không ghi "Sau ngày".
     const days = [{ id: 'a', n: 1 }, { id: 'b', n: 78, end: 82 }, { id: 'c', n: 83 }];
     const tracks = [{ skill: 'Đọc', lessons: [{ id: 'x', after: 80 }, { id: 'y', after: 99 }] }];
     expect(buildPath(days, tracks, ['Đọc']).map(x => x.id)).toEqual(['a', 'b', 'x', 'c', 'y']);
+  });
+});
+
+describe('mini-game', () => {
+  // rng cố định để kết quả lặp lại được.
+  const seeded = (seed = 1) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  const pool = [
+    ['물', 'nước'], ['밥', 'cơm'], ['책', 'sách'], ['학교', 'trường học'], ['친구', 'bạn'], ['사과', 'táo'],
+    ['커피', 'cà phê'], ['우유', 'sữa'], ['물', 'trùng'], ['저는 베트남 학생이에요.', 'Tôi là học sinh Việt Nam.'],
+    ['밥을 먹고 있어요.', 'Đang ăn cơm.'], ['저는 매일 한국어를 공부해요.', 'Ngày nào tôi cũng học tiếng Hàn.'],
+  ].map(([ko, vi]) => ({ ko, vi }));
+
+  it('cleanPool bỏ cặp trùng chữ Hàn', () => {
+    expect(cleanPool(pool).filter(c => c.ko === '물')).toEqual([{ ko: '물', vi: 'nước' }]);
+  });
+
+  it('choiceQuestions: 4 lựa chọn khác nhau, có đúng một đáp án', () => {
+    const qs = choiceQuestions(pool, 8, seeded(3));
+    expect(qs).toHaveLength(8);
+    for (const q of qs) {
+      expect(new Set(q.options).size).toBe(4);
+      expect(q.options[q.answer]).toBe(q.vi);
+    }
+    expect(choiceQuestions(pool.slice(0, 3))).toEqual([]);
+  });
+
+  it('matchTiles: mỗi cặp có một ô chữ Hàn và một ô nghĩa', () => {
+    const { tiles, cards } = matchTiles(pool, 6, seeded(5));
+    expect(cards).toHaveLength(6);
+    expect(tiles).toHaveLength(12);
+    for (let i = 0; i < 6; i++) expect(tiles.filter(t => t.pair === i).map(t => t.side).sort()).toEqual(['ko', 'vi']);
+    expect(matchTiles(pool.slice(0, 2)).tiles).toEqual([]);
+  });
+
+  it('sentenceQuestions: mảnh đã xáo khác thứ tự đúng, ghép lại ra câu', () => {
+    const qs = sentenceQuestions(pool, 5, seeded(7));
+    expect(qs).toHaveLength(3);
+    for (const q of qs) {
+      expect(sameOrder(q.tiles, q.answer)).toBe(false);
+      expect([...q.tiles].sort()).toEqual([...q.answer].sort());
+      expect(q.answer.join(' ')).toBe(q.ko);
+    }
+  });
+
+  it('sino đọc số Hán-Hàn đúng', () => {
+    expect(sino(1)).toBe('일');
+    expect(sino(16)).toBe('십육');
+    expect(sino(100)).toBe('백');
+    expect(sino(250)).toBe('이백오십');
+    expect(sino(1500)).toBe('천오백');
+    expect(sino(10000)).toBe('만');
+    expect(sino(35000)).toBe('삼만 오천');
+    expect(sino(110000)).toBe('십일만');
+    expect(sino(1234567)).toBe('백이십삼만 사천오백육십칠');
+    expect(sino(100000000)).toBe('일억');
+    expect(fmtWon(35000)).toBe('35.000 won');
+  });
+
+  it('priceQuestions: xen kẽ nghe / đọc, 4 lựa chọn không trùng, đáp án đúng', () => {
+    const qs = priceQuestions(10, seeded(11));
+    expect(qs.map(q => q.mode).slice(0, 4)).toEqual(['nghe', 'doc', 'nghe', 'doc']);
+    for (const q of qs) {
+      expect(new Set(q.options).size).toBe(4);
+      expect(q.options[q.answer]).toBe(q.mode === 'nghe' ? fmtWon(q.price) : `${sino(q.price)} 원`);
+    }
+    expect(confusable(35000)).toEqual(expect.arrayContaining([350000, 3500, 45000, 53000]));
+  });
+
+  it('điểm: combo tối đa x5, lật thẻ không âm', () => {
+    expect([1, 2, 5, 9].map(comboPoints)).toEqual([10, 20, 50, 50]);
+    expect(matchScore(30, 2, 6)).toBe(220);
+    expect(matchScore(999, 50, 6)).toBe(10);
+  });
+
+  it('kỷ lục và thử thách hôm nay', () => {
+    const day = '2026-03-01', id = dailyGame(day);
+    expect(GAMES.map(g => g.id)).toContain(id);
+    let r = recordPlay(emptyGameStore(), id, 50, day);
+    expect(r).toMatchObject({ best: true, daily: true });
+    r = recordPlay(r.store, id, 30, day);
+    expect(r).toMatchObject({ best: false, daily: false });
+    expect(r.store).toEqual({ best: { [id]: 50 }, plays: 2, daily: day, xp: 80, coins: 80, freezes: 0 });
+  });
+
+  it('điểm tích lũy, danh hiệu, đổi điểm lấy đóng băng', () => {
+    expect(rankOf(0)).toMatchObject({ i: 0, name: 'Tập sự', next: 1000 });
+    expect(rankOf(1000)).toMatchObject({ i: 1, next: 3000 });
+    expect(rankOf(99999).next).toBeNull();
+    let r = recordPlay({ ...emptyGameStore(), xp: 950, coins: 950 }, 'nghe', 100, '2026-03-01');
+    expect(r.rankUp).toMatchObject({ i: 1, name: 'Khách quen' });
+    expect(recordPlay(r.store, 'nghe', 10, '2026-03-01').rankUp).toBeNull();
+    let b = buyFreeze(r.store);
+    expect(b.ok).toBe(true);
+    expect(b.store).toMatchObject({ xp: 1050, coins: 1050 - FREEZE_PRICE, freezes: 1 });
+    expect(rankOf(b.store.xp).i).toBe(1);
+    b = buyFreeze({ ...b.store, coins: FREEZE_PRICE - 1 });
+    expect(b).toMatchObject({ ok: false, store: { freezes: 1 } });
+    expect(buyFreeze({ ...emptyGameStore(), coins: 9999, freezes: FREEZE_MAX }).ok).toBe(false);
+  });
+
+  it('dữ liệu game lạ trong bản sao lưu bị làm sạch', () => {
+    expect(cleanGameStore({ best: { nghe: 90, abc: 5, 'xep-cau': -1 }, plays: 'x', daily: 'mai' }))
+      .toEqual({ best: { nghe: 90 }, plays: 0, daily: null, xp: 0, coins: 0, freezes: 0 });
+    expect(cleanGameStore({ xp: 100, coins: 500, freezes: 9 })).toMatchObject({ xp: 100, coins: 100, freezes: FREEZE_MAX });
+    expect(cleanGameStore('x')).toBeNull();
+  });
+
+  it('dueToday: thẻ đã học được kéo về hôm nay, thẻ mới giữ nguyên', () => {
+    const c = { vi: 'nước', due: '2026-03-10', ivl: 9, ease: 2.5, reps: 3, lapses: 0 };
+    expect(dueToday(c, '2026-03-01').due).toBe('2026-03-01');
+    const fresh = { vi: 'nước', due: null, ivl: 0, ease: 2.5, reps: 0, lapses: 0 };
+    expect(dueToday(fresh, '2026-03-01')).toBe(fresh);
   });
 });

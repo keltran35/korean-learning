@@ -1,11 +1,12 @@
 // Sao lưu / chuyển tiến độ giữa các máy: đóng gói các khoá localStorage thành file JSON
 // hoặc một "mã tiến độ" ngắn (nén + base64) để chép/dán. Hàm thuần, không đụng DOM.
 import { migrateDone, levelById } from './levels.js';
+import { cleanGameStore } from './games.js';
 
 export const APP = 'han-ngu-30-phut';
 export const VERSION = 1;
 /** Các khoá được sao lưu (cài đặt hiển thị như giao diện sáng/tối không cần mang theo). */
-export const KEYS = ['kh_profile', 'kh_done', 'kh_ok', 'kh_slow', 'kh_srs', 'kh_log'];
+export const KEYS = ['kh_profile', 'kh_done', 'kh_ok', 'kh_slow', 'kh_srs', 'kh_log', 'kh_game'];
 
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -43,6 +44,8 @@ export function checkBackup(obj) {
       [c.ivl, c.ease, c.reps].every(Number.isFinite)));
   }
   if (isObj(src.kh_log)) data.kh_log = Object.fromEntries(Object.entries(src.kh_log).filter(([k, v]) => DATE.test(k) && isObj(v)));
+  const game = cleanGameStore(src.kh_game);
+  if (game) data.kh_game = game;
   if (!Object.keys(data).length) throw new Error('Bản sao lưu không có dữ liệu tiến độ nào.');
 
   const at = typeof obj.at === 'string' && !isNaN(Date.parse(obj.at)) ? obj.at : null;

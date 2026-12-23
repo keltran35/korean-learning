@@ -3,6 +3,7 @@ import { esc } from '../lib/util.js';
 import { LEVELS, levelById } from '../lib/levels.js';
 import { streak, lastDays } from '../lib/stats.js';
 import { deckStats } from '../lib/srs.js';
+import { rankOf } from '../lib/games.js';
 import { state, profile, path, today, today0 } from '../state.js';
 import { enter, view } from '../ui/shell.js';
 import { backupHTML, bindBackup } from './backup.js';
@@ -16,6 +17,7 @@ export function showMe(focus) {
   const steps = path(), doneHere = steps.filter(d => state.done.has(d.id)).length;
   const t = today0(), goal = p.minutes;
   const st = streak(state.log, t), week = lastDays(state.log, t, 7), deck = deckStats(state.srs, t);
+  const rk = rankOf(state.game.xp);
   const sumM = week.reduce((a, x) => a + x.m, 0), sumC = week.reduce((a, x) => a + x.c, 0);
   // Số buổi đã xong ở mọi cấp (mã buổi dạng 'cap-1:15').
   const byLevel = LEVELS.map(l => [l, [...state.done].filter(id => id.startsWith(l.id + ':')).length]).filter(([, n]) => n);
@@ -32,9 +34,10 @@ export function showMe(focus) {
     <div class="acts"><a class="btn pri" href="#start">Đổi lộ trình</a><a class="btn" href="#test">Làm bài test xếp lớp</a></div>
     <h2>Thói quen học</h2>
     <p>${st.count ? `<b>Chuỗi ${st.count} ngày</b>${st.today ? '' : ' · hôm nay chưa học, học một chút để giữ chuỗi'}` : 'Chưa có chuỗi ngày học. Học hôm nay để bắt đầu.'}</p>
+    <p>${rk.icon} ${esc(rk.name)} · ${state.game.xp} điểm tích lũy · ❄️ ${state.game.freezes} đóng băng chuỗi · <a href="#practice">đổi điểm</a></p>
     <div class="week" role="img" aria-label="Số phút học 7 ngày gần nhất">${week.map(x => `
       <div class="wk-col${x.key === t ? ' now' : ''}" title="${x.m} phút · ${x.c} flashcard">
-        <span class="wk-m">${x.m || ''}</span>
+        <span class="wk-m">${x.f && !x.m ? '❄️' : x.m || ''}</span>
         <i style="height:${Math.min(100, Math.round((x.m / goal) * 100))}%"></i>
         <span class="wk-d">${WD[new Date(x.key + 'T00:00').getDay()]}</span>
       </div>`).join('')}</div>

@@ -1,8 +1,9 @@
 // Nhật ký học theo ngày: số phút, số thẻ đã ôn, số thẻ mới, số buổi hoàn thành.
-// log = { 'YYYY-MM-DD': { m, c, n, d } }. Hàm thuần, ngày hôm nay truyền vào.
+// log = { 'YYYY-MM-DD': { m, c, n, d, f } }, f = 1 là ngày nghỉ được "đóng băng chuỗi".
+// Hàm thuần, ngày hôm nay truyền vào.
 import { addDays } from './srs.js';
 
-const EMPTY = { m: 0, c: 0, n: 0, d: 0 };
+const EMPTY = { m: 0, c: 0, n: 0, d: 0, f: 0 };
 
 export const dayLog = (log, key) => ({ ...EMPTY, ...(log[key] || {}) });
 
@@ -16,15 +17,43 @@ export function add(log, key, delta) {
 /** Ngày có học: có phút học, có ôn thẻ hoặc hoàn thành buổi. */
 export const active = (log, key) => { const x = dayLog(log, key); return x.m > 0 || x.c > 0 || x.d > 0; };
 
+/** Ngày nghỉ đã dùng đóng băng chuỗi: không đếm vào chuỗi nhưng không làm đứt chuỗi. */
+export const frozen = (log, key) => dayLog(log, key).f > 0;
+
 /**
- * Chuỗi ngày học liên tiếp tính tới hôm nay.
+ * Chuỗi ngày học liên tiếp tính tới hôm nay (ngày đóng băng nối chuỗi nhưng không được đếm).
  * Hôm nay chưa học thì chuỗi vẫn còn nếu hôm qua có học (`today: false` để nhắc học).
  */
 export function streak(log, today) {
   const learnedToday = active(log, today);
   let key = learnedToday ? today : addDays(today, -1), count = 0;
-  while (active(log, key)) { count++; key = addDays(key, -1); }
+  for (; active(log, key) || frozen(log, key); key = addDays(key, -1)) if (active(log, key)) count++;
   return { count, today: learnedToday };
+}
+
+/**
+ * Các ngày nghỉ (từ cũ đến mới) giữa ngày học gần nhất và hôm nay, chưa đóng băng.
+ * Không có chuỗi để giữ (chưa học ngày nào trong `lookback` ngày) thì trả [].
+ */
+export function missedDays(log, today, lookback = 30) {
+  const out = [];
+  for (let i = 1; i <= lookback; i++) {
+    const key = addDays(today, -i);
+    if (active(log, key)) return out.reverse();
+    if (!frozen(log, key)) out.push(key);
+  }
+  return [];
+}
+
+/**
+ * Dùng đóng băng cho các ngày nghỉ nếu đủ số lượng (thiếu thì chuỗi đã đứt, giữ nguyên số đóng băng).
+ * Trả về { log, left (còn lại), used (các ngày vừa đóng băng) }.
+ */
+export function applyFreezes(log, today, have) {
+  const miss = missedDays(log, today);
+  if (!miss.length || miss.length > have) return { log, left: have, used: [] };
+  for (const key of miss) log = add(log, key, { f: 1 });
+  return { log, left: have - miss.length, used: miss };
 }
 
 /** `n` ngày gần nhất (cũ → mới) kèm số liệu, để vẽ biểu đồ. */

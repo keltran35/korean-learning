@@ -1,8 +1,10 @@
 // Trạng thái dùng chung + tiến độ học, lưu trong localStorage của trình duyệt.
 import { migrateDone } from './lib/levels.js';
 import { buildPath, normalizeProfile } from './lib/plan.js';
-import { addCards, grade, queue, isNew, dayKey, newPerDay } from './lib/srs.js';
-import { add, dayLog, prune } from './lib/stats.js';
+import { addCards, grade, queue, isNew, dayKey, newPerDay, dueToday } from './lib/srs.js';
+import { cardsOf } from './lib/course.js';
+import { recordPlay, emptyGameStore, buyFreeze as buy } from './lib/games.js';
+import { add, dayLog, prune, applyFreezes } from './lib/stats.js';
 import { KEYS, makeBackup } from './lib/backup.js';
 
 const store = {
@@ -37,6 +39,10 @@ export const state = {
   srs: store.get('kh_srs', {}),
   /** Nhật ký học: { 'YYYY-MM-DD': { m: phút, c: thẻ đã ôn, n: thẻ mới, d: buổi xong } } */
   log: store.get('kh_log', {}),
+  /** Game: { best: { mã game: điểm }, plays, daily: ngày đã xong thử thách, xp, coins, freezes } */
+  game: { ...emptyGameStore(), ...store.get('kh_game', {}) },
+  /** Các ngày nghỉ vừa được đóng băng tự động lần mở app này (để báo cho người học). */
+  frozenNow: [],
 };
 
 /** Ngày hôm nay theo giờ máy, 'YYYY-MM-DD'. */
@@ -115,6 +121,73 @@ export function neighbours(d) {
   let list = p.includes(d) ? p : d.track ? state.course.tracks.find(t => t.key === d.track).lessons : state.course.days;
   const i = list.indexOf(d);
   return { prev: list[i - 1], next: list[i + 1] };
+}
+
+// ---- Game
+
+/**
+ * Kho từ cho game: bộ flashcard + các cặp của buổi đã hoàn thành trong cấp đang học.
+ * Chưa đủ 8 cặp thì thêm cả buổi hôm nay và các buổi trước đó.
+ */
+export function learnedCards() {
+  const m = new Map(Object.entries(state.srs).map(([ko, c]) => [ko, c.vi]));
+  const p = path();
+  const addDay = d => { for (const c of cardsOf(d.md)) if (!m.has(c.ko)) m.set(c.ko, c.vi); };
+  p.filter(d => state.done.has(d.id)).forEach(addDay);
+  if (m.size < 8) p.slice(0, p.indexOf(today()) + 1).forEach(addDay);
+  return [...m].map(([ko, vi]) => ({ ko, vi }));
+}
+
+/** Các từ vừa sai trong game: thẻ đã học được hẹn ôn lại ngay hôm nay. */
+export function reviewSoon(kos) {
+  let changed = false;
+  const srs = { ...state.srs };
+  for (const ko of kos) {
+    if (!srs[ko]) continue;
+    const c = dueToday(srs[ko], today0());
+    if (c !== srs[ko]) { srs[ko] = c; changed = true; }
+  }
+  if (changed) { state.srs = srs; store.set('kh_srs', srs); }
+}
+
+/**
+ * Dùng đóng băng chuỗi cho các ngày nghỉ (nếu đủ). Gọi khi mở app và ngay sau khi đổi điểm lấy đóng băng,
+ * nên đổi điểm ngay hôm sau ngày quên học vẫn cứu được chuỗi.
+ */
+export function useFreezes() {
+  const r = applyFreezes(state.log, today0(), state.game.freezes || 0);
+  if (!r.used.length) return 0;
+  state.log = r.log; store.set('kh_log', state.log);
+  state.game = { ...state.game, freezes: r.left }; store.set('kh_game', state.game);
+  state.frozenNow = [...state.frozenNow, ...r.used];
+  return r.used.length;
+}
+useFreezes();
+
+/** Đổi điểm lấy một đóng băng chuỗi. Trả về { ok, why, used (số ngày vừa được đóng băng ngay) }. */
+export function buyFreeze() {
+  const r = buy(state.game);
+  if (!r.ok) return { ...r, used: 0 };
+  state.game = r.store; store.set('kh_game', r.store);
+  const used = useFreezes();
+  if (used) state.frozenNow = [];
+  return { ...r, used };
+}
+
+/** Ghi điểm một lượt chơi; trả về { best, daily } để báo kỷ lục mới / xong thử thách hôm nay. */
+export function savePlay(id, score) {
+  const r = recordPlay(state.game, id, score, today0());
+  state.game = r.store;
+  store.set('kh_game', r.store);
+  return r;
+}
+
+// Thời gian chơi cộng vào số phút học hôm nay (gom đủ phút mới ghi).
+let playSec = 0;
+export function logPlay(sec) {
+  playSec += Math.max(0, sec);
+  const m = Math.floor(playSec / 60);
+  if (m) { playSec -= m * 60; logStudy({ m }); }
 }
 
 // ---- Sao lưu / chuyển máy

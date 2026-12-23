@@ -107,3 +107,6 @@ export function deckStats(store, today) {
 
 /** Số thẻ mới mỗi ngày theo thời lượng học: 15 phút → 5, 30 → 10, 45 → 15. */
 export const newPerDay = minutes => Math.max(3, Math.round(minutes / 3));
+
+/** Đưa thẻ đã học về hạn ôn hôm nay (vd. vừa trả lời sai trong game). Thẻ mới hoặc đã đến hạn thì giữ nguyên. */
+export const dueToday = (card, today) => (isNew(card) || (card.due && card.due <= today) ? card : { ...card, due: today });

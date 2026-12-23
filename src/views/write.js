@@ -14,7 +14,7 @@ const isJamo = () => W.set === 'jamo' && !!S[current()];
 
 /** `ref` = { level, n } đọc từ URL, hoặc null để lấy buổi hôm nay. */
 export function showWrite(ref) {
-  enter('write');
+  enter('practice');
   const d = findDay(ref) || today();
   const it = itemsFor(d);
   // Mấy buổi đầu (học chữ cái) thì mở sẵn danh sách chữ cái của buổi.
@@ -23,6 +23,7 @@ export function showWrite(ref) {
   W.mode = early || !it.words.length ? (early ? 'day' : 'all') : 'words';
 
   view().innerHTML = `<section class="band"><div class="wrap narrow">
+    <a class="back" href="#practice">‹ Luyện tập</a>
     <h1>Luyện viết</h1><p class="lead">Tô theo mẫu, rồi bật “Viết nhớ” để tự viết không nhìn.</p>
     <div class="seg" role="tablist">
       ${it.jamo.length ? `<button class="btn" type="button" data-s="day">Chữ – ${esc(d.label)}</button>` : ''}
