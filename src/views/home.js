@@ -3,11 +3,11 @@ import { itemsFor, weekOf } from '../lib/course.js';
 import { planFor, planCols } from '../lib/plan.js';
 import { daySlug, levelById } from '../lib/levels.js';
 import { S, strokeLength } from '../lib/strokes.js';
-import { state, today, path, profile, reviewQueue, today0, lastBackup } from '../state.js';
+import { state, today, path, profile, reviewQueue, today0, lastBackup, todayGame } from '../state.js';
 import { streak, dayLog } from '../lib/stats.js';
 import { donateReady } from '../lib/support.js';
 import { daysSinceBackup } from '../lib/backup.js';
-import { dailyGame, gameById } from '../lib/games.js';
+import { gameById } from '../lib/games.js';
 import { $, dpr, reduceMotion } from '../ui/dom.js';
 import { enter, onLeave, view } from '../ui/shell.js';
 import { paper, jamoPath, jamoNumbers, textGlyphs, COLORS } from '../ui/canvas.js';
@@ -23,7 +23,7 @@ export function showHome() {
   // Nhắc sao lưu khi đã có kha khá tiến độ mà 14 ngày chưa sao lưu.
   const sinceBackup = daysSinceBackup(lastBackup());
   const remindBackup = state.done.size >= 3 && sinceBackup >= 14;
-  const game = gameById(dailyGame(today0())), gameDone = state.game.daily === today0();
+  const game = gameById(todayGame()), gameDone = state.game.daily === today0();
   const ice = state.game.freezes ? ` · ❄️ ${state.game.freezes}` : '';
   const streakText = (st.count
     ? `Chuỗi ${st.count} ngày${st.today ? '' : ' · học hôm nay để giữ chuỗi'}`
@@ -36,7 +36,7 @@ export function showHome() {
     <div>
       <p class="kick">${esc(levelById(d.level).name)} · Tuần ${wk} · ${esc(d.phase.name)}</p>
       <h1>${esc(d.label)}</h1><p class="sub">${esc(d.title)}</p>
-      <div class="acts"><a class="btn pri" href="#day-${daySlug(d)}">Vào bài hôm nay</a>${due ? `<a class="btn" href="#review">Ôn ${due} flashcard</a>` : ''}<a class="btn" href="#game-${game.id}" title="Thử thách hôm nay: ${esc(game.name)}">${gameDone ? '✓ ' : ''}${game.icon} Chơi 2 phút</a></div>
+      <div class="acts"><a class="btn pri" href="#day-${daySlug(d)}">Vào bài hôm nay</a>${due ? `<a class="btn" href="#review">Ôn ${due} flashcard</a>` : ''}${game ? `<a class="btn" href="#game-${game.id}" title="Thử thách hôm nay: ${esc(game.name)}">${gameDone ? '✓ ' : ''}${game.icon} Chơi 2 phút</a>` : ''}</div>
       <div class="prog"><div class="bar"><i style="width:${((doneCount / total) * 100).toFixed(1)}%"></i></div>
         <span>${doneCount}/${total} buổi đã xong · hôm nay ${mins}/${profile().minutes} phút</span>
         <span>${streakText}</span>${thawed ? `<span>❄️ Đã dùng ${thawed} đóng băng cho ngày bạn quên học, chuỗi vẫn được giữ.</span>` : ''}</div>
