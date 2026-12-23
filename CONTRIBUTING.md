@@ -27,6 +27,7 @@ Giáo trình chia theo cấp độ. Mỗi cấp là một thư mục trong `cont
 | `cap-3-trung-cap-1/`, `cap-4-trung-cap-2/` | Trung cấp 1–2 (sắp có) |
 | `tai-lieu/` | Tài liệu dùng chung mọi cấp: Đề TOPIK, Công cụ phản xạ |
 | `xep-lop/` | Ngân hàng câu hỏi bài test xếp lớp (quy ước soạn câu ghi ngay đầu file) |
+| `huong-dan/` | Hướng dẫn sử dụng app cho người học (`#huong-dan`); sửa khi app thêm hoặc đổi tính năng |
 
 Danh sách cấp (tên, mô tả, tên thư mục) nằm trong `src/lib/levels.js`. Trong mỗi cấp, số `Ngày N` đếm lại từ 1. Cấp nào cũng phải có một mục `## Đáp án …` riêng.
 

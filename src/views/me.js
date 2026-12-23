@@ -26,6 +26,7 @@ export function showMe(focus) {
 
   view().innerHTML = `<section class="band"><div class="wrap narrow">
     <h1>Tôi</h1>
+    <p><a class="btn" href="#huong-dan">📖 Hướng dẫn sử dụng</a></p>
     <h2>Lộ trình đang học</h2>
     <dl class="facts">
       <dt>Cấp độ</dt><dd>${esc(lv.name)} <span class="hint">${esc(lv.topik)}</span></dd>

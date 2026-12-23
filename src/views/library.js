@@ -9,7 +9,7 @@ export function showLibrary() {
   enter('me');
   view().innerHTML = `<section class="band"><div class="wrap narrow"><a class="back" href="#me">‹ Tôi</a><h1>Tài liệu</h1>
     <p class="lead">Phần tham khảo dùng chung cho mọi buổi.</p>
-    <div class="libs">${state.course.refs.map(r => `<a href="#ref-${r.id}">${esc(r.title)}<span>${esc(firstLine(r.md))}</span></a>`).join('')}</div>
+    <div class="libs"><a href="#huong-dan">Hướng dẫn sử dụng<span>Cách dùng từng phần của app: buổi học, flashcard, game, sao lưu, báo lỗi.</span></a>${state.course.refs.map(r => `<a href="#ref-${r.id}">${esc(r.title)}<span>${esc(firstLine(r.md))}</span></a>`).join('')}</div>
   </div></section>`;
 }
 

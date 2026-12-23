@@ -15,6 +15,8 @@
 
 ## Dành cho người học
 
+📖 **Hướng dẫn sử dụng chi tiết:** [content/huong-dan/huong-dan.md](content/huong-dan/huong-dan.md), cũng có ngay trong app (tab *Tôi › Hướng dẫn sử dụng*, đọc được khi không có mạng).
+
 **Cài lên điện thoại**
 - iPhone (Safari): mở trang → nút Chia sẻ → *Thêm vào MH chính*.
 - Android (Chrome): mở trang → menu ⋮ → *Cài đặt ứng dụng*.
@@ -63,13 +65,13 @@ Muốn đóng góp? Đọc [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ```
 content/          Giáo trình (Markdown): mỗi cấp một thư mục (cap-0-nhap-mon/, cap-1-so-cap-1/…) gồm buổi học,
-                  bài đào sâu kỹ năng (30-…36-ky-nang-*.md) và đáp án; tai-lieu/ dùng chung; xep-lop/ đề test xếp lớp
+                  bài đào sâu kỹ năng (30-…36-ky-nang-*.md) và đáp án; tai-lieu/ dùng chung; xep-lop/ đề test xếp lớp; huong-dan/ hướng dẫn sử dụng
 src/
   lib/            Logic thuần, có test: giáo trình, cấp độ, lộ trình, flashcard (SRS), nhật ký/chuỗi ngày,
                   sao lưu, test xếp lớp, mini-game, báo lỗi/ủng hộ, Markdown, Hangul, thứ tự nét
   ui/             Tiện ích giao diện: DOM, giọng đọc, vẽ canvas, khung app, lượt ôn flashcard
   views/          Các màn hình: Hôm nay, Lộ trình, Buổi học, Flashcard, Luyện tập, Game, Luyện viết, Tôi,
-                  Chọn cấp, Test xếp lớp, Sao lưu, Báo lỗi & ủng hộ, Tài liệu
+                  Chọn cấp, Test xếp lớp, Sao lưu, Báo lỗi & ủng hộ, Tài liệu, Hướng dẫn
   router.js       Điều hướng theo #hash
   state.js        Tiến độ học (localStorage)
   main.js         Điểm khởi động
@@ -88,7 +90,7 @@ Báo lỗi/góp ý được gửi vào một Google Form của chủ repo (câu 
 
 - `main`: bản đang chạy trên GitHub Pages. Tính năng mới của chủ repo viết thẳng trên `main`; người đóng góp khác gửi pull request, cần test qua và chủ repo duyệt.
 - `test`: chỉ dùng khi sửa lỗi. Sửa xong push vào `test`, rồi mở pull request `test → main`.
-- Thêm hoặc đổi tính năng thì cập nhật README này trong cùng thay đổi.
+- Thêm hoặc đổi tính năng thì cập nhật README này và hướng dẫn sử dụng (`content/huong-dan/huong-dan.md`) trong cùng thay đổi.
 
 ### Đưa lên GitHub Pages
 

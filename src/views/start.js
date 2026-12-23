@@ -22,7 +22,7 @@ export function showStart(level) {
     ${first ? '' : '<a class="back" href="#me">‹ Tôi</a>'}
     <h1>${first ? 'Bắt đầu học' : 'Đổi lộ trình'}</h1>
     <p class="lead">${first
-      ? 'Chọn 3 điều dưới đây để app dựng lộ trình cho bạn. Đổi lại lúc nào cũng được trong tab Tôi.'
+      ? 'Chọn 3 điều dưới đây để app dựng lộ trình cho bạn. Đổi lại lúc nào cũng được trong tab Tôi. Lần đầu dùng? <a href="#huong-dan">Xem hướng dẫn sử dụng</a>.'
       : 'Các buổi đã hoàn thành vẫn được giữ nguyên khi đổi.'}</p>
 
     <h2>1. Cấp độ</h2>

@@ -11,7 +11,7 @@ const shared = parse(loadDir('tai-lieu'));
 
 describe('cấu trúc thư mục', () => {
   it('content/ chỉ chứa thư mục tai-lieu/, xep-lop/ và thư mục của các cấp trong LEVELS', () => {
-    const allowed = new Set(['tai-lieu', 'xep-lop', ...LEVELS.map(l => l.dir)]);
+    const allowed = new Set(['tai-lieu', 'xep-lop', 'huong-dan', ...LEVELS.map(l => l.dir)]);
     const extra = readdirSync(contentDir).filter(f => !allowed.has(f) || !statSync(join(contentDir, f)).isDirectory());
     expect(extra, 'File để thẳng trong content/ sẽ không được app nạp').toEqual([]);
   });
@@ -179,4 +179,24 @@ describe('bài test xếp lớp (content/xep-lop/xep-lop.md)', () => {
 
 it('PLAN đủ 30 phút', () => {
   expect(PLAN.reduce((a, p) => a + p[1], 0)).toBe(30);
+});
+
+describe('hướng dẫn sử dụng', () => {
+  const guide = readFileSync(join(contentDir, 'huong-dan', 'huong-dan.md'), 'utf8');
+  const tabs = [...readFileSync(join(contentDir, '..', 'index.html'), 'utf8').matchAll(/<\/svg>\s*([^<]+?)\s*</g)].map(m => m[1]);
+
+  it('nhắc đủ các tab, các game và các phần của buổi học', async () => {
+    const { GAMES } = await import('../src/lib/games.js');
+    expect(tabs.length).toBe(5);
+    for (const t of tabs) expect(guide, `thiếu tab ${t}`).toContain(`Tab ${t}`);
+    for (const g of GAMES) expect(guide, `thiếu game ${g.name}`).toContain(g.name);
+    for (const [name] of PLAN) expect(guide, `thiếu phần ${name}`).toContain(name);
+  });
+
+  it('không có buổi học, mục nào cũng có nội dung', () => {
+    const g = parse(guide);
+    expect(g.days).toEqual([]);
+    expect(g.refs.length).toBeGreaterThan(8);
+    for (const r of g.refs) expect(r.md.length, r.title).toBeGreaterThan(40);
+  });
 });

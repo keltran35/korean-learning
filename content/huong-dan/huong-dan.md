@@ -1,0 +1,205 @@
+## Bắt đầu nhanh
+
+1. Mở app, chọn **cấp độ** (chưa chắc thì làm **bài test xếp lớp**), chọn kỹ năng muốn đào sâu và số phút mỗi ngày.
+2. Mỗi ngày vào tab **Hôm nay**, bấm **Vào bài hôm nay** và học lần lượt 5 phần của buổi.
+3. Học xong bấm **Hoàn thành buổi này**: từ mới tự vào bộ **Flashcard**.
+4. Hôm sau mở tab **Flashcard** ôn các thẻ đến hạn, rồi học buổi mới.
+5. Rảnh vài phút thì vào tab **Luyện tập** viết chữ hoặc chơi game ôn từ.
+
+Cứ đều đặn như vậy là đủ. Phần dưới giải thích chi tiết từng chỗ trong app.
+
+## Cài app lên điện thoại
+
+App chạy trên trình duyệt, nhưng nên cài ra màn hình chính để mở nhanh như app thật và học được khi không có mạng.
+
+- **iPhone (Safari):** mở trang app → nút **Chia sẻ** (ô vuông có mũi tên) → **Thêm vào MH chính** → **Thêm**.
+- **Android (Chrome):** mở trang app → menu **⋮** → **Cài đặt ứng dụng** (hoặc **Thêm vào màn hình chính**).
+
+Lưu ý trên iPhone: app ở màn hình chính và trang mở trong Safari **lưu tiến độ riêng nhau**. Chọn một chỗ để học cố định, hoặc dùng **Sao lưu** để chuyển qua lại.
+
+## Lần đầu mở app: chọn lộ trình
+
+App hỏi 3 điều, đổi lại lúc nào cũng được ở tab **Tôi › Đổi lộ trình** (các buổi đã học vẫn được giữ).
+
+**1. Cấp độ**
+
+| Cấp | Dành cho | Tình trạng |
+| --- | --- | --- |
+| Nhập môn | Chưa biết chữ Hàn: bảng chữ cái, ghép âm tiết, patchim | 14 buổi |
+| Sơ cấp 1 | Đã đọc được chữ, bắt đầu ngữ pháp và giao tiếp (TOPIK I cấp 1) | 81 buổi, có bài đào sâu |
+| Sơ cấp 2 | Kính ngữ, định ngữ, nối câu (TOPIK I cấp 2) | Đang soạn dần |
+| Trung cấp 1, 2 | TOPIK II cấp 3, 4 | Sắp có |
+
+**Bài test xếp lớp** (5–10 phút): câu hỏi đi từ dễ đến khó theo từng nhóm cấp, có câu nghe (bấm **🔊 Nghe**, nghe lại thoải mái). Không biết thì bấm **Chưa biết**, đừng đoán. Bài dừng ở nhóm đầu tiên bạn đúng dưới 60% và đề xuất cấp đó. Nếu cấp đề xuất chưa có bài, app gợi ý cấp gần nhất đã có.
+
+**2. Kỹ năng muốn đào sâu:** Phát âm, Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết. Mỗi kỹ năng thêm 8 bài đào sâu, chèn ngay sau buổi học có kiến thức nền của bài đó. Chọn bao nhiêu cũng được, hoặc bỏ trống. Hiện có ở Sơ cấp 1.
+
+**3. Mỗi ngày học bao lâu:** 15, 30 hoặc 45 phút. Buổi học vẫn đủ 5 phần, chỉ co giãn thời gian.
+
+Đã học trên máy khác? Ở màn hình này mở **Đã học trên máy khác? Nhập tiến độ** để nạp file sao lưu hoặc mã tiến độ.
+
+## Tab Hôm nay
+
+- Tên buổi học tiếp theo, tuần và giai đoạn đang học.
+- **Vào bài hôm nay**: mở buổi học.
+- **Ôn N flashcard**: hiện khi có thẻ đến hạn.
+- **Chơi 2 phút**: game của thử thách hôm nay (mỗi ngày một game). Có dấu ✓ là đã xong.
+- Thanh tiến độ: số buổi đã xong, số phút đã học hôm nay so với mục tiêu, chuỗi ngày học (❄️ là số đóng băng chuỗi đang có).
+- Danh sách các buổi của tuần này và khung thời gian của một buổi.
+- Nhắc sao lưu nếu đã lâu (14 ngày) bạn chưa sao lưu.
+
+## Một buổi học
+
+Mỗi buổi có 5 phần. Thời gian từng phần theo số phút bạn chọn:
+
+| Phần | 15 phút | 30 phút | 45 phút |
+| --- | --- | --- | --- |
+| Ôn bài cũ | 3′ | 5′ | 8′ |
+| Bài giảng | 5′ | 10′ | 15′ |
+| Bài tập | 3′ | 7′ | 10′ |
+| Phản xạ | 3′ | 6′ | 9′ |
+| Flashcard | 1′ | 2′ | 3′ |
+
+**Đồng hồ:** bấm **Bắt đầu** để chạy, app tự chuyển phần khi hết giờ. **Phần tiếp ›** để sang phần sau sớm, **Đặt lại** để chạy lại từ đầu. Số phút đồng hồ chạy được cộng vào thống kê của ngày. Chạm vào tên một phần trên thanh để mở phần đó bất cứ lúc nào.
+
+**Chạm vào chữ Hàn** ở bất cứ đâu để nghe phát âm. Bật **Đọc chậm** nếu muốn nghe chậm hơn.
+
+**1. Ôn bài cũ:** nếu có flashcard đến hạn, app cho ôn tối đa 15 thẻ ngay tại đây. Nếu không, app lấy từ của buổi trước: nhìn nghĩa, nói to tiếng Hàn, chạm thẻ để kiểm tra. Buổi đầu tiên thì thu âm giọng mình làm "bản gốc" để so sánh sau này.
+
+**2. Bài giảng:** đọc giải thích, đọc to mọi ví dụ ít nhất 3 lần.
+
+**3. Bài tập:** viết ra giấy rồi đọc to. Làm xong mới mở **Xem đáp án** ngay dưới bài. Phần **Luyện thêm: dịch nhanh** cho bạn nhìn nghĩa, nói câu tiếng Hàn, rồi chạm thẻ để xem đáp án. Có nút **Luyện viết chữ trong bài** và (ở Sơ cấp 1 từ buổi 15 trở đi) **Câu hỏi dạng TOPIK**.
+
+**4. Phản xạ:** bấm **Bắt đầu luyện**. Thấy nghĩa tiếng Việt thì nói to câu tiếng Hàn trước khi vạch đỏ chạy hết 3 giây, sau đó app đọc đáp án. Không cần đúng hoàn hảo, quan trọng là nói ra miệng nhanh.
+
+**5. Flashcard:** xem lại các thẻ của buổi, bấm **Thêm vào bộ ôn** nếu muốn ôn ngay.
+
+**Hoàn thành buổi này:** bấm khi học xong. App đánh dấu buổi đã xong, thêm flashcard của buổi vào bộ ôn và chuyển "buổi hôm nay" sang buổi tiếp theo. Bấm lại lần nữa để bỏ đánh dấu.
+
+Học không kịp hết trong một ngày cũng không sao: hôm sau học tiếp, chỉ bấm Hoàn thành khi đã xong.
+
+## Tab Lộ trình
+
+Toàn bộ buổi học của cấp đang học, chia theo tuần và giai đoạn. Buổi đã xong được đánh dấu, buổi đang học được làm nổi bật. Chạm một buổi bất kỳ để học trước hoặc ôn lại. Bài đào sâu kỹ năng có nhãn tên kỹ năng, nằm xen giữa các buổi chính.
+
+## Tab Flashcard
+
+App tự hẹn ngày ôn cho từng thẻ: nhớ tốt thì gặp lại thưa dần (vài ngày, vài tuần), quên thì gặp lại sớm.
+
+1. Nhìn nghĩa tiếng Việt, **nói to** (hoặc viết ra) câu tiếng Hàn.
+2. Bấm **Lật flashcard**: app hiện chữ Hàn và đọc to.
+3. Tự chấm thật lòng. Dưới mỗi nút ghi khi nào gặp lại thẻ đó.
+
+| Nút | Khi nào chọn |
+| --- | --- |
+| Quên | Không nhớ ra, hoặc nhớ sai. Thẻ quay lại cuối lượt ôn này và ngày mai ôn tiếp |
+| Khó | Nhớ ra nhưng chật vật, lâu |
+| Nhớ | Nhớ đúng sau chút suy nghĩ |
+| Dễ | Nhớ ngay, không cần nghĩ |
+
+Mỗi ngày app chỉ đưa thêm một ít thẻ mới (5 thẻ với 15 phút, 10 thẻ với 30 phút, 15 thẻ với 45 phút) để bạn không bị ngợp. Hết thẻ thì app báo "Hôm nay ôn xong rồi". Trên máy tính có thể bấm phím 1–4 thay cho 4 nút.
+
+## Tab Luyện tập
+
+**Luyện viết:** chọn chữ trong bài, bảng chữ cái hoặc từ của buổi.
+
+- Tô theo chữ mờ. Bấm **Thứ tự nét** để xem cách viết, **Nghe** để nghe chữ.
+- Bật **Viết nhớ** để tự viết không nhìn mẫu.
+- **Chấm điểm**: từ 80 điểm là đạt (chữ được đánh dấu ✓), 60–79 là khá.
+- **Hoàn tác**, **Xoá** để viết lại, **Tiếp ›** sang chữ sau.
+- Thứ tự chung: trên → dưới, trái → phải; trong một âm tiết: phụ âm đầu → nguyên âm → patchim.
+
+**4 mini-game** (mỗi lượt khoảng 2 phút, chỉ dùng từ trong các buổi bạn đã học):
+
+| Game | Cách chơi | Điểm |
+| --- | --- | --- |
+| 🎧 Nghe chọn đúng | Nghe từ hoặc câu, chọn nghĩa đúng trong 4 đáp án. 10 câu, 3 mạng ❤️ | Đúng liên tiếp thì điểm tăng dần, tối đa x5 |
+| 🃏 Lật thẻ ghép đôi | 12 thẻ úp: ghép chữ Hàn với nghĩa. Lật thẻ chữ Hàn thì app đọc to | Nhanh và ít lần lật sai thì nhiều điểm |
+| 🧩 Xếp câu | Chạm các mảnh theo đúng thứ tự để thành câu. 5 câu | 20 điểm mỗi câu; dùng **🔊 Gợi ý** (nghe cả câu) thì 10 điểm |
+| 🛒 Đi chợ, trả tiền | Nghe giá tiền rồi chọn số đúng, hoặc nhìn số rồi chọn cách đọc bằng số Hán-Hàn. 10 câu, 3 mạng | Như Nghe chọn đúng |
+
+- Game bị khoá khi bạn chưa học đủ từ. Xếp câu cần câu ví dụ dài, nên ở Sơ cấp 1 mở từ khoảng buổi 22.
+- Từ trả lời sai hiện trong mục **Cần ôn lại** ở màn kết quả, và (nếu đã có trong bộ Flashcard) được hẹn ôn lại ngay hôm nay.
+- Thời gian chơi được cộng vào số phút học hôm nay.
+- **Thử thách hôm nay:** mỗi ngày một game, chơi một lượt là xong.
+
+**Điểm, danh hiệu, đóng băng chuỗi**
+
+- Mỗi lượt chơi cộng điểm vào **điểm tích lũy**. Danh hiệu lên dần: 🌱 Tập sự → 🍵 Khách quen (1.000) → 🍜 Thực khách sành ăn (3.000) → 🏮 Chủ quầy nhỏ (7.000) → 🔥 Đầu bếp chính (15.000) → 🌟 Huyền thoại Seoul (30.000).
+- Đổi **500 điểm** lấy 1 **❄️ đóng băng chuỗi** (giữ tối đa 2). Đổi điểm không làm giảm điểm tích lũy hay danh hiệu.
+- Hôm nào quên học, lần mở app sau app tự dùng ❄️ cho ngày đó để chuỗi ngày học không bị mất (ngày nghỉ không được cộng vào số ngày). Nghỉ nhiều ngày hơn số ❄️ đang có thì chuỗi vẫn đứt và app giữ nguyên ❄️ cho lần sau.
+- Quên học hôm qua mà chưa có ❄️? Hôm nay đổi điểm ngay vẫn cứu được chuỗi.
+
+## Tab Tôi
+
+- **Lộ trình đang học:** cấp, kỹ năng, số phút, tiến độ. Nút **Đổi lộ trình** và **Làm bài test xếp lớp**.
+- **Thói quen học:** chuỗi ngày học, danh hiệu, biểu đồ số phút 7 ngày gần nhất (cột đầy là đạt mục tiêu, ❄️ là ngày được đóng băng).
+- **Bộ flashcard:** tổng số thẻ, số thẻ đang nhớ, chưa học, đến hạn hôm nay.
+- **Tài liệu:** tổng quan cấp học, lộ trình, đáp án, ngân hàng câu hỏi TOPIK, công cụ luyện phản xạ, và hướng dẫn này.
+- **Sao lưu & chuyển máy**, **Báo lỗi & góp ý**, **Mời chủ sốp ly cà phê**: xem các mục bên dưới.
+
+Một ngày được tính là "có học" khi bạn học ít nhất 1 phút (đồng hồ buổi học hoặc chơi game), chấm ít nhất một flashcard, hoặc hoàn thành một buổi.
+
+## Sao lưu và chuyển máy
+
+Tiến độ chỉ nằm trên trình duyệt của máy bạn, không gửi lên đâu. Xoá dữ liệu trình duyệt, gỡ app hoặc đổi máy sẽ **mất tiến độ** nếu chưa sao lưu.
+
+Vào **Tôi › Sao lưu & chuyển máy**:
+
+- **Tải file sao lưu:** lưu một file `.json` về máy, Google Drive hoặc gửi email cho chính mình.
+- **Chép mã tiến độ:** chép một đoạn mã bắt đầu bằng `KH1.`, gửi sang máy kia qua Zalo, email…
+- **Nhập từ file** hoặc **Dán mã** trên máy mới. App hiện tóm tắt bản sao lưu (cấp độ, số buổi đã xong, số flashcard, số ngày có nhật ký học) để bạn xác nhận trước khi ghi đè.
+
+Bản sao lưu gồm: hồ sơ lộ trình, buổi đã xong, chữ đã viết đạt, bộ flashcard, nhật ký học, điểm và kỷ lục game.
+
+## Báo lỗi, góp ý
+
+Vào **Tôi › Báo lỗi & góp ý** (hoặc link cuối trang Hôm nay):
+
+1. Chọn **🐞 Báo lỗi** hoặc **💡 Góp ý**.
+2. Viết vài dòng: bạn đã làm gì, thấy gì, lẽ ra phải thấy gì. Muốn được trả lời thì để lại Zalo hoặc email.
+3. Để tick **Gửi kèm thông tin máy** (phiên bản app, mở bằng app hay trình duyệt, cỡ màn hình, trình duyệt) giúp tìm lỗi nhanh hơn. Bấm **Xem thông tin máy sẽ gửi** để xem trước.
+4. Bấm **Gửi**. Không cần tài khoản. App không bao giờ gửi tiến độ học của bạn.
+
+## Mời chủ sốp ly cà phê ☕
+
+App miễn phí, không quảng cáo. Nếu thấy có ích, vào **Tôi › Mời chủ sốp ly cà phê**, chọn món (☕ cà phê sữa đá, 🧋 trà sữa, 🍜 phở bò), rồi quét mã QR bằng app ngân hàng hoặc MoMo, hoặc chuyển khoản theo thông tin hiện ra (có nút chép số tài khoản và nội dung). Số tiền chỉ là gợi ý. Không mời cũng không sao: cứ học đều là chủ sốp vui rồi.
+
+## Mẹo học hiệu quả
+
+- **Đều quan trọng hơn nhiều:** 15 phút mỗi ngày tốt hơn 2 tiếng một lần mỗi tuần.
+- **Ôn flashcard trước, học bài mới sau.** Đừng bỏ thẻ đến hạn dồn lại nhiều ngày.
+- **Luôn nói ra miệng:** đọc to ví dụ, nói to trước khi lật flashcard. Nói sai cũng được, im lặng thì không nhớ.
+- **Chấm flashcard thật lòng.** Bấm Dễ cho thẻ chưa thuộc chỉ làm bạn quên nhanh hơn.
+- **Viết tay** các chữ mới trong tuần đầu, kể cả khi đã đọc được.
+- **Ngày bận:** chỉ cần ôn flashcard hoặc chơi một game 2 phút để giữ chuỗi.
+- **Sao lưu** mỗi 1–2 tuần.
+
+## Câu hỏi thường gặp
+
+**Chạm chữ Hàn mà không nghe thấy tiếng?**
+Máy cần có giọng đọc tiếng Hàn.
+
+- iPhone: Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Hàn → tải **Yuna (Nâng cao)**. Kiểm tra cả công tắc im lặng và âm lượng.
+- Android: Cài đặt › Chuyển văn bản thành giọng nói › cài dữ liệu giọng **Tiếng Hàn**.
+
+**Dùng được khi không có mạng không?**
+Được, với các bài và cấp đã mở ít nhất một lần khi có mạng. Báo lỗi, góp ý và đổi sang cấp chưa từng mở thì cần mạng.
+
+**Mất tiến độ khi đổi điện thoại?**
+Tiến độ không tự đồng bộ. Trước khi đổi máy, dùng **Sao lưu & chuyển máy** để tải file hoặc chép mã, rồi nhập trên máy mới.
+
+**Trên iPhone, tiến độ trong Safari khác với app ở màn hình chính?**
+Đúng vậy, iPhone tách riêng hai chỗ này. Dùng mã tiến độ để chuyển từ chỗ này sang chỗ kia.
+
+**Làm sao có bản app mới nhất?**
+App tự tải bản mới khi có mạng. Nếu chưa thấy thay đổi, tắt hẳn app (vuốt app khỏi đa nhiệm) rồi mở lại 1–2 lần.
+
+**Chuỗi ngày học bị mất?**
+Chuỗi đứt khi có một ngày không học mà bạn không có ❄️ đóng băng chuỗi. Đổi điểm game lấy ❄️ để phòng những hôm bận.
+
+**Đổi cấp có mất bài đã học không?**
+Không. Mỗi buổi đã hoàn thành được lưu riêng theo cấp, quay lại cấp cũ vẫn còn nguyên.
+
+**Muốn học lại một buổi đã xong?**
+Vào tab **Lộ trình**, chạm buổi đó. Học lại thoải mái, không ảnh hưởng tiến độ.
