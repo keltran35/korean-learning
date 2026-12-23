@@ -11,6 +11,9 @@ a{color:var(--hi)}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1100px;margin:0 auto}.narrow{max-width:760px}
 main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+/* Safari iOS: trang ngắn hơn màn hình (vd. Flashcard trống) làm thanh tab cố định bị đẩy lên, hở khoảng trống bên dưới.
+   Cho nội dung luôn cao ít nhất bằng khung nhìn lớn nhất (lúc thanh công cụ thu gọn). */
+main{min-height:100vh;min-height:100lvh}
 h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
 h2{font-size:22px;line-height:1.2;margin:32px 0 12px}
 h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
