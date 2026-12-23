@@ -29,7 +29,7 @@ export function showMe(focus) {
       <dt>Mỗi ngày</dt><dd>${p.minutes} phút</dd>
       <dt>Tiến độ</dt><dd>${doneHere}/${steps.length} buổi · buổi tiếp theo: ${esc(today().label)}</dd>
     </dl>
-    <div class="acts"><a class="btn pri" href="#start">Đổi lộ trình</a></div>
+    <div class="acts"><a class="btn pri" href="#start">Đổi lộ trình</a><a class="btn" href="#test">Làm bài test xếp lớp</a></div>
     <h2>Thói quen học</h2>
     <p>${st.count ? `<b>Chuỗi ${st.count} ngày</b>${st.today ? '' : ' · hôm nay chưa học, học một chút để giữ chuỗi'}` : 'Chưa có chuỗi ngày học. Học hôm nay để bắt đầu.'}</p>
     <div class="week" role="img" aria-label="Số phút học 7 ngày gần nhất">${week.map(x => `

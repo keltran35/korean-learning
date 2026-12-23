@@ -8,6 +8,7 @@ import { showLibrary, showRef } from './views/library.js';
 import { showStart } from './views/start.js';
 import { showMe } from './views/me.js';
 import { showReview } from './views/review.js';
+import { showTest } from './views/test.js';
 import { parseSlug } from './lib/levels.js';
 
 // Buổi học: #day-cap-1-15 (dạng cũ #day-15 vẫn mở được, hiểu là Sơ cấp 1).
@@ -17,7 +18,8 @@ const ROUTES = [
   [/^path$/, () => showPath()],
   [/^lib$/, () => showLibrary()],
   [/^ref-(\d+)$/, m => showRef(+m[1])],
-  [/^start$/, () => showStart()],
+  [/^start(?:-(cap-\d+))?$/, m => showStart(m[1])],
+  [/^test$/, () => showTest()],
   [/^me(?:-(sao-luu))?$/, m => showMe(m[1])],
   [/^review$/, () => showReview()],
 ];
@@ -27,8 +29,11 @@ let current = location.hash.slice(1);
 export function route(next) {
   current = typeof next === 'string' ? next : location.hash.slice(1);
   if (!state.course) return;
-  // Lần đầu mở app: chọn cấp độ, kỹ năng, thời lượng trước khi học.
-  if (!state.profile) return showStart();
+  // Lần đầu mở app: chọn cấp độ, kỹ năng, thời lượng trước khi học (hoặc làm bài test xếp lớp).
+  if (!state.profile) {
+    if (current === 'test') return showTest();
+    return showStart(current.match(/^start-(cap-\d+)$/)?.[1]);
+  }
   for (const [re, show] of ROUTES) {
     const m = current.match(re);
     if (m) return show(m);

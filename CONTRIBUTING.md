@@ -11,6 +11,7 @@ Cảm ơn bạn muốn góp sức. Có 3 kiểu đóng góp, từ dễ đến kh
 1. Fork repo, tạo nhánh mới (vd. `sua-ngay-12`, `them-giong-doc`).
 2. Sửa, rồi chạy `npm test`. Test phải qua hết.
 3. Mở Pull Request vào `main`, điền mẫu PR. GitHub Actions sẽ tự chạy test và build.
+4. Chờ chủ repo duyệt. Pull Request chỉ được merge khi test qua **và** đã được chủ repo approve. Nội dung giáo trình cũng được duyệt như code.
 
 Chỉ sửa vài chữ trong giáo trình? Bạn có thể bấm nút ✏️ ngay trên GitHub để sửa file trong `content/` mà không cần cài gì.
 
@@ -20,10 +21,11 @@ Giáo trình chia theo cấp độ. Mỗi cấp là một thư mục trong `cont
 
 | Thư mục | Nội dung |
 | --- | --- |
-| `cap-0-nhap-mon/` | Nhập môn: học bảng chữ cái (sắp có) |
+| `cap-0-nhap-mon/` | Nhập môn: học bảng chữ cái, 2 tuần; `00-` Tổng quan, `10-` các buổi, `22-` Đáp án |
 | `cap-1-so-cap-1/` | Sơ cấp 1 (TOPIK I cấp 1): `00-`, `01-` Tổng quan, Lộ trình; `10-`…`15-` các giai đoạn, mỗi file 2 tuần; `20-` Ngân hàng câu hỏi; `22-` Đáp án |
 | `cap-2-so-cap-2/` … `cap-4-trung-cap-2/` | Sơ cấp 2, Trung cấp 1–2 (sắp có) |
 | `tai-lieu/` | Tài liệu dùng chung mọi cấp: Đề TOPIK, Công cụ phản xạ |
+| `xep-lop/` | Ngân hàng câu hỏi bài test xếp lớp (quy ước soạn câu ghi ngay đầu file) |
 
 Danh sách cấp (tên, mô tả, tên thư mục) nằm trong `src/lib/levels.js`. Trong mỗi cấp, số `Ngày N` đếm lại từ 1. Cấp nào cũng phải có một mục `## Đáp án …` riêng.
 
@@ -83,4 +85,4 @@ npm test
 
 ## Phát hành
 
-Merge vào `main` là tự deploy. Service worker ưu tiên tải bản mới khi có mạng, nên người dùng nhận bản mới ở lần mở kế tiếp. Nếu đổi cách cache trong `public/sw.js`, tăng tên `CACHE` (vd. `han-ngu-v1` → `han-ngu-v2`).
+Pull Request được duyệt và merge vào `main` là tự deploy. Service worker ưu tiên tải bản mới khi có mạng, nên người dùng nhận bản mới ở lần mở kế tiếp. Nếu đổi cách cache trong `public/sw.js`, tăng tên `CACHE` (vd. `han-ngu-v1` → `han-ngu-v2`).

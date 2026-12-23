@@ -1,0 +1,3 @@
+# Mọi thay đổi (code lẫn nội dung giáo trình) đều cần chủ repo duyệt trước khi merge.
+# Có tác dụng khi nhánh main bật "Require review from Code Owners" trong Settings › Branches.
+* @keltran35

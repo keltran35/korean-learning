@@ -4,13 +4,14 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse, splitDay, pairsOf, exerciseIds, answersOf, PLAN } from '../src/lib/course.js';
 import { LEVELS, SKILLS, levelByDir } from '../src/lib/levels.js';
+import { parseQuiz } from '../src/lib/quiz.js';
 import { contentFiles, contentDir, levelDirs, loadDir } from './helpers.js';
 
 const shared = parse(loadDir('tai-lieu'));
 
 describe('cấu trúc thư mục', () => {
-  it('content/ chỉ chứa thư mục tai-lieu/ và thư mục của các cấp trong LEVELS', () => {
-    const allowed = new Set(['tai-lieu', ...LEVELS.map(l => l.dir)]);
+  it('content/ chỉ chứa thư mục tai-lieu/, xep-lop/ và thư mục của các cấp trong LEVELS', () => {
+    const allowed = new Set(['tai-lieu', 'xep-lop', ...LEVELS.map(l => l.dir)]);
     const extra = readdirSync(contentDir).filter(f => !allowed.has(f) || !statSync(join(contentDir, f)).isDirectory());
     expect(extra, 'File để thẳng trong content/ sẽ không được app nạp').toEqual([]);
   });
@@ -120,6 +121,38 @@ describe.each(levelDirs())('cấp %s', dir => {
       const withPairs = course.days.filter(d => pairsOf(d.md).length > 0).length;
       expect(withPairs / course.days.length).toBeGreaterThan(0.5);
     });
+  });
+});
+
+describe('bài test xếp lớp (content/xep-lop/xep-lop.md)', () => {
+  const groups = parseQuiz(readFileSync(join(contentDir, 'xep-lop', 'xep-lop.md'), 'utf8'));
+  const qs = groups.flatMap(g => g.questions);
+
+  it('có ít nhất 2 nhóm, mỗi nhóm từ 3 câu, xếp theo thứ tự cấp, không trùng cấp', () => {
+    expect(groups.length).toBeGreaterThanOrEqual(2);
+    const order = groups.map(g => LEVELS.findIndex(l => l.id === g.level));
+    expect(order.every(i => i >= 0), 'cấp trong (cap-N) phải có trong LEVELS').toBe(true);
+    expect(order).toEqual([...new Set(order)].sort((a, b) => a - b));
+    for (const g of groups) expect(g.questions.length, g.title).toBeGreaterThanOrEqual(3);
+  });
+
+  it('câu đánh số liên tục từ 1', () => {
+    expect(qs.map(q => q.n)).toEqual(qs.map((_, i) => i + 1));
+  });
+
+  it('câu nào cũng có đề, 2–4 lựa chọn không trùng và đáp án hợp lệ', () => {
+    for (const q of qs) {
+      expect(q.q, `Câu ${q.n}`).toBeTruthy();
+      expect(q.options.length, `Câu ${q.n}`).toBeGreaterThanOrEqual(2);
+      expect(q.options.length, `Câu ${q.n}`).toBeLessThanOrEqual(4);
+      expect(new Set(q.options).size, `Câu ${q.n} có lựa chọn trùng`).toBe(q.options.length);
+      expect(q.answer, `Câu ${q.n}: Đáp án phải là số thứ tự một lựa chọn`).toBeGreaterThanOrEqual(0);
+      expect(q.answer, `Câu ${q.n}`).toBeLessThan(q.options.length);
+    }
+  });
+
+  it('câu nghe (🔊) có chữ Hàn để đọc', () => {
+    for (const q of qs.filter(x => x.audio)) expect(q.audio, `Câu ${q.n}`).toMatch(/[가-힣]/);
   });
 });
 

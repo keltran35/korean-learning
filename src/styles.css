@@ -149,3 +149,13 @@ button.ko:focus-visible{outline:2px solid var(--red)}
 .bk textarea{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:13px/1.4 ui-monospace,monospace;word-break:break-all;resize:vertical}
 .bk-ask{margin-top:14px;padding:14px;border:2px solid var(--red);border-radius:12px;background:var(--soft)}
 .bk-ask ul{margin:6px 0;padding-left:20px}
+/* bài test xếp lớp */
+.quiz{display:grid;gap:10px}
+.quiz .hint{margin:0}
+.quiz-bar{background:var(--line)}.quiz-bar i{background:var(--hi)}
+.quiz-q{font-size:20px;font-weight:600;margin:6px 0}
+.quiz-opts{display:grid;gap:8px}
+.quiz-opts .choice{grid-template-columns:28px minmax(0,1fr);align-items:center;gap:10px}
+.quiz-opts .choice b{font-size:15px;color:var(--mut)}.quiz-opts .choice span{font-size:17px;color:var(--ink)}
+.quiz-res{margin-top:0}
+@media(max-width:420px){.timer .acts{gap:6px}.timer .acts .btn{padding:0 11px;font-size:14px}}

@@ -10,10 +10,12 @@ import { backupHTML, bindBackup } from './backup.js';
 import { enter, view } from '../ui/shell.js';
 import { go } from '../router.js';
 
-export function showStart() {
+/** `level`: cấp chọn sẵn (vd. từ kết quả bài test, #start-cap-1). */
+export function showStart(level) {
   enter('me');
   const first = !state.profile;
   const p = { ...profile(), skills: [...profile().skills] };
+  if (level && hasContent(level)) p.level = level;
   if (!hasContent(p.level)) p.level = LEVELS.find(l => hasContent(l.id)).id;
 
   view().innerHTML = `<section class="band"><div class="wrap narrow">
@@ -29,7 +31,7 @@ export function showStart() {
       return `<button type="button" class="choice" data-v="${l.id}" ${ok ? '' : 'disabled'}>
         <b>${esc(l.name)}</b><small>${esc(l.topik)}${ok ? '' : ' · sắp có'}</small><span>${esc(l.desc)}</span></button>`;
     }).join('')}</div>
-    <p class="hint">Đọc được chữ Hàn nhưng chưa học ngữ pháp thì chọn Sơ cấp 1. Bài test xếp lớp sẽ có trong bản sau.</p>
+    <p class="hint">Đọc được chữ Hàn nhưng chưa học ngữ pháp thì chọn Sơ cấp 1. Chưa chắc? <a href="#test">Làm bài test xếp lớp</a> (5–10 phút).</p>
 
     <h2>2. Kỹ năng muốn đào sâu</h2>
     <p class="hint">Chọn bao nhiêu cũng được, hoặc bỏ trống. Mỗi kỹ năng thêm khoảng 1 bài đào sâu mỗi tuần vào lộ trình. Các bài này đang được soạn và sẽ tự xuất hiện khi có.</p>

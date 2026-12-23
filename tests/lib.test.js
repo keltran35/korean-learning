@@ -7,6 +7,7 @@ import { planFor, normalizeProfile, buildPath } from '../src/lib/plan.js';
 import { S, JAMO, strokeLength } from '../src/lib/strokes.js';
 import { addDays, daysBetween, newCard, grade, nextLabel, addCards, queue, deckStats, newPerDay } from '../src/lib/srs.js';
 import { add, streak, lastDays, prune } from '../src/lib/stats.js';
+import { parseQuiz, groupScore, placementResult, nearestAvailable } from '../src/lib/quiz.js';
 import { makeBackup, checkBackup, toCode, fromCode, daysSinceBackup, fileName, KEYS } from '../src/lib/backup.js';
 
 describe('markdown', () => {
@@ -306,5 +307,59 @@ describe('sao lưu', () => {
     expect(daysSinceBackup(null)).toBe(Infinity);
     expect(daysSinceBackup('2026-03-01T10:00:00Z', new Date('2026-03-15T11:00:00Z'))).toBe(14);
     expect(fileName(new Date(2026, 2, 5))).toBe('han-ngu-2026-03-05.json');
+  });
+});
+
+describe('bài test xếp lớp', () => {
+  const md = `## Bài test
+
+Giới thiệu, không phải câu hỏi:
+1. bỏ qua
+
+### Đọc chữ (cap-0)
+
+**Câu 1:** Chữ 나 đọc là gì?
+1. ma
+2. na
+Đáp án: 2
+
+**Câu 2:** Nghe và chọn.
+🔊 바다
+1. 바다
+2. 파도
+Đáp án: 1
+
+### Sơ cấp 1 (cap-1)
+
+**Câu 3:** 저\\_\\_ 학생이에요.
+1. 는
+2. 을
+3. \\[x\\]
+Đáp án: 1
+`;
+  const groups = parseQuiz(md);
+  it('đọc nhóm, câu, câu nghe, đáp án (đếm từ 0), bỏ dấu thoát Markdown', () => {
+    expect(groups.map(g => [g.level, g.title, g.questions.length])).toEqual([['cap-0', 'Đọc chữ', 2], ['cap-1', 'Sơ cấp 1', 1]]);
+    expect(groups[0].questions[1]).toEqual({ n: 2, q: 'Nghe và chọn.', audio: '바다', options: ['바다', '파도'], answer: 0 });
+    expect(groups[1].questions[0].q).toBe('저__ 학생이에요.');
+    expect(groups[1].questions[0].options[2]).toBe('[x]');
+  });
+  it('điểm nhóm: đạt từ 60%, "Chưa biết" (-1) tính là sai', () => {
+    expect(groupScore(groups[0], { 1: 1, 2: 0 })).toEqual({ level: 'cap-0', right: 2, total: 2, pass: true });
+    expect(groupScore(groups[0], { 1: 1, 2: -1 }).pass).toBe(false);
+  });
+  it('dừng ở nhóm đầu tiên chưa đạt', () => {
+    expect(placementResult(groups, { 1: -1, 2: -1 }).level).toBe('cap-0');
+    const r = placementResult(groups, { 1: 1, 2: 0, 3: 1 });
+    expect(r.level).toBe('cap-1');
+    expect(r.scores.map(s => s.pass)).toEqual([true, false]);
+  });
+  it('đạt hết thì lên cấp kế tiếp', () => {
+    expect(placementResult(groups, { 1: 1, 2: 0, 3: 0 }).level).toBe('cap-2');
+  });
+  it('cấp đề xuất chưa có nội dung thì lùi về cấp gần nhất đã có', () => {
+    expect(nearestAvailable('cap-3', ['cap-0', 'cap-1'])).toBe('cap-1');
+    expect(nearestAvailable('cap-1', ['cap-0', 'cap-1'])).toBe('cap-1');
+    expect(nearestAvailable('cap-0', ['cap-1'])).toBe('cap-1');
   });
 });
