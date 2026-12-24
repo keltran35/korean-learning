@@ -8,15 +8,17 @@ import { S, JAMO, strokeLength } from '../src/lib/strokes.js';
 import { addDays, daysBetween, newCard, grade, nextLabel, addCards, queue, deckStats, newPerDay, dueToday } from '../src/lib/srs.js';
 import { add, streak, lastDays, prune, missedDays, applyFreezes } from '../src/lib/stats.js';
 import { parseQuiz, groupScore, placementResult, nearestAvailable } from '../src/lib/quiz.js';
-import { splitMcq, mcqKeys, qNum } from '../src/lib/mcq.js';
+import { splitMcq, mcqKeys, qNum, mcqWords } from '../src/lib/mcq.js';
 import { answerMd, answersBlockMd, answerPageMd } from '../src/lib/answers.js';
 import { REPO, TREATS, donateReady, safeLink, fromPrefill, formReady, formBody, MAX_MESSAGE, fmtVnd, deviceInfo, issueUrl } from '../src/lib/support.js';
 import { makeBackup, checkBackup, toCode, fromCode, daysSinceBackup, fileName, KEYS } from '../src/lib/backup.js';
 import {
   GAMES, cleanPool, choiceQuestions, matchTiles, sentenceQuestions, sameOrder, sino, fmtWon, priceQuestions, confusable,
   comboPoints, matchScore, dailyGame, recordPlay, emptyGameStore, cleanGameStore, lockReason, playableGames,
-  rankOf, buyFreeze, FREEZE_PRICE, FREEZE_MAX, verbQuestions,
+  rankOf, buyFreeze, FREEZE_PRICE, FREEZE_MAX, verbQuestions, dictationItems,
 } from '../src/lib/games.js';
+import { syllables, dictatable, compare, dictationPoints } from '../src/lib/dictation.js';
+import { fold, plainText, terms, snippet, searchItems, searchWords, grammarList } from '../src/lib/search.js';
 import { VERBS, FORMS, typeOf, conjugate, mistakes, variants, verbScope, split, join } from '../src/lib/conjugate.js';
 
 describe('markdown', () => {
@@ -711,6 +713,89 @@ describe('chia động từ', () => {
   });
 });
 
+describe('nghe chép', () => {
+  const seeded = (seed = 1) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+  it('chỉ lấy âm tiết, bỏ khoảng trắng và dấu câu', () => {
+    expect(syllables('학교에 가요.')).toEqual(['학', '교', '에', '가', '요']);
+    expect(dictatable('학교에 가요.')).toBe(true);
+    expect(dictatable('물')).toBe(false);
+    expect(dictatable('N + 이에요')).toBe(false);
+  });
+
+  it('so khớp từng âm tiết', () => {
+    const ok = compare('학교에 가요.', '학교에 가요');
+    expect(ok).toMatchObject({ exact: true, spacing: false, score: 1 });
+    expect(compare('학교에 가요.', '학교에가요')).toMatchObject({ exact: true, spacing: true });
+    const r = compare('학교에 가요', '학고에 가요');
+    expect(r.exact).toBe(false);
+    expect(r.ans.map(x => x.ok)).toEqual([true, false, true, true, true]);
+    expect(r.typed.map(x => x.ok)).toEqual([true, false, true, true, true]);
+    expect(r.score).toBeCloseTo(0.8);
+    const miss = compare('안녕하세요', '안녕세요');
+    expect(miss.ans.filter(x => !x.ok).map(x => x.ch)).toEqual(['하']);
+    expect(compare('안녕하세요', '').score).toBe(0);
+    expect(dictationPoints(ok)).toBe(20);
+    expect(dictationPoints(r)).toBe(8);
+  });
+
+  it('dictationItems: không trùng, chỉ câu chép được, có cả câu dài', () => {
+    const pool = ['물', '학교', '친구', '사과', '커피', '우유', '병원', '저는 학생이에요.', '밥을 먹어요.', '어디에 가요?', 'N + 이에요']
+      .map((ko, i) => ({ ko, vi: `nghĩa ${i}` }));
+    const qs = dictationItems(pool, 8, seeded(4));
+    expect(qs).toHaveLength(8);
+    expect(new Set(qs.map(q => q.ko)).size).toBe(8);
+    expect(qs.every(q => dictatable(q.ko))).toBe(true);
+    expect(qs.filter(q => syllables(q.ko).length >= 4).length).toBeGreaterThanOrEqual(3);
+    expect(lockReason('nghe-chep', pool)).toBe('');
+    expect(lockReason('nghe-chep', pool.slice(0, 3))).not.toBe('');
+  });
+});
+
+describe('tra cứu và sổ tay ngữ pháp', () => {
+  const lessons = [
+    { id: 'cap-1:1', level: 'cap-1', n: 1, title: 'Chào hỏi', md: '**안녕하세요** là câu chào. Đi **병원** (bệnh viện).' },
+    { id: 'cap-2:5', level: 'cap-2', n: 5, title: 'Nêu bối cảnh: 는데', md: 'Gốc + 는데 nối hai vế. 비가 오는데 우산이 없어요.' },
+    { id: 'cap-2:6', level: 'cap-2', n: 6, title: 'Kính ngữ (으)시', md: 'Kính ngữ dùng với người lớn. 는데 không dùng ở đây.' },
+  ];
+
+  it('bỏ dấu tiếng Việt, giữ chữ Hàn và độ dài', () => {
+    expect(fold('Bệnh Viện đường')).toBe('benh vien duong');
+    expect(fold('병원 Bệnh')).toBe('병원 benh');
+    const s = 'Đi bệnh viện 병원 nhé 🔊';
+    expect(fold(s).length).toBe(s.length);
+    expect(plainText('**a** | b\n# c')).toBe('a b c');
+    expect(terms('  a  bệnh 는 ')).toEqual(['benh', '는']);
+  });
+
+  it('tìm bài: đủ mọi từ khoá, khớp ở tên xếp trước, có đoạn trích', () => {
+    expect(searchItems(lessons, 'benh vien').map(r => r.item.id)).toEqual(['cap-1:1']);
+    expect(searchItems(lessons, '는데').map(r => r.item.id)).toEqual(['cap-2:5', 'cap-2:6']);
+    const [r] = searchItems(lessons, 'bệnh viện');
+    expect(r.snip.hit).toBe('bệnh viện');
+    expect(searchItems(lessons, 'kinh ngu')[0].inTitle).toBe(true);
+    expect(searchItems(lessons, 'x')).toEqual([]);
+    expect(snippet('abc', 'zz').hit).toBe('');
+  });
+
+  it('tìm từ vựng theo chữ Hàn hoặc nghĩa, bỏ trùng', () => {
+    const cards = [{ ko: '병원', vi: 'bệnh viện' }, { ko: '병원', vi: 'nhà thương' }, { ko: '치과', vi: 'nha khoa' }, { ko: '병원에 가요.', vi: 'Đi bệnh viện.' }];
+    expect(searchWords(cards, 'benh vien').map(c => c.ko)).toEqual(['병원', '병원에 가요.']);
+    expect(searchWords(cards, '치')).toEqual([{ ko: '치과', vi: 'nha khoa' }]);
+  });
+
+  it('sổ tay: buổi ngữ pháp trừ buổi ôn, rồi bài đào sâu Ngữ pháp', () => {
+    const course = {
+      days: [
+        { title: '는데', skills: ['Ngữ pháp'] }, { title: 'Ôn tuần 1', skills: ['Ngữ pháp'] },
+        { title: 'Nghe tin tức', skills: ['Nghe'] }, { title: 'Tổng ôn 2', skills: ['Ngữ pháp'] },
+      ],
+      tracks: [{ key: 'nghe', lessons: [{ title: 'Nghe 1' }] }, { key: 'ngu-phap', lessons: [{ title: 'So sánh 는데 và 지만' }] }],
+    };
+    expect(grammarList(course).map(d => d.title)).toEqual(['는데', 'So sánh 는데 và 지만']);
+  });
+});
+
 describe('báo lỗi, góp ý, mời cà phê', () => {
   it('link issue điền sẵn tiêu đề, nhãn và thông tin máy', () => {
     const u = new URL(issueUrl('bug', { version: '2026-12-23 · abc1234', standalone: true, width: 390, height: 844, ua: 'iPhone' }));
@@ -805,6 +890,24 @@ describe('bài tập trắc nghiệm tự chấm', () => {
     expect(mcqKeys('Bài mẫu: …', [{ n: null }])).toBeNull();
     expect(mcqKeys('① ② ③', [{ n: null }, { n: null }])).toBeNull();
     expect(mcqKeys('②', [])).toBeNull();
+  });
+});
+
+describe('câu trắc nghiệm sai đưa từ vào Flashcard', () => {
+  const cards = [
+    { ko: '병원', vi: 'bệnh viện' }, { ko: '약국', vi: 'hiệu thuốc' }, { ko: '물', vi: 'nước' },
+    { ko: '병원에 가요.', vi: 'Đi bệnh viện.' }, { ko: '내용과 같은 것을 고르십시오.', vi: 'Hãy chọn câu đúng với nội dung.' },
+  ];
+  it('lấy từ có trong đề và lựa chọn, từ dài trước, bỏ từ nằm trong từ đã lấy', () => {
+    expect(mcqWords('어디예요? 머리가 아파요.\n병원에 가요.\n약국', cards).map(c => c.ko)).toEqual(['병원에 가요.', '약국']);
+  });
+  it('từ một âm tiết phải đứng riêng; bỏ lời dẫn đề dài; tối đa 3 từ', () => {
+    expect(mcqWords('물건을 사요', cards)).toEqual([]);
+    expect(mcqWords('물 주세요', cards).map(c => c.ko)).toEqual(['물']);
+    expect(mcqWords('내용과 같은 것을 고르십시오.', cards)).toEqual([]);
+    const many = ['가방', '사과', '우유', '커피'].map(ko => ({ ko, vi: 'x' }));
+    expect(mcqWords('가방 사과 우유 커피', many)).toHaveLength(3);
+    expect(mcqWords('', cards)).toEqual([]);
   });
 });
 

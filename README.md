@@ -4,9 +4,10 @@
 
 - **Chọn cấp độ** hoặc làm **bài test xếp lớp**: Nhập môn (bảng chữ, 14 buổi) → Sơ cấp 1 (TOPIK I cấp 1, 81 buổi) → Sơ cấp 2 (TOPIK I cấp 2, 84 buổi) → Trung cấp 1 (TOPIK II cấp 3, 84 buổi) → Trung cấp 2 (TOPIK II cấp 4, 84 buổi)
 - **Lộ trình riêng**: chọn kỹ năng muốn đào sâu (Phát âm, Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết) và số phút mỗi ngày; app chèn bài đào sâu vào đúng chỗ trong lộ trình
-- Mỗi buổi 5 phần: Ôn bài cũ → Bài giảng → Bài tập (câu trắc nghiệm ①②③④ chạm là chấm ngay, bài khác xem đáp án tại chỗ) → Phản xạ → Flashcard
+- Mỗi buổi 5 phần: Ôn bài cũ → Bài giảng → Bài tập (câu trắc nghiệm ①②③④ chạm là chấm ngay, làm sai thì từ trong câu được đưa vào Flashcard; bài khác xem đáp án tại chỗ) → Phản xạ → Flashcard
 - **Flashcard tự hẹn ngày ôn** (kiểu SM-2): học xong buổi là từ được thêm vào bộ thẻ
-- **Luyện tập**: luyện viết tay Hangul (tô mẫu, thứ tự nét, chấm điểm) và 5 mini-game ôn bài đã học: Nghe chọn đúng, Lật thẻ ghép đôi, Xếp câu, Đi chợ trả tiền, Chia động từ (아요/어요, quá khứ, 습니다, (으)세요, bất quy tắc)
+- **Luyện tập**: luyện viết tay Hangul (tô mẫu, thứ tự nét, chấm điểm) và 6 mini-game ôn bài đã học: Nghe chọn đúng, Lật thẻ ghép đôi, Xếp câu, Đi chợ trả tiền, Chia động từ (아요/어요, quá khứ, 습니다, (으)세요, bất quy tắc), Nghe chép chính tả
+- **Tra cứu và sổ tay ngữ pháp**: tìm từ, nghĩa (có dấu hay không dấu) hoặc mẫu ngữ pháp trong giáo trình mọi cấp; sổ tay gom mọi mẫu ngữ pháp theo thứ tự học
 - **Giữ thói quen**: mục tiêu phút mỗi ngày, chuỗi ngày học, thử thách game hằng ngày, điểm tích lũy và danh hiệu, đổi điểm lấy ❄️ đóng băng chuỗi
 - Chạm vào chữ Hàn để nghe phát âm (giọng đọc có sẵn của máy)
 - Cài lên màn hình chính điện thoại như một app, dùng được khi không có mạng
@@ -30,7 +31,7 @@
 - *Lộ trình*: toàn bộ buổi học và bài đào sâu của cấp đang học.
 - *Flashcard*: ôn các thẻ đến hạn, chấm Quên/Khó/Nhớ/Dễ.
 - *Luyện tập*: luyện viết tay và mini-game. Game chỉ dùng từ và ngữ pháp đã học (Chia động từ mở sau buổi chia 아요/어요); từ trả lời sai được hẹn ôn lại ngay hôm nay; thời gian chơi tính vào số phút học.
-- *Tôi*: đổi cấp/kỹ năng/số phút, thống kê 7 ngày, tài liệu, sao lưu, báo lỗi, góp ý, mời chủ sốp ly cà phê ☕ và thông tin tác giả, phiên bản (cuối trang).
+- *Tôi*: đổi cấp/kỹ năng/số phút, thống kê 7 ngày, tài liệu, tra cứu, sổ tay ngữ pháp, sao lưu, báo lỗi, góp ý, mời chủ sốp ly cà phê ☕ và thông tin tác giả, phiên bản (cuối trang).
 
 **Báo lỗi, góp ý**
 - Tab *Tôi › Báo lỗi & góp ý* (hoặc link cuối trang Hôm nay): chọn Báo lỗi hoặc Góp ý, viết vài dòng rồi bấm Gửi, không cần tài khoản. Có thể để lại Zalo/email nếu muốn được trả lời.
@@ -68,10 +69,10 @@ content/          Giáo trình (Markdown): mỗi cấp một thư mục (cap-0-n
                   bài đào sâu kỹ năng (30-…36-ky-nang-*.md) và đáp án; tai-lieu/ dùng chung; xep-lop/ đề test xếp lớp; huong-dan/ hướng dẫn sử dụng
 src/
   lib/            Logic thuần, có test: giáo trình, cấp độ, lộ trình, flashcard (SRS), nhật ký/chuỗi ngày,
-                  sao lưu, test xếp lớp, mini-game, chia động từ, báo lỗi/ủng hộ, Markdown, Hangul, thứ tự nét
+                  sao lưu, test xếp lớp, mini-game, chia động từ, nghe chép, tra cứu, báo lỗi/ủng hộ, Markdown, Hangul, thứ tự nét
   ui/             Tiện ích giao diện: DOM, giọng đọc, vẽ canvas, khung app, lượt ôn flashcard
   views/          Các màn hình: Hôm nay, Lộ trình, Buổi học, Flashcard, Luyện tập, Game, Luyện viết, Tôi,
-                  Chọn cấp, Test xếp lớp, Sao lưu, Báo lỗi & ủng hộ, Tài liệu, Hướng dẫn
+                  Chọn cấp, Test xếp lớp, Sao lưu, Báo lỗi & ủng hộ, Tài liệu, Tra cứu & Sổ tay, Hướng dẫn
   router.js       Điều hướng theo #hash
   state.js        Tiến độ học (localStorage)
   main.js         Điểm khởi động

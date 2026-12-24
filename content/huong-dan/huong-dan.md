@@ -71,7 +71,7 @@ Mỗi buổi có 5 phần. Thời gian từng phần theo số phút bạn chọ
 
 **3. Bài tập:**
 
-- **Câu trắc nghiệm ①②③④:** chạm vào lựa chọn, app chấm ngay. Viền xanh là đáp án đúng, viền đỏ là bạn chọn sai. Làm hết các câu, app báo số câu đúng và có nút **Làm lại trắc nghiệm**.
+- **Câu trắc nghiệm ①②③④:** chạm vào lựa chọn, app chấm ngay. Viền xanh là đáp án đúng, viền đỏ là bạn chọn sai. Làm hết các câu, app báo số câu đúng và có nút **Làm lại trắc nghiệm**. Câu nào chọn sai, các từ của bài có trong đề hoặc trong lựa chọn (tối đa 3 từ) được đưa vào Flashcard để ôn lại: từ chưa có thì thêm thành thẻ mới, từ đã học thì hẹn ôn ngay hôm nay.
 - **Các bài còn lại:** viết ra giấy rồi đọc to, làm xong mới mở **Xem đáp án** ngay dưới bài. Đáp án tách sẵn từng câu, mỗi ý một dòng.
 - **Luyện thêm: dịch nhanh:** nhìn nghĩa, nói câu tiếng Hàn, rồi chạm thẻ để xem đáp án.
 - Có nút **Luyện viết chữ trong bài** và (ở Sơ cấp 1 từ buổi 15 trở đi) **Câu hỏi dạng TOPIK**.
@@ -116,7 +116,7 @@ Mỗi ngày app chỉ đưa thêm một ít thẻ mới (5 thẻ với 15 phút,
 - Thứ tự chung: trên → dưới, trái → phải.
 - Trong một âm tiết: phụ âm đầu → nguyên âm → patchim.
 
-**5 mini-game** (mỗi lượt khoảng 2 phút, chỉ dùng từ và ngữ pháp trong các buổi bạn đã học):
+**6 mini-game** (mỗi lượt khoảng 2 phút, chỉ dùng từ và ngữ pháp trong các buổi bạn đã học):
 
 | Game | Cách chơi | Điểm |
 | --- | --- | --- |
@@ -125,9 +125,11 @@ Mỗi ngày app chỉ đưa thêm một ít thẻ mới (5 thẻ với 15 phút,
 | 🧩 Xếp câu | Chạm các mảnh theo đúng thứ tự để thành câu. 5 câu | 20 điểm mỗi câu; dùng **🔊 Gợi ý** (nghe cả câu) thì 10 điểm |
 | 🛒 Đi chợ, trả tiền | Nghe giá tiền rồi chọn số đúng, hoặc nhìn số rồi chọn cách đọc bằng số Hán-Hàn. 10 câu, 3 mạng | Như Nghe chọn đúng |
 | ⚡ Chia động từ | Cho một động từ hoặc tính từ (vd. 듣다), chọn cách chia đúng: hiện tại 아요/어요, quá khứ 았/었어요, trang trọng 습니다/ㅂ니다, kính ngữ (으)세요. Đáp án sai là lỗi người học hay mắc, như 듣어요. 10 câu, 3 mạng | Như Nghe chọn đúng |
+| 📝 Nghe chép | App đọc một từ hoặc câu đã học, bạn gõ lại bằng chữ Hàn (bấm **🐢 Nghe chậm** nếu cần). App tô xanh âm tiết đúng, gạch đỏ chỗ thiếu hoặc sai. Không cần gõ dấu câu. 8 câu | Chép đúng hết 20 điểm; sai một phần thì theo số âm tiết đúng, tối đa 10 |
 
 - Game bị khoá khi bạn chưa học đủ từ. Xếp câu cần câu ví dụ dài, nên ở Sơ cấp 1 mở từ khoảng buổi 22.
 - Chia động từ mở theo bài đã học. Ở Sơ cấp 1: xong buổi 29 (chia 아요/어요) thì mở dạng hiện tại, xong buổi 33 thêm bất quy tắc ㅂ, xong buổi 51 thêm quá khứ. Từ Sơ cấp 2 trở lên có đủ 4 dạng và mọi loại bất quy tắc (ㅂ ㄷ 르 ㄹ ㅡ ㅎ ㅅ). Sau mỗi câu, app cho biết từ đó thuộc loại nào.
+- Nghe chép cần giọng đọc tiếng Hàn trên máy và bàn phím tiếng Hàn (xem mục **Gõ chữ Hàn** bên dưới).
 - Từ trả lời sai hiện trong mục **Cần ôn lại** ở màn kết quả, và (nếu đã có trong bộ Flashcard) được hẹn ôn lại ngay hôm nay.
 - Thời gian chơi được cộng vào số phút học hôm nay.
 - **Thử thách hôm nay:** mỗi ngày một game (chỉ chọn trong các game bạn đã mở khoá), chơi một lượt là xong.
@@ -155,8 +157,17 @@ Mỗi ngày app chỉ đưa thêm một ít thẻ mới (5 thẻ với 15 phút,
 - **Thói quen học:** chuỗi ngày học, danh hiệu, biểu đồ số phút 7 ngày gần nhất (cột đầy là đạt mục tiêu, ❄️ là ngày được đóng băng).
 - **Bộ flashcard:** tổng số thẻ, số thẻ đang nhớ, chưa học, đến hạn hôm nay.
 - **Tài liệu:** tổng quan cấp học, lộ trình, đáp án, ngân hàng câu hỏi TOPIK, công cụ luyện phản xạ, và hướng dẫn này.
+- **🔎 Tra cứu:** gõ một từ, nghĩa tiếng Việt (có dấu hay không dấu đều được) hoặc mẫu ngữ pháp (vd. 는데). App tìm trong giáo trình mọi cấp và trả về từ vựng (chạm để nghe), các buổi học có đoạn trích chứa chữ đó, và tài liệu. Buổi của cấp đang học mở thẳng buổi học; buổi của cấp khác chạm để đọc ngay, không đổi cấp đang học.
+- **📒 Sổ tay ngữ pháp:** mọi buổi dạy ngữ pháp và bài đào sâu Ngữ pháp của từng cấp, theo thứ tự học, có ô lọc theo tên mẫu. Lần đầu mở cần có mạng để tải giáo trình các cấp khác.
 - **Sao lưu & chuyển máy**, **Báo lỗi & góp ý**, **Mời chủ sốp ly cà phê**: xem các mục bên dưới.
 - Cuối trang là thông tin app: phiên bản, tác giả, giấy phép và link mã nguồn trên GitHub.
+
+**Gõ chữ Hàn** (cho game Nghe chép và ô Tra cứu)
+
+- Android (Gboard): Cài đặt › Hệ thống › Ngôn ngữ và bàn phím › Bàn phím ảo › Gboard › Ngôn ngữ › Thêm bàn phím › 한국어, chọn kiểu **2벌식** (đủ 14 phụ âm, 10 nguyên âm như bàn phím máy tính).
+- iPhone: Cài đặt › Cài đặt chung › Bàn phím › Bàn phím › Thêm bàn phím mới › Tiếng Hàn › **Tiêu chuẩn**.
+- Khi gõ, chạm 🌐 để đổi qua lại giữa tiếng Việt và tiếng Hàn. Gõ phụ âm rồi nguyên âm, máy tự ghép thành âm tiết: ㅎ + ㅏ + ㄴ → 한.
+- Máy tính Windows: Cài đặt › Thời gian và ngôn ngữ › Thêm ngôn ngữ › 한국어, đổi bằng Windows + Space, rồi bấm phím 한/영 hoặc Alt phải để chuyển sang chữ Hàn.
 
 Một ngày được tính là "có học" khi bạn học ít nhất 1 phút (đồng hồ buổi học hoặc chơi game), chấm ít nhất một flashcard, hoặc hoàn thành một buổi.
 

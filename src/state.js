@@ -139,6 +139,16 @@ export function learnedCards() {
   return [...m].map(([ko, vi]) => ({ ko, vi }));
 }
 
+/**
+ * Từ vừa làm sai trong bài tập trắc nghiệm: thêm vào bộ thẻ nếu chưa có (thẻ mới), thẻ đã học thì hẹn ôn hôm nay.
+ * Trả về danh sách chữ Hàn đã xử lý.
+ */
+export function reviewWrong(pairs, src) {
+  addToDeck(pairs, src);
+  reviewSoon(pairs.map(p => p.ko));
+  return pairs.map(p => p.ko);
+}
+
 /** Các từ vừa sai trong game: thẻ đã học được hẹn ôn lại ngay hôm nay. */
 export function reviewSoon(kos) {
   let changed = false;

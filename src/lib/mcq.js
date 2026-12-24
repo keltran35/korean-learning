@@ -48,6 +48,34 @@ export function splitMcq(md) {
 const idx = c => MARKS.indexOf(c);
 
 /**
+ * Từ cần ôn sau khi làm sai một câu trắc nghiệm: các thẻ { ko, vi } trong `cards` có chữ Hàn xuất hiện trong `text`
+ * (đề + đáp án đúng + lựa chọn đã chọn). Từ một âm tiết chỉ tính khi đứng riêng (không nằm trong từ khác).
+ * Bỏ câu dài hơn 10 âm tiết. Từ dài xếp trước, bỏ từ nằm trong từ đã chọn, tối đa `limit`.
+ */
+export function mcqWords(text, cards, limit = 3) {
+  const t = String(text || '').replace(/\*\*/g, '');
+  const seen = new Set(), hits = [];
+  for (const c of cards || []) {
+    const ko = String(c?.ko || '').replace(/[?.!,~]+$/, '').trim();
+    // Bỏ câu dài (thường là lời dẫn đề như "…고르십시오"), chỉ giữ từ và cụm ngắn.
+    if (!ko || !c.vi || seen.has(ko) || !/[가-힣]/.test(ko) || (ko.match(/[가-힣]/g) || []).length > 10) continue;
+    seen.add(ko);
+    const i = t.indexOf(ko);
+    if (i < 0) continue;
+    if ([...ko].length === 1 && (/[가-힣]/.test(t[i - 1] || '') || /[가-힣]/.test(t[i + ko.length] || ''))) continue;
+    hits.push({ ...c, key: ko });
+  }
+  hits.sort((a, b) => b.key.length - a.key.length);
+  const out = [];
+  for (const h of hits) {
+    if (out.some(o => o.key.includes(h.key))) continue;
+    out.push(h);
+    if (out.length === limit) break;
+  }
+  return out.map(({ key, ...c }) => c);
+}
+
+/**
  * Đáp án đúng (chỉ số 0–3) cho từng câu trong `qs`, đọc từ ô đáp án `ans`; không chắc thì null.
  * 1. Theo số câu: "Câu 3: ②", "3 ②", "(3) ②" (khi mọi câu đều có số, không trùng).
  * 2. Không thì lấy các ký hiệu ①–④ theo thứ tự, nếu đúng bằng số câu

@@ -22,13 +22,14 @@ export function initSpeech() {
   });
 }
 
-export function say(text) {
+/** Đọc `text`; `slow` mặc định theo nút "Đọc chậm" của buổi học. */
+export function say(text, slow = state.slow) {
   try {
     if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(spoken(text));
     u.lang = 'ko-KR';
     if (koVoice) u.voice = koVoice;
-    u.rate = state.slow ? 0.55 : 0.9;
+    u.rate = slow ? 0.55 : 0.9;
     speechSynthesis.speak(u);
     if (!koVoice) { loadVoices(); if (!koVoice) toast(VOICE_HELP); }
   } catch {

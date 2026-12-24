@@ -51,6 +51,7 @@ export function showMe(focus) {
     ${deck.total ? '<div class="acts"><a class="btn" href="#review">Ôn flashcard</a></div>' : ''}
     ${byLevel.length > 1 ? `<h2>Đã học ở các cấp</h2><dl class="facts">${byLevel.map(([l, n]) => `<dt>${esc(l.name)}</dt><dd>${n} buổi</dd>`).join('')}</dl>` : ''}
     <h2>Tài liệu</h2>
+    <p><a href="#tra-cuu">🔎 Tra cứu</a> · <a href="#so-tay">📒 Sổ tay ngữ pháp</a></p>
     <p><a href="#lib">Tổng quan, lộ trình, đáp án, đề TOPIK và công cụ luyện phản xạ ›</a></p>
     ${backupHTML()}
     ${supportHTML()}

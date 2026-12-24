@@ -2,10 +2,10 @@
 import { esc } from '../lib/util.js';
 import { splitDay, pairsOf, phrasesOf, cardsOf, exerciseIds, answersOf } from '../lib/course.js';
 import { daySlug } from '../lib/levels.js';
-import { splitMcq, mcqKeys, MARKS } from '../lib/mcq.js';
+import { splitMcq, mcqKeys, mcqWords, MARKS } from '../lib/mcq.js';
 import { inl } from '../lib/markdown.js';
 import { answersBlockMd } from '../lib/answers.js';
-import { state, reviewQueue, addToDeck } from '../state.js';
+import { state, reviewQueue, addToDeck, reviewWrong } from '../state.js';
 import { mdNode, toast } from '../ui/dom.js';
 import { say } from '../ui/speech.js';
 import { reviewer } from '../ui/reviewer.js';
@@ -104,13 +104,17 @@ const answers = () =>
 /**
  * Bài tập có câu trắc nghiệm ①②③④ mà tìm được đáp án: vẽ lựa chọn thành nút, chạm là chấm ngay.
  * `segs` xen kẽ đoạn Markdown và câu hỏi (từ splitMcq), `keys` = chỉ số đáp án đúng của từng câu.
+ * `onWrong(câu, đề, lựa chọn đã chọn)` (tuỳ chọn) trả về các từ đã đưa vào Flashcard để báo cho người học.
  */
-function gradedExercise(box, segs, keys) {
+function gradedExercise(box, segs, keys, onWrong) {
   const qs = segs.filter(s => typeof s !== 'string');
   const picked = new Array(qs.length).fill(-1);
-  const groups = [];
+  const groups = [], stems = [], notes = [];
+  let stem = '';
   for (const s of segs) {
-    if (typeof s === 'string') { box.append(mdNode(s)); continue; }
+    // Đề của câu: vài dòng chữ ngay trước (không lấy cả đoạn hướng dẫn dài phía trên).
+    if (typeof s === 'string') { box.append(mdNode(s)); stem = s.split('\n').filter(l => l.trim()).slice(-3).join('\n'); continue; }
+    stems.push(stem); stem = '';
     const qi = groups.length, g = document.createElement('div');
     g.className = 'quiz-opts mcq';
     g.setAttribute('role', 'group');
@@ -122,10 +126,22 @@ function gradedExercise(box, segs, keys) {
       if (!b || picked[qi] >= 0) return;
       picked[qi] = +b.dataset.i;
       paint(qi);
+      if (picked[qi] !== keys[qi] && onWrong) {
+        const kos = onWrong(qs[qi], stems[qi], picked[qi]);
+        if (kos.length) {
+          notes[qi].textContent = `Đã đưa ${kos.join(', ')} vào Flashcard để ôn lại.`;
+          notes[qi].hidden = false;
+        }
+      }
       score();
     };
     groups.push(g);
     box.append(g);
+    const note = document.createElement('p');
+    note.className = 'hint mcq-note';
+    note.hidden = true;
+    notes.push(note);
+    box.append(note);
   }
   const res = document.createElement('div');
   res.className = 'mcq-res';
@@ -147,7 +163,7 @@ function gradedExercise(box, segs, keys) {
       (done === qs.length ? `<p>${right === qs.length ? 'Đúng hết, giỏi lắm!' : 'Câu sai có viền đỏ, đáp án đúng viền xanh. Đọc lại đề rồi làm lại nhé.'}</p>
         <button class="btn" type="button">Làm lại trắc nghiệm</button>` : '');
     const again = res.querySelector('button');
-    if (again) again.onclick = () => { picked.fill(-1); groups.forEach((_, i) => paint(i)); score(); groups[0]?.scrollIntoView({ block: 'center' }); };
+    if (again) again.onclick = () => { picked.fill(-1); groups.forEach((_, i) => paint(i)); notes.forEach(n => (n.hidden = true)); score(); groups[0]?.scrollIntoView({ block: 'center' }); };
   }
 }
 
@@ -158,7 +174,13 @@ function exercises(box, day, parts, pairs) {
   box.innerHTML = head('Bài tập', keys
     ? 'Câu trắc nghiệm: chạm vào lựa chọn, app chấm ngay. Phần còn lại làm bằng cả tay và miệng: viết ra rồi đọc to, làm xong mới mở đáp án.'
     : 'Làm bằng cả tay và miệng: viết ra rồi đọc to. Làm xong mới mở đáp án.');
-  if (keys) gradedExercise(box, mcq.parts, keys);
+  // Câu sai: từ trong đề, đáp án đúng và lựa chọn đã chọn được đưa vào Flashcard (từ của bài, hoặc thẻ đã có).
+  const known = () => [...cardsOf(day.md), ...Object.entries(state.srs).map(([ko, c]) => ({ ko, vi: c.vi }))];
+  const onWrong = (q, stem, k) => {
+    const words = mcqWords([stem, q.options[keys[mcq.qs.indexOf(q)]], q.options[k]].join('\n'), known());
+    return words.length ? reviewWrong(words, day.id) : [];
+  };
+  if (keys) gradedExercise(box, mcq.parts, keys, onWrong);
   else if (parts.ex) box.append(mdNode(parts.ex));
   else box.insertAdjacentHTML('beforeend', '<p>Hôm nay làm theo nội dung ở mục Bài giảng, rồi luyện thêm bên dưới.</p>');
 

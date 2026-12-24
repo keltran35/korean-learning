@@ -1,6 +1,7 @@
 // Mini-game ôn bài: tạo câu hỏi, đọc số, chấm điểm, lưu kỷ lục. Hàm thuần, không đụng DOM.
 // `rng` (hàm trả số trong [0, 1)) truyền vào để test được; mặc định Math.random.
 import { VERBS, FORMS, typeOf, conjugate, mistakes, variants, noteFor } from './conjugate.js';
+import { dictatable, syllables } from './dictation.js';
 
 export const GAMES = [
   { id: 'nghe', icon: '🎧', name: 'Nghe chọn đúng', skill: 'Nghe', desc: 'Nghe một từ hoặc câu, chọn nghĩa đúng. Sai 3 lần là hết lượt.' },
@@ -8,6 +9,7 @@ export const GAMES = [
   { id: 'xep-cau', icon: '🧩', name: 'Xếp câu', skill: 'Ngữ pháp', desc: 'Xếp các mảnh thành câu tiếng Hàn đúng thứ tự.' },
   { id: 'di-cho', icon: '🛒', name: 'Đi chợ, trả tiền', skill: 'Nghe', desc: 'Nghe hoặc đọc giá tiền bằng số Hán-Hàn, chọn đúng số tiền.' },
   { id: 'chia-dong-tu', icon: '⚡', name: 'Chia động từ', skill: 'Ngữ pháp', desc: 'Chọn cách chia đúng: 아요/어요, quá khứ, 습니다, (으)세요 và bất quy tắc.' },
+  { id: 'nghe-chep', icon: '📝', name: 'Nghe chép', skill: 'Nghe', desc: 'Nghe một từ hoặc câu đã học rồi gõ lại bằng chữ Hàn. App tô từng âm tiết đúng, sai.' },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);
 
@@ -161,6 +163,19 @@ export function priceQuestions(n = 10, rng = Math.random) {
   return out;
 }
 
+// ---- Nghe chép
+
+/**
+ * Từ/câu để nghe chép: chỉ chữ Hàn, 2–18 âm tiết, không trùng. Xen từ ngắn và câu dài:
+ * khoảng một nửa là câu từ 4 âm tiết trở lên (nếu kho có đủ).
+ */
+export function dictationItems(pool, n = 8, rng = Math.random) {
+  const items = shuffle(cleanPool(pool).filter(c => dictatable(c.ko)), rng);
+  const long = items.filter(c => syllables(c.ko).length >= 4), short = items.filter(c => syllables(c.ko).length < 4);
+  const k = Math.min(long.length, Math.ceil(n / 2));
+  return shuffle([...long.slice(0, k), ...short.slice(0, n - k), ...long.slice(k)].slice(0, n), rng);
+}
+
 // ---- Chia động từ
 
 const FORM_SHORT = { 'hien-tai': 'hiện tại', 'qua-khu': 'quá khứ', 'trang-trong': 'trang trọng', 'kinh-ngu': 'kính ngữ' };
@@ -240,6 +255,7 @@ export function lockReason(id, pool, scope = null) {
   if (id === 'nghe' && !choiceQuestions(pool, 4).length) return 'Cần học thêm vài buổi để có đủ từ.';
   if (id === 'lat-the' && !matchTiles(pool).tiles.length) return 'Cần học thêm vài buổi để có đủ từ.';
   if (id === 'xep-cau' && cleanPool(pool).filter(isSentence).length < 3) return 'Cần học thêm vài buổi có câu ví dụ dài.';
+  if (id === 'nghe-chep' && dictationItems(pool, 5).length < 5) return 'Cần học thêm vài buổi để có đủ từ.';
   if (id === 'chia-dong-tu' && !verbQuestions(scope, 1).length) return 'Mở sau buổi chia 아요/어요 (Sơ cấp 1, ngày 29).';
   return '';
 }
