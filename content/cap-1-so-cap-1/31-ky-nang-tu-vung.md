@@ -18,7 +18,12 @@ Khoảng 60% từ vựng tiếng Hàn gốc Hán, nhiều từ đọc **gần gi
 | gia | 가 | 가족 (gia đình, "gia tộc") |
 | y | 의 | 의사 (bác sĩ, "y sư") |
 
-**Bài tập Từ vựng 1:** Đoán nghĩa từ âm Hán Việt: 시간 (thời gian), 문제, 학교, 운동, 주의, 은행. Gợi ý: 문 = vấn, 제 = đề; 교 = hiệu (trường); 운 = vận, 동 = động; 은 = ngân, 행 = hàng.
+**Bài tập Từ vựng 1:** Đoán nghĩa từ âm Hán Việt: 시간 (thời gian), 문제, 학교, 운동, 주의, 은행.
+Gợi ý:
+- 문 = vấn, 제 = đề
+- 교 = hiệu (trường)
+- 운 = vận, 동 = động
+- 은 = ngân, 행 = hàng.
 
 **Phản xạ:** mỗi khi gặp từ mới có nghĩa trừu tượng, đoán âm Hán Việt trước khi tra từ điển.
 
@@ -31,7 +36,12 @@ Sau ngày: 21
 
 Mẹo: đuôi **사/자/원** hay chỉ người làm nghề, giống "sư/giả/viên" trong Hán Việt: 의**사** (y sư), 회사**원** (hội xã viên), 요리**사**, 개발**자**.
 
-**Bài tập Từ vựng 2:** Viết câu "là …" cho 5 người: Lan – giáo viên người Việt; Minsu – bác sĩ người Hàn; Yuki – nhân viên công ty người Nhật; Tom – đầu bếp người Mỹ; bạn.
+**Bài tập Từ vựng 2:** Viết câu "là …" cho 5 người:
+- Lan – giáo viên người Việt
+- Minsu – bác sĩ người Hàn
+- Yuki – nhân viên công ty người Nhật
+- Tom – đầu bếp người Mỹ
+- bạn.
 
 **Phản xạ:** nhìn người quanh bạn, đoán nghề rồi nói thầm: 회사원이에요? 학생이에요?
 
@@ -44,7 +54,11 @@ Sau ngày: 28
 - Cửa: 문 (cửa), 창문 (cửa sổ).
 - Vị trí: 위 (trên), 아래 (dưới), 앞 (trước), 뒤 (sau), 옆 (bên cạnh), 안 (trong).
 
-**Bài tập Từ vựng 3:** Hoàn thành câu: (1) 책상 \_\_에 컴퓨터가 있어요. (trên) (2) 침대 \_\_에 고양이가 있어요. (dưới) (3) 냉장고 \_\_에 우유가 있어요. (trong) (4) 소파 \_\_에 텔레비전이 있어요. (trước)
+**Bài tập Từ vựng 3:** Hoàn thành câu:
+- (1) 책상 \_\_에 컴퓨터가 있어요. (trên)
+- (2) 침대 \_\_에 고양이가 있어요. (dưới)
+- (3) 냉장고 \_\_에 우유가 있어요. (trong)
+- (4) 소파 \_\_에 텔레비전이 있어요. (trước)
 
 **Phản xạ:** đi quanh nhà, chỉ vào đồ vật và gọi tên bằng tiếng Hàn.
 
@@ -75,7 +89,12 @@ Sau ngày: 42
 
 Chú ý 듣다 → 들어요 và 쓰다 → 써요 là **bất quy tắc** (xem bài Ngữ pháp 3).
 
-**Bài tập Từ vựng 4:** Điền động từ (chia 아요/어요): (1) 아침 7시에 \_\_. (thức dậy) (2) 커피를 \_\_. (uống) (3) 음악을 \_\_. (nghe) (4) 편지를 \_\_. (viết) (5) 한국어를 \_\_. (học)
+**Bài tập Từ vựng 4:** Điền động từ (chia 아요/어요):
+- (1) 아침 7시에 \_\_. (thức dậy)
+- (2) 커피를 \_\_. (uống)
+- (3) 음악을 \_\_. (nghe)
+- (4) 편지를 \_\_. (viết)
+- (5) 한국어를 \_\_. (học)
 
 **Phản xạ:** làm việc gì trong ngày thì nói động từ đó: 먹어요, 마셔요, 일해요…
 
@@ -99,7 +118,12 @@ Thứ trong tuần đều có đuôi 요일, chỉ cần nhớ chữ đầu. Ch�
 
 Mẹo nhớ thứ tự: **nguyệt, hoả, thuỷ, mộc, kim, thổ, nhật**, bắt đầu từ thứ Hai.
 
-**Bài tập Từ vựng 5:** Dịch: (1) thứ Sáu tuần sau (2) sáng mai (3) tối hôm qua (4) cuối tuần này (5) 2 giờ chiều.
+**Bài tập Từ vựng 5:** Dịch:
+- (1) thứ Sáu tuần sau
+- (2) sáng mai
+- (3) tối hôm qua
+- (4) cuối tuần này
+- (5) 2 giờ chiều.
 
 **Phản xạ:** mỗi sáng nói to: 오늘은 \_\_요일이에요.
 
@@ -112,7 +136,12 @@ Sau ngày: 56
 - Mua sắm: 가게 (cửa hàng), 시장 (chợ), 마트 (siêu thị), 가격 (giá), 싸다 (rẻ), 비싸다 (đắt), 얼마예요? (Bao nhiêu tiền?), 깎아 주세요 (Bớt giá cho tôi).
 - Đơn vị đếm (số thuần Hàn): 개 (cái), 병 (chai), 잔 (ly), 명 (người), 그릇 (bát).
 
-**Bài tập Từ vựng 6:** Ghép số + đơn vị: (1) 2 ly cà phê (2) 3 chai nước (3) 5 quả táo (4) 1 bát cơm (5) 4 người.
+**Bài tập Từ vựng 6:** Ghép số + đơn vị:
+- (1) 2 ly cà phê
+- (2) 3 chai nước
+- (3) 5 quả táo
+- (4) 1 bát cơm
+- (5) 4 người.
 
 **Phản xạ:** đi chợ hoặc siêu thị, đọc thầm tên món đồ bằng tiếng Hàn kèm số lượng.
 
@@ -125,7 +154,11 @@ Sau ngày: 70
 
 Chú ý 덥다 → 더워요, 춥다 → 추워요: bất quy tắc ㅂ (xem bài Ngữ pháp 6).
 
-**Bài tập Từ vựng 7:** Trả lời bằng câu hoàn chỉnh: (1) 오늘 날씨가 어때요? (2) 요즘 기분이 어때요? (3) 베트남 여름은 어때요? (4) 한국 겨울은 어때요?
+**Bài tập Từ vựng 7:** Trả lời bằng câu hoàn chỉnh:
+- (1) 오늘 날씨가 어때요?
+- (2) 요즘 기분이 어때요?
+- (3) 베트남 여름은 어때요?
+- (4) 한국 겨울은 어때요?
 
 **Phản xạ:** mỗi sáng nhìn trời và nói: 오늘 날씨가 \_\_.
 
@@ -140,6 +173,10 @@ Sau ngày: 77
 
 Nói "đi bằng xe gì": gắn **로** ngay sau tên phương tiện, nghĩa là "bằng": 버스**로** 가요, 지하철**로** 가요. Riêng 걸어서 (đi bộ) đã là cách đi, nên nói thẳng 걸어서 가요, không thêm 로.
 
-**Bài tập Từ vựng 8:** Trả lời: (1) 회사에 어떻게 가요? (2) 집에서 회사까지 얼마나 걸려요? (3) 약은 어디에서 사요? (4) 돈은 어디에서 찾아요?
+**Bài tập Từ vựng 8:** Trả lời:
+- (1) 회사에 어떻게 가요?
+- (2) 집에서 회사까지 얼마나 걸려요?
+- (3) 약은 어디에서 사요?
+- (4) 돈은 어디에서 찾아요?
 
 **Phản xạ:** trên đường đi, gọi tên phương tiện và địa điểm bạn thấy bằng tiếng Hàn.

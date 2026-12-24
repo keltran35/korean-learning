@@ -1,6 +1,11 @@
 ## Tổng quan
 
-Trung cấp 1 nối tiếp Sơ cấp 2. Sau 12 tuần (84 buổi × 30 phút), mục tiêu là đạt **TOPIK II cấp 3** (từ 120/300 điểm): đọc hiểu bài viết ngắn về đời sống, xã hội; nghe được tin tức và hội thoại ở tốc độ gần tự nhiên; kể lại lời người khác; viết được đoạn văn và bài mô tả biểu đồ (câu 51–53 đề TOPIK II).
+Trung cấp 1 nối tiếp Sơ cấp 2. Sau 12 tuần (84 buổi × 30 phút), mục tiêu là đạt **TOPIK II cấp 3** (từ 120/300 điểm):
+
+- Đọc hiểu bài viết ngắn về đời sống, xã hội.
+- Nghe được tin tức và hội thoại ở tốc độ gần tự nhiên.
+- Kể lại lời người khác.
+- Viết được đoạn văn và bài mô tả biểu đồ (câu 51–53 đề TOPIK II).
 
 **Bạn cần biết trước** (đã học ở Sơ cấp 2): đuôi 습니다, kính ngữ (으)시, định ngữ 는/(으)ㄴ/(으)ㄹ, 는 것, (으)ㄴ/는/(으)ㄹ 것 같다, (으)면, (으)니까, 기 때문에, 는데, (으)면서, (으)려고, 게 되다, 아/어지다. Chưa chắc thì làm bài test xếp lớp trong tab Tôi.
 

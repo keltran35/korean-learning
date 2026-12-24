@@ -21,7 +21,11 @@ Mẹo nhanh:
 - Câu **trả lời "ai, cái gì"**, hoặc chủ ngữ của 있어요/없어요 → 이/가.
 - Chú ý dạng biến đổi: 저 + 가 = **제가**, 누구 + 가 = **누가**.
 
-**Bài tập Ngữ pháp 1:** Chọn 은/는 hay 이/가: (1) 저\_\_ 베트남 사람이에요. (2) 누\_\_ 선생님이에요? – 민수 씨\_\_ 선생님이에요. (3) 저\_\_ 커피를 좋아해요. 친구\_\_ 차를 좋아해요. (4) 시간\_\_ 없어요.
+**Bài tập Ngữ pháp 1:** Chọn 은/는 hay 이/가:
+- (1) 저\_\_ 베트남 사람이에요.
+- (2) 누\_\_ 선생님이에요? – 민수 씨\_\_ 선생님이에요.
+- (3) 저\_\_ 커피를 좋아해요. 친구\_\_ 차를 좋아해요.
+- (4) 시간\_\_ 없어요.
 
 **Phản xạ:** trả lời nhanh: 누가 학생이에요? – 제가 학생이에요.
 
@@ -40,7 +44,12 @@ Lỗi hay gặp: nói "학교예요" khi muốn nói "ở trường". Đúng là
 
 Vì sao: 이에요/예요 chỉ có nghĩa "**là**" (A là B). Muốn nói "**ở**" một nơi thì dùng 에 있어요; 학교예요 nghĩa là "(Đây) là trường học".
 
-**Bài tập Ngữ pháp 2:** Dịch: (1) Lan ở nhà. (2) Đây không phải là cà phê. (3) Tôi không có thời gian. (4) Nhà vệ sinh ở đâu? (5) Đó là bạn tôi.
+**Bài tập Ngữ pháp 2:** Dịch:
+- (1) Lan ở nhà.
+- (2) Đây không phải là cà phê.
+- (3) Tôi không có thời gian.
+- (4) Nhà vệ sinh ở đâu?
+- (5) Đó là bạn tôi.
 
 **Phản xạ:** chỉ đồ vật quanh bạn: 이것은 \_\_이에요. \_\_은 \_\_에 있어요.
 
@@ -84,7 +93,12 @@ Ba lưu ý:
 - **Tính từ có 하다** (피곤하다…) thì 안 vẫn đứng trước cả từ: 안 피곤해요.
 - **Tính từ** thường không đi với 못: nói 안 바빠요, không nói ~~못 바빠요~~. Vì 못 nói về khả năng "làm được hay không", mà bận hay không bận thì không phải việc mình "làm".
 
-**Bài tập Ngữ pháp 4:** Chuyển sang phủ định theo gợi ý: (1) 일해요 – không (2) 수영해요 – không thể (3) 매워요 – không (4) 가요 – không thể (5) 청소해요 – không, dùng 지 않아요.
+**Bài tập Ngữ pháp 4:** Chuyển sang phủ định theo gợi ý:
+- (1) 일해요 – không
+- (2) 수영해요 – không thể
+- (3) 매워요 – không
+- (4) 가요 – không thể
+- (5) 청소해요 – không, dùng 지 않아요.
 
 **Phản xạ:** trả lời "không" thật nhanh: 술 마셔요? – 아니요, 안 마셔요. 수영해요? – 아니요, 못 해요.
 
@@ -102,7 +116,12 @@ Sau ngày: 49
 
 Mẹo: động từ là **있다, 가다, 오다** → 에. Động từ là **hành động** (ăn, học, làm…) → 에서.
 
-**Bài tập Ngữ pháp 5:** Điền 에 / 에서 / 부터 / 까지: (1) 도서관\_\_ 책을 읽어요. (2) 주말\_\_ 친구를 만나요. (3) 월요일\_\_ 금요일\_\_ 일해요. (4) 하노이\_\_ 서울\_\_ 비행기로 5시간 걸려요. (5) 지금 집\_\_ 있어요.
+**Bài tập Ngữ pháp 5:** Điền 에 / 에서 / 부터 / 까지:
+- (1) 도서관\_\_ 책을 읽어요.
+- (2) 주말\_\_ 친구를 만나요.
+- (3) 월요일\_\_ 금요일\_\_ 일해요.
+- (4) 하노이\_\_ 서울\_\_ 비행기로 5시간 걸려요.
+- (5) 지금 집\_\_ 있어요.
 
 **Phản xạ:** nói lịch làm việc của bạn: \_\_시부터 \_\_시까지 \_\_에서 일해요.
 
@@ -135,7 +154,11 @@ Hai lỗi phổ biến:
 - Không gắn quá khứ vào 아서/어서: nói 늦게 **일어나서** 지각했어요, không nói ~~일어났어서~~. Thì quá khứ chỉ chia một lần, ở động từ **cuối câu**.
 - 아서/어서 không đi với mệnh lệnh hay lời rủ: ~~비가 와서 우산을 가져가세요~~. Muốn nói "vì… nên hãy…", Sơ cấp 2 sẽ học đuôi (으)니까.
 
-**Bài tập Ngữ pháp 7:** Nối hai câu bằng đuôi phù hợp: (1) 배가 고파요. 밥을 먹었어요. (2) 이 식당은 비싸요. 맛있어요. (3) 아침에 운동해요. 회사에 가요. (4) 학교에 갔어요. 친구를 만났어요. – gặp ở trường, hai việc nối tiếp
+**Bài tập Ngữ pháp 7:** Nối hai câu bằng đuôi phù hợp:
+- (1) 배가 고파요. 밥을 먹었어요.
+- (2) 이 식당은 비싸요. 맛있어요.
+- (3) 아침에 운동해요. 회사에 가요.
+- (4) 학교에 갔어요. 친구를 만났어요. – gặp ở trường, hai việc nối tiếp
 
 **Phản xạ:** nói 3 câu về hôm nay, mỗi câu dùng một đuôi: 고, 지만, 아서/어서.
 
@@ -152,6 +175,11 @@ Sau ngày: 77
 
 Thêm **좀** trước động từ cho mềm hơn: 좀 도와주세요.
 
-**Bài tập Ngữ pháp 8:** Nói câu phù hợp: (1) Nhờ người lạ chỉ đường. (2) Rủ đồng nghiệp đi uống cà phê. (3) Xin phép ngồi ở đây. (4) Mời khách uống trà. (5) Nhờ nói chậm lại.
+**Bài tập Ngữ pháp 8:** Nói câu phù hợp:
+- (1) Nhờ người lạ chỉ đường.
+- (2) Rủ đồng nghiệp đi uống cà phê.
+- (3) Xin phép ngồi ở đây.
+- (4) Mời khách uống trà.
+- (5) Nhờ nói chậm lại.
 
 **Phản xạ:** mỗi lần cần nhờ ai trong ngày, nghĩ câu tiếng Hàn tương ứng trước khi nói tiếng Việt.

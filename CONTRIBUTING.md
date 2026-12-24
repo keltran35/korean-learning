@@ -86,6 +86,7 @@ Phiên âm để trong ngoặc vuông có dấu `\`: `학교 \[학꾜\]`. App s�
 - Ví dụ dùng tên và hoàn cảnh chung chung, không dùng thông tin thật của ai.
 - Giải thích bằng tiếng Việt tự nhiên, ngắn gọn; ưu tiên mẹo dành riêng cho người Việt.
 - Trình bày dễ đọc trên điện thoại: quy tắc có nhiều trường hợp thì viết thành bảng hoặc mỗi trường hợp một dòng, không dồn nhiều vế nối bằng `;` và `→` vào một dòng. Nên nói thêm vì sao có quy tắc đó và một mẹo nhớ ngắn. Cách viết sai thì gạch bỏ bằng `~~...~~`.
+- Phần bài tập cũng vậy: mỗi câu (1), (2)… một dòng `- (1) …`; câu có nhiều câu tiếng Hàn con (để chuyển, dịch, đọc) thì mỗi câu con một dòng thụt vào `  - …` (danh sách chỉ lồng được 1 cấp). Không chèn dòng trống trong khối bài tập.
 - Mỗi buổi vừa đủ khoảng 30 phút. Thêm nội dung thì cân nhắc bớt chỗ khác.
 - Buổi nào cũng phải có phần bài tập: `**Bài tập <tuần>.<số>:**` (vd. `**Bài tập 3.2:**`, tuần 1–2 dùng `1.<ngày>`), `**Bài kiểm tra <tuần>.<số>:**`, hoặc `**Áp dụng:**` cho bài nói tự do.
 - Bài có đánh số thì phải có một dòng đáp án cùng mã trong mục Đáp án của cấp đó (vd. `content/cap-1-so-cap-1/22-dap-an.md`) (bài đọc to ghi "tự so với audio", bài tự do ghi "Gợi ý: …"). App hiện đáp án ngay dưới bài, còn `npm test` báo lỗi nếu thiếu.

@@ -37,15 +37,18 @@ export function md2html(md) {
       while (i < L.length && /^>/.test(L[i])) b.push(L[i++].replace(/^> ?/, ''));
       o += `<blockquote>${md2html(b.join('\n'))}</blockquote>`; continue;
     }
-    if (/^\s*[-*] /.test(l)) {
+    if (/^\s*[-*] /.test(l) || /^\d+\. /.test(l)) {
+      // Danh sách, có thể có một cấp con: dòng thụt vào "  - " nằm dưới mục ngay trước nó.
+      const ordered = /^\d+\. /.test(l), item = ordered ? /^\d+\. / : /^[-*] /;
       const b = [];
-      while (i < L.length && /^\s*[-*] /.test(L[i])) b.push(L[i++].replace(/^\s*[-*] /, ''));
-      o += `<ul>${b.map(x => `<li>${inl(x)}</li>`).join('')}</ul>`; continue;
-    }
-    if (/^\d+\. /.test(l)) {
-      const b = [];
-      while (i < L.length && /^\d+\. /.test(L[i])) b.push(L[i++].replace(/^\d+\. /, ''));
-      o += `<ol>${b.map(x => `<li>${inl(x)}</li>`).join('')}</ol>`; continue;
+      while (i < L.length) {
+        if (item.test(L[i]) || (!b.length && /^\s+[-*] /.test(L[i]))) b.push({ t: L[i++].replace(/^\s*(?:[-*]|\d+\.) /, ''), sub: [] });
+        else if (/^\s+[-*] /.test(L[i]) && b.length) b.at(-1).sub.push(L[i++].replace(/^\s+[-*] /, ''));
+        else break;
+      }
+      const tag = ordered ? 'ol' : 'ul';
+      o += `<${tag}>${b.map(x => `<li>${inl(x.t)}${x.sub.length ? `<ul>${x.sub.map(s => `<li>${inl(s)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</${tag}>`;
+      continue;
     }
     const p = [];
     while (i < L.length && L[i].trim() && !BLOCK_START.test(L[i])) p.push(L[i++]);

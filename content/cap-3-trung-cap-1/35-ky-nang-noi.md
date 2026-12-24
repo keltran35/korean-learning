@@ -95,13 +95,21 @@ Thời gian cũng đổi: lời gốc nói "ngày mai" mà hôm sau mới chuy�
 - Quên kính ngữ khi người gọi là khách hoặc cấp trên: ~~물어봤어요~~. Đúng: 물어보셨어요, 하셨어요.
 - Không đọc lại lời nhắn. Qua điện thoại rất dễ nghe nhầm giờ và số, đọc lại là cách lịch sự để kiểm tra.
 
-**Bài tập Nói 1:** Bạn nghe máy thay bạn cùng phòng là Lan, vì Lan đang tắm. Người gọi là cô giáo dạy tiếng Hàn của Lan, 박 선생님. Bấm 🔊 nghe lời cô (nghe 2 lần, chưa mở chữ), ghi lời nhắn. Sau đó ghi âm hai phần: (1) đọc lại lời nhắn để cô xác nhận, dùng đuôi 습니다 và câu hỏi 지요. (2) Chuyển lời cho Lan bằng 5 câu, dùng đủ bốn loại: câu kể, câu hỏi, lời bảo và lời nhờ.
+**Bài tập Nói 1:** Bạn nghe máy thay bạn cùng phòng là Lan, vì Lan đang tắm. Người gọi là cô giáo dạy tiếng Hàn của Lan, 박 선생님.
+Bấm 🔊 nghe lời cô (nghe 2 lần, chưa mở chữ), ghi lời nhắn.
+Sau đó ghi âm hai phần:
+- (1) đọc lại lời nhắn để cô xác nhận, dùng đuôi 습니다 và câu hỏi 지요.
+- (2) Chuyển lời cho Lan bằng 5 câu, dùng đủ bốn loại: câu kể, câu hỏi, lời bảo và lời nhờ.
 
 🔊 Lời cô giáo, phần 1: 다음 주 월요일 수업은 없어요. 화요일 저녁 일곱 시에 보충 수업을 해요.
 
 🔊 Lời cô giáo, phần 2: 화요일에 올 수 있어요? 숙제는 금요일까지 이메일로 보내세요. 그리고 반 친구들한테도 알려 주세요.
 
-**Phản xạ:** nghe mỗi câu, kể lại ngay: 지금 바빠요 → 지금 바쁘다고 했어요 / 몇 시에 와요? → 몇 시에 오냐고 물었어요 / 빨리 오세요 → 빨리 오라고 했어요 / 같이 가요 → 같이 가자고 했어요.
+**Phản xạ:** nghe mỗi câu, kể lại ngay:
+- 지금 바빠요 → 지금 바쁘다고 했어요
+- 몇 시에 와요? → 몇 시에 오냐고 물었어요
+- 빨리 오세요 → 빨리 오라고 했어요
+- 같이 가요 → 같이 가자고 했어요.
 
 ### Bài 2 – Kể lại một tin vừa nghe
 Sau ngày: 14
@@ -183,13 +191,20 @@ Với cấp trên hoặc trong cuộc họp, đổi 대요 về dạng đầy đ
 
 Mẹo nhớ: **대 = 다고 해, 래 = 라고 해, 재 = 자고 해, 냬 = 냐고 해.**
 
-**Bài tập Nói 2:** Bấm 🔊 nghe hai bản tin. Với mỗi tin, ghi âm một đoạn hội thoại 6–8 câu: bạn kể tin cho một người bạn theo khung 4 bước, người bạn phản ứng. Trong cả hai đoạn phải có 대요, 래요, một câu 다고요? hoặc 다니요?, và một câu 다면서요?.
+**Bài tập Nói 2:** Bấm 🔊 nghe hai bản tin.
+Với mỗi tin, ghi âm một đoạn hội thoại 6–8 câu: bạn kể tin cho một người bạn theo khung 4 bước, người bạn phản ứng.
+Trong cả hai đoạn phải có 대요, 래요, một câu 다고요? hoặc 다니요?, và một câu 다면서요?.
 
 🔊 Tin 1: 다음 달 1일부터 시내버스 요금이 1,500원에서 1,700원으로 오릅니다. 시는 기름값이 크게 올랐기 때문이라고 밝혔습니다.
 
 🔊 Tin 2: 이번 주 토요일 오후에 시청 앞 광장에서 세계 음식 축제가 있습니다. 입장료는 무료입니다. 주최 측은 개인 컵을 가져오라고 당부했습니다.
 
-**Phản xạ:** đổi nhanh sang dạng nói gọn: 비가 와요 / 학생이에요 / 오지 마세요 / 같이 먹어요 / 어디 가요?
+**Phản xạ:** đổi nhanh sang dạng nói gọn:
+- 비가 와요
+- 학생이에요
+- 오지 마세요
+- 같이 먹어요
+- 어디 가요?
 
 ### Bài 3 – Phỏng đoán khi xem ảnh, xem tình huống
 Sau ngày: 21
@@ -305,9 +320,15 @@ Từ mới: 첫해 (năm đầu tiên), 고향 (quê), 재료 (nguyên liệu), 
 - Nhầm 던 và (으)ㄴ: 어제 먹던 빵 là bánh ăn dở còn lại. Ăn hết rồi thì nói 어제 먹은 빵.
 - Học thuộc cả bài. Khi quên một chữ là đứng hình. Chỉ nhớ mốc và từ khóa.
 
-**Bài tập Nói 4:** Kể một kỷ niệm của bạn trong 1–2 phút theo khung 5 mốc. Chọn một đề: lần đầu đi một mình đến một nơi xa, một món quà bạn không quên, một lần bị lạc đường. Phải có ít nhất: một 던 hoặc 았/었던, một 아/어 놓다 hoặc 아/어 두다, một 고 말다 hoặc 아/어 버리다, một 더라고요 và 3 từ nối khác nhau. Ghi âm lượt 2 (chỉ nhìn từ khóa) và bấm giờ.
+**Bài tập Nói 4:** Kể một kỷ niệm của bạn trong 1–2 phút theo khung 5 mốc.
+- Chọn một đề: lần đầu đi một mình đến một nơi xa, một món quà bạn không quên, một lần bị lạc đường.
+- Phải có ít nhất: một 던 hoặc 았/었던, một 아/어 놓다 hoặc 아/어 두다, một 고 말다 hoặc 아/어 버리다, một 더라고요 và 3 từ nối khác nhau.
+- Ghi âm lượt 2 (chỉ nhìn từ khóa) và bấm giờ.
 
-**Phản xạ:** nói nhanh 3 câu bắt đầu bằng 던: 제가 다니던 학교는… / 자주 가던 식당은… / 어릴 때 살던 동네는…
+**Phản xạ:** nói nhanh 3 câu bắt đầu bằng 던:
+- 제가 다니던 학교는…
+- 자주 가던 식당은…
+- 어릴 때 살던 동네는…
 
 ### Bài 5 – Xin lỗi cấp trên và giải thích lý do
 Sau ngày: 41
@@ -380,9 +401,18 @@ Câu thứ hai ghép 아/어야 (phải) với 았/었 và 는데: **았/었어�
 
 Từ mới: 고객사 (công ty khách hàng), 견적서 (bảng báo giá), 급하게 (vội vàng), 실수 (lỗi, sơ suất), 처리하다 (xử lý), 사과 (lời xin lỗi), 회의실 (phòng họp), 예약하다 (đặt trước).
 
-**Bài tập Nói 5:** Tình huống: ngày mai có buổi họp quan trọng với khách hàng. Trưởng nhóm giao bạn đặt phòng họp từ tuần trước, nhưng bạn mải chuẩn bị tài liệu nên quên. Hôm nay bạn mới phát hiện phòng họp lớn đã có người đặt. Ghi âm 6–8 câu nói với trưởng nhóm theo thứ tự ở mục 1, đuôi 습니다. Dùng 느라고, 았/었어야 했는데, 더라도 và ít nhất một phương án khắc phục. Sau đó đổi vai, nói 2 câu đáp lại của trưởng nhóm.
+**Bài tập Nói 5:** Tình huống: ngày mai có buổi họp quan trọng với khách hàng.
+Trưởng nhóm giao bạn đặt phòng họp từ tuần trước, nhưng bạn mải chuẩn bị tài liệu nên quên.
+Hôm nay bạn mới phát hiện phòng họp lớn đã có người đặt.
+- Ghi âm 6–8 câu nói với trưởng nhóm theo thứ tự ở mục 1, đuôi 습니다.
+- Dùng 느라고, 았/었어야 했는데, 더라도 và ít nhất một phương án khắc phục.
+- Sau đó đổi vai, nói 2 câu đáp lại của trưởng nhóm.
 
-**Phản xạ:** nói nhanh 4 câu xin lỗi từ nhẹ đến nặng: 미안해요 / 죄송해요 / 정말 죄송합니다 / 다시 한번 사과드립니다.
+**Phản xạ:** nói nhanh 4 câu xin lỗi từ nhẹ đến nặng:
+- 미안해요
+- 죄송해요
+- 정말 죄송합니다
+- 다시 한번 사과드립니다.
 
 ### Bài 6 – So sánh ưu nhược điểm của hai lựa chọn
 Sau ngày: 56
@@ -422,9 +452,16 @@ Từ mới: 장점 (ưu điểm), 단점 (nhược điểm), 각각 (mỗi bên,
 - Dùng 뿐만 아니라 nối một ưu một nhược. Hai vế phải cùng chiều: tốt và tốt, hoặc xấu và xấu.
 - Liệt kê xong mà không kết luận. Người nghe sẽ hỏi lại: "Vậy rốt cuộc bạn chọn gì?"
 
-**Bài tập Nói 6:** Chọn một đề, nói 1–1,5 phút theo khung 4 bước, ghi âm: (A) đi làm bằng xe máy hay bằng xe buýt. (B) Học tiếng Hàn trực tuyến hay học ở lớp. Dùng ít nhất 4 mẫu trong số: 뿐만 아니라, 는 반면에, 기는 하지만, 는 대신에, 만큼, (으)려면. Kết luận phải nói ai nên chọn gì và vì sao.
+**Bài tập Nói 6:** Chọn một đề, nói 1–1,5 phút theo khung 4 bước, ghi âm:
+- (A) đi làm bằng xe máy hay bằng xe buýt.
+- (B) Học tiếng Hàn trực tuyến hay học ở lớp.
+Dùng ít nhất 4 mẫu trong số: 뿐만 아니라, 는 반면에, 기는 하지만, 는 대신에, 만큼, (으)려면.
+Kết luận phải nói ai nên chọn gì và vì sao.
 
-**Phản xạ:** so sánh nhanh mỗi cặp bằng một câu 반면에: 커피와 차 / 여름과 겨울 / 도시와 시골.
+**Phản xạ:** so sánh nhanh mỗi cặp bằng một câu 반면에:
+- 커피와 차
+- 여름과 겨울
+- 도시와 시골.
 
 ### Bài 7 – Khiếu nại và báo sự cố
 Sau ngày: 62
@@ -497,7 +534,11 @@ Từ mới: 관리사무소 (ban quản lý tòa nhà), 호 (số phòng, số c
 - (A) Gọi cửa hàng online: nồi cơm điện bạn đặt đã giao tới, thùng bị móp, nắp nồi không đóng được, nút nguồn ấn không được. Bạn muốn đổi cái mới.
 - (B) Gọi chủ nhà: cửa sổ phòng ngủ không khóa được, đêm nghe tiếng gió rất to. Tuần trước bạn đã báo một lần mà chưa ai đến sửa.
 
-**Phản xạ:** đổi nhanh chủ động sang bị động: 문을 열다 → 문이 열리다 / 소리를 듣다 → 소리가 들리다 / 길을 막다 → 길이 막히다 / 창문을 닫다 → 창문이 닫히다.
+**Phản xạ:** đổi nhanh chủ động sang bị động:
+- 문을 열다 → 문이 열리다
+- 소리를 듣다 → 소리가 들리다
+- 길을 막다 → 길이 막히다
+- 창문을 닫다 → 창문이 닫히다.
 
 ### Bài 8 – Nêu ý kiến về một vấn đề xã hội
 Sau ngày: 77
@@ -565,6 +606,9 @@ Từ mới: 재택근무 (làm việc tại nhà), 출퇴근 (đi làm và tan l
 - Dùng 에 의하면 mà kết thúc bằng câu thường: ~~조사에 의하면 직장인이 많아요~~. Sau 에 의하면 phải là lời kể lại: 많다고 합니다.
 - Đổi phe giữa chừng. Thừa nhận ý ngược xong phải quay lại lập trường bằng 하지만.
 
-**Bài tập Nói 8:** Đề: 초등학생에게 스마트폰을 주지 않는 것이 좋다 (Không nên cho học sinh tiểu học dùng điện thoại thông minh). Chọn đồng ý hoặc phản đối, nói 1,5–2 phút theo khung 5 bước, đuôi 습니다. Phải có 첫째/둘째, một câu 에 의하면 hoặc kinh nghiệm thật, một câu 물론…, và ít nhất 3 mẫu của tuần 11. Ghi âm, rồi thử nói 3 câu cho phe ngược lại.
+**Bài tập Nói 8:** Đề: 초등학생에게 스마트폰을 주지 않는 것이 좋다 (Không nên cho học sinh tiểu học dùng điện thoại thông minh).
+- Chọn đồng ý hoặc phản đối, nói 1,5–2 phút theo khung 5 bước, đuôi 습니다.
+- Phải có 첫째/둘째, một câu 에 의하면 hoặc kinh nghiệm thật, một câu 물론…, và ít nhất 3 mẫu của tuần 11.
+- Ghi âm, rồi thử nói 3 câu cho phe ngược lại.
 
 **Phản xạ:** nghe một ý kiến bất kỳ (trên thời sự, của bạn bè), đáp nhanh bằng một trong ba câu: 저도 같은 생각입니다 / 그 말씀도 맞지만… / 저는 생각이 좀 다릅니다, rồi thêm một lý do.

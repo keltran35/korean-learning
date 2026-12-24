@@ -65,7 +65,14 @@ Sau đuôi (으)ㄹ, chữ 것 căng thành \[껏\], rồi nối âm với 이�
 
 Mẹo nhớ: **gặp ㄴ thì mũi hoá, gặp ㄷ sau patchim \[k\], \[t\], \[p\] thì căng hoá, gặp ㅎ thì bật hơi.**
 
-**Bài tập Phát âm 1:** Ghi cách đọc rồi đọc to, ghi âm: (1) 잡는다 (2) 웃는다 (3) 놓는다 (4) 읽었다 (5) 싫다 (6) 있을 것이다 (7) 먹었냐고 물었다
+**Bài tập Phát âm 1:** Ghi cách đọc rồi đọc to, ghi âm:
+- (1) 잡는다
+- (2) 웃는다
+- (3) 놓는다
+- (4) 읽었다
+- (5) 싫다
+- (6) 있을 것이다
+- (7) 먹었냐고 물었다
 
 **Phản xạ:** đọc to 3 câu nhật ký 한다체 về hôm nay của bạn, chú ý chữ 다 cuối câu hạ giọng.
 
@@ -113,7 +120,12 @@ Lỗi hay gặp: đọc mọi câu có 요 với cùng một giọng. Hãy tập
 
 Mẹo nhớ: **càng ngạc nhiên, giọng càng lên cao**: 대요↘ < 다면서요↗ < 다고요↗ < 다니요↗↗.
 
-**Bài tập Phát âm 2:** Ghi cách đọc chỗ có biến âm, rồi đọc to đúng ngữ điệu, ghi âm: (1) Kể lại: 내일은 날씨가 춥대요. (2) Xác nhận: 지난주에 이사했다면서요? (3) Ngạc nhiên: 시험이 다음 주라고요? (4) Không tin nổi: 벌써 다 먹었다니요? (5) Kể lại: 부장님이 회의를 하재요.
+**Bài tập Phát âm 2:** Ghi cách đọc chỗ có biến âm, rồi đọc to đúng ngữ điệu, ghi âm:
+- (1) Kể lại: 내일은 날씨가 춥대요.
+- (2) Xác nhận: 지난주에 이사했다면서요?
+- (3) Ngạc nhiên: 시험이 다음 주라고요?
+- (4) Không tin nổi: 벌써 다 먹었다니요?
+- (5) Kể lại: 부장님이 회의를 하재요.
 
 **Phản xạ:** bạn nghe "민수 씨가 복권에 당첨됐대요." Đáp lại nhanh lần lượt bằng 당첨됐다고요? và 당첨됐다니요?, nói hai giọng khác nhau.
 
@@ -164,9 +176,18 @@ Như đuôi (으)ㄹ 거예요 đã học, chữ ngay sau đuôi (으)ㄹ bị �
 
 Mẹo nhớ: **겠 + ㄴ đọc \[겐\]**. Nghe thấy "겐네요" là gần như chắc chắn người nói đang đoán hoặc đồng cảm.
 
-**Bài tập Phát âm 3:** Ghi cách đọc rồi đọc to: (1) 바쁘겠네요 (2) 춥겠다 (3) 좋겠어요 (4) 잤나 봐요 (5) 늦을지도 몰라요. Sau đó đọc câu (1) hai lần: một lần giọng đồng cảm, một lần giọng đều.
+**Bài tập Phát âm 3:** Ghi cách đọc rồi đọc to:
+- (1) 바쁘겠네요
+- (2) 춥겠다
+- (3) 좋겠어요
+- (4) 잤나 봐요
+- (5) 늦을지도 몰라요.
+Sau đó đọc câu (1) hai lần: một lần giọng đồng cảm, một lần giọng đều.
 
-**Phản xạ:** đáp lại bằng 겠네요 hoặc 겠어요 trong 3 giây: 내일 시험이 세 개 있어요. / 다음 주에 베트남에 가요. / 이사를 해서 너무 힘들어요.
+**Phản xạ:** đáp lại bằng 겠네요 hoặc 겠어요 trong 3 giây:
+- 내일 시험이 세 개 있어요.
+- 다음 주에 베트남에 가요.
+- 이사를 해서 너무 힘들어요.
 
 ### Bài 4 – Âm ㄴ chen vào: 무슨 일 \[무슨 닐\], 한여름 \[한녀름\]
 Sau ngày: 28
@@ -221,7 +242,13 @@ Câu mẫu:
 
 Mẹo nhớ: **patchim + 이/야/여/요/유 trong từ ghép = thêm ㄴ**. Riêng các thứ trong tuần thì không.
 
-**Bài tập Phát âm 4:** Ghi cách đọc, đánh dấu từ nào có ㄴ chen vào, rồi đọc to: (1) 시청역 (2) 물약 (3) 솜이불 (4) 무슨 요일 (5) 십육 (6) 목요일
+**Bài tập Phát âm 4:** Ghi cách đọc, đánh dấu từ nào có ㄴ chen vào, rồi đọc to:
+- (1) 시청역
+- (2) 물약
+- (3) 솜이불
+- (4) 무슨 요일
+- (5) 십육
+- (6) 목요일
 
 **Phản xạ:** hỏi rồi tự trả lời liền hơi: 오늘 무슨 일 있어요? – 아니요, 할 일이 많아서 바빠요.
 
@@ -280,7 +307,15 @@ Câu mẫu:
 
 Mẹo nhớ: **ㄹ + ㄷㅅㅈ thì căng**. Ngoài ra, mỗi khi học từ Hán-Hàn mới, bấm nghe một lần xem âm tiết thứ hai có căng không.
 
-**Bài tập Phát âm 5:** Ghi cách đọc, đánh dấu từ nào đọc căng, rồi đọc to: (1) 단점 (2) 조건 (3) 한자 (4) 출장 (5) 발달 (6) 열정 (7) 결과 (8) 발표
+**Bài tập Phát âm 5:** Ghi cách đọc, đánh dấu từ nào đọc căng, rồi đọc to:
+- (1) 단점
+- (2) 조건
+- (3) 한자
+- (4) 출장
+- (5) 발달
+- (6) 열정
+- (7) 결과
+- (8) 발표
 
 **Phản xạ:** nói nhanh 2 câu về ưu điểm và nhược điểm của bạn, dùng 장점 và 단점.
 
@@ -327,7 +362,11 @@ Lỗi hay gặp: ngắt sau mỗi từ hoặc ngắt ngay trước trợ từ (�
 
 Mẹo nhớ: **ngắt sau đuôi nối, không ngắt trước trợ từ**. Gặp đuôi nối thì lên giọng nhẹ, gặp 다 cuối câu thì hạ giọng.
 
-**Bài tập Phát âm 6:** Đánh dấu chỗ ngắt hơi (/) rồi đọc to, ghi âm: (1) 외국어를 잘하기 위해서는 매일 꾸준히 연습해야 한다. (2) 도시는 편리한 반면에 공기가 좋지 않다. (3) 운동을 열심히 했는데도 살이 빠지지 않았다. (4) 이 책은 내용이 쉬울 뿐만 아니라 그림도 많아서 아이들이 좋아한다.
+**Bài tập Phát âm 6:** Đánh dấu chỗ ngắt hơi (/) rồi đọc to, ghi âm:
+- (1) 외국어를 잘하기 위해서는 매일 꾸준히 연습해야 한다.
+- (2) 도시는 편리한 반면에 공기가 좋지 않다.
+- (3) 운동을 열심히 했는데도 살이 빠지지 않았다.
+- (4) 이 책은 내용이 쉬울 뿐만 아니라 그림도 많아서 아이들이 좋아한다.
 
 **Phản xạ:** nói một câu có 는 반면에 so sánh thành phố và quê của bạn, đọc đúng một chỗ ngắt.
 
@@ -430,6 +469,8 @@ Lỗi hay gặp: dừng lâu giữa câu để nghĩ từ. Khi bí, dùng từ �
 
 Mẹo nhớ: **bản tin: chậm, rõ, nhấn số. Nói 1 phút: mở, hai ý, kết.**
 
-**Bài tập Phát âm 8:** (1) Nghe hai câu bản tin ở trên, nhại theo rồi ghi âm, so sánh tốc độ và chỗ ngắt. (2) Nói liền 1 phút, có ghi âm và bấm giờ, về chủ đề "환경을 위해서 제가 하는 일". Dùng khung 3 phần và ít nhất hai mẫu: 에 대해, 는 편이다, 을/를 통해서, 기 위해서.
+**Bài tập Phát âm 8:**
+- (1) Nghe hai câu bản tin ở trên, nhại theo rồi ghi âm, so sánh tốc độ và chỗ ngắt.
+- (2) Nói liền 1 phút, có ghi âm và bấm giờ, về chủ đề "환경을 위해서 제가 하는 일". Dùng khung 3 phần và ít nhất hai mẫu: 에 대해, 는 편이다, 을/를 통해서, 기 위해서.
 
 **Phản xạ:** chọn một chủ đề bất kỳ (건강, 직장, 명절), nói câu mở đầu trong 3 giây: 오늘은 \_\_에 대해 이야기하겠습니다.

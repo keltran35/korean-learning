@@ -35,7 +35,12 @@ Giữ giọng **phẳng** ở giữa câu, không gắn dấu sắc, huyền và
 
 Mẹo nhớ: **hỏi có/không thì lên, có 뭐/누구 thì hạ.**
 
-**Bài tập Phát âm 2:** Đọc mỗi câu 2 lần, lần 1 là câu kể, lần 2 là câu hỏi, ghi âm: 학생이에요. 회사원이에요. 베트남 사람이에요. 친구예요. Sau đó đọc 이름이 뭐예요? và 누구예요? với giọng hạ cuối câu.
+**Bài tập Phát âm 2:** Đọc mỗi câu 2 lần, lần 1 là câu kể, lần 2 là câu hỏi, ghi âm:
+- 학생이에요.
+- 회사원이에요.
+- 베트남 사람이에요.
+- 친구예요.
+Sau đó đọc 이름이 뭐예요? và 누구예요? với giọng hạ cuối câu.
 
 **Phản xạ:** hỏi rồi tự trả lời: 학생이에요↗ – 네, 학생이에요↘.
 
@@ -140,7 +145,10 @@ Câu hai vế dễ bị đọc rời từng âm tiết. Người Hàn đọc the
 
 Trong một cụm thì đọc liền, có nối âm: 만나고 싶어요 \[만나고 시퍼요\], 먹고 싶어요 \[먹꼬 시퍼요\].
 
-**Bài tập Phát âm 7:** Chép 3 câu sau, đánh dấu / chỗ ngắt hơi, rồi đọc to và ghi âm: 저는 아침에 커피를 마시고 회사에 가요. 날씨가 추워서 집에서 쉬었어요. 한국 음식은 맵지만 맛있어요.
+**Bài tập Phát âm 7:** Chép 3 câu sau, đánh dấu / chỗ ngắt hơi, rồi đọc to và ghi âm:
+- 저는 아침에 커피를 마시고 회사에 가요.
+- 날씨가 추워서 집에서 쉬었어요.
+- 한국 음식은 맵지만 맛있어요.
 
 **Phản xạ:** đọc to 3 câu trên, mỗi câu một hơi cho mỗi cụm, không dừng giữa cụm.
 

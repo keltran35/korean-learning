@@ -53,7 +53,15 @@ Từ mẫu, đọc to:
 
 Mẹo học: mỗi khi gặp từ Hán mới, đọc to rồi đoán âm Hán-Việt trước khi tra nghĩa. Đoán đúng thì nhớ rất lâu.
 
-**Bài tập Từ vựng 1:** Đoán âm Hán-Việt rồi nói nghĩa: (1) 성공 (2) 결혼 (3) 정부 (4) 전통 (5) 문제 (6) 동물 (7) 안심 (8) 독립
+**Bài tập Từ vựng 1:** Đoán âm Hán-Việt rồi nói nghĩa:
+- (1) 성공
+- (2) 결혼
+- (3) 정부
+- (4) 전통
+- (5) 문제
+- (6) 동물
+- (7) 안심
+- (8) 독립
 
 **Phản xạ:** nghĩ 3 từ Hán-Việt bạn hay dùng (vd. "kinh tế", "giáo dục", "văn hoá"), đoán xem tiếng Hàn đọc thế nào rồi tra từ điển để kiểm tra.
 
@@ -105,7 +113,12 @@ Lưu ý: văn viết không có nghĩa là bỏ hết 그리고, 그래서. Hai 
 
 Mẹo nhớ: viết xong một đoạn 한다체, đọc lại và **săn 5 từ**: 근데, 진짜, 좀, 제일, (이)랑. Gặp từ nào thì đổi ngay.
 
-**Bài tập Từ vựng 2:** Viết lại bằng văn viết (cả từ lẫn đuôi 한다체): (1) 이거 진짜 재미있어요. (2) 동생한테 선물을 줬어요. (3) 근데 요즘 날씨가 좀 추워요. (4) 저는 엄마랑 시장에 갔어요. (5) 뭐가 제일 중요해요?
+**Bài tập Từ vựng 2:** Viết lại bằng văn viết (cả từ lẫn đuôi 한다체):
+- (1) 이거 진짜 재미있어요.
+- (2) 동생한테 선물을 줬어요.
+- (3) 근데 요즘 날씨가 좀 추워요.
+- (4) 저는 엄마랑 시장에 갔어요.
+- (5) 뭐가 제일 중요해요?
 
 **Phản xạ:** nói một câu về hôm nay bằng văn nói, rồi nói lại ngay bằng văn viết.
 
@@ -146,7 +159,12 @@ Tính từ cảm xúc nói về người thứ ba thì thêm **아/어하다**: 
 
 Mẹo nhớ: hỏi "buồn vì ai?". Vì **người khác** lạnh nhạt là 서운하다; vì **mình** không đạt được là 속상하다; vì **điều tốt đã qua** là 아쉽다.
 
-**Bài tập Từ vựng 3:** Đáp lại bằng từ cảm xúc + 겠어요: (1) 친구가 열심히 준비한 발표에서 실수를 했어요. (2) 친구가 다음 주에 처음으로 한국에 가요. (3) 친구가 자기가 하지 않은 일 때문에 혼났어요. (4) 친구가 혼자 한국어 책 한 권을 다 읽었어요. (5) 친구가 좋아하는 가수의 콘서트 표를 못 샀어요.
+**Bài tập Từ vựng 3:** Đáp lại bằng từ cảm xúc + 겠어요:
+- (1) 친구가 열심히 준비한 발표에서 실수를 했어요.
+- (2) 친구가 다음 주에 처음으로 한국에 가요.
+- (3) 친구가 자기가 하지 않은 일 때문에 혼났어요.
+- (4) 친구가 혼자 한국어 책 한 권을 다 읽었어요.
+- (5) 친구가 좋아하는 가수의 콘서트 표를 못 샀어요.
 
 **Phản xạ:** kể một lần bạn thấy 뿌듯하다 và một lần thấy 당황하다, mỗi lần một câu.
 
@@ -193,7 +211,12 @@ Lưu ý: 입이 무겁다 (kín miệng) là khen. Ngược lại, 입이 가볍
 
 Mẹo nhớ: hình dung theo nghĩa đen. "Chân rộng" đi được nhiều nơi nên quen nhiều người; "tai mỏng" nên lời gì cũng lọt vào.
 
-**Bài tập Từ vựng 4:** Điền quán ngữ hợp lý (chia đuôi cho đúng): (1) 그 사람은 \_\_아서/어서 아무리 좋은 사람을 소개해도 싫다고 해요. (2) 이 요리는 \_\_는 요리라서 시간이 많이 걸려요. (3) 친구가 \_\_아서/어서 비밀을 이야기해도 괜찮아요. (4) 지수 씨는 \_\_아서/어서 회사 사람들을 다 알아요. (5) 일을 시작한 지 한 달이 되니까 이제 좀 \_\_았어요/었어요.
+**Bài tập Từ vựng 4:** Điền quán ngữ hợp lý (chia đuôi cho đúng):
+- (1) 그 사람은 \_\_아서/어서 아무리 좋은 사람을 소개해도 싫다고 해요.
+- (2) 이 요리는 \_\_는 요리라서 시간이 많이 걸려요.
+- (3) 친구가 \_\_아서/어서 비밀을 이야기해도 괜찮아요.
+- (4) 지수 씨는 \_\_아서/어서 회사 사람들을 다 알아요.
+- (5) 일을 시작한 지 한 달이 되니까 이제 좀 \_\_았어요/었어요.
 
 **Phản xạ:** tả một người bạn bằng 2 quán ngữ trong bài, mỗi quán ngữ một câu.
 
@@ -242,9 +265,18 @@ Hành động chỉ con người tự làm thì không có dạng 되다: ~~공�
 
 Mẹo nhớ: **을/를 + 하다, 이/가 + 되다**. Nhìn trợ từ trước động từ là chọn được.
 
-**Bài tập Từ vựng 5:** Chọn dạng đúng: (1) 회의 시간이 3시에서 4시로 (변경했습니다 / 변경되었습니다). (2) 우리 가족은 오랜 회의 끝에 이사를 가기로 (결정했다 / 결정되었다). (3) 태풍 때문에 비행기가 (취소했어요 / 취소됐어요). (4) 그 문제는 아직 (해결하지 / 해결되지) 않았어요. (5) 시험 결과가 너무 (걱정해요 / 걱정돼요). (6) 이 방은 지금 회의실로 (사용하고 / 사용되고) 있습니다.
+**Bài tập Từ vựng 5:** Chọn dạng đúng:
+- (1) 회의 시간이 3시에서 4시로 (변경했습니다 / 변경되었습니다).
+- (2) 우리 가족은 오랜 회의 끝에 이사를 가기로 (결정했다 / 결정되었다).
+- (3) 태풍 때문에 비행기가 (취소했어요 / 취소됐어요).
+- (4) 그 문제는 아직 (해결하지 / 해결되지) 않았어요.
+- (5) 시험 결과가 너무 (걱정해요 / 걱정돼요).
+- (6) 이 방은 지금 회의실로 (사용하고 / 사용되고) 있습니다.
 
-**Phản xạ:** nói nhanh mỗi tin bằng hai câu, một câu 하다 và một câu 되다: công ty huỷ buổi liên hoan; trường đổi lịch thi; thành phố giải quyết chuyện tắc đường.
+**Phản xạ:** nói nhanh mỗi tin bằng hai câu, một câu 하다 và một câu 되다:
+- công ty huỷ buổi liên hoan
+- trường đổi lịch thi
+- thành phố giải quyết chuyện tắc đường.
 
 ### Bài 6 – Tăng, giảm và so sánh: 오르다, 늘다, 높아지다
 Sau ngày: 56
@@ -283,7 +315,12 @@ Lỗi người Việt hay mắc: dùng 오르다 cho số người (~~학생이 
 
 Mẹo nhớ: **giá thì lên xuống (오르다/내리다), người thì thêm bớt (늘다/줄다), tỷ lệ thì cao thấp (높아지다/낮아지다)**.
 
-**Bài tập Từ vựng 6:** Chọn động từ đúng: (1) 기름 값이 지난달보다 (올랐다 / 늘었다). (2) 이 마을의 인구가 많이 (줄었다 / 내렸다). (3) 어젯밤 기온이 영하 10도까지 (떨어졌다 / 줄었다). (4) 환경 문제에 대한 관심이 (높아졌다 / 올랐다). (5) 작년에 비해 관광객 수가 20% (증가했다 / 올랐다).
+**Bài tập Từ vựng 6:** Chọn động từ đúng:
+- (1) 기름 값이 지난달보다 (올랐다 / 늘었다).
+- (2) 이 마을의 인구가 많이 (줄었다 / 내렸다).
+- (3) 어젯밤 기온이 영하 10도까지 (떨어졌다 / 줄었다).
+- (4) 환경 문제에 대한 관심이 (높아졌다 / 올랐다).
+- (5) 작년에 비해 관광객 수가 20% (증가했다 / 올랐다).
 
 **Phản xạ:** nói 3 câu về thay đổi ở nơi bạn sống trong 5 năm qua: một câu với 오르다, một câu với 늘다, một câu với 높아지다.
 
@@ -342,7 +379,10 @@ Câu mẫu dùng ngữ pháp tuần 11:
 
 Mẹo nhớ: gặp từ dài, **tách hậu tố ra trước**. Ví dụ 경쟁력 = 경쟁 + 력, tức "cạnh tranh" + "lực" = sức cạnh tranh.
 
-**Bài tập Từ vựng 7:** (1) Thêm hậu tố để có từ đúng nghĩa: 운전\_\_ (người lái xe), 학\_\_ (học phí), 국제\_\_ (quốc tế hoá), 필요\_\_ (sự cần thiết), 합격\_\_ (tỷ lệ đỗ), 이용\_\_ (tỷ lệ sử dụng). (2) Điền từ ở phần 2: 길이 많이 막히니까 \_\_을/를 이용하세요. (3) Điền từ: 요즘 회사에 가지 않고 집에서 일하는 \_\_이/가 늘었다.
+**Bài tập Từ vựng 7:**
+- (1) Thêm hậu tố để có từ đúng nghĩa: 운전\_\_ (người lái xe), 학\_\_ (học phí), 국제\_\_ (quốc tế hoá), 필요\_\_ (sự cần thiết), 합격\_\_ (tỷ lệ đỗ), 이용\_\_ (tỷ lệ sử dụng).
+- (2) Điền từ ở phần 2: 길이 많이 막히니까 \_\_을/를 이용하세요.
+- (3) Điền từ: 요즘 회사에 가지 않고 집에서 일하는 \_\_이/가 늘었다.
 
 **Phản xạ:** chọn một chủ đề (môi trường, công việc, công nghệ), nói 2 câu có dùng ít nhất 2 từ trong bài.
 
@@ -393,6 +433,12 @@ Tục ngữ thường đứng một mình như lời bình, hoặc đi với (�
 
 Mẹo nhớ: nối mỗi câu với tục ngữ Việt gần nghĩa nhất. Câu nào giống hệt tiếng Việt (mất bò, bánh vẽ) thì học trước.
 
-**Bài tập Từ vựng 8:** Chọn tục ngữ hợp với mỗi tình huống: (1) 자전거를 잃어버린 후에 비싼 자물쇠를 샀어요. (2) 이번 시험은 정말 쉬워서 10분 만에 다 풀었어요. (3) 매일 천 원씩 3년 동안 모아서 노트북을 샀어요. (4) 유명한 요리사가 방송에서 음식을 태워 버렸어요. (5) 카페에서 친구 흉을 봤는데 그 친구가 바로 옆 자리에 있었어요. (6) 그 차는 정말 멋있지만 너무 비싸서 저는 살 수 없어요.
+**Bài tập Từ vựng 8:** Chọn tục ngữ hợp với mỗi tình huống:
+- (1) 자전거를 잃어버린 후에 비싼 자물쇠를 샀어요.
+- (2) 이번 시험은 정말 쉬워서 10분 만에 다 풀었어요.
+- (3) 매일 천 원씩 3년 동안 모아서 노트북을 샀어요.
+- (4) 유명한 요리사가 방송에서 음식을 태워 버렸어요.
+- (5) 카페에서 친구 흉을 봤는데 그 친구가 바로 옆 자리에 있었어요.
+- (6) 그 차는 정말 멋있지만 너무 비싸서 저는 살 수 없어요.
 
 **Phản xạ:** chọn một tục ngữ trong bài, kể một chuyện của bạn hợp với nó trong 2–3 câu.

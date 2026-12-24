@@ -59,7 +59,10 @@ Văn viết:
 
 Từ mới: 수면 (giấc ngủ), 청소년 (thanh thiếu niên), 급격히 (đột ngột, nhanh), 젊은 층 (giới trẻ), 대책 (biện pháp đối phó), 마련하다 (chuẩn bị, xây dựng), 외로움 (sự cô đơn), 병원비 (viện phí), 경제적 (về kinh tế).
 
-**Bài tập Viết 1:** Chuyển đoạn văn nói sau thành văn viết học thuật 한다체, 5–6 câu. Đổi đủ ba lớp: đuôi câu, từ vựng, cấu trúc. Bắt buộc dùng (으)로 인해 hoặc (으)로 인한, 을/를 비롯한, 에 있어서, và một câu 는 것은 … 때문이다. Sau đó viết thêm một dòng ghi chú bằng (으)ㅁ tóm tắt cả đoạn.
+**Bài tập Viết 1:** Chuyển đoạn văn nói sau thành văn viết học thuật 한다체, 5–6 câu.
+Đổi đủ ba lớp: đuôi câu, từ vựng, cấu trúc.
+Bắt buộc dùng (으)로 인해 hoặc (으)로 인한, 을/를 비롯한, 에 있어서, và một câu 는 것은 … 때문이다.
+Sau đó viết thêm một dòng ghi chú bằng (으)ㅁ tóm tắt cả đoạn.
 
 > 요즘 혼자 사는 노인들이 진짜 많아졌어요. 근데 노인들한테는 외로움이 제일 큰 문제래요. 아프거나 다쳤을 때 도와줄 사람이 없으니까 위험하기도 하고요. 그리고 병원비 같은 돈 문제도 엄청 커요. 그래서 나라에서 좀 도와줘야 될 것 같아요.
 
@@ -152,7 +155,11 @@ Câu chuyển ý hay dùng:
 
 Từ mới: 월세 (tiền thuê nhà tháng), 계약 (hợp đồng), 곰팡이 (nấm mốc), 우울하다 (buồn, u uất), 집주인 (chủ nhà), 관리비 (phí quản lý), 계기 (cột mốc, nguyên cớ), 이듬해 (năm sau đó), 만족스럽다 (hài lòng), 낭비하다 (lãng phí).
 
-**Bài tập Viết 3:** Viết đoạn 8–10 câu bằng 한다체 theo bố cục ở mục 1. Chọn đề: (A) một lần mua đồ trên mạng bị thất vọng, (B) một lần chọn sai khóa học, (C) một chuyến du lịch thiếu chuẩn bị. Bắt buộc có: một câu 았/었더라면 … 았/었을 것이다, một câu 았/었어야 했다 hoặc (으)ㄹ걸 그랬다는 생각이 들었다, hai trong ba mẫu 고 보니, 다 보니, 았/었더니, và một câu chuyển ý ở mục 2.
+**Bài tập Viết 3:** Viết đoạn 8–10 câu bằng 한다체 theo bố cục ở mục 1. Chọn đề:
+- (A) một lần mua đồ trên mạng bị thất vọng
+- (B) một lần chọn sai khóa học
+- (C) một chuyến du lịch thiếu chuẩn bị.
+Bắt buộc có: một câu 았/었더라면 … 았/었을 것이다, một câu 았/었어야 했다 hoặc (으)ㄹ걸 그랬다는 생각이 들었다, hai trong ba mẫu 고 보니, 다 보니, 았/었더니, và một câu chuyển ý ở mục 2.
 
 ### Bài 4 – Đoạn phân tích nguyên nhân và hệ quả
 Sau ngày: 48

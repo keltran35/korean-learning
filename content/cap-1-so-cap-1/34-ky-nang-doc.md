@@ -9,7 +9,11 @@ Sau ngày: 21
 
 Từ mới: 하노이에서 왔어요 (đến từ Hà Nội).
 
-**Bài tập Đọc 1:** Đúng hay sai? (1) 란 씨는 한국 사람이에요. (2) 란 씨는 선생님이에요. (3) 민수 씨는 학생이에요. (4) 란 씨는 하노이에서 왔어요.
+**Bài tập Đọc 1:** Đúng hay sai?
+- (1) 란 씨는 한국 사람이에요.
+- (2) 란 씨는 선생님이에요.
+- (3) 민수 씨는 학생이에요.
+- (4) 란 씨는 하노이에서 왔어요.
 
 **Phản xạ:** đọc to cả đoạn trong 30 giây, rồi thay thông tin bằng của bạn.
 
@@ -20,7 +24,11 @@ Sau ngày: 28
 
 Từ mới: 작아요 (nhỏ), 정말 (thật sự), 좋아요 (tốt, thích).
 
-**Bài tập Đọc 2:** Trả lời: (1) 방에 뭐가 있어요? (2) 컴퓨터는 어디에 있어요? (3) 소파가 있어요? (4) 창문은 어디에 있어요?
+**Bài tập Đọc 2:** Trả lời:
+- (1) 방에 뭐가 있어요?
+- (2) 컴퓨터는 어디에 있어요?
+- (3) 소파가 있어요?
+- (4) 창문은 어디에 있어요?
 
 **Phản xạ:** đọc lại đoạn văn, mỗi câu che đi rồi nói lại từ trí nhớ.
 
@@ -55,7 +63,11 @@ Ngoài đường Hàn Quốc có rất nhiều chữ Hán-Hàn và từ mượn.
 
 > 메뉴: 김치찌개 8,000원 / 비빔밥 9,000원 / 불고기 12,000원 / 콜라 2,000원 / 커피 3,000원
 
-**Bài tập Đọc 4:** (1) Món nào đắt nhất? (2) 비빔밥 một bát và 콜라 một lon, tổng bao nhiêu tiền? (3) Thấy biển 출구, bạn đi vào hay đi ra? (4) Biển 금연 nghĩa là gì?
+**Bài tập Đọc 4:**
+- (1) Món nào đắt nhất?
+- (2) 비빔밥 một bát và 콜라 một lon, tổng bao nhiêu tiền?
+- (3) Thấy biển 출구, bạn đi vào hay đi ra?
+- (4) Biển 금연 nghĩa là gì?
 
 **Phản xạ:** đọc to thực đơn, kèm giá, như đang gọi món.
 
@@ -70,7 +82,11 @@ Sau ngày: 49
 
 Từ mới: 일정 (lịch trình), 회의 (cuộc họp), 파티 (bữa tiệc).
 
-**Bài tập Đọc 5:** Trả lời bằng tiếng Hàn: (1) 민수 씨는 언제 회의가 있어요? (2) 수요일 오후에 어디에 가요? (3) 친구 생일 파티는 몇 시예요? (4) 토요일에 뭐 해요?
+**Bài tập Đọc 5:** Trả lời bằng tiếng Hàn:
+- (1) 민수 씨는 언제 회의가 있어요?
+- (2) 수요일 오후에 어디에 가요?
+- (3) 친구 생일 파티는 몇 시예요?
+- (4) 토요일에 뭐 해요?
 
 **Phản xạ:** đọc to lịch trình, đọc rõ từng thứ, buổi và giờ.
 
@@ -81,7 +97,11 @@ Sau ngày: 56
 
 Từ mới: 공원 (công viên), 자전거를 타다 (đạp xe), 다음에 (lần sau).
 
-**Bài tập Đọc 6:** Đúng hay sai? (1) 민수 씨는 어제 혼자 갔어요. (2) 한강 공원에서 자전거를 탔어요. (3) 날씨가 나빴어요. (4) 민수 씨는 란 씨하고 다음에 같이 가고 싶어요.
+**Bài tập Đọc 6:** Đúng hay sai?
+- (1) 민수 씨는 어제 혼자 갔어요.
+- (2) 한강 공원에서 자전거를 탔어요.
+- (3) 날씨가 나빴어요.
+- (4) 민수 씨는 란 씨하고 다음에 같이 가고 싶어요.
 
 **Phản xạ:** viết một tin nhắn trả lời Minsu bằng 2 câu, đọc to lên.
 

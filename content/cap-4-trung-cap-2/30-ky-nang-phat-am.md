@@ -51,7 +51,13 @@ Chú ý biến âm: 학습에 \[학쓰베\], 것은 \[거슨\], 꾸준함이다 
 
 Mẹo nhớ: **ngắt sau cả cụm, không ngắt giữa cụm.** Nếu chỗ bạn định ngắt nằm ngay trước 로 인한 hay 에 있어서 thì đó là chỗ sai.
 
-**Bài tập Phát âm 1:** Ghi cách đọc rồi đọc to, ghi âm: (1) 제출했음 (2) 참석하지 않음 (3) 여권 (4) 안과 (5) 대가 (6) Đánh dấu chỗ ngắt (/) rồi đọc: 기후 변화로 인한 문제를 비롯해 해결해야 할 과제가 많다.
+**Bài tập Phát âm 1:** Ghi cách đọc rồi đọc to, ghi âm:
+- (1) 제출했음
+- (2) 참석하지 않음
+- (3) 여권
+- (4) 안과
+- (5) 대가
+- (6) Đánh dấu chỗ ngắt (/) rồi đọc: 기후 변화로 인한 문제를 비롯해 해결해야 할 과제가 많다.
 
 **Phản xạ:** viết rồi đọc to 2 dòng ghi chú kiểu (으)ㅁ về việc bạn đã làm hôm nay, ví dụ 숙제를 끝냈음.
 
@@ -97,7 +103,11 @@ Các từ 조금, 좀 làm lời phản bác mềm đi. Ngược lại, nói nha
 
 Mẹo nhớ: **gật trước, lắc sau.** Vế ghi nhận lên giọng nhẹ, vế phản bác hạ giọng và bình tĩnh.
 
-**Bài tập Phát âm 2:** Ghi chỗ biến âm rồi đọc to đúng ngữ điệu, ghi âm: (1) Nêu ý kiến: 규칙을 바꿀 필요가 있다고 봅니다. (2) Nêu ý kiến: 이 문제는 정부가 해결하지 않을 수 없습니다. (3) Phản bác: 좋은 의견이지만 저는 조금 다르게 봅니다. (4) Phản bác: 물론 장점도 있지만 부작용이 생길 수밖에 없습니다.
+**Bài tập Phát âm 2:** Ghi chỗ biến âm rồi đọc to đúng ngữ điệu, ghi âm:
+- (1) Nêu ý kiến: 규칙을 바꿀 필요가 있다고 봅니다.
+- (2) Nêu ý kiến: 이 문제는 정부가 해결하지 않을 수 없습니다.
+- (3) Phản bác: 좋은 의견이지만 저는 조금 다르게 봅니다.
+- (4) Phản bác: 물론 장점도 있지만 부작용이 생길 수밖에 없습니다.
 
 **Phản xạ:** bạn nghe "SNS는 청소년에게 나쁘다고 봅니다." Đáp lại bằng một vế ghi nhận và một vế phản bác, đúng ngữ điệu.
 
@@ -147,7 +157,13 @@ Bước 1: ㄹ thành ㄴ. Bước 2: ㄴ kéo patchim thành âm mũi (ㄱ thà
 
 Mẹo nhớ: **ㄹ chỉ giữ được mình khi đứng cạnh ㄴ hoặc ㄹ.** Đứng sau các patchim khác, nó biến thành ㄴ.
 
-**Bài tập Phát âm 3:** Ghi cách đọc, nói quy tắc, rồi đọc to: (1) 관리 (2) 분량 (3) 입원료 (4) 대통령 (5) 목록 (6) 합리적
+**Bài tập Phát âm 3:** Ghi cách đọc, nói quy tắc, rồi đọc to:
+- (1) 관리
+- (2) 분량
+- (3) 입원료
+- (4) 대통령
+- (5) 목록
+- (6) 합리적
 
 **Phản xạ:** đọc nhanh 3 lần liền: 심리, 협력, 논리, 독립.
 
@@ -188,7 +204,12 @@ Lỗi hay gặp: đọc 뻔했어요 nhẹ như câu kể thường. Chữ 뻔 p
 
 Mẹo nhớ: **hối tiếc thì chậm và thấp, suýt nữa thì nhấn 뻔, vỡ lẽ thì ngừng sau 보니.**
 
-**Bài tập Phát âm 4:** Ghi chỗ biến âm rồi đọc đúng cảm xúc, ghi âm: (1) 미리 연락했더라면 좋았을 텐데요. (2) 우산을 가져올걸 그랬어요. (3) 그 말은 하지 말걸. (4) 계단에서 넘어질 뻔했어요. (5) 막상 먹고 보니 생각보다 맛있었다.
+**Bài tập Phát âm 4:** Ghi chỗ biến âm rồi đọc đúng cảm xúc, ghi âm:
+- (1) 미리 연락했더라면 좋았을 텐데요.
+- (2) 우산을 가져올걸 그랬어요.
+- (3) 그 말은 하지 말걸.
+- (4) 계단에서 넘어질 뻔했어요.
+- (5) 막상 먹고 보니 생각보다 맛있었다.
 
 **Phản xạ:** kể 2 câu về một lần bạn suýt lỡ việc gì, dùng 하마터면 … 뻔했다 và 았/었더라면.
 
@@ -233,7 +254,12 @@ Vế 다가는 lên nhẹ, vế hậu quả nói chậm và nặng hơn, như đ
 
 Mẹo nhớ: **tiểu từ nhấn mạnh như mũi tên chỉ vào từ đứng trước nó.** Từ đó phải to và rõ nhất câu.
 
-**Bài tập Phát âm 5:** Ghi từ cần nhấn và chỗ biến âm, rồi đọc to, ghi âm: (1) 주말에 쉬기는커녕 잠도 제대로 못 잤다. (2) 가장 친한 친구마저 내 말을 믿지 않았다. (3) 건강이야말로 가장 큰 재산이다. (4) 여름에는 매출이 높은 데 반해 겨울에는 매우 낮다. (5) 이 영화를 좋아하는 사람이 있는가 하면 싫어하는 사람도 있다.
+**Bài tập Phát âm 5:** Ghi từ cần nhấn và chỗ biến âm, rồi đọc to, ghi âm:
+- (1) 주말에 쉬기는커녕 잠도 제대로 못 잤다.
+- (2) 가장 친한 친구마저 내 말을 믿지 않았다.
+- (3) 건강이야말로 가장 큰 재산이다.
+- (4) 여름에는 매출이 높은 데 반해 겨울에는 매우 낮다.
+- (5) 이 영화를 좋아하는 사람이 있는가 하면 싫어하는 사람도 있다.
 
 ### Bài 6 – Đọc số lớn: 만, 억, 조 và %p
 Sau ngày: 56
@@ -283,7 +309,13 @@ Từ hay đi kèm:
 
 Mẹo nhớ: **gặp số dài, lấy bút gạch từ phải sang cứ 4 số một vạch.** Vạch đầu là 만, vạch hai là 억, vạch ba là 조.
 
-**Bài tập Phát âm 6:** Viết cách đọc bằng chữ Hàn rồi đọc to: (1) 5,100만 명 (2) 1억 3천만 원 (3) 64조 원 (4) 4분의 1 (5) 2.5%p (6) 15,000,000
+**Bài tập Phát âm 6:** Viết cách đọc bằng chữ Hàn rồi đọc to:
+- (1) 5,100만 명
+- (2) 1억 3천만 원
+- (3) 64조 원
+- (4) 4분의 1
+- (5) 2.5%p
+- (6) 15,000,000
 
 ### Bài 7 – Đọc to bài văn câu 54
 Sau ngày: 70
@@ -364,4 +396,6 @@ Giọng bản tin đều và nhanh. Câu đầu tiên là tin chính: nhấn ch�
 
 Mẹo nhớ: **bản tin đều và nhanh, thuyết trình chậm và rõ.** Shadowing bản tin trước, nói thuyết trình sau thì tốc độ của bạn sẽ thấy dễ hơn.
 
-**Bài tập Phát âm 8:** (1) Shadowing hai câu bản tin ở trên 3 lần, ghi âm lần cuối và so tốc độ, chỗ ngắt với audio. (2) Nói liền 2 phút, có ghi âm và bấm giờ, về chủ đề "인공지능이 우리 생활에 미치는 영향". Dùng khung 3 phần và ít nhất hai mẫu: 는 추세이다, 는 것으로 보인다, (으)ㄹ 필요가 있다, 에 달려 있다.
+**Bài tập Phát âm 8:**
+- (1) Shadowing hai câu bản tin ở trên 3 lần, ghi âm lần cuối và so tốc độ, chỗ ngắt với audio.
+- (2) Nói liền 2 phút, có ghi âm và bấm giờ, về chủ đề "인공지능이 우리 생활에 미치는 영향". Dùng khung 3 phần và ít nhất hai mẫu: 는 추세이다, 는 것으로 보인다, (으)ㄹ 필요가 있다, 에 달려 있다.

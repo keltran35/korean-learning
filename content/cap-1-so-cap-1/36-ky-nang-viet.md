@@ -18,7 +18,12 @@ Vì có biến âm, nhiều từ **đọc một kiểu, viết một kiểu**. L
 
 Mẹo: nhớ **gốc từ**. 좋다 có ㅎ nên 좋아요 vẫn giữ ㅎ; 있다 có ㅆ nên 있어요 viết ㅆ ở patchim.
 
-**Bài tập Viết 1:** Viết đúng chính tả từ có cách đọc sau: (1) \[으막\] – âm nhạc (2) \[머거요\] – ăn (3) \[공부함니다\] – học (4) \[마시써요\] – ngon (5) \[조아해요\] – thích.
+**Bài tập Viết 1:** Viết đúng chính tả từ có cách đọc sau:
+- (1) \[으막\] – âm nhạc
+- (2) \[머거요\] – ăn
+- (3) \[공부함니다\] – học
+- (4) \[마시써요\] – ngon
+- (5) \[조아해요\] – thích.
 
 **Phản xạ:** mỗi ngày chép lại 5 từ có biến âm trong bài học, viết đúng chính tả rồi đọc to theo cách đọc.
 
@@ -129,6 +134,8 @@ Tin nhắn rủ đi chơi có 4 phần: **chào → rủ (thời gian, địa đ
 
 Từ mới: 새 (mới), 생기다 → 생겼어요 (mới mở).
 
-**Bài tập Viết 8:** Viết 2 tin nhắn: (1) rủ đồng nghiệp đi ăn trưa ngày mai; (2) trả lời từ chối một lời rủ, có xin lỗi và nêu lý do bằng 아서/어서.
+**Bài tập Viết 8:** Viết 2 tin nhắn:
+- (1) rủ đồng nghiệp đi ăn trưa ngày mai
+- (2) trả lời từ chối một lời rủ, có xin lỗi và nêu lý do bằng 아서/어서.
 
 **Phản xạ:** gửi thật một tin nhắn tiếng Hàn ngắn cho bạn học hoặc ghi vào ghi chú điện thoại.

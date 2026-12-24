@@ -2,6 +2,7 @@ import { esc } from '../lib/util.js';
 import { state } from '../state.js';
 import { mdNode, $ } from '../ui/dom.js';
 import { enter, view } from '../ui/shell.js';
+import { answerPageMd } from '../lib/answers.js';
 
 const firstLine = md => (md.split('\n').find(l => l.trim() && !/^[|#]/.test(l)) || '').replace(/[*\\]/g, '').slice(0, 90);
 
@@ -19,5 +20,6 @@ export function showRef(id) {
   enter('me');
   view().innerHTML = `<article class="band"><div class="wrap narrow"><a class="back" href="#lib">‹ Tài liệu</a>
     <h1>${esc(r.title)}</h1><div id="lesson"></div></div></article>`;
-  $('#lesson').append(mdNode(r.md));
+  // Trang Đáp án: bảng đáp án dài đổi thành từng khối, mỗi ý một dòng.
+  $('#lesson').append(mdNode(/^Đáp án/.test(r.title) ? answerPageMd(r.md) : r.md));
 }

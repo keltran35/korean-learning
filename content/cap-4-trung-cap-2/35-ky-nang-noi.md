@@ -63,7 +63,12 @@ Từ mới: 발표 (bài thuyết trình), 대상 (đối tượng), 응답자 (
 | 자전거, 걷기 | 10% |
 | 하루 평균 출퇴근 시간 | 1시간 10분 |
 
-**Phản xạ:** đọc to thật nhanh: 42% / 1,500명 / 2.5배 / 절반 / 열 명 중 네 명.
+**Phản xạ:** đọc to thật nhanh:
+- 42%
+- 1,500명
+- 2.5배
+- 절반
+- 열 명 중 네 명.
 
 ### Bài 2 – Tranh luận: đồng ý và phản đối lịch sự
 Sau ngày: 14
@@ -124,7 +129,10 @@ Lý do bằng mẫu tuần 2:
 
 Từ mới: 토론 (cuộc tranh luận), 찬성 (tán thành), 반대 (phản đối), 동의하다 (đồng ý), 일리가 있다 (có lý), 재택근무 (làm việc tại nhà), 집중하다 (tập trung), 오해 (hiểu lầm), 입장 (lập trường, phía), 사회자 (người điều khiển chương trình), 복습하다 (ôn bài).
 
-**Bài tập Nói 2:** Đề tranh luận: 초등학생에게 숙제를 내지 말아야 한다 (Không nên giao bài tập về nhà cho học sinh tiểu học). Bấm 🔊 nghe ý kiến của người nói trước. Sau đó ghi âm lượt đáp lại 5–7 câu theo khung ở mục 1, đuôi 습니다. Bạn đồng ý hay phản đối đều được, nhưng phải có: một câu thừa nhận, một câu 다고 봅니다 hoặc 다고 보기는 어렵습니다, và một trong ba mẫu 지 않을 수 없다, 기 마련이다, (으)ㄹ 필요가 있다.
+**Bài tập Nói 2:** Đề tranh luận: 초등학생에게 숙제를 내지 말아야 한다 (Không nên giao bài tập về nhà cho học sinh tiểu học).
+Bấm 🔊 nghe ý kiến của người nói trước.
+Sau đó ghi âm lượt đáp lại 5–7 câu theo khung ở mục 1, đuôi 습니다.
+Bạn đồng ý hay phản đối đều được, nhưng phải có: một câu thừa nhận, một câu 다고 봅니다 hoặc 다고 보기는 어렵습니다, và một trong ba mẫu 지 않을 수 없다, 기 마련이다, (으)ㄹ 필요가 있다.
 
 🔊 남자: 저는 초등학생에게 숙제를 내지 말아야 한다고 봅니다. 아이들은 학교에서 이미 여섯 시간 넘게 공부합니다.
 
@@ -175,7 +183,11 @@ Khi kể cho bạn bè về một món đồ, một khách sạn hay một quán
 
 Từ mới: 품질 (chất lượng), 무선 이어폰 (tai nghe không dây), 오래가다 (dùng được lâu), 통화 (cuộc gọi điện thoại), 상대방 (người bên kia), 아쉽다 (tiếc, chưa như ý), 헤매다 (lúng túng, loay hoay), 숙소 (chỗ ở), 조식 (bữa sáng ở khách sạn), 방음 (cách âm), 위치 (vị trí).
 
-**Bài tập Nói 3:** Chọn một đề, ghi âm 1 phút theo khung 4 bước, đuôi 아요/어요: (A) một khách sạn hoặc homestay bạn từng ở, (B) một ứng dụng bạn dùng hằng ngày, (C) một quán ăn gần nhà. Dùng ít nhất 3 mức trong bảng ở mục 2, một câu (으)ㄹ 만하다, và một trong bốn mẫu (으)ㄹ 리가 없다, (으)ㄹ 뻔했다, 기 십상이다, (으)ㄹ걸요.
+**Bài tập Nói 3:** Chọn một đề, ghi âm 1 phút theo khung 4 bước, đuôi 아요/어요:
+- (A) một khách sạn hoặc homestay bạn từng ở
+- (B) một ứng dụng bạn dùng hằng ngày
+- (C) một quán ăn gần nhà.
+Dùng ít nhất 3 mức trong bảng ở mục 2, một câu (으)ㄹ 만하다, và một trong bốn mẫu (으)ㄹ 리가 없다, (으)ㄹ 뻔했다, 기 십상이다, (으)ㄹ걸요.
 
 **Phản xạ:** nghe tên một món đồ trong nhà (điện thoại, ghế, nồi cơm), nói ngay một câu đánh giá có mức độ.
 
@@ -225,7 +237,10 @@ Sau ngày: 27
 
 Từ mới: 실패 (thất bại), 과제 (bài tập lớn), 팀원 (thành viên nhóm), 마감 (hạn chót), 지치다 (kiệt sức), 역할 (vai trò), 청하다 (xin, đề nghị), 교훈 (bài học), 첨삭 (sửa bài viết).
 
-**Bài tập Nói 4:** Kể 1–1,5 phút về một thất bại của bạn theo khung 5 bước, ghi âm. Gợi ý: một kỳ thi trượt, một lần mua sắm sai, một lần làm hỏng việc ở chỗ làm thêm. Bắt buộc có: một câu 았/었더라면, một câu (으)ㄹ걸 그랬다 hoặc 지 말걸 그랬다, hai trong ba mẫu 고 보니, 다 보니, 았/었더니. Câu cuối nói bạn đã thay đổi thế nào.
+**Bài tập Nói 4:** Kể 1–1,5 phút về một thất bại của bạn theo khung 5 bước, ghi âm.
+Gợi ý: một kỳ thi trượt, một lần mua sắm sai, một lần làm hỏng việc ở chỗ làm thêm.
+Bắt buộc có: một câu 았/었더라면, một câu (으)ㄹ걸 그랬다 hoặc 지 말걸 그랬다, hai trong ba mẫu 고 보니, 다 보니, 았/었더니.
+Câu cuối nói bạn đã thay đổi thế nào.
 
 ### Bài 5 – Cảnh báo và khuyên trong tình huống nghiêm túc
 Sau ngày: 41
@@ -320,7 +335,9 @@ Phỏng vấn học bổng khác phỏng vấn xin việc ở chỗ hỏi nhiề
 
 Từ mới: 면접 (phỏng vấn), 면접관 (người phỏng vấn), 지원자 (ứng viên), 지원 동기 (lý do ứng tuyển), 귀사 (quý công ty), 장학금 (học bổng), 무역 (thương mại), 물류 (vận tải hàng hoá, logistics), 지사 (chi nhánh), 초안 (bản nháp), 성장하다 (phát triển, trưởng thành), 차근차근 (từ từ, từng bước).
 
-**Bài tập Nói 6:** Chọn (A) xin việc ở một công ty Hàn Quốc tại Việt Nam, hoặc (B) xin học bổng thạc sĩ ở Hàn Quốc. Bấm 🔊 nghe từng câu hỏi, dừng lại và ghi âm câu trả lời 4–6 câu, đuôi 습니다. Trong cả bài phải có: một 아/어 오다, một 아/어 가다, một 는 대로, và một câu kể khó khăn có 았/었더라면 hoặc (으)ㄹ 뻔했다.
+**Bài tập Nói 6:** Chọn (A) xin việc ở một công ty Hàn Quốc tại Việt Nam, hoặc (B) xin học bổng thạc sĩ ở Hàn Quốc.
+Bấm 🔊 nghe từng câu hỏi, dừng lại và ghi âm câu trả lời 4–6 câu, đuôi 습니다.
+Trong cả bài phải có: một 아/어 오다, một 아/어 가다, một 는 대로, và một câu kể khó khăn có 았/었더라면 hoặc (으)ㄹ 뻔했다.
 
 🔊 Câu hỏi 1: 간단하게 자기소개를 해 주십시오.
 
@@ -369,7 +386,10 @@ Từ nối giữa hai mặt:
 
 Từ mới: 키오스크 (máy gọi món tự động), 인건비 (chi phí nhân công), 익숙해지다 (trở nên quen), 화면 (màn hình), 도구 (công cụ), 중고 거래 (mua bán đồ cũ), 사기 (lừa đảo), 반값 (nửa giá), 짧은 동영상 (video ngắn).
 
-**Bài tập Nói 7:** Chọn một đề, nói 1,5–2 phút theo khung 4 bước, đuôi 습니다, ghi âm: (A) mua bán đồ cũ qua ứng dụng, (B) xem video ngắn. Bắt buộc có: 다시피, 는가 하면 hoặc 는 데 반해, (으)ㄹ 정도로 hoặc (으)ㄹ 만큼, 에 불과하다 hoặc (이)나 다름없다, và câu kết có 에 달려 있다.
+**Bài tập Nói 7:** Chọn một đề, nói 1,5–2 phút theo khung 4 bước, đuôi 습니다, ghi âm:
+- (A) mua bán đồ cũ qua ứng dụng
+- (B) xem video ngắn.
+Bắt buộc có: 다시피, 는가 하면 hoặc 는 데 반해, (으)ㄹ 정도로 hoặc (으)ㄹ 만큼, 에 불과하다 hoặc (이)나 다름없다, và câu kết có 에 달려 있다.
 
 ### Bài 8 – Tóm tắt và bình luận một bài báo
 Sau ngày: 77
@@ -414,6 +434,7 @@ Tóm tắt và bình luận:
 
 Từ mới: 기사 (bài báo), 대출 (cho mượn, khoản vay), 전자책 (sách điện tử), 예산 (ngân sách), 꼽다 (kể ra, chọn ra), 대체로 (nhìn chung), 균형 (sự cân bằng), 주거 (nhà ở, chỗ ở), 고령 운전자 (người lái xe cao tuổi), 대중교통 (giao thông công cộng), 생명 (sinh mạng).
 
-**Bài tập Nói 8:** Đọc bài báo dưới đây hai lần, gập lại, rồi ghi âm 1,5 phút: tóm tắt 3–4 câu và bình luận 3–4 câu theo khung 5 bước. Bắt buộc có: 에 따르면, một câu 는 추세이다 hoặc 는 것으로 보인다, ít nhất một câu 다고 합니다 cho thông tin bài báo, và một câu 다고 봅니다 cho ý của bạn.
+**Bài tập Nói 8:** Đọc bài báo dưới đây hai lần, gập lại, rồi ghi âm 1,5 phút: tóm tắt 3–4 câu và bình luận 3–4 câu theo khung 5 bước.
+Bắt buộc có: 에 따르면, một câu 는 추세이다 hoặc 는 것으로 보인다, ít nhất một câu 다고 합니다 cho thông tin bài báo, và một câu 다고 봅니다 cho ý của bạn.
 
 > 최근 65세 이상 운전자가 낸 교통사고가 늘어나는 추세이다. 한 조사에 따르면 지난해 고령 운전자의 사고는 10년 전보다 두 배 가까이 증가하였다. 이에 따라 일정한 나이가 되면 운전 능력을 다시 시험해야 한다는 목소리가 높다. 그러나 대중교통이 부족한 지역의 노인들은 운전을 하지 않으면 병원에 가기도 어렵다고 반대하고 있다.

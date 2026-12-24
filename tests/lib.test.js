@@ -9,6 +9,7 @@ import { addDays, daysBetween, newCard, grade, nextLabel, addCards, queue, deckS
 import { add, streak, lastDays, prune, missedDays, applyFreezes } from '../src/lib/stats.js';
 import { parseQuiz, groupScore, placementResult, nearestAvailable } from '../src/lib/quiz.js';
 import { splitMcq, mcqKeys, qNum } from '../src/lib/mcq.js';
+import { answerMd, answersBlockMd, answerPageMd } from '../src/lib/answers.js';
 import { REPO, TREATS, donateReady, safeLink, fromPrefill, formReady, formBody, MAX_MESSAGE, fmtVnd, deviceInfo, issueUrl } from '../src/lib/support.js';
 import { makeBackup, checkBackup, toCode, fromCode, daysSinceBackup, fileName, KEYS } from '../src/lib/backup.js';
 import {
@@ -41,6 +42,13 @@ describe('markdown', () => {
     expect(md2html('- a\n- b')).toBe('<ul><li>a</li><li>b</li></ul>');
     expect(md2html('> x')).toBe('<blockquote><p>x</p></blockquote>');
     expect(md2html('### T')).toBe('<h4>T</h4>');
+  });
+  it('danh sách có một cấp con (dòng thụt vào "  - ")', () => {
+    expect(md2html('**Bài 1:**\n- (1) Đổi:\n  - 가\n  - 나\n- (2) Viết')).toBe(
+      '<p><strong>Bài 1:</strong></p><ul><li>(1) Đổi:<ul><li>가</li><li>나</li></ul></li><li>(2) Viết</li></ul>');
+    expect(md2html('1. a\n   - x\n2. b')).toBe('<ol><li>a<ul><li>x</li></ul></li><li>b</li></ol>');
+    expect(md2html('  - lẻ\n  - loi')).toBe('<ul><li>lẻ<ul><li>loi</li></ul></li></ul>');
+    expect(md2html('1. a\n- b')).toBe('<ol><li>a</li></ol><ul><li>b</li></ul>');
   });
 });
 
@@ -693,5 +701,37 @@ describe('bài tập trắc nghiệm tự chấm', () => {
     expect(mcqKeys('Bài mẫu: …', [{ n: null }])).toBeNull();
     expect(mcqKeys('① ② ③', [{ n: null }, { n: null }])).toBeNull();
     expect(mcqKeys('②', [])).toBeNull();
+  });
+});
+
+describe('trình bày đáp án', () => {
+  it('tách (1) (2)… thành từng dòng, giữ phần mở đầu', () => {
+    expect(answerMd('Gợi ý: (1) 는 (2) 은 (3) 는')).toBe('Gợi ý:\n- (1) 는\n- (2) 은\n- (3) 는');
+  });
+  it('tách "Câu N" rồi ý con thụt vào bên dưới', () => {
+    expect(answerMd('Câu 1. (1) 가 (2) 나. Câu 2. ④ – vì …')).toBe('- Câu 1.\n  - (1) 가\n  - (2) 나.\n- Câu 2. ④ – vì …');
+  });
+  it('chọn kiểu mốc xuất hiện trước: "1. 2." ngoài, "Câu N" bên trong', () => {
+    expect(answerMd('1. a) 가 b) 나 2. Câu 1 ② Câu 2 ①')).toBe('- 1.\n  - a) 가\n  - b) 나\n- 2.\n  - Câu 1 ②\n  - Câu 2 ①');
+  });
+  it('chỉ tách khi số tăng liên tiếp từ 1, không cắt số lẻ trong câu', () => {
+    expect(answerMd('Năm 2015. Có 2 người (3) đến.')).toBe('Năm 2015. Có 2 người (3) đến.');
+    expect(answerMd('Chỉ có (1) một ý.')).toBe('Chỉ có (1) một ý.');
+    expect(answerMd('Câu 21: ② Câu 22: ④')).toBe('- Câu 21: ②\n- Câu 22: ④');
+  });
+  it('nhiều ô ghép bằng " · " thì mỗi ô một khối', () => {
+    expect(answerMd('Câu A: ㉠ 가 ㉡ 나 · Câu B: ②')).toBe('Câu A:\n- ㉠ 가\n- ㉡ 나\nCâu B: ②');
+  });
+  it('trang Đáp án: bảng "| Bài | Đáp án |" thành từng khối, bảng khác giữ nguyên', () => {
+    const md = '## Đáp án\n\n| Bài | Đáp án |\n| --- | --- |\n| 1.1 | (1) 가 (2) 나 |\n| 1.2 | ② |\n\n| Câu | Đáp án | Vì sao |\n| --- | --- | --- |\n| T1 | ② | x |';
+    expect(answerPageMd(md)).toBe('## Đáp án\n\n**Bài 1.1**\n- (1) 가\n- (2) 나\n\n**Bài 1.2**\n②\n\n| Câu | Đáp án | Vì sao |\n| --- | --- | --- |\n| T1 | ② | x |');
+    expect(answersBlockMd([['Nghe 1', '③']])).toBe('**Bài Nghe 1**\n③');
+  });
+});
+
+describe('trình bày đáp án: giải thích từng lựa chọn', () => {
+  it('"; ② …; ③ …" trong một câu thành các dòng con', () => {
+    expect(answerMd('Câu 1. ① – vì A; ② sai B; ③ sai C. Câu 2. ④'))
+      .toBe('- Câu 1. ① – vì A\n  - ② sai B\n  - ③ sai C.\n- Câu 2. ④');
   });
 });

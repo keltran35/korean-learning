@@ -24,7 +24,10 @@ Mẹo: 해 주십시오 là câu người phỏng vấn hay nói, nghĩa là "xi
 
 **Bài tập Nói 1:** Ghi âm 45 giây tự giới thiệu kiểu phỏng vấn, 5–6 câu đuôi 습니다: tên, quê, học gì, làm gì, sở thích, câu kết. Nghe lại: còn câu nào lỡ dùng 아요/어요 không?
 
-**Phản xạ:** nói nhanh 3 câu chào trang trọng: 처음 뵙겠습니다 / 만나서 반갑습니다 / 잘 부탁드립니다.
+**Phản xạ:** nói nhanh 3 câu chào trang trọng:
+- 처음 뵙겠습니다
+- 만나서 반갑습니다
+- 잘 부탁드립니다.
 
 ### Bài 2 – Nói chuyện với người lớn tuổi
 Sau ngày: 14
@@ -189,4 +192,8 @@ Khung mô tả: **đau ở đâu → từ khi nào (부터) → sau việc gì (
 
 **Bài tập Nói 8:** Đóng vai bệnh nhân, ghi âm 1 phút mô tả 2 triệu chứng của bạn theo khung, hỏi bác sĩ một câu (약은 하루에 몇 번 먹어요? hoặc 일하러 가도 돼요?). Sau đó tự đổi vai, nói lời khuyên của bác sĩ.
 
-**Phản xạ:** nhìn từng bộ phận cơ thể, nói nhanh: 머리가 아파요 / 목이 아파요 / 배가 아파요 / 열이 나요.
+**Phản xạ:** nhìn từng bộ phận cơ thể, nói nhanh:
+- 머리가 아파요
+- 목이 아파요
+- 배가 아파요
+- 열이 나요.

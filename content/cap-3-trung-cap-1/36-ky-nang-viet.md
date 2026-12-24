@@ -80,7 +80,9 @@ Từ mới: 학원 (trung tâm học thêm), 룸메이트 (bạn cùng phòng), 
 - Viết sai 이었다/였다: danh từ có patchim dùng **이었다** (학생이었다), không patchim dùng **였다** (의사였다). Không có dạng ~~학생이였다~~.
 - Vẫn xưng 저: ~~저는 피곤했다~~. Đúng: 나는 피곤했다, hoặc bỏ luôn chủ ngữ.
 
-**Bài tập Viết 1:** Viết nhật ký 7–8 câu về một ngày gần đây của bạn, có dòng ngày tháng và thời tiết. Bắt buộc có: một câu 고 싶다, một câu 아/어야 한다, một câu (으)ㄹ 것이다, một câu kể lại lời người khác ((으)라고, 자고 hoặc 다고 하다), một câu cảm xúc ở mục 4. Viết xong gạch chân mọi đuôi câu và kiểm tra: không còn 요, 습니다, 저.
+**Bài tập Viết 1:** Viết nhật ký 7–8 câu về một ngày gần đây của bạn, có dòng ngày tháng và thời tiết.
+- Bắt buộc có: một câu 고 싶다, một câu 아/어야 한다, một câu (으)ㄹ 것이다, một câu kể lại lời người khác ((으)라고, 자고 hoặc 다고 하다), một câu cảm xúc ở mục 4.
+- Viết xong gạch chân mọi đuôi câu và kiểm tra: không còn 요, 습니다, 저.
 
 **Phản xạ:** tối nay trước khi ngủ, nói thầm 3 câu 한다체 về ngày hôm nay: một việc đã làm, một cảm xúc, một việc ngày mai sẽ làm.
 
@@ -243,7 +245,9 @@ Từ mới: 서점 (hiệu sách), 주인 (chủ), 창가 (bên cửa sổ), 마
 - Dùng 더라 cho việc của chính mình: ~~나는 많이 먹더라~~. Đúng: 나는 많이 먹었다.
 - Câu nào cũng 그리고. Dùng từ nối thời gian ở mục 3.
 
-**Bài tập Viết 3:** Viết một đoạn văn 7–9 câu bằng 한다체 kể về một người hoặc một nơi trong quá khứ mà bạn hay nhớ: ngôi nhà cũ, một người bạn thời phổ thông, hoặc một món ăn ngày trước mẹ hay nấu. Bắt buộc có: ít nhất hai 던, một 았/었던, câu 그러던 어느 날, một 고 말다 hoặc 아/어 버리다, và câu cuối nói cảm nghĩ hiện tại. Viết theo bố cục 4 phần ở mục 4.
+**Bài tập Viết 3:** Viết một đoạn văn 7–9 câu bằng 한다체 kể về một người hoặc một nơi trong quá khứ mà bạn hay nhớ: ngôi nhà cũ, một người bạn thời phổ thông, hoặc một món ăn ngày trước mẹ hay nấu.
+- Bắt buộc có: ít nhất hai 던, một 았/었던, câu 그러던 어느 날, một 고 말다 hoặc 아/어 버리다, và câu cuối nói cảm nghĩ hiện tại.
+- Viết theo bố cục 4 phần ở mục 4.
 
 ### Bài 4 – Email trang trọng: nhờ việc và xin lỗi
 Sau ngày: 42
@@ -324,7 +328,10 @@ Từ mới: 추천서 (thư giới thiệu), 교환 학생 (sinh viên trao đ�
 - Kể lý do một đoạn dài rồi mới nói việc chính. Người đọc phải đọc hết mới biết bạn cần gì.
 - Nhờ mà không có hạn: người nhận không biết cần làm gấp đến đâu.
 
-**Bài tập Viết 4:** Bạn có lịch phỏng vấn ở một công ty Hàn vào thứ Năm tuần sau lúc 10 giờ sáng. Nhưng lịch thi cuối kỳ của trường vừa đổi, trùng đúng giờ đó. Viết email 8–10 câu gửi người phụ trách tuyển dụng ở phòng nhân sự: xin lỗi, nêu lý do, nhờ đổi lịch và đưa ra hai thời gian khác mà bạn có thể đến, xin hồi âm. Bắt buộc có: tiêu đề có nhãn, 께, 다름이 아니라, một mẫu nguyên nhân của tuần 6, một câu nhờ mức 3 hoặc 4, 드림 hoặc 올림.
+**Bài tập Viết 4:** Bạn có lịch phỏng vấn ở một công ty Hàn vào thứ Năm tuần sau lúc 10 giờ sáng.
+Nhưng lịch thi cuối kỳ của trường vừa đổi, trùng đúng giờ đó.
+- Viết email 8–10 câu gửi người phụ trách tuyển dụng ở phòng nhân sự: xin lỗi, nêu lý do, nhờ đổi lịch và đưa ra hai thời gian khác mà bạn có thể đến, xin hồi âm.
+- Bắt buộc có: tiêu đề có nhãn, 께, 다름이 아니라, một mẫu nguyên nhân của tuần 6, một câu nhờ mức 3 hoặc 4, 드림 hoặc 올림.
 
 ### Bài 5 – Chính tả và cách viết cách chữ trung cấp
 Sau ngày: 56
@@ -471,7 +478,9 @@ Câu đúng mà đơn giản vẫn được điểm, nhưng dùng ngữ pháp tr
 
 Từ mới: 가격 (giá cả), 품질 (chất lượng), 금방 (chẳng mấy chốc), 경우 (trường hợp), 기억력 (trí nhớ), 저장되다 (được lưu lại), 밤을 새우다 (thức trắng đêm), 충분히 (đầy đủ), 후기 (bài đánh giá, nhận xét), 직접 (trực tiếp), 믿다 (tin), 비교하다 (so sánh).
 
-**Bài tập Viết 6:** Điền ㉠, ㉡ cho hai đoạn văn sau bằng 한다체, theo dạng câu 52. Trước khi viết, ghi bên cạnh mỗi chỗ trống nó thuộc loại nào trong 4 loại ở mục 1. Lưu ý: 아/어서는 안 된다 nghĩa là "không được".
+**Bài tập Viết 6:** Điền ㉠, ㉡ cho hai đoạn văn sau bằng 한다체, theo dạng câu 52.
+Trước khi viết, ghi bên cạnh mỗi chỗ trống nó thuộc loại nào trong 4 loại ở mục 1.
+Lưu ý: 아/어서는 안 된다 nghĩa là "không được".
 
 > 다음 글의 ㉠과 ㉡에 알맞은 말을 각각 한 문장으로 쓰십시오.
 
@@ -549,7 +558,10 @@ Câu 53 và 54 viết trên giấy kẻ ô. Mỗi chữ Hàn một ô, khoảng 
 - Dùng 반면에 nối hai ý cùng chiều: ~~남자는 운동이 많은 반면에 여자도 운동이 많았다~~. Cùng chiều thì dùng 남녀 모두.
 - Đoán nguyên nhân mà đề không cho: ~~남자는 건강을 걱정하기 때문인 것 같다~~.
 
-**Bài tập Viết 7:** Viết bài 200–300 chữ theo đề sau (dạng câu 53), rồi tự chấm bằng bảng tiêu chí ngày 69. Số liệu là khảo sát của một viện nghiên cứu với 1.000 người: 500 người tuổi 20–29 (20대) và 500 người tuổi 60–69 (60대). Đề thật vẽ biểu đồ, app ghi số liệu thành bảng. Trong đề, 에 대한 nghĩa là "về", sẽ học ở tuần 11, bây giờ chỉ cần hiểu nghĩa.
+**Bài tập Viết 7:** Viết bài 200–300 chữ theo đề sau (dạng câu 53), rồi tự chấm bằng bảng tiêu chí ngày 69.
+Số liệu là khảo sát của một viện nghiên cứu với 1.000 người: 500 người tuổi 20–29 (20대) và 500 người tuổi 60–69 (60대).
+Đề thật vẽ biểu đồ, app ghi số liệu thành bảng.
+Trong đề, 에 대한 nghĩa là "về", sẽ học ở tuần 11, bây giờ chỉ cần hiểu nghĩa.
 
 > 다음은 '20대와 60대의 여가 활동'에 대한 자료이다. 이 내용을 200~300자의 글로 설명하십시오. 단, 글의 제목은 쓰지 마십시오.
 >
@@ -651,7 +663,9 @@ Từ mới: 지나치게 (quá mức), 자신감 (sự tự tin), 퍼지다 (lan
 - Một câu dài 4–5 vế nối bằng 고, 는데. Câu dài dễ sai, hãy tách thành 2–3 câu.
 - Đổi lập trường giữa bài: thân bài nói có hại, kết bài lại khuyên dùng nhiều.
 
-**Bài tập Viết 8:** Đề dưới đây chép đúng dạng câu 54. Đề thật yêu cầu 600–700 chữ; ở Trung cấp 1 bạn chỉ viết bản rút gọn khoảng 300 chữ (250–350 chữ), nhưng vẫn trả lời đủ 3 câu hỏi và không chép lại đề. Lập dàn ý 3 dòng trước, viết xong tự chấm theo bảng ở mục 6.
+**Bài tập Viết 8:** Đề dưới đây chép đúng dạng câu 54.
+Đề thật yêu cầu 600–700 chữ; ở Trung cấp 1 bạn chỉ viết bản rút gọn khoảng 300 chữ (250–350 chữ), nhưng vẫn trả lời đủ 3 câu hỏi và không chép lại đề.
+Lập dàn ý 3 dòng trước, viết xong tự chấm theo bảng ở mục 6.
 
 > 다음을 주제로 하여 자신의 생각을 600~700자로 글을 쓰십시오. 단, 문제를 그대로 옮겨 쓰지 마십시오.
 

@@ -4,6 +4,7 @@ import { splitDay, pairsOf, phrasesOf, cardsOf, exerciseIds, answersOf } from '.
 import { daySlug } from '../lib/levels.js';
 import { splitMcq, mcqKeys, MARKS } from '../lib/mcq.js';
 import { inl } from '../lib/markdown.js';
+import { answersBlockMd } from '../lib/answers.js';
 import { state, reviewQueue, addToDeck } from '../state.js';
 import { mdNode, toast } from '../ui/dom.js';
 import { say } from '../ui/speech.js';
@@ -167,7 +168,7 @@ function exercises(box, day, parts, pairs) {
     const det = document.createElement('details');
     det.className = 'answers';
     det.innerHTML = '<summary>Xem đáp án</summary>';
-    det.append(mdNode(`| Bài | Đáp án |\n| --- | --- |\n${ids.map(id => `| ${id} | ${answers()[id]} |`).join('\n')}`));
+    det.append(mdNode(answersBlockMd(ids.map(id => [id, answers()[id]]))));
     box.append(det);
   }
 

@@ -69,7 +69,12 @@ Mỗi buổi có 5 phần. Thời gian từng phần theo số phút bạn chọ
 
 **2. Bài giảng:** đọc giải thích, đọc to mọi ví dụ ít nhất 3 lần.
 
-**3. Bài tập:** câu trắc nghiệm ①②③④ thì chạm vào lựa chọn, app chấm ngay: viền xanh là đáp án đúng, viền đỏ là bạn chọn sai. Làm hết các câu, app báo số câu đúng và có nút **Làm lại trắc nghiệm**. Các bài còn lại thì viết ra giấy rồi đọc to, làm xong mới mở **Xem đáp án** ngay dưới bài. Phần **Luyện thêm: dịch nhanh** cho bạn nhìn nghĩa, nói câu tiếng Hàn, rồi chạm thẻ để xem đáp án. Có nút **Luyện viết chữ trong bài** và (ở Sơ cấp 1 từ buổi 15 trở đi) **Câu hỏi dạng TOPIK**.
+**3. Bài tập:**
+
+- **Câu trắc nghiệm ①②③④:** chạm vào lựa chọn, app chấm ngay. Viền xanh là đáp án đúng, viền đỏ là bạn chọn sai. Làm hết các câu, app báo số câu đúng và có nút **Làm lại trắc nghiệm**.
+- **Các bài còn lại:** viết ra giấy rồi đọc to, làm xong mới mở **Xem đáp án** ngay dưới bài. Đáp án tách sẵn từng câu, mỗi ý một dòng.
+- **Luyện thêm: dịch nhanh:** nhìn nghĩa, nói câu tiếng Hàn, rồi chạm thẻ để xem đáp án.
+- Có nút **Luyện viết chữ trong bài** và (ở Sơ cấp 1 từ buổi 15 trở đi) **Câu hỏi dạng TOPIK**.
 
 **4. Phản xạ:** bấm **Bắt đầu luyện**. Thấy nghĩa tiếng Việt thì nói to câu tiếng Hàn trước khi vạch đỏ chạy hết 3 giây, sau đó app đọc đáp án. Không cần đúng hoàn hảo, quan trọng là nói ra miệng nhanh.
 
@@ -108,7 +113,8 @@ Mỗi ngày app chỉ đưa thêm một ít thẻ mới (5 thẻ với 15 phút,
 - Bật **Viết nhớ** để tự viết không nhìn mẫu.
 - **Chấm điểm**: từ 80 điểm là đạt (chữ được đánh dấu ✓), 60–79 là khá.
 - **Hoàn tác**, **Xoá** để viết lại, **Tiếp ›** sang chữ sau.
-- Thứ tự chung: trên → dưới, trái → phải; trong một âm tiết: phụ âm đầu → nguyên âm → patchim.
+- Thứ tự chung: trên → dưới, trái → phải.
+- Trong một âm tiết: phụ âm đầu → nguyên âm → patchim.
 
 **4 mini-game** (mỗi lượt khoảng 2 phút, chỉ dùng từ trong các buổi bạn đã học):
 

@@ -70,6 +70,7 @@ h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
 .md{font-size:16.5px}
 .md p,.md li{max-width:70ch}
 .md ul,.md ol{padding-left:22px}.md li{margin:4px 0}
+.md li ul{padding-left:18px;margin:4px 0}
 .md table{border-collapse:collapse;width:100%;font-size:15px}
 .md th,.md td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .md th{background:var(--soft);font-weight:600}

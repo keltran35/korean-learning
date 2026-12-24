@@ -44,7 +44,9 @@ Không viết ~~사고 바람이다~~ hay ~~사고로 인해이다~~: hai mẫu 
 
 Từ mới: 폭우 (mưa lớn), 통제되다 (bị phong toả), 정전 (mất điện), 부주의 (sự bất cẩn), 상승 (sự tăng lên), 낙뢰 (sét đánh).
 
-**Bài tập Ngữ pháp 1:** Câu (1)–(4) chọn dạng tự nhiên nhất. Câu (5)–(6) theo dạng TOPIK II Đọc câu 1–2: (   )에 들어갈 가장 알맞은 것을 고르십시오.
+**Bài tập Ngữ pháp 1:**
+- Câu (1)–(4) chọn dạng tự nhiên nhất.
+- Câu (5)–(6) theo dạng TOPIK II Đọc câu 1–2: (   )에 들어갈 가장 알맞은 것을 고르십시오.
 
 - (1) 폭설(로 인해 / 로 인한) 고속도로 일부 구간이 통제되었습니다.
 - (2) 흡연(으로 인해 / 으로 인한) 피해를 줄이기 위한 정책이 필요하다.
@@ -93,7 +95,9 @@ Hai mẫu thường thay nhau được. 지 않을 수 없다 hay đi với cả
 
 Từ mới: 양식 (lương thực), 막차 (chuyến xe cuối), 인정하다 (thừa nhận), 청소년 (thanh thiếu niên).
 
-**Bài tập Ngữ pháp 2:** Câu (1)–(4) chọn dạng đúng. Câu (5)–(6) theo dạng TOPIK II Đọc câu 3–4 (phần in đậm thay cho phần gạch chân): 밑줄 친 부분과 의미가 가장 비슷한 것을 고르십시오.
+**Bài tập Ngữ pháp 2:**
+- Câu (1)–(4) chọn dạng đúng.
+- Câu (5)–(6) theo dạng TOPIK II Đọc câu 3–4 (phần in đậm thay cho phần gạch chân): 밑줄 친 부분과 의미가 가장 비슷한 것을 고르십시오.
 
 - (1) 사람은 나이가 들면 건강에 관심을 (갖기 마련이다 / 가졌기 마련이다).
 - (2) 가게가 모두 문을 닫아서 편의점에서 (살 수밖에 없었다 / 사기 마련이었다).
@@ -145,7 +149,9 @@ Dùng khi người nói tin chắc điều đó không thể xảy ra. Dạng c�
 
 Từ mới: 무리 (quá sức, không hợp lý), 경기 (tình hình kinh tế), 회복되다 (được phục hồi), 응답자 (người trả lời).
 
-**Bài tập Ngữ pháp 3:** Câu (1)–(5) chọn mẫu tự nhiên nhất. Câu (6) theo dạng TOPIK II Đọc câu 3–4 (phần in đậm thay cho phần gạch chân): 밑줄 친 부분과 의미가 가장 비슷한 것을 고르십시오.
+**Bài tập Ngữ pháp 3:**
+- Câu (1)–(5) chọn mẫu tự nhiên nhất.
+- Câu (6) theo dạng TOPIK II Đọc câu 3–4 (phần in đậm thay cho phần gạch chân): 밑줄 친 부분과 의미가 가장 비슷한 것을 고르십시오.
 
 - (1) Sáng ra thấy đường ướt: 밤새 비가 (왔나 봐요 / 올 리가 없어요).
 - (2) Tự mặc thử: 이 바지는 저한테 좀 (큰 것 같아요 / 큰가 봐요).
@@ -193,7 +199,9 @@ Kể trải nghiệm có hai bước: **tiếc điều đã qua** và **nhận r
 
 Từ mới: 놓치다 (lỡ, để tuột mất), 실력 (năng lực, trình độ), 익숙해지다 (quen dần), 범위 (phạm vi).
 
-**Bài tập Ngữ pháp 4:** Câu (1)–(6) chọn dạng đúng. Câu (7) theo dạng TOPIK II Đọc câu 1–2: (   )에 들어갈 가장 알맞은 것을 고르십시오.
+**Bài tập Ngữ pháp 4:**
+- Câu (1)–(6) chọn dạng đúng.
+- Câu (7) theo dạng TOPIK II Đọc câu 1–2: (   )에 들어갈 가장 알맞은 것을 고르십시오.
 
 - (1) 시험 범위를 잘못 알았다. 친구에게 미리 (물어볼걸 / 물어볼걸요).
 - (2) 그때 지도를 (확인했더라면 / 확인하면) 길을 잃지 않았을 것이다.
@@ -242,7 +250,9 @@ Tiếng Việt dùng "ngay cả", "đến cả" cho mọi trường hợp. Tiế
 
 Từ mới: 등을 돌리다 (quay lưng), 저축 (tiết kiệm), 생활비 (sinh hoạt phí), 잔소리 (lời cằn nhằn), 상금 (tiền thưởng), 비결 (bí quyết).
 
-**Bài tập Ngữ pháp 5:** Câu (1)–(6) chọn dạng đúng. Câu (7) theo dạng TOPIK II Đọc câu 1–2: (   )에 들어갈 가장 알맞은 것을 고르십시오.
+**Bài tập Ngữ pháp 5:**
+- Câu (1)–(6) chọn dạng đúng.
+- Câu (7) theo dạng TOPIK II Đọc câu 1–2: (   )에 들어갈 가장 알맞은 것을 고르십시오.
 
 - (1) 너무 긴장해서 내 이름(조차 / 이야말로) 생각나지 않았다.
 - (2) 시험에 합격하고 장학금(까지 / 조차) 받았다.
@@ -295,7 +305,9 @@ Cả sáu mẫu đều dịch được là "nếu", nhưng mỗi mẫu gắn v�
 
 Từ mới: 분실하다 (đánh mất), 신고하다 (trình báo), 미성년자 (người chưa thành niên), 처방 (đơn thuốc), 짖다 (sủa).
 
-**Bài tập Ngữ pháp 6:** Câu (1)–(6) chọn dạng đúng. Câu (7) theo dạng TOPIK II Đọc câu 3–4 (phần in đậm thay cho phần gạch chân): 밑줄 친 부분과 의미가 가장 비슷한 것을 고르십시오.
+**Bài tập Ngữ pháp 6:**
+- Câu (1)–(6) chọn dạng đúng.
+- Câu (7) theo dạng TOPIK II Đọc câu 3–4 (phần in đậm thay cho phần gạch chân): 밑줄 친 부분과 의미가 가장 비슷한 것을 고르십시오.
 
 - (1) Biển báo: 화재가 (발생할 경우 / 발생하다가는) 엘리베이터를 이용하지 마십시오.
 - (2) 그렇게 매일 컵라면만 (먹다가는 / 먹기만 하면) 건강이 나빠질 거예요.
@@ -342,7 +354,9 @@ Bài này gom hai nhóm hay bị hỏi trong đề: nguyên nhân có sắc thá
 
 Từ mới: 떠들다 (làm ồn), 문의 (việc hỏi thông tin), 들르다 (ghé qua), 세수하다 (rửa mặt), 공사 (công trình, thi công), 연장하다 (gia hạn).
 
-**Bài tập Ngữ pháp 7:** Câu (1)–(6) chọn dạng đúng. Câu (7) theo dạng TOPIK II Đọc câu 1–2: (   )에 들어갈 가장 알맞은 것을 고르십시오.
+**Bài tập Ngữ pháp 7:**
+- Câu (1)–(6) chọn dạng đúng.
+- Câu (7) theo dạng TOPIK II Đọc câu 1–2: (   )에 들어갈 가장 알맞은 것을 고르십시오.
 
 - (1) 합격 소식을 듣고 너무 (기쁜 나머지 / 기쁘는 통에) 눈물이 났다.
 - (2) 옆집에서 공사를 (하는 통에 / 한 나머지) 하루 종일 시끄러웠다.
@@ -395,7 +409,10 @@ Bài đọc báo và bài luận cấp 4 thường đánh giá "nhiều hay ít"
 
 Từ mới: 디디다 (đặt chân), 틈 (khe hở, chỗ trống), 관객 (khán giả), 변명 (lời bào chữa), 평소 (thường ngày).
 
-**Bài tập Ngữ pháp 8:** Câu (1)–(5) chọn dạng đúng. Câu (6) theo dạng TOPIK II Đọc câu 3–4 (phần in đậm thay cho phần gạch chân): 밑줄 친 부분과 의미가 가장 비슷한 것을 고르십시오. Câu (7) theo dạng Đọc câu 1–2: (   )에 들어갈 가장 알맞은 것을 고르십시오.
+**Bài tập Ngữ pháp 8:**
+- Câu (1)–(5) chọn dạng đúng.
+- Câu (6) theo dạng TOPIK II Đọc câu 3–4 (phần in đậm thay cho phần gạch chân): 밑줄 친 부분과 의미가 가장 비슷한 것을 고르십시오.
+- Câu (7) theo dạng Đọc câu 1–2: (   )에 들어갈 가장 알맞은 것을 고르십시오.
 
 - (1) 그 가수의 노래는 (눈물이 날 정도로 / 눈물이 나다시피) 감동적이었다.
 - (2) 여러분도 (아시다시피 / 아실 정도로) 이번 주는 휴일이 많습니다.
