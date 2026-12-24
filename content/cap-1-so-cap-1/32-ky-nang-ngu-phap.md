@@ -13,7 +13,13 @@ Sau ngày: 21
 | Thông tin mới, trả lời "ai?" | — | 누가 학생이에요? – 란이 학생이에요. |
 | Từ để hỏi làm chủ ngữ | — | 누가, 뭐가, 어디가; không dùng 누구는 |
 
-Mẹo nhanh: câu **giới thiệu, so sánh** → 은/는. Câu **trả lời "ai, cái gì"** hoặc chủ ngữ của 있어요/없어요 → 이/가. Chú ý: 저 + 가 = **제가**, 누구 + 가 = **누가**.
+Hiểu đơn giản: 은/는 nêu ra **chủ đề** rồi nói thêm về nó; 이/가 **chỉ đích danh** người hay vật đó, thường là thông tin người nghe chưa biết.
+
+Mẹo nhanh:
+
+- Câu **giới thiệu, so sánh** → 은/는.
+- Câu **trả lời "ai, cái gì"**, hoặc chủ ngữ của 있어요/없어요 → 이/가.
+- Chú ý dạng biến đổi: 저 + 가 = **제가**, 누구 + 가 = **누가**.
 
 **Bài tập Ngữ pháp 1:** Chọn 은/는 hay 이/가: (1) 저\_\_ 베트남 사람이에요. (2) 누\_\_ 선생님이에요? – 민수 씨\_\_ 선생님이에요. (3) 저\_\_ 커피를 좋아해요. 친구\_\_ 차를 좋아해요. (4) 시간\_\_ 없어요.
 
@@ -26,11 +32,13 @@ Sau ngày: 28
 | --- | --- | --- |
 | A **là** B | 이에요/예요 | 이것은 책이에요. (Đây là sách.) |
 | **Có** N | N이/가 있어요 | 책이 있어요. (Có sách.) |
-| N **ở** đâu đó | N은/는 [nơi]에 있어요 | 책은 가방에 있어요. (Sách ở trong cặp.) |
+| N **ở** đâu đó | N은/는 \[nơi\]에 있어요 | 책은 가방에 있어요. (Sách ở trong cặp.) |
 | **Không phải** | N이/가 아니에요 | 책이 아니에요. |
 | **Không có** | N이/가 없어요 | 책이 없어요. |
 
 Lỗi hay gặp: nói "학교예요" khi muốn nói "ở trường". Đúng là 학교에 있어요.
+
+Vì sao: 이에요/예요 chỉ có nghĩa "**là**" (A là B). Muốn nói "**ở**" một nơi thì dùng 에 있어요; 학교예요 nghĩa là "(Đây) là trường học".
 
 **Bài tập Ngữ pháp 2:** Dịch: (1) Lan ở nhà. (2) Đây không phải là cà phê. (3) Tôi không có thời gian. (4) Nhà vệ sinh ở đâu? (5) Đó là bạn tôi.
 
@@ -39,16 +47,23 @@ Lỗi hay gặp: nói "학교예요" khi muốn nói "ở trường". Đúng là
 ### Bài 3 – Bất quy tắc ㅡ và ㄷ
 Sau ngày: 35
 
-**Bất quy tắc ㅡ:** gốc kết thúc bằng ㅡ thì **bỏ ㅡ**, rồi xét nguyên âm đứng trước để chọn 아요 hay 어요. Không có âm tiết trước thì dùng 어요.
+**Bất quy tắc ㅡ:** gốc kết thúc bằng ㅡ (바쁘, 쓰, 크…) thì làm 2 bước:
 
-- 바쁘다 → 바빠요 (bận), 아프다 → 아파요 (đau), 나쁘다 → 나빠요 (xấu)
-- 예쁘다 → 예뻐요 (đẹp), 기쁘다 → 기뻐요 (vui)
-- 쓰다 → 써요 (viết), 크다 → 커요 (to)
+- Bước 1: **bỏ ㅡ**.
+- Bước 2: nhìn nguyên âm của âm tiết **đứng trước** để chọn 아요 hay 어요.
 
-**Bất quy tắc ㄷ:** một số động từ gốc có patchim ㄷ, gặp nguyên âm thì **ㄷ → ㄹ**.
+| Âm tiết đứng trước | Thêm | Ví dụ |
+| --- | --- | --- |
+| có ㅏ hoặc ㅗ | 아요 | 바쁘다 → 바빠요 (bận), 아프다 → 아파요 (đau), 나쁘다 → 나빠요 (xấu) |
+| nguyên âm khác | 어요 | 예쁘다 → 예뻐요 (đẹp), 기쁘다 → 기뻐요 (vui) |
+| không có (gốc 1 âm tiết) | 어요 | 쓰다 → 써요 (viết), 크다 → 커요 (to) |
+
+**Bất quy tắc ㄷ:** một số động từ gốc có patchim ㄷ, gặp nguyên âm (như 아요/어요) thì **ㄷ → ㄹ**.
 
 - 듣다 → 들어요 (nghe), 걷다 → 걸어요 (đi bộ), 묻다 → 물어요 (hỏi)
 - Nhưng 받다 → 받아요 (nhận), 닫다 → 닫아요 (đóng) vẫn theo quy tắc thường.
+
+Không có dấu hiệu nào để đoán động từ ㄷ nào bất quy tắc, nên học thuộc 3 từ hay gặp nhất: **듣다, 걷다, 묻다**.
 
 **Bài tập Ngữ pháp 3:** Chia 아요/어요: 아프다, 예쁘다, 크다, 쓰다, 듣다, 걷다, 받다.
 
@@ -63,8 +78,11 @@ Sau ngày: 42
 | V + 지 않아요 | không (trang trọng hơn, hay dùng trong văn viết) | 먹지 않아요. |
 | 못 + V | không **thể** (muốn nhưng không làm được) | 못 먹어요. |
 
-**Vị trí với 하다:** N + 하다 thì 안/못 đứng **giữa**: 공부 안 해요, 운동 못 해요. Không nói ~~안 공부해요~~.
-Tính từ thường không đi với 못: nói 안 바빠요, không nói ~~못 바빠요~~.
+Ba lưu ý:
+
+- **Động từ N + 하다** (공부하다, 운동하다…): 안/못 đứng **giữa** danh từ và 하다: 공부 안 해요, 운동 못 해요. Không nói ~~안 공부해요~~.
+- **Tính từ có 하다** (피곤하다…) thì 안 vẫn đứng trước cả từ: 안 피곤해요.
+- **Tính từ** thường không đi với 못: nói 안 바빠요, không nói ~~못 바빠요~~. Vì 못 nói về khả năng "làm được hay không", mà bận hay không bận thì không phải việc mình "làm".
 
 **Bài tập Ngữ pháp 4:** Chuyển sang phủ định theo gợi ý: (1) 일해요 – không (2) 수영해요 – không thể (3) 매워요 – không (4) 가요 – không thể (5) 청소해요 – không, dùng 지 않아요.
 
@@ -96,7 +114,7 @@ Nhiều tính từ gốc có patchim ㅂ, gặp nguyên âm thì **ㅂ → 우**
 - 덥다 → 더워요 → 더웠어요 (nóng)
 - 춥다 → 추워요 → 추웠어요 (lạnh)
 - 맵다 → 매워요 (cay), 어렵다 → 어려워요 (khó), 쉽다 → 쉬워요 (dễ), 가깝다 → 가까워요 (gần)
-- Ngoại lệ: 돕다 → **도와요** (giúp), 곱다 → 고와요.
+- Ngoại lệ: 돕다 → **도와요** (giúp), 곱다 → 고와요 (đẹp). Hai từ này ㅂ → **오** chứ không phải 우, nên thành 와요.
 - Theo quy tắc thường: 입다 → 입어요 (mặc), 좁다 → 좁아요 (hẹp), 잡다 → 잡아요 (nắm).
 
 **Bài tập Ngữ pháp 6:** Chia hiện tại và quá khứ: 맵다, 어렵다, 가깝다, 돕다, 입다.
@@ -114,8 +132,8 @@ Sau ngày: 70
 | 아서/어서 | rồi (hành động 2 phụ thuộc hành động 1) | 친구를 만나서 영화를 봤어요. |
 
 Hai lỗi phổ biến:
-- Không gắn quá khứ vào 아서/어서: nói 늦게 **일어나서** 지각했어요, không nói ~~일어났어서~~.
-- 아서/어서 không đi với mệnh lệnh hay lời rủ: ~~비가 와서 우산을 가져가세요~~. Sơ cấp 2 sẽ học (으)니까 cho trường hợp này.
+- Không gắn quá khứ vào 아서/어서: nói 늦게 **일어나서** 지각했어요, không nói ~~일어났어서~~. Thì quá khứ chỉ chia một lần, ở động từ **cuối câu**.
+- 아서/어서 không đi với mệnh lệnh hay lời rủ: ~~비가 와서 우산을 가져가세요~~. Muốn nói "vì… nên hãy…", Sơ cấp 2 sẽ học đuôi (으)니까.
 
 **Bài tập Ngữ pháp 7:** Nối hai câu bằng đuôi phù hợp: (1) 배가 고파요. 밥을 먹었어요. (2) 이 식당은 비싸요. 맛있어요. (3) 아침에 운동해요. 회사에 가요. (4) 학교에 갔어요. 친구를 만났어요. – gặp ở trường, hai việc nối tiếp
 

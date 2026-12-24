@@ -19,13 +19,21 @@ Mẹo: ㅓ và ㅡ **không tròn môi**; ㅗ và ㅜ **tròn môi**. Soi gươn
 ### Bài 2 – Ngữ điệu câu kể và câu hỏi
 Sau ngày: 21
 
-Cùng một câu, chỉ khác ngữ điệu cuối câu:
+Ở đuôi 요, câu kể và câu hỏi **viết giống hệt nhau**, chỉ khác dấu chấm hay dấu hỏi. Khi nói, người nghe phân biệt hoàn toàn nhờ **giọng ở cuối câu**.
 
-- 학생이에요↘ (Là học sinh.) – 학생이에요↗ (Là học sinh à?)
-- 한국 사람이에요↘ – 한국 사람이에요↗
-- 이름이 뭐예요?↘ – câu hỏi có từ để hỏi (뭐, 누구) thì cuối câu **hạ** hoặc lên nhẹ, không lên cao như câu hỏi có/không.
+| Loại câu | Cuối câu | Ví dụ |
+| --- | --- | --- |
+| Câu kể | hạ giọng ↘ | 학생이에요↘ (Là học sinh.) |
+| Câu hỏi có/không | lên giọng ↗ | 학생이에요↗ (Là học sinh à?) |
+| Câu hỏi có từ để hỏi (뭐, 누구) | hạ, hoặc chỉ lên nhẹ | 이름이 뭐예요?↘ |
 
-Giữ giọng **phẳng** ở giữa câu, không gắn dấu sắc, huyền vào từng âm tiết.
+Câu hỏi có từ để hỏi không cần lên cao, vì chính từ 뭐, 누구 đã cho người nghe biết đây là câu hỏi.
+
+Thử cặp nữa: 한국 사람이에요↘ (câu kể) – 한국 사람이에요↗ (câu hỏi).
+
+Giữ giọng **phẳng** ở giữa câu, không gắn dấu sắc, huyền vào từng âm tiết như tiếng Việt.
+
+Mẹo nhớ: **hỏi có/không thì lên, có 뭐/누구 thì hạ.**
 
 **Bài tập Phát âm 2:** Đọc mỗi câu 2 lần, lần 1 là câu kể, lần 2 là câu hỏi, ghi âm: 학생이에요. 회사원이에요. 베트남 사람이에요. 친구예요. Sau đó đọc 이름이 뭐예요? và 누구예요? với giọng hạ cuối câu.
 
@@ -52,9 +60,28 @@ Những từ ngày nào cũng nói thường có biến âm. Đọc sai thì ng�
 ### Bài 4 – Đuôi 습니다 và động từ nối âm
 Sau ngày: 42
 
-- 습니다/합니다 luôn bị **mũi hoá**: 감사합니다 \[감사함니다\], 먹습니다 \[먹씀니다\], 있습니다 \[읻씀니다\].
-- Động từ có patchim + 아요/어요 thì **nối âm**: 먹어요 \[머거요\], 읽어요 \[일거요\], 입어요 \[이버요\], 앉아요 \[안자요\].
-- 안 + động từ bắt đầu bằng nguyên âm: 안 와요, 안 읽어요 \[안 일거요\]. 못 + nguyên âm: 못 와요 \[모 돠요\], nghe gần như "mô-đoa-yo".
+Bài này gom 3 chỗ đọc khác chữ viết mà động từ nào cũng gặp.
+
+**1. Đuôi 습니다/ㅂ니다 luôn bị mũi hoá.** Patchim ㅂ đứng ngay trước ㄴ của 니다 nên đọc thành \[ㅁ\].
+
+- 감사합니다 \[감사함니다\]
+- 먹습니다 \[먹씀니다\]: ngoài mũi hoá, ㅅ sau patchim \[k\] còn bị căng thành \[ㅆ\].
+- 있습니다 \[읻씀니다\]
+
+**2. Động từ có patchim + 아요/어요 thì nối âm.** 아/어 bắt đầu bằng ㅇ câm, nên patchim chuyển sang lấp chỗ trống. Patchim đôi (ㄺ, ㄵ) thì chữ thứ nhất ở lại, chữ thứ hai chuyển sang.
+
+- 먹어요 \[머거요\], 입어요 \[이버요\]
+- 읽어요 \[일거요\], 앉아요 \[안자요\]
+
+**3. 안, 못 đứng trước động từ bắt đầu bằng nguyên âm.**
+
+| Trường hợp | Đọc thế nào | Ví dụ |
+| --- | --- | --- |
+| 안 + động từ | 안 giữ nguyên, động từ đọc như bình thường | 안 와요 |
+| 못 + nguyên âm | ㅅ đọc thành \[ㄷ\] rồi mới nối sang | 못 와요 \[모돠요\], nghe gần như "mô-đoa-yo" |
+| 못 + động từ bắt đầu bằng 이, ví dụ 일어나다 | thêm ㄴ, rồi ㄷ mũi hoá thành \[ㄴ\] | 못 일어나요 \[몬니러나요\] |
+
+Mẹo nhớ: **못 + nguyên âm không bao giờ nối bằng "s"**: 못 와요 đọc \[모돠요\], không đọc \[모솨요\].
 
 **Bài tập Phát âm 4:** Ghi cách đọc rồi đọc to: 먹습니다, 입습니다, 입어요, 앉아요, 못 읽어요, 안 먹어요.
 
@@ -65,10 +92,19 @@ Sau ngày: 49
 
 Số đếm nhiều biến âm nhất. Đọc sai số thì nghe giá tiền, giờ giấc cũng sai.
 
-- 십육 (16) đọc \[심뉵\]: thêm ㄴ rồi mũi hoá. Tương tự 육십육 \[육씸뉵\].
-- 육 (6) đứng sau số khác: 이십육 \[이심뉵\], 백육 \[뱅뉵\].
-- 십만 (100.000) \[심만\], 백만 (1.000.000) \[뱅만\]: mũi hoá.
-- 일곱 시 \[일곱 씨\], 여섯 시 \[여섣 씨\]: căng hoá trước 시.
+Có 3 chỗ cần nhớ:
+
+**1. 육 (6) đứng sau số khác.** 육 được thêm ㄴ thành \[뉵\]. Sau đó patchim đứng trước gặp ㄴ thì mũi hoá (ㅂ → ㅁ, ㄱ → ㅇ).
+
+- 십육 (16) \[심뉵\], 이십육 (26) \[이심뉵\]
+- 백육 (106) \[뱅뉵\]
+- 육십육 (66) \[육씸뉵\]: 십 ở giữa còn bị căng thành \[씸\].
+
+**2. 십, 백 đứng trước 만.** Mũi hoá vì patchim gặp ㅁ: 십만 (100.000) \[심만\], 백만 (1.000.000) \[뱅만\].
+
+**3. Số + 시 (giờ).** ㅅ của 시 đứng sau patchim nên bị căng thành \[ㅆ\]: 일곱 시 \[일곱 씨\], 여섯 시 \[여섣 씨\].
+
+Mẹo nhớ: **thấy 육 đứng sau số khác thì đọc \[뉵\]**, phần còn lại là mũi hoá và căng hoá đã học.
 
 **Bài tập Phát âm 5:** Ghi cách đọc rồi đọc to: 십육, 백만, 육십육, 여섯 시, 십만 원.
 
@@ -77,9 +113,17 @@ Số đếm nhiều biến âm nhất. Đọc sai số thì nghe giá tiền, gi
 ### Bài 6 – ㅎ yếu và ㅎ bật hơi
 Sau ngày: 56
 
-- ㅎ giữa hai âm hữu thanh (nguyên âm, ㄴ ㅁ ㅇ ㄹ) thường **gần như mất**: 전화 \[저놔\], 결혼 \[겨론\], 은행 \[으냉\], 좋아해요 \[조아해요\].
-- ㅎ đứng cạnh ㄱ ㄷ ㅂ ㅈ thì **gộp thành bật hơi**: 많다 \[만타\], 좋다 \[조타\], 축하해요 \[추카해요\], 따뜻해요 \[따뜨태요\].
-- 많이 \[마니\], 괜찮아요 \[괜차나요\]: ㅎ câm trước nguyên âm.
+ㅎ là âm yếu, nên tuỳ chỗ đứng mà nó gần như biến mất, câm hẳn, hoặc nhập vào âm bên cạnh.
+
+| ㅎ đứng ở đâu | Đọc thế nào | Ví dụ |
+| --- | --- | --- |
+| Đầu âm tiết, sau nguyên âm hoặc ㄴ ㅁ ㅇ ㄹ | **gần như mất** | 전화 \[저놔\], 결혼 \[겨론\], 은행 \[으냉\] |
+| Patchim ㅎ (cả ㄶ) trước nguyên âm | **câm hẳn** | 좋아해요 \[조아해요\], 많이 \[마니\], 괜찮아요 \[괜차나요\] |
+| Cạnh ㄱ ㄷ ㅂ ㅈ (trước hay sau đều được) | **gộp thành bật hơi** ㅋ ㅌ ㅍ ㅊ | 많다 \[만타\], 좋다 \[조타\], 축하해요 \[추카해요\] |
+
+따뜻해요 \[따뜨태요\]: patchim ㅅ đọc là \[ㄷ\], gặp ㅎ thì gộp thành \[ㅌ\].
+
+Mẹo nhớ: **ㅎ + ㄱ ㄷ ㅂ ㅈ = ㅋ ㅌ ㅍ ㅊ**, như thêm một luồng hơi vào âm đó.
 
 **Bài tập Phát âm 6:** Ghi cách đọc rồi đọc to: 은행, 결혼했어요, 많이, 축하해요, 좋다, 따뜻해요.
 

@@ -13,4 +13,4 @@ Sơ cấp 2 nối tiếp Sơ cấp 1. Sau 12 tuần (84 buổi × 30 phút), m�
 
 **Cấu trúc 1 buổi** giữ nguyên như Sơ cấp 1: ôn bài cũ, bài giảng, bài tập, phản xạ, flashcard. Chủ nhật là ngày ôn và tự kiểm tra.
 
-> Cấp này đang được soạn dần, mỗi lần 2 tuần. Các tuần chưa có sẽ tự xuất hiện trong lộ trình khi được thêm vào.
+**Bài đào sâu kỹ năng:** chọn kỹ năng muốn đào sâu (Phát âm, Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết) trong tab Tôi, mỗi kỹ năng thêm 8 bài xen vào lộ trình, ngay sau buổi học có kiến thức nền.

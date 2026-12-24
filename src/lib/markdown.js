@@ -1,10 +1,11 @@
 // Trình chuyển Markdown tối giản, chỉ hỗ trợ đúng những gì giáo trình dùng:
-// tiêu đề ##–####, đoạn văn, danh sách, bảng, trích dẫn, **đậm**, `code`, [link](https://...).
+// tiêu đề ##–####, đoạn văn, danh sách, bảng, trích dẫn, **đậm**, ~~gạch bỏ~~, `code`, [link](https://...).
 import { esc } from './util.js';
 
 export function inl(s) {
   return esc(s.replace(/\\([\[\]\\*_`|().!#+-])/g, '$1'))
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/~~(.+?)~~/g, '<s>$1</s>')
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 }

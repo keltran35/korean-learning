@@ -25,13 +25,22 @@ Mẹo: nhớ **gốc từ**. 좋다 có ㅎ nên 좋아요 vẫn giữ ㅎ; 있�
 ### Bài 2 – Viết hồ sơ tự giới thiệu
 Sau ngày: 21
 
-Viết đoạn 5 câu, mỗi câu một ý. Quy tắc viết tiếng Hàn: **cách chữ theo cụm** (từ + trợ từ viết liền: 저는, 학생이에요), dấu chấm cuối câu.
+Viết đoạn 5 câu, mỗi câu một ý, có dấu chấm cuối câu.
+
+Tiếng Hàn **cách chữ theo cụm**, không cách từng âm tiết như tiếng Việt:
+
+- Trợ từ (은/는, 이/가, 을/를…) và 이에요/예요 viết **liền** với danh từ đứng trước: 저는, 학생이에요.
+- Hai từ riêng thì **cách** ra: 베트남 사람, 한국 친구.
 
 Mẫu:
 
 > 안녕하세요. 저는 란이에요. 베트남 사람이에요. 저는 선생님이에요. 만나서 반갑습니다.
 
-Lỗi cách chữ hay gặp: ~~저 는~~ → 저는; ~~학생 이에요~~ → 학생이에요; ~~베트남사람~~ → 베트남 사람.
+Lỗi cách chữ hay gặp:
+
+- ~~저 는~~ → 저는: trợ từ viết liền.
+- ~~학생 이에요~~ → 학생이에요: 이에요 viết liền.
+- ~~베트남사람~~ → 베트남 사람: hai từ riêng.
 
 **Bài tập Viết 2:** Viết đoạn tự giới thiệu 5 câu của bạn. Sau đó tự sửa cách chữ: trợ từ và 이에요/예요 có viết liền với danh từ không?
 
@@ -90,7 +99,7 @@ Nhật ký thật thì viết ở **quá khứ**. Thêm thời gian ở đầu c
 
 > 오늘은 토요일이었어요. 아침에 늦게 일어났어요. 오후에 친구를 만났어요. 같이 카페에 갔어요. 커피를 마시고 이야기했어요. 정말 즐거웠어요.
 
-Từ mới: 늦게 (muộn), 이야기하다 (nói chuyện), 즐겁다 → 즐거웠어요 (vui, bất quy tắc ㅂ).
+Từ mới: 늦게 (muộn), 이야기하다 (nói chuyện), 즐겁다 → 즐거웠어요 (vui). 즐겁다 là bất quy tắc ㅂ, chia như 덥다 → 더웠어요.
 
 **Bài tập Viết 6:** Viết nhật ký 6–8 câu về hôm qua hoặc cuối tuần vừa rồi, có ít nhất 5 động từ quá khứ và 1 câu cảm nhận.
 

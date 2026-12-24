@@ -23,7 +23,7 @@ Giáo trình chia theo cấp độ. Mỗi cấp là một thư mục trong `cont
 | --- | --- |
 | `cap-0-nhap-mon/` | Nhập môn: học bảng chữ cái, 2 tuần; `00-` Tổng quan, `10-` các buổi, `22-` Đáp án |
 | `cap-1-so-cap-1/` | Sơ cấp 1 (TOPIK I cấp 1): `00-`, `01-` Tổng quan, Lộ trình; `10-`…`15-` các giai đoạn, mỗi file 2 tuần; `20-` Ngân hàng câu hỏi; `22-` Đáp án; `30-`…`36-` bài đào sâu 7 kỹ năng |
-| `cap-2-so-cap-2/` | Sơ cấp 2 (TOPIK I cấp 2), đang soạn dần: `00-`, `01-` Tổng quan, Lộ trình; `10-` trở đi các giai đoạn, mỗi file 2 tuần; `22-` Đáp án |
+| `cap-2-so-cap-2/` | Sơ cấp 2 (TOPIK I cấp 2), 84 buổi: `00-`, `01-` Tổng quan, Lộ trình; `10-` trở đi các giai đoạn, mỗi file 2 tuần; `22-` Đáp án; `30-`…`36-` bài đào sâu kỹ năng |
 | `cap-3-trung-cap-1/`, `cap-4-trung-cap-2/` | Trung cấp 1–2 (sắp có) |
 | `tai-lieu/` | Tài liệu dùng chung mọi cấp: Đề TOPIK, Công cụ phản xạ |
 | `xep-lop/` | Ngân hàng câu hỏi bài test xếp lớp (quy ước soạn câu ghi ngay đầu file) |
@@ -76,12 +76,15 @@ Mọi `## Tiêu đề` không bắt đầu bằng "Tuần" (hoặc "Kỹ năng:"
 - 밥 먹었어요? (Ăn cơm chưa?)
 ```
 
+Trong ngoặc chỉ ghi nghĩa, không ghi chú (sai: `즐거웠어요 (bất quy tắc ㅂ)`). Mẫu câu có chỗ trống (`\_\_에서 왔습니다 (Tôi đến từ \_\_)`, `(으)세요`, `아/어서`) không thành thẻ.
+
 Phiên âm để trong ngoặc vuông có dấu `\`: `학교 \[학꾜\]`. App sẽ bỏ qua phần này khi lấy từ luyện viết.
 
 ### Nguyên tắc nội dung
 
 - Ví dụ dùng tên và hoàn cảnh chung chung, không dùng thông tin thật của ai.
 - Giải thích bằng tiếng Việt tự nhiên, ngắn gọn; ưu tiên mẹo dành riêng cho người Việt.
+- Trình bày dễ đọc trên điện thoại: quy tắc có nhiều trường hợp thì viết thành bảng hoặc mỗi trường hợp một dòng, không dồn nhiều vế nối bằng `;` và `→` vào một dòng. Nên nói thêm vì sao có quy tắc đó và một mẹo nhớ ngắn. Cách viết sai thì gạch bỏ bằng `~~...~~`.
 - Mỗi buổi vừa đủ khoảng 30 phút. Thêm nội dung thì cân nhắc bớt chỗ khác.
 - Buổi nào cũng phải có phần bài tập: `**Bài tập <tuần>.<số>:**` (vd. `**Bài tập 3.2:**`, tuần 1–2 dùng `1.<ngày>`), `**Bài kiểm tra <tuần>.<số>:**`, hoặc `**Áp dụng:**` cho bài nói tự do.
 - Bài có đánh số thì phải có một dòng đáp án cùng mã trong mục Đáp án của cấp đó (vd. `content/cap-1-so-cap-1/22-dap-an.md`) (bài đọc to ghi "tự so với audio", bài tự do ghi "Gợi ý: …"). App hiện đáp án ngay dưới bài, còn `npm test` báo lỗi nếu thiếu.

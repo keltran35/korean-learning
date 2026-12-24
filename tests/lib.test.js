@@ -27,6 +27,10 @@ describe('markdown', () => {
   it('bỏ dấu \\ trước ngoặc vuông', () => {
     expect(inl('\\[한구거\\]')).toBe('[한구거]');
   });
+  it('~~gạch bỏ~~ cho cách viết sai', () => {
+    expect(inl('không nói ~~못 바빠요~~')).toBe('không nói <s>못 바빠요</s>');
+    expect(inl('~~<i>~~')).toBe('<s>&lt;i&gt;</s>');
+  });
   it('vẽ bảng', () => {
     const h = md2html('| A | B |\n| --- | --- |\n| 1 | 2 |');
     expect(h).toContain('<th>A</th>');
@@ -64,6 +68,11 @@ describe('course', () => {
   it('lấy cặp chữ Hàn – nghĩa', () => {
     expect(pairsOf(c.days[0].md)).toEqual([{ ko: '우유', vi: 'sữa' }]);
     expect(pairsOf('(으)세요')).toEqual([]);
+    // mẫu câu có chỗ trống không thành thẻ, nhưng "A/B (nghĩa)" vẫn là thẻ
+    expect(pairsOf('\\_\\_에서 왔습니다. (Tôi đến từ \\_\\_.)')).toEqual([]);
+    expect(pairsOf('\\_\\_ 본 적이 있어요? (Bạn đã từng \\_\\_ chưa?)')).toEqual([]);
+    expect(pairsOf('아/어 줘서 고마워요. (Cảm ơn vì đã giúp.)')).toEqual([]);
+    expect(pairsOf('형/오빠 (anh)')).toEqual([{ ko: '오빠', vi: 'anh' }]);
   });
   it('lấy mã bài tập có đánh số', () => {
     const ex = '**Bài tập 3.2:** điền\n\n- a\n\n**Bài tập 1.14 (đọc to):** x\n\n**Bài kiểm tra 12.1:** dịch\n\n**Áp dụng:** nói';

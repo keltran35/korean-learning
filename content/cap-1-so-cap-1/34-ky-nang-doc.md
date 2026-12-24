@@ -85,7 +85,9 @@ Sau ngày: 70
 
 > 선생님, 안녕하세요? 저는 란이에요. 다음 주 화요일에 수업에 못 가요. 베트남에서 부모님이 오셔서 공항에 가야 해요. 그래서 숙제는 월요일에 이메일로 보낼 거예요. 죄송합니다.
 
-Từ mới: 수업 (buổi học), 부모님 (bố mẹ), 오셔서 (vì bố mẹ đến – kính ngữ của 와서), 숙제 (bài tập về nhà), 보내다 (gửi).
+Từ mới: 수업 (buổi học), 부모님 (bố mẹ), 숙제 (bài tập về nhà), 보내다 (gửi).
+
+오셔서 nghĩa là "vì đến", là kính ngữ của 와서, dùng vì người đến là bố mẹ, người bề trên.
 
 **Bài tập Đọc 7:** Chọn ý đúng: ① 란 씨는 다음 주 화요일에 수업에 가요. ② 란 씨의 부모님은 한국에 살아요. ③ 란 씨는 화요일에 공항에 가야 해요. ④ 란 씨는 숙제를 안 할 거예요.
 
@@ -94,7 +96,13 @@ Từ mới: 수업 (buổi học), 부모님 (bố mẹ), 오셔서 (vì bố m�
 ### Bài 8 – Đề TOPIK: chọn nội dung giống
 Sau ngày: 77
 
-Dạng câu cuối phần Đọc TOPIK I: đọc đoạn văn, chọn câu **có nội dung giống**. Mẹo: đọc 4 lựa chọn trước, rồi tìm từ khoá trong đoạn; lựa chọn sai thường đổi **chủ ngữ, thời gian hoặc phủ định**.
+Dạng câu cuối phần Đọc TOPIK I: đọc đoạn văn, chọn câu **có nội dung giống**.
+
+Cách làm:
+
+1. Đọc 4 lựa chọn trước, gạch từ khoá của mỗi câu.
+2. Tìm từ khoá đó trong đoạn văn, so từng chữ.
+3. Lựa chọn sai thường chỉ đổi một chi tiết nhỏ: **chủ ngữ**, **thời gian** hoặc **phủ định**. Soi kỹ 3 chỗ này.
 
 > 저는 주말마다 집 근처 수영장에 갑니다. 수영을 배운 지 6개월이 됐습니다. 처음에는 어려웠지만 지금은 아주 재미있습니다. 다음 달에는 친구와 같이 바다에 가서 수영할 겁니다.
 

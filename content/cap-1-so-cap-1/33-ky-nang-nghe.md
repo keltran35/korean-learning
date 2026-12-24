@@ -77,7 +77,17 @@ Dạng câu 1–4 trong đề TOPIK I: nghe câu hỏi, chọn câu trả lời.
 ### Bài 5 – Nghe số, giá tiền, giờ
 Sau ngày: 49
 
-Mẹo nghe số: số **Hán-Hàn** cho tiền, phút, ngày tháng, số điện thoại; số **thuần Hàn** cho giờ và đếm đồ vật. Số 0 trong số điện thoại đọc là **공**. Tháng 6 và tháng 10 đọc là 유월, 시월.
+Trước khi nghe, đoán xem con số sắp tới thuộc loại nào, vì tiếng Hàn có 2 bộ số:
+
+- Số **Hán-Hàn** (일, 이, 삼…): tiền, phút, ngày tháng, số điện thoại.
+- Số **thuần Hàn** (하나, 둘, 셋…): giờ và đếm đồ vật. Đứng trước đơn vị thì rút gọn: 한, 두, 세, 네.
+
+Hai chỗ dễ nghe nhầm:
+
+- Số 0 trong số điện thoại đọc là **공**.
+- Tháng 6 và tháng 10 đọc là **유월**, **시월**, không phải 육월, 십월.
+
+Mẹo: một câu giờ có cả 2 bộ số, **giờ thuần Hàn, phút Hán-Hàn**.
 
 **Bài tập Nghe 5:** Nghe và ghi lại con số.
 
@@ -124,7 +134,14 @@ Nghe đuôi tương lai **(으)ㄹ 거예요**, mong muốn **고 싶어요** v�
 ### Bài 8 – Đây là đâu? Nghe hội thoại ngắn
 Sau ngày: 77
 
-Dạng câu hỏi "여기는 어디입니까?" trong TOPIK I: nghe hội thoại hai người, đoán nơi diễn ra. Mẹo: bắt **từ khoá** (몇 분이세요 → nhà hàng; 어디까지 → taxi; 약 → hiệu thuốc).
+Dạng câu hỏi "여기는 어디입니까?" trong TOPIK I: nghe hội thoại hai người, đoán nơi diễn ra.
+
+Mẹo: đừng cố hiểu hết từng chữ, chỉ cần bắt **từ khoá** gắn với một nơi, rồi suy ra địa điểm. Ví dụ:
+- 돈 (tiền), 통장 (sổ tài khoản) → ngân hàng
+- 표 (vé), 몇 번 출구 (cửa ra số mấy) → ga tàu điện ngầm
+- 책을 빌리다 (mượn sách) → thư viện
+
+Trong bài dưới, tự tìm từ khoá của từng hội thoại trước khi chọn.
 
 **Bài tập Nghe 8:** Nghe 4 hội thoại, mỗi hội thoại diễn ra ở đâu? Chọn: nhà hàng, taxi, hiệu thuốc, cửa hàng quần áo.
 

@@ -27,12 +27,12 @@ App hỏi 3 điều, đổi lại lúc nào cũng được ở tab **Tôi › Đ
 | --- | --- | --- |
 | Nhập môn | Chưa biết chữ Hàn: bảng chữ cái, ghép âm tiết, patchim | 14 buổi |
 | Sơ cấp 1 | Đã đọc được chữ, bắt đầu ngữ pháp và giao tiếp (TOPIK I cấp 1) | 81 buổi, có bài đào sâu |
-| Sơ cấp 2 | Kính ngữ, định ngữ, nối câu (TOPIK I cấp 2) | Đang soạn dần |
+| Sơ cấp 2 | Kính ngữ, định ngữ, nối câu, tình huống và thi thử (TOPIK I cấp 2) | 84 buổi, có bài đào sâu |
 | Trung cấp 1, 2 | TOPIK II cấp 3, 4 | Sắp có |
 
 **Bài test xếp lớp** (5–10 phút): câu hỏi đi từ dễ đến khó theo từng nhóm cấp, có câu nghe (bấm **🔊 Nghe**, nghe lại thoải mái). Không biết thì bấm **Chưa biết**, đừng đoán. Bài dừng ở nhóm đầu tiên bạn đúng dưới 60% và đề xuất cấp đó. Nếu cấp đề xuất chưa có bài, app gợi ý cấp gần nhất đã có.
 
-**2. Kỹ năng muốn đào sâu:** Phát âm, Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết. Mỗi kỹ năng thêm 8 bài đào sâu, chèn ngay sau buổi học có kiến thức nền của bài đó. Chọn bao nhiêu cũng được, hoặc bỏ trống. Hiện có ở Sơ cấp 1.
+**2. Kỹ năng muốn đào sâu:** Phát âm, Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết. Mỗi kỹ năng thêm 8 bài đào sâu, chèn ngay sau buổi học có kiến thức nền của bài đó. Chọn bao nhiêu cũng được, hoặc bỏ trống. Hiện có ở Sơ cấp 1 và Sơ cấp 2.
 
 **3. Mỗi ngày học bao lâu:** 15, 30 hoặc 45 phút. Buổi học vẫn đủ 5 phần, chỉ co giãn thời gian.
 
@@ -125,7 +125,17 @@ Mỗi ngày app chỉ đưa thêm một ít thẻ mới (5 thẻ với 15 phút,
 
 **Điểm, danh hiệu, đóng băng chuỗi**
 
-- Mỗi lượt chơi cộng điểm vào **điểm tích lũy**. Danh hiệu lên dần: 🌱 Tập sự → 🍵 Khách quen (1.000) → 🍜 Thực khách sành ăn (3.000) → 🏮 Chủ quầy nhỏ (7.000) → 🔥 Đầu bếp chính (15.000) → 🌟 Huyền thoại Seoul (30.000).
+- Mỗi lượt chơi cộng điểm vào **điểm tích lũy**. Điểm càng cao, danh hiệu càng lên:
+
+| Danh hiệu | Điểm tích lũy |
+| --- | --- |
+| 🌱 Tập sự | 0 |
+| 🍵 Khách quen | 1.000 |
+| 🍜 Thực khách sành ăn | 3.000 |
+| 🏮 Chủ quầy nhỏ | 7.000 |
+| 🔥 Đầu bếp chính | 15.000 |
+| 🌟 Huyền thoại Seoul | 30.000 |
+
 - Đổi **500 điểm** lấy 1 **❄️ đóng băng chuỗi** (giữ tối đa 2). Đổi điểm không làm giảm điểm tích lũy hay danh hiệu.
 - Hôm nào quên học, lần mở app sau app tự dùng ❄️ cho ngày đó để chuỗi ngày học không bị mất (ngày nghỉ không được cộng vào số ngày). Nghỉ nhiều ngày hơn số ❄️ đang có thì chuỗi vẫn đứt và app giữ nguyên ❄️ cho lần sau.
 - Quên học hôm qua mà chưa có ❄️? Hôm nay đổi điểm ngay vẫn cứu được chuỗi.

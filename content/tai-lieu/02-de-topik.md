@@ -11,26 +11,35 @@ TOPIK I gồm 2 phần nghe và đọc, tổng 200 điểm, không có nói và 
 
 ### Dạng câu hỏi và tuần học tương ứng
 
-| Câu | Phần | Dạng câu | Kiến thức cần | Học ở tuần |
-| --- | --- | --- | --- | --- |
-| 1–4 | Nghe | Trả lời câu hỏi 네/아니요 hoặc từ để hỏi | 이에요, 있어요, 아요/어요, từ để hỏi | 3–6 |
-| 5–6 | Nghe | Đáp lời chào, cảm ơn, xin lỗi | Câu giao tiếp cốt lõi | 3, 11 |
-| 7–10 | Nghe | "Đây là đâu?" (식당, 은행, 병원…) | Từ vựng địa điểm | 8 + bảng từ bên dưới |
-| 11–14 | Nghe | Đang nói về chủ đề gì? | Từ vựng chủ đề | 4–8 |
-| 15–16 | Nghe | Chọn tranh đúng | Vị trí, hành động | 4, 11 |
-| 17–21 | Nghe | Chọn nội dung giống đoạn hội thoại | Tổng hợp | 7–12 |
-| 22–24 | Nghe | Suy nghĩ chính của người nữ | 고 싶어요, 아야 해요, 지만 | 9–10 |
-| 25–30 | Nghe | Hội thoại dài, 2 câu/đoạn | Tổng hợp | 11–12 |
-| 31–33 | Đọc | Đoạn văn nói về chủ đề gì? | Từ vựng chủ đề | 4–8 |
-| 34–39 | Đọc | Điền trợ từ / từ vào chỗ trống | 은/는, 을/를, 에/에서, động từ cơ bản | 3–8 |
-| 40–42 | Đọc | Đọc thông báo, quảng cáo: chọn câu SAI | Số, giờ, giá, ngày | 7–8 |
-| 43–45 | Đọc | Chọn nội dung giống | Quá khứ, tương lai | 8–10 |
-| 46–48 | Đọc | Chọn ý chính | 고 싶어요, 지만, 아서/어서 | 9–10 |
-| 49–70 | Đọc | Đoạn dài: điền chỗ trống, sắp xếp câu, nội dung | Tổng hợp | 9–12 |
+Cột "Tuần" là tuần học trong giáo trình có kiến thức cho dạng câu đó.
+
+**Phần Nghe (듣기)**
+
+| Câu | Dạng câu | Kiến thức cần | Tuần |
+| --- | --- | --- | --- |
+| 1–4 | Trả lời câu hỏi 네/아니요 hoặc từ để hỏi | 이에요, 있어요, 아요/어요, từ để hỏi | 3–6 |
+| 5–6 | Đáp lời chào, cảm ơn, xin lỗi | Câu giao tiếp cốt lõi | 3, 11 |
+| 7–10 | "Đây là đâu?" (식당, 은행, 병원…) | Từ vựng địa điểm | 8 + bảng từ bên dưới |
+| 11–14 | Đang nói về chủ đề gì? | Từ vựng chủ đề | 4–8 |
+| 15–16 | Chọn tranh đúng | Vị trí, hành động | 4, 11 |
+| 17–21 | Chọn nội dung giống đoạn hội thoại | Tổng hợp | 7–12 |
+| 22–24 | Suy nghĩ chính của người nữ | 고 싶어요, 아야 해요, 지만 | 9–10 |
+| 25–30 | Hội thoại dài, 2 câu/đoạn | Tổng hợp | 11–12 |
+
+**Phần Đọc (읽기)**
+
+| Câu | Dạng câu | Kiến thức cần | Tuần |
+| --- | --- | --- | --- |
+| 31–33 | Đoạn văn nói về chủ đề gì? | Từ vựng chủ đề | 4–8 |
+| 34–39 | Điền trợ từ / từ vào chỗ trống | 은/는, 을/를, 에/에서, động từ cơ bản | 3–8 |
+| 40–42 | Đọc thông báo, quảng cáo: chọn câu SAI | Số, giờ, giá, ngày | 7–8 |
+| 43–45 | Chọn nội dung giống | Quá khứ, tương lai | 8–10 |
+| 46–48 | Chọn ý chính | 고 싶어요, 지만, 아서/어서 | 9–10 |
+| 49–70 | Đoạn dài: điền chỗ trống, sắp xếp câu, nội dung | Tổng hợp | 9–12 |
 
 ### Bắt buộc: đuôi 습니다 / ㅂ니다
 
-Đề đọc TOPIK viết bằng đuôi trang trọng 합니다체, nên học song song với 해요 ngay từ ngày 29.
+Đề đọc TOPIK viết bằng đuôi trang trọng 합니다체, nên học song song với 해요 ngay từ ngày 29. Hai đuôi cùng nghĩa, chỉ khác mức trang trọng: 해요 dùng khi nói chuyện hằng ngày, 합니다체 dùng trong văn viết, thông báo, phát biểu.
 
 | Gốc | Đuôi | Ví dụ |
 | --- | --- | --- |

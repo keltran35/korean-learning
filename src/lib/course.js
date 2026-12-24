@@ -122,14 +122,16 @@ export function pairsOf(md) {
   let m;
   while ((m = re.exec(t))) {
     const ko = m[1].trim(), vi = m[2].trim();
+    // Bỏ mẫu câu có chỗ trống: "\_\_에서 왔습니다 (…)", "(으)로", "아/어서 (Vì \_\_ nên…)" không phải một từ để ôn.
+    if (/[_)]$|아\/$/.test(t.slice(Math.max(0, m.index - 2), m.index)) || vi.includes('\\_')) continue;
     if (!/[a-zà-ỹ]/i.test(vi) || seen.has(ko)) continue;
     seen.add(ko); out.push({ ko, vi });
   }
   return out;
 }
 
-/** Thẻ ôn (SRS) của một buổi: các cặp chữ Hàn – nghĩa, tối đa 20 để bộ thẻ không phình quá nhanh. */
-export const cardsOf = md => pairsOf(md).slice(0, 20);
+/** Thẻ ôn (SRS) của một buổi: các cặp chữ Hàn – nghĩa, tối đa 30 (bài nhiều từ nhất hiện có 25) để bộ thẻ không phình quá nhanh. */
+export const cardsOf = md => pairsOf(md).slice(0, 30);
 
 /** Các cụm chữ Hàn trong bài (khi bài không có cặp nghĩa). */
 export const phrasesOf = md => [...new Set(stripBrackets(md).match(hangulRun()) || [])].slice(0, 24).map(ko => ({ ko }));

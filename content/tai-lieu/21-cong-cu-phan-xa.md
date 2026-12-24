@@ -12,7 +12,10 @@ Phản xạ đến từ việc **nói ra miệng nhiều lần trong thời gian
 
 ### 2. Tự nói (self-talk)
 
-Mô tả việc bạn đang làm bằng câu ngắn, dù sai: 지금 커피를 마셔요. 코딩해요. 피곤해요. Mỗi ngày đặt mục tiêu 10 câu. Câu nào không biết nói → ghi lại, tối tra và đưa vào flashcard.
+Mô tả việc bạn đang làm bằng câu ngắn, sai cũng được: 지금 커피를 마셔요. 코딩해요. 피곤해요.
+
+- Mỗi ngày đặt mục tiêu 10 câu.
+- Câu nào không biết nói thì ghi lại, tối tra và đưa vào flashcard.
 
 ### 3. Flashcard câu (Anki)
 

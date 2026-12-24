@@ -95,7 +95,14 @@ Dùng quá khứ và 4 ý **khi nào – ở đâu – với ai – làm gì**, 
 ### Bài 7 – Nói kế hoạch kèm lý do
 Sau ngày: 70
 
-Khung: **kế hoạch** ((으)ㄹ 거예요) + **mong muốn** (고 싶어요) + **lý do** (아서/어서) + **trở ngại** (지만).
+Bài nói về kế hoạch nghe tự nhiên khi có đủ 4 ý, mỗi ý một mẫu câu:
+
+- **Kế hoạch:** (으)ㄹ 거예요
+- **Mong muốn:** 고 싶어요
+- **Lý do:** 아서/어서
+- **Trở ngại:** 지만
+
+Ví dụ:
 
 - 다음 달에 한국에 갈 거예요.
 - 경복궁을 보고 싶어요. 한국 역사를 좋아해서 꼭 가고 싶어요.
@@ -110,11 +117,22 @@ Sau ngày: 77
 
 **Tình huống 1 – Nhà hàng:** bạn vào quán, nói số người, gọi 2 món, hỏi món có cay không, xin hoá đơn.
 
-Câu cần: 두 명이에요. / 이거 하나 주세요. / 이거 매워요? / 덜 맵게 해 주세요. (Làm ít cay giúp tôi.) / 계산해 주세요. (Tính tiền giúp tôi.)
+Câu cần:
+
+- Nói số người: 두 명이에요.
+- Gọi món: 이거 하나 주세요.
+- Hỏi cay không: 이거 매워요?
+- Nhờ bớt cay: 덜 맵게 해 주세요. (Làm ít cay giúp tôi.)
+- Xin hoá đơn: 계산해 주세요. (Tính tiền giúp tôi.)
 
 **Tình huống 2 – Hỏi đường:** bạn tìm ga tàu điện, hỏi đường và hỏi mất bao lâu.
 
-Câu cần: 실례합니다. (Xin lỗi, làm phiền.) / 지하철역이 어디에 있어요? / 여기에서 멀어요? / 걸어서 얼마나 걸려요?
+Câu cần:
+
+- Bắt chuyện: 실례합니다. (Xin lỗi, làm phiền.)
+- Hỏi chỗ: 지하철역이 어디에 있어요?
+- Hỏi xa không: 여기에서 멀어요?
+- Hỏi thời gian: 걸어서 얼마나 걸려요?
 
 **Bài tập Nói 8:** Ghi âm cả hai tình huống, mỗi tình huống ít nhất 4 lượt nói của bạn. Tự đóng cả vai người bán và người đi đường.
 
