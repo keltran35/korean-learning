@@ -161,6 +161,9 @@ button.ko:focus-visible{outline:2px solid var(--red)}
 .quiz-opts .choice{grid-template-columns:28px minmax(0,1fr);align-items:center;gap:10px}
 .quiz-opts .choice b{font-size:15px;color:var(--mut)}.quiz-opts .choice span{font-size:17px;color:var(--ink)}
 .quiz-res{margin-top:0}
+/* bài tập trắc nghiệm tự chấm */
+.mcq{margin:8px 0 14px}.mcq .choice{padding:10px 12px;min-height:44px}.mcq .choice span{font-size:16px}
+.mcq-res p{margin:6px 0}.mcq-res .btn{margin-bottom:8px}
 @media(max-width:420px){.timer .acts{gap:6px}.timer .acts .btn{padding:0 11px;font-size:14px}}
 /* bài đào sâu, khối nghe */
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}

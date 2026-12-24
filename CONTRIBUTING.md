@@ -89,6 +89,7 @@ Phiên âm để trong ngoặc vuông có dấu `\`: `학교 \[학꾜\]`. App s�
 - Mỗi buổi vừa đủ khoảng 30 phút. Thêm nội dung thì cân nhắc bớt chỗ khác.
 - Buổi nào cũng phải có phần bài tập: `**Bài tập <tuần>.<số>:**` (vd. `**Bài tập 3.2:**`, tuần 1–2 dùng `1.<ngày>`), `**Bài kiểm tra <tuần>.<số>:**`, hoặc `**Áp dụng:**` cho bài nói tự do.
 - Bài có đánh số thì phải có một dòng đáp án cùng mã trong mục Đáp án của cấp đó (vd. `content/cap-1-so-cap-1/22-dap-an.md`) (bài đọc to ghi "tự so với audio", bài tự do ghi "Gợi ý: …"). App hiện đáp án ngay dưới bài, còn `npm test` báo lỗi nếu thiếu.
+- Câu trắc nghiệm viết 4 lựa chọn trên 4 dòng liền nhau bắt đầu bằng `①` `②` `③` `④` (hoặc cả 4 trên cùng dòng với đề), dòng đề ghi `Câu N:`. Trong ô đáp án ghi `Câu N: ②` cho từng câu: app dùng chỗ này để biến lựa chọn thành nút bấm và chấm ngay, `npm test` báo lỗi nếu không tìm được đáp án của câu nào.
 - Nội dung bạn đóng góp được phát hành theo CC BY-NC 4.0 (xem `LICENSE`).
 
 ## Sửa code

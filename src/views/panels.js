@@ -2,6 +2,8 @@
 import { esc } from '../lib/util.js';
 import { splitDay, pairsOf, phrasesOf, cardsOf, exerciseIds, answersOf } from '../lib/course.js';
 import { daySlug } from '../lib/levels.js';
+import { splitMcq, mcqKeys, MARKS } from '../lib/mcq.js';
+import { inl } from '../lib/markdown.js';
 import { state, reviewQueue, addToDeck } from '../state.js';
 import { mdNode, toast } from '../ui/dom.js';
 import { say } from '../ui/speech.js';
@@ -98,9 +100,65 @@ function review(box, day, prev) {
 const answers = () =>
   (state.course.answers ??= answersOf(state.course.refs.find(r => /^Đáp án/.test(r.title))?.md || ''));
 
+/**
+ * Bài tập có câu trắc nghiệm ①②③④ mà tìm được đáp án: vẽ lựa chọn thành nút, chạm là chấm ngay.
+ * `segs` xen kẽ đoạn Markdown và câu hỏi (từ splitMcq), `keys` = chỉ số đáp án đúng của từng câu.
+ */
+function gradedExercise(box, segs, keys) {
+  const qs = segs.filter(s => typeof s !== 'string');
+  const picked = new Array(qs.length).fill(-1);
+  const groups = [];
+  for (const s of segs) {
+    if (typeof s === 'string') { box.append(mdNode(s)); continue; }
+    const qi = groups.length, g = document.createElement('div');
+    g.className = 'quiz-opts mcq';
+    g.setAttribute('role', 'group');
+    g.setAttribute('aria-label', s.n ? `Câu ${s.n}` : `Câu trắc nghiệm ${qi + 1}`);
+    g.innerHTML = s.options.map((o, i) =>
+      `<button class="choice" type="button" data-i="${i}"><b>${MARKS[i]}</b><span>${inl(o)}</span></button>`).join('');
+    g.onclick = e => {
+      const b = e.target.closest('.choice');
+      if (!b || picked[qi] >= 0) return;
+      picked[qi] = +b.dataset.i;
+      paint(qi);
+      score();
+    };
+    groups.push(g);
+    box.append(g);
+  }
+  const res = document.createElement('div');
+  res.className = 'mcq-res';
+  res.setAttribute('aria-live', 'polite');
+  box.append(res);
+
+  function paint(qi) {
+    groups[qi].querySelectorAll('.choice').forEach((b, i) => {
+      const done = picked[qi] >= 0;
+      b.disabled = done;
+      b.classList.toggle('ok', done && i === keys[qi]);
+      b.classList.toggle('bad', done && i === picked[qi] && i !== keys[qi]);
+    });
+  }
+  function score() {
+    const done = picked.filter(p => p >= 0).length, right = picked.filter((p, i) => p === keys[i]).length;
+    if (!done) { res.innerHTML = ''; return; }
+    res.innerHTML = `<p class="hint"><b>Trắc nghiệm: đúng ${right}/${done}</b>${done < qs.length ? ` · còn ${qs.length - done} câu` : ''}</p>` +
+      (done === qs.length ? `<p>${right === qs.length ? 'Đúng hết, giỏi lắm!' : 'Câu sai có viền đỏ, đáp án đúng viền xanh. Đọc lại đề rồi làm lại nhé.'}</p>
+        <button class="btn" type="button">Làm lại trắc nghiệm</button>` : '');
+    const again = res.querySelector('button');
+    if (again) again.onclick = () => { picked.fill(-1); groups.forEach((_, i) => paint(i)); score(); groups[0]?.scrollIntoView({ block: 'center' }); };
+  }
+}
+
 function exercises(box, day, parts, pairs) {
-  box.innerHTML = head('Bài tập', 'Làm bằng cả tay và miệng: viết ra rồi đọc to. Làm xong mới mở đáp án.');
-  if (parts.ex) box.append(mdNode(parts.ex));
+  const ansText = exerciseIds(parts.ex).map(id => answers()[id]).filter(Boolean).join(' · ');
+  const mcq = parts.ex ? splitMcq(parts.ex) : { parts: [], qs: [] };
+  const keys = mcqKeys(ansText, mcq.qs);
+  box.innerHTML = head('Bài tập', keys
+    ? 'Câu trắc nghiệm: chạm vào lựa chọn, app chấm ngay. Phần còn lại làm bằng cả tay và miệng: viết ra rồi đọc to, làm xong mới mở đáp án.'
+    : 'Làm bằng cả tay và miệng: viết ra rồi đọc to. Làm xong mới mở đáp án.');
+  if (keys) gradedExercise(box, mcq.parts, keys);
+  else if (parts.ex) box.append(mdNode(parts.ex));
   else box.insertAdjacentHTML('beforeend', '<p>Hôm nay làm theo nội dung ở mục Bài giảng, rồi luyện thêm bên dưới.</p>');
 
   // Đáp án ngay dưới bài, ẩn cho tới khi người học mở ra.

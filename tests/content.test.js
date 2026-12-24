@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { parse, splitDay, pairsOf, exerciseIds, answersOf, PLAN } from '../src/lib/course.js';
 import { LEVELS, SKILLS, levelByDir } from '../src/lib/levels.js';
 import { parseQuiz } from '../src/lib/quiz.js';
+import { splitMcq, mcqKeys } from '../src/lib/mcq.js';
 import { contentFiles, contentDir, levelDirs, loadDir } from './helpers.js';
 
 const shared = parse(loadDir('tai-lieu'));
@@ -134,6 +135,18 @@ describe.each(levelDirs())('cấp %s', dir => {
     it('dòng đáp án nào cũng trỏ tới một bài tập có thật', () => {
       const known = new Set(ids.map(x => x.id));
       expect(Object.keys(answers).filter(k => !known.has(k))).toEqual([]);
+    });
+
+    it('câu trắc nghiệm ①②③④ nào cũng tìm được đáp án trong mục Đáp án (để app tự chấm)', () => {
+      const bad = [];
+      for (const d of [...course.days, ...lessons]) {
+        const ex = splitDay(d.md).ex;
+        const { qs } = splitMcq(ex);
+        if (!qs.length) continue;
+        const ans = exerciseIds(ex).map(id => answers[id]).filter(Boolean).join(' · ');
+        if (!mcqKeys(ans, qs)) bad.push(`${d.label}: ${qs.length} câu; ghi "Câu N: ②" cho từng câu trong đáp án`);
+      }
+      expect(bad).toEqual([]);
     });
   });
 

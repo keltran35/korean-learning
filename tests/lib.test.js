@@ -8,6 +8,7 @@ import { S, JAMO, strokeLength } from '../src/lib/strokes.js';
 import { addDays, daysBetween, newCard, grade, nextLabel, addCards, queue, deckStats, newPerDay, dueToday } from '../src/lib/srs.js';
 import { add, streak, lastDays, prune, missedDays, applyFreezes } from '../src/lib/stats.js';
 import { parseQuiz, groupScore, placementResult, nearestAvailable } from '../src/lib/quiz.js';
+import { splitMcq, mcqKeys, qNum } from '../src/lib/mcq.js';
 import { REPO, TREATS, donateReady, safeLink, fromPrefill, formReady, formBody, MAX_MESSAGE, fmtVnd, deviceInfo, issueUrl } from '../src/lib/support.js';
 import { makeBackup, checkBackup, toCode, fromCode, daysSinceBackup, fileName, KEYS } from '../src/lib/backup.js';
 import {
@@ -641,5 +642,56 @@ describe('báo lỗi, góp ý, mời cà phê', () => {
     expect(body.has('entry.33')).toBe(false);
     expect(body.get('entry.44')).toBe('- Màn hình: 390×844');
     expect(formBody(cfg, { message: 'x'.repeat(9999) }).get('entry.22')).toHaveLength(MAX_MESSAGE);
+  });
+});
+
+describe('bài tập trắc nghiệm tự chấm', () => {
+  it('số câu đọc từ dòng đề', () => {
+    expect(qNum('- Câu 4: 그렇게 …')).toBe(4);
+    expect(qNum('- (5) 이번 사고가 …')).toBe(5);
+    expect(qNum('3. Nghe rồi chọn')).toBe(3);
+    expect(qNum('🔊 Câu 2: 여자: …')).toBe(2);
+    expect(qNum('Chọn câu đúng:')).toBeNull();
+    expect(qNum(undefined)).toBeNull();
+  });
+
+  it('tách 4 dòng ①–④ (có hoặc không có "- ") và giữ đoạn văn xung quanh đúng thứ tự', () => {
+    const md = '**Bài tập 1.1:** Chọn.\n\n- Câu 1: 가?\n① 가\n② 나\n③ 다\n④ 라\n\n🔊 Câu 2: 나?\n\n- ① 하나\n- ② 둘\n- ③ 셋\n- ④ 넷\n\nHết.';
+    const { parts, qs } = splitMcq(md);
+    expect(qs).toEqual([{ n: 1, options: ['가', '나', '다', '라'] }, { n: 2, options: ['하나', '둘', '셋', '넷'] }]);
+    expect(parts.map(p => (typeof p === 'string' ? 'md' : 'q'))).toEqual(['md', 'q', 'md', 'q', 'md']);
+    expect(parts[0]).toContain('- Câu 1: 가?');
+    expect(parts.at(-1).trim()).toBe('Hết.');
+  });
+
+  it('tách lựa chọn viết trên một dòng, phần đề giữ lại', () => {
+    const { parts, qs } = splitMcq('- (5) 운전자의 부주의 (   ). ① 덕분이다 ② 때문이다 ③ 바람이다 ④ 탓이다');
+    expect(qs).toEqual([{ n: 5, options: ['덕분이다', '때문이다', '바람이다', '탓이다'] }]);
+    expect(parts[0]).toBe('- (5) 운전자의 부주의 (   ).');
+  });
+
+  it('không coi là câu hỏi khi thiếu lựa chọn hoặc sai thứ tự', () => {
+    expect(splitMcq('① 가\n② 나\n③ 다').qs).toEqual([]);
+    expect(splitMcq('① 가\n③ 나\n② 다\n④ 라').qs).toEqual([]);
+    expect(splitMcq('Câu nào cũng có 4 lựa chọn ①②③④.').qs).toEqual([]);
+  });
+
+  it('đáp án theo số câu, không bị lựa chọn nhắc trong phần giải thích làm lệch', () => {
+    const qs = [{ n: 1 }, { n: 2 }];
+    expect(mcqKeys('Câu 1: ① Câu 2: ④ – ① sai vì …; ② sai vì …', qs)).toEqual([0, 3]);
+    expect(mcqKeys('1 ③ 2 ① — câu 2 không chọn ④ vì …', qs)).toEqual([2, 0]);
+    expect(mcqKeys('Câu 1. (1) 에 비해 (2) 바탕으로. Câu 2. ③ – …', [{ n: 2 }])).toEqual([2]);
+  });
+
+  it('không có số câu thì lấy ký hiệu theo thứ tự khi đếm vừa khớp, bỏ phần trong ngoặc nếu cần', () => {
+    expect(mcqKeys('②, ④', [{ n: null }, { n: null }])).toEqual([1, 3]);
+    expect(mcqKeys('② (không phải ①)', [{ n: null }])).toEqual([1]);
+  });
+
+  it('không chắc thì trả về null để app hiện bài như cũ', () => {
+    expect(mcqKeys('', [{ n: 1 }])).toBeNull();
+    expect(mcqKeys('Bài mẫu: …', [{ n: null }])).toBeNull();
+    expect(mcqKeys('① ② ③', [{ n: null }, { n: null }])).toBeNull();
+    expect(mcqKeys('②', [])).toBeNull();
   });
 });

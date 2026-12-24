@@ -69,7 +69,7 @@ Mỗi buổi có 5 phần. Thời gian từng phần theo số phút bạn chọ
 
 **2. Bài giảng:** đọc giải thích, đọc to mọi ví dụ ít nhất 3 lần.
 
-**3. Bài tập:** viết ra giấy rồi đọc to. Làm xong mới mở **Xem đáp án** ngay dưới bài. Phần **Luyện thêm: dịch nhanh** cho bạn nhìn nghĩa, nói câu tiếng Hàn, rồi chạm thẻ để xem đáp án. Có nút **Luyện viết chữ trong bài** và (ở Sơ cấp 1 từ buổi 15 trở đi) **Câu hỏi dạng TOPIK**.
+**3. Bài tập:** câu trắc nghiệm ①②③④ thì chạm vào lựa chọn, app chấm ngay: viền xanh là đáp án đúng, viền đỏ là bạn chọn sai. Làm hết các câu, app báo số câu đúng và có nút **Làm lại trắc nghiệm**. Các bài còn lại thì viết ra giấy rồi đọc to, làm xong mới mở **Xem đáp án** ngay dưới bài. Phần **Luyện thêm: dịch nhanh** cho bạn nhìn nghĩa, nói câu tiếng Hàn, rồi chạm thẻ để xem đáp án. Có nút **Luyện viết chữ trong bài** và (ở Sơ cấp 1 từ buổi 15 trở đi) **Câu hỏi dạng TOPIK**.
 
 **4. Phản xạ:** bấm **Bắt đầu luyện**. Thấy nghĩa tiếng Việt thì nói to câu tiếng Hàn trước khi vạch đỏ chạy hết 3 giây, sau đó app đọc đáp án. Không cần đúng hoàn hảo, quan trọng là nói ra miệng nhanh.
 

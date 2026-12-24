@@ -4,7 +4,7 @@
 
 - **Chọn cấp độ** hoặc làm **bài test xếp lớp**: Nhập môn (bảng chữ, 14 buổi) → Sơ cấp 1 (TOPIK I cấp 1, 81 buổi) → Sơ cấp 2 (TOPIK I cấp 2, 84 buổi) → Trung cấp 1 (TOPIK II cấp 3, 84 buổi) → Trung cấp 2 (TOPIK II cấp 4, 84 buổi)
 - **Lộ trình riêng**: chọn kỹ năng muốn đào sâu (Phát âm, Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết) và số phút mỗi ngày; app chèn bài đào sâu vào đúng chỗ trong lộ trình
-- Mỗi buổi 5 phần: Ôn bài cũ → Bài giảng → Bài tập (xem đáp án tại chỗ) → Phản xạ → Flashcard
+- Mỗi buổi 5 phần: Ôn bài cũ → Bài giảng → Bài tập (câu trắc nghiệm ①②③④ chạm là chấm ngay, bài khác xem đáp án tại chỗ) → Phản xạ → Flashcard
 - **Flashcard tự hẹn ngày ôn** (kiểu SM-2): học xong buổi là từ được thêm vào bộ thẻ
 - **Luyện tập**: luyện viết tay Hangul (tô mẫu, thứ tự nét, chấm điểm) và 4 mini-game ôn từ đã học: Nghe chọn đúng, Lật thẻ ghép đôi, Xếp câu, Đi chợ trả tiền
 - **Giữ thói quen**: mục tiêu phút mỗi ngày, chuỗi ngày học, thử thách game hằng ngày, điểm tích lũy và danh hiệu, đổi điểm lấy ❄️ đóng băng chuỗi
