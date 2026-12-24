@@ -2,12 +2,12 @@
 import { esc } from '../lib/util.js';
 import {
   gameById, LIVES, choiceQuestions, matchTiles, sentenceQuestions, priceQuestions, verbQuestions, dictationItems,
-  comboPoints, matchScore, sentencePoints, sameOrder, lockReason,
+  comboPoints, matchScore, sentencePoints, sameOrder,
 } from '../lib/games.js';
 import { FORMS } from '../lib/conjugate.js';
 import { compare, dictationPoints } from '../lib/dictation.js';
 import { daySlug } from '../lib/levels.js';
-import { state, today, learnedCards, reviewSoon, savePlay, logPlay, conjScope } from '../state.js';
+import { state, today, learnedCards, reviewSoon, savePlay, logPlay, conjScope, gameLock } from '../state.js';
 import { enter, onLeave, view } from '../ui/shell.js';
 import { say } from '../ui/speech.js';
 import { showPractice } from './practice.js';
@@ -18,7 +18,7 @@ export function showGame(id) {
   const g = gameById(id);
   if (!g) return showPractice();
   enter('practice');
-  const pool = learnedCards(), scope = conjScope(), why = lockReason(id, pool, scope);
+  const pool = learnedCards(), scope = conjScope(), why = gameLock(id, pool, scope);
 
   view().innerHTML = `<section class="band"><div class="wrap narrow">
     <a class="back" href="#practice">‹ Luyện tập</a>
@@ -28,7 +28,7 @@ export function showGame(id) {
   const box = view().querySelector('#gm');
 
   if (why) {
-    box.innerHTML = `<p>${esc(why)}</p><p><a class="btn pri" href="#day-${daySlug(today())}">Vào bài hôm nay</a></p>`;
+    box.innerHTML = `<p>${esc(why)}</p><div class="acts"><a class="btn pri" href="#day-${daySlug(today())}">Vào bài hôm nay</a><a class="btn" href="#practice">Game khác</a></div>`;
     return;
   }
 
@@ -135,10 +135,7 @@ function marked(text, marks, bad) {
 }
 
 function runDictation({ box, end }, pool) {
-  if (!canSpeak()) {
-    box.innerHTML = '<p>Máy này chưa đọc được tiếng Hàn nên chưa chơi được Nghe chép. Hãy thử game khác hoặc mở app bằng Chrome, Safari.</p><p><a class="btn" href="#practice">Game khác</a></p>';
-    return;
-  }
+  // Máy không đọc được tiếng Hàn thì game đã bị khoá ở gameLock (state.js).
   const qs = dictationItems(pool, 8);
   let i = 0, score = 0;
   const missed = [];

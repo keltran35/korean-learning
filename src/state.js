@@ -3,7 +3,7 @@ import { migrateDone } from './lib/levels.js';
 import { buildPath, normalizeProfile } from './lib/plan.js';
 import { addCards, grade, queue, isNew, dayKey, newPerDay, dueToday } from './lib/srs.js';
 import { cardsOf } from './lib/course.js';
-import { recordPlay, emptyGameStore, buyFreeze as buy, dailyGame, playableGames } from './lib/games.js';
+import { recordPlay, emptyGameStore, buyFreeze as buy, dailyGame, lockReason, GAMES } from './lib/games.js';
 import { verbScope } from './lib/conjugate.js';
 import { add, dayLog, prune, applyFreezes } from './lib/stats.js';
 import { KEYS, makeBackup } from './lib/backup.js';
@@ -188,8 +188,20 @@ export function buyFreeze() {
 /** Phạm vi game chia động từ theo cấp và các buổi đã xong ({ forms, types }). */
 export const conjScope = () => verbScope(profile().level, id => state.done.has(id));
 
+/**
+ * Lý do game `id` còn khoá trên máy này ('' nếu chơi được): kho từ, tiến độ chia động từ,
+ * và Nghe chép cần trình duyệt đọc được tiếng Hàn (Web Speech).
+ */
+export function gameLock(id, pool = learnedCards(), scope = conjScope()) {
+  if (id === 'nghe-chep' && typeof speechSynthesis === 'undefined') return 'Trình duyệt này chưa đọc được tiếng Hàn.';
+  return lockReason(id, pool, scope);
+}
+
 /** Game của thử thách hôm nay, chỉ trong các game đang chơi được (null nếu chưa game nào chơi được). */
-export const todayGame = (pool = learnedCards()) => dailyGame(today0(), playableGames(pool, conjScope()));
+export const todayGame = (pool = learnedCards()) => {
+  const scope = conjScope();
+  return dailyGame(today0(), GAMES.map(g => g.id).filter(id => !gameLock(id, pool, scope)));
+};
 
 /** Ghi điểm một lượt chơi; trả về { best, daily } để báo kỷ lục mới / xong thử thách hôm nay. */
 export function savePlay(id, score) {
