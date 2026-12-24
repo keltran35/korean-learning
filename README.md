@@ -30,7 +30,7 @@
 - *Lộ trình*: toàn bộ buổi học và bài đào sâu của cấp đang học.
 - *Flashcard*: ôn các thẻ đến hạn, chấm Quên/Khó/Nhớ/Dễ.
 - *Luyện tập*: luyện viết tay và mini-game. Game chỉ dùng từ và ngữ pháp đã học (Chia động từ mở sau buổi chia 아요/어요); từ trả lời sai được hẹn ôn lại ngay hôm nay; thời gian chơi tính vào số phút học.
-- *Tôi*: đổi cấp/kỹ năng/số phút, thống kê 7 ngày, tài liệu, sao lưu, báo lỗi, góp ý và mời chủ sốp ly cà phê ☕.
+- *Tôi*: đổi cấp/kỹ năng/số phút, thống kê 7 ngày, tài liệu, sao lưu, báo lỗi, góp ý, mời chủ sốp ly cà phê ☕ và thông tin tác giả, phiên bản (cuối trang).
 
 **Báo lỗi, góp ý**
 - Tab *Tôi › Báo lỗi & góp ý* (hoặc link cuối trang Hôm nay): chọn Báo lỗi hoặc Góp ý, viết vài dòng rồi bấm Gửi, không cần tài khoản. Có thể để lại Zalo/email nếu muốn được trả lời.

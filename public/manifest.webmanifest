@@ -1,7 +1,7 @@
 {
   "name": "Hàn ngữ 30 phút",
   "short_name": "Hàn ngữ",
-  "description": "Học tiếng Hàn sơ cấp 30 phút mỗi ngày, lộ trình 12 tuần bám TOPIK I.",
+  "description": "Học tiếng Hàn cho người Việt, từ bảng chữ cái tới Trung cấp (TOPIK I–II), 15–45 phút mỗi ngày, dùng được offline.",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",

@@ -1,5 +1,5 @@
 // Tab "Tôi": hồ sơ học, thói quen (chuỗi ngày, 7 ngày gần nhất), bộ flashcard, tiến độ theo cấp, tài liệu, sao lưu,
-// báo lỗi/góp ý và mời chủ sốp cà phê.
+// báo lỗi/góp ý, mời chủ sốp cà phê và thông tin tác giả, phiên bản.
 import { esc } from '../lib/util.js';
 import { LEVELS, levelById } from '../lib/levels.js';
 import { streak, lastDays } from '../lib/stats.js';
@@ -9,6 +9,7 @@ import { state, profile, path, today, today0 } from '../state.js';
 import { enter, view } from '../ui/shell.js';
 import { backupHTML, bindBackup } from './backup.js';
 import { supportHTML, bindSupport } from './support.js';
+import { REPO } from '../lib/support.js';
 
 const WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
 
@@ -53,6 +54,11 @@ export function showMe(focus) {
     <p><a href="#lib">Tổng quan, lộ trình, đáp án, đề TOPIK và công cụ luyện phản xạ ›</a></p>
     ${backupHTML()}
     ${supportHTML()}
+    <footer class="credit">
+      <p><b>Hàn ngữ 30 phút</b> · Phiên bản 2026</p>
+      <p>Thực hiện: <a href="https://github.com/${REPO.split('/')[0]}" target="_blank" rel="noopener">${REPO.split('/')[0]}</a></p>
+      <p>Mã nguồn MIT · Giáo trình CC BY-NC 4.0 · <a href="https://github.com/${REPO}" target="_blank" rel="noopener">GitHub</a></p>
+    </footer>
   </div></section>`;
   bindBackup(view());
   bindSupport(view());

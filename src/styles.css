@@ -67,6 +67,8 @@ h3{font-size:18px;margin:26px 0 8px}h4{font-size:16px;margin:20px 0 6px}
 .trow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .trow b{font-size:22px;font-variant-numeric:tabular-nums}
 .hint{font-size:13px;color:var(--mut)}
+.credit{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--mut)}
+.credit p{margin:4px 0}
 .md{font-size:16.5px}
 .md p,.md li{max-width:70ch}
 .md ul,.md ol{padding-left:22px}.md li{margin:4px 0}

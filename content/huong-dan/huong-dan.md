@@ -156,6 +156,7 @@ Mỗi ngày app chỉ đưa thêm một ít thẻ mới (5 thẻ với 15 phút,
 - **Bộ flashcard:** tổng số thẻ, số thẻ đang nhớ, chưa học, đến hạn hôm nay.
 - **Tài liệu:** tổng quan cấp học, lộ trình, đáp án, ngân hàng câu hỏi TOPIK, công cụ luyện phản xạ, và hướng dẫn này.
 - **Sao lưu & chuyển máy**, **Báo lỗi & góp ý**, **Mời chủ sốp ly cà phê**: xem các mục bên dưới.
+- Cuối trang là thông tin app: phiên bản, tác giả, giấy phép và link mã nguồn trên GitHub.
 
 Một ngày được tính là "có học" khi bạn học ít nhất 1 phút (đồng hồ buổi học hoặc chơi game), chấm ít nhất một flashcard, hoặc hoàn thành một buổi.
 
