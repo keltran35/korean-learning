@@ -15,4 +15,4 @@ Mỗi giai đoạn 2 tuần, mỗi tuần 6 buổi học + 1 buổi ôn (Chủ n
 | 9 | Ý định, hứa hẹn | (으)ㄹ게요, (으)려고 하다, 기로 하다, (으)ㅂ시다 | Hẹn gặp, hứa làm việc gì |
 | 10 | Cảm thán, thay đổi | 네요, 지요?, 게 되다, 아/어지다; bất quy tắc ㅎ, ㅅ | Bày tỏ cảm xúc, kể sự thay đổi |
 | 11 | Tình huống TOPIK I | Bệnh viện, ngân hàng, bưu điện, thông báo, tin nhắn | Đọc hiểu thông báo, nghe hội thoại ngắn |
-| 12 | Tổng ôn + thi thử | Toàn bộ | Đề thi thử TOPIK I đạt từ 140/200 |
+| 12 | Tổng ôn + thi thử | Toàn bộ | Đề thi thử thu nhỏ theo dạng TOPIK I đạt từ 140/200 (quy đổi ước lượng) |

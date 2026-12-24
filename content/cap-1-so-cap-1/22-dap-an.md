@@ -79,17 +79,17 @@ Chỉ xem sau khi đã tự làm và nói to. Trong app, đáp án nằm ngay d�
 | T1 | ② | Cả 2 câu nói về nghề (의사, 선생님) |
 | T2 | ① | Đối lập "tôi là học sinh, còn bạn là nhân viên" → 는; 도 sai vì 2 nghề khác nhau |
 | T3 | ① | 위에 있습니다 = ở trên; 에서 dùng cho hành động |
-| T4 | ② | Trong đề TOPIK, đáp lại 감사합니다 là 아니에요; 괜찮아요 dùng để đáp lời xin lỗi |
+| T4 | ② | Đáp lại 감사합니다 (cảm ơn) là 아니에요 (không có gì); 안녕하세요 là chào, 죄송합니다 là xin lỗi |
 | T5 | ② | Đói → ăn cơm |
 | T6 | ③ | 커피를 마십니다 |
-| T7 | ① | Câu hỏi "là cái túi à?" → trả lời 네, \~이에요 |
+| T7 | ① | Câu hỏi "là cái túi à?" → trả lời 네, ~이에요 |
 | T8 | ② | 어디 hỏi nơi chốn → 학교에 |
-| T9 | ③ | Học ở tầng 3 (삼 층), không phải tầng 2 |
+| T9 | ③ | Học ở tầng 3 (3층), không phải tầng 2 |
 | T10 | ③ | 친구와 같이 = cùng bạn |
 | T11 | ① | Hỏi giá sách → hiệu sách |
 | T12 | ② | Ý chính nằm ở câu có 고 싶습니다 |
-| T13 | ② | Trời mưa → nhưng không có ô → vì vậy mua ô |
-| T14 | ① | Lý do → 아서/어서; 덥다 bất quy tắc ㅂ → 더워서 |
+| T13 | ① | (나) trời mưa → (가) nhưng không có ô → (다) vì vậy mua ô ở cửa hàng tiện lợi → (라) rồi đi học. Mẹo: câu bắt đầu bằng 그런데, 그래서, 그리고 không thể đứng đầu |
+| T14 | ② | Mở cửa sổ vì trời nóng → 덥습니다; 그래서 nối lý do ở câu trước với kết quả ở câu sau |
 | T15 | ② | Người nữ từ chối vì phải học thi |
 
 ### Đáp án bài đào sâu kỹ năng
@@ -129,7 +129,7 @@ Mã bài là tên kỹ năng kèm số bài (vd. Nghe 3). Đáp án có chữ "G
 | Nghe 5 | (1) 35.000 won (2) 4 giờ 20 chiều (3) 010-5783-2961 (4) 3 quả táo (5) ngày 9 tháng 10 |
 | Nghe 6 | Đoạn 1: hôm qua – Myeongdong – với bạn – mua sắm, buổi tối ăn thịt ba chỉ nướng (삼겹살). Đoạn 2: cuối tuần trước – ở nhà – không nói đi với ai – nghỉ ngơi, dọn dẹp, đọc sách. |
 | Nghe 7 | (1) Cuối tuần này đi Busan vì muốn ngắm biển. (2) Hôm nay không gặp được vì mai có thi. (3) Học tiếng Hàn vì muốn làm việc ở công ty Hàn Quốc. |
-| Nghe 8 | (1) nhà hàng (2) cửa hàng quần áo (3) taxi (4) hiệu thuốc |
+| Nghe 8 | (1) ③ 식당 (2) ① 옷 가게 (3) ④ 택시 (4) ② 약국 |
 | Đọc 1 | (1) Sai: Lan là người Việt (2) Đúng (3) Sai: Minsu là nhân viên công ty (4) Đúng |
 | Đọc 2 | (1) 침대하고 책상이 있어요. 컴퓨터하고 창문도 있어요. (2) 책상 위에 있어요. (3) 아니요, 없어요. (4) 침대 옆에 있어요. |
 | Đọc 3 | ③ (① sai: ăn bánh mì; ② sai: Lan dạy học ở trường; ④ sai: tiếng Hàn thú vị) |

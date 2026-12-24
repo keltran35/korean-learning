@@ -1,6 +1,6 @@
 ## Kỹ năng: Đọc
 
-Bài đào sâu đọc: mỗi bài một đoạn ngắn đúng trình độ, kèm câu hỏi kiểu TOPIK I. Cách đọc: lần 1 đọc lướt tìm ý chính, lần 2 đọc kỹ để trả lời, lần 3 đọc to cả đoạn.
+Bài đào sâu đọc: mỗi bài một đoạn ngắn đúng trình độ, kèm câu hỏi đọc hiểu; bài 8 luyện đúng một dạng câu của đề TOPIK I. Cách đọc: lần 1 đọc lướt tìm ý chính, lần 2 đọc kỹ để trả lời, lần 3 đọc to cả đoạn.
 
 ### Bài 1 – Đọc hồ sơ tự giới thiệu
 Sau ngày: 21
@@ -31,7 +31,12 @@ Sau ngày: 35
 
 Chú ý: "여섯 시 반" (6 giờ rưỡi) là cách nói giờ, sẽ học kỹ ở Tuần 7. Bài này chỉ cần đoán nghĩa.
 
-**Bài tập Đọc 3:** Chọn câu đúng: ① 란 씨는 아침에 밥을 먹어요. ② 란 씨는 학교에서 공부해요. ③ 란 씨는 저녁에 한국어를 공부해요. ④ 란 씨는 한국어가 재미없어요.
+**Bài tập Đọc 3:** Chọn câu đúng với đoạn văn:
+
+- ① 란 씨는 아침에 밥을 먹어요.
+- ② 란 씨는 학교에서 공부해요.
+- ③ 란 씨는 저녁에 한국어를 공부해요.
+- ④ 란 씨는 한국어가 재미없어요.
 
 **Phản xạ:** đọc to đoạn văn rồi kể lại 3 việc Lan làm, mỗi việc một câu.
 
@@ -89,14 +94,21 @@ Từ mới: 수업 (buổi học), 부모님 (bố mẹ), 숙제 (bài tập v�
 
 오셔서 nghĩa là "vì đến", là kính ngữ của 와서, dùng vì người đến là bố mẹ, người bề trên.
 
-**Bài tập Đọc 7:** Chọn ý đúng: ① 란 씨는 다음 주 화요일에 수업에 가요. ② 란 씨의 부모님은 한국에 살아요. ③ 란 씨는 화요일에 공항에 가야 해요. ④ 란 씨는 숙제를 안 할 거예요.
+**Bài tập Đọc 7:** Chọn ý đúng với email:
+
+- ① 란 씨는 다음 주 화요일에 수업에 가요.
+- ② 란 씨의 부모님은 한국에 살아요.
+- ③ 란 씨는 화요일에 공항에 가야 해요.
+- ④ 란 씨는 숙제를 안 할 거예요.
 
 **Phản xạ:** đọc to email, nhấn đúng chỗ ngắt hơi sau 아서/어서.
 
 ### Bài 8 – Đề TOPIK: chọn nội dung giống
 Sau ngày: 77
 
-Dạng câu cuối phần Đọc TOPIK I: đọc đoạn văn, chọn câu **có nội dung giống**.
+Đây là dạng câu 43–45 phần Đọc TOPIK I. Câu lệnh trong đề: 다음의 내용과 같은 것을 고르십시오. Nghĩa là: chọn câu có nội dung giống đoạn văn. Đoạn văn ngắn, khoảng 3 câu, viết bằng đuôi 습니다.
+
+Đừng nhầm với câu 40–42, có câu lệnh 다음을 읽고 맞지 않는 것을 고르십시오. Dạng đó đọc thông báo, bảng giá và chọn câu **SAI**. Đọc kỹ câu lệnh: 같은 것 là chọn câu giống, 맞지 않는 것 là chọn câu sai.
 
 Cách làm:
 
@@ -108,6 +120,11 @@ Cách làm:
 
 Từ mới: 마다 (mỗi), 근처 (gần), 수영장 (bể bơi), 처음에는 (lúc đầu). Cụm 배운 지 6개월이 됐습니다 nghĩa là "đã học được 6 tháng".
 
-**Bài tập Đọc 8:** Chọn câu có nội dung giống đoạn văn: ① 저는 평일마다 수영장에 갑니다. ② 수영은 지금도 어렵습니다. ③ 저는 수영을 6개월 동안 배웠습니다. ④ 저는 지난달에 바다에 갔습니다.
+**Bài tập Đọc 8:** 다음의 내용과 같은 것을 고르십시오. Chọn câu có nội dung giống đoạn văn:
+
+- ① 저는 평일마다 수영장에 갑니다.
+- ② 수영은 지금도 어렵습니다.
+- ③ 저는 수영을 6개월 동안 배웠습니다.
+- ④ 저는 지난달에 바다에 갔습니다.
 
 **Phản xạ:** với mỗi lựa chọn sai, chỉ ra từ nào trong câu bị đổi so với đoạn văn.

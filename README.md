@@ -2,7 +2,7 @@
 
 Ứng dụng web học tiếng Hàn cho người Việt, mỗi ngày 15–45 phút, đi theo cấp độ từ chưa biết chữ tới Trung cấp (TOPIK I–II).
 
-- **Chọn cấp độ** hoặc làm **bài test xếp lớp**: Nhập môn (bảng chữ, 14 buổi) → Sơ cấp 1 (TOPIK I cấp 1, 81 buổi) → Sơ cấp 2 (TOPIK I cấp 2, 84 buổi) → Trung cấp 1, 2 (TOPIK II, sắp có)
+- **Chọn cấp độ** hoặc làm **bài test xếp lớp**: Nhập môn (bảng chữ, 14 buổi) → Sơ cấp 1 (TOPIK I cấp 1, 81 buổi) → Sơ cấp 2 (TOPIK I cấp 2, 84 buổi) → Trung cấp 1 (TOPIK II cấp 3, 84 buổi) → Trung cấp 2 (TOPIK II cấp 4, sắp có)
 - **Lộ trình riêng**: chọn kỹ năng muốn đào sâu (Phát âm, Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết) và số phút mỗi ngày; app chèn bài đào sâu vào đúng chỗ trong lộ trình
 - Mỗi buổi 5 phần: Ôn bài cũ → Bài giảng → Bài tập (xem đáp án tại chỗ) → Phản xạ → Flashcard
 - **Flashcard tự hẹn ngày ôn** (kiểu SM-2): học xong buổi là từ được thêm vào bộ thẻ

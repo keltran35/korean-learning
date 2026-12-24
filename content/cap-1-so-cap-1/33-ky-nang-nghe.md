@@ -52,25 +52,43 @@ Nghe động từ đuôi 아요/어요 và từ chỉ thời gian (아침에, �
 ### Bài 4 – Chọn câu trả lời phù hợp
 Sau ngày: 42
 
-Dạng câu 1–4 trong đề TOPIK I: nghe câu hỏi, chọn câu trả lời. Mẹo: câu hỏi có/không (…요?) thì đáp án bắt đầu bằng **네/아니요** và **lặp lại động từ** trong câu hỏi.
+Đây là dạng câu 1–4 trong đề TOPIK I. Câu lệnh trong đề: 다음을 듣고 <보기>와 같이 물음에 맞는 대답을 고르십시오. Nghĩa là: nghe rồi chọn câu trả lời đúng với câu hỏi, giống ví dụ mẫu.
 
-**Bài tập Nghe 4:** Nghe câu hỏi, chọn câu trả lời đúng.
+Đề in sẵn 4 lựa chọn, bạn chỉ nghe câu hỏi. Câu 1–2 thường là câu hỏi có/không, câu 3–4 là câu hỏi có từ để hỏi (어디, 누구, 뭐…).
+
+Mẹo:
+- Câu hỏi có/không (…요?): đáp án bắt đầu bằng **네/아니요** và **lặp lại đúng động từ, tính từ** trong câu hỏi. Lựa chọn sai thường giữ danh từ nhưng đổi động từ.
+- Câu hỏi có từ để hỏi: đáp án **không** bắt đầu bằng 네/아니요, mà trả lời đúng thứ được hỏi. 어디 → nơi chốn, 누구 → người, 언제 → thời gian.
+
+**Bài tập Nghe 4:** 다음을 듣고 물음에 맞는 대답을 고르십시오. Nghe câu hỏi, chọn câu trả lời đúng.
 
 🔊 Câu 1: 커피를 마셔요?
 
-- Câu 1: ① 네, 커피예요. ② 네, 커피를 마셔요. ③ 아니요, 커피가 싸요.
+- ① 네, 커피예요.
+- ② 네, 커피를 마셔요.
+- ③ 아니요, 커피가 싸요.
+- ④ 아니요, 커피가 있어요.
 
 🔊 Câu 2: 동생이 있어요?
 
-- Câu 2: ① 네, 동생이에요. ② 아니요, 동생이 아니에요. ③ 아니요, 동생이 없어요.
+- ① 네, 동생이에요.
+- ② 아니요, 동생이 아니에요.
+- ③ 아니요, 동생이 없어요.
+- ④ 네, 동생을 만나요.
 
 🔊 Câu 3: 어디에 가요?
 
-- Câu 3: ① 학교에 가요. ② 학교예요. ③ 학교에 있어요.
+- ① 학교에 가요.
+- ② 학교예요.
+- ③ 학교에 있어요.
+- ④ 내일 가요.
 
 🔊 Câu 4: 누구를 만나요?
 
-- Câu 4: ① 친구가 만나요. ② 친구를 만나요. ③ 친구하고 가요.
+- ① 친구가 만나요.
+- ② 친구를 만나요.
+- ③ 친구하고 가요.
+- ④ 주말에 만나요.
 
 **Phản xạ:** tự hỏi và tự trả lời 4 câu trên thật nhanh, không nhìn chữ.
 
@@ -134,23 +152,45 @@ Nghe đuôi tương lai **(으)ㄹ 거예요**, mong muốn **고 싶어요** v�
 ### Bài 8 – Đây là đâu? Nghe hội thoại ngắn
 Sau ngày: 77
 
-Dạng câu hỏi "여기는 어디입니까?" trong TOPIK I: nghe hội thoại hai người, đoán nơi diễn ra.
+Đây là dạng câu 7–10 trong đề TOPIK I. Câu lệnh trong đề: 여기는 어디입니까? <보기>와 같이 알맞은 것을 고르십시오. Nghĩa là: đây là đâu, chọn đáp án đúng. Bạn nghe hội thoại ngắn giữa hai người, rồi chọn nơi diễn ra trong 4 lựa chọn.
 
 Mẹo: đừng cố hiểu hết từng chữ, chỉ cần bắt **từ khoá** gắn với một nơi, rồi suy ra địa điểm. Ví dụ:
-- 돈 (tiền), 통장 (sổ tài khoản) → ngân hàng
-- 표 (vé), 몇 번 출구 (cửa ra số mấy) → ga tàu điện ngầm
-- 책을 빌리다 (mượn sách) → thư viện
+- 돈 (tiền), 통장 (sổ tài khoản) → 은행 (ngân hàng)
+- 표 (vé), 몇 번 출구 (cửa ra số mấy) → 지하철역 (ga tàu điện ngầm)
+- 책을 빌리다 (mượn sách) → 도서관 (thư viện)
+
+Các lựa chọn hay gặp: 식당 (nhà hàng), 옷 가게 (cửa hàng quần áo), 약국 (hiệu thuốc), 병원 (bệnh viện), 서점 (hiệu sách), 우체국 (bưu điện), 공항 (sân bay), 시장 (chợ). Hội thoại trong taxi thì đáp án là 택시.
 
 Trong bài dưới, tự tìm từ khoá của từng hội thoại trước khi chọn.
 
-**Bài tập Nghe 8:** Nghe 4 hội thoại, mỗi hội thoại diễn ra ở đâu? Chọn: nhà hàng, taxi, hiệu thuốc, cửa hàng quần áo.
+**Bài tập Nghe 8:** 여기는 어디입니까? 알맞은 것을 고르십시오. Nghe 4 hội thoại, với mỗi hội thoại chọn nơi diễn ra.
 
 🔊 Hội thoại 1: 여자: 어서 오세요. 몇 분이세요? 남자: 두 명이요.
 
+- ① 약국
+- ② 서점
+- ③ 식당
+- ④ 은행
+
 🔊 Hội thoại 2: 남자: 이 바지 좀 입어 봐도 돼요? 여자: 네, 저기에서 입어 보세요.
+
+- ① 옷 가게
+- ② 병원
+- ③ 우체국
+- ④ 공항
 
 🔊 Hội thoại 3: 여자: 어디까지 가세요? 남자: 서울역까지 가 주세요.
 
+- ① 식당
+- ② 학교
+- ③ 도서관
+- ④ 택시
+
 🔊 Hội thoại 4: 남자: 이 약은 하루에 세 번 드세요. 여자: 네, 감사합니다.
+
+- ① 은행
+- ② 약국
+- ③ 서점
+- ④ 시장
 
 **Phản xạ:** nghe lại Hội thoại 1 và 3, đóng vai người khách trả lời.

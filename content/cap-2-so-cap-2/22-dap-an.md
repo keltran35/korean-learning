@@ -36,35 +36,35 @@ Chỉ xem sau khi đã tự làm và đọc to. Trong app, đáp án nằm ngay 
 | 5.2 | (1) 은행에서 일하는 사람이 제 형이에요. (2) 제가 매일 타는 버스는 학교에 가요. (3) 저는 부산에 사는 친구를 만나러 가요. (4) 텔레비전을 보시는 분은 저희 할머니세요. |
 | 5.3 | (1) 먹은 (2) 읽을 (3) 나오는 (4) 사귄 (5) 갈 |
 | 5.4 | Bài mẫu: 우리 어머니는 키가 작고 머리가 짧은 분이세요. 요리를 잘하시는 친절한 분이세요. 제 친구 민수는 활발한 성격이에요. 민수는 축구를 좋아하는 친구예요. 제가 좋아하는 가수는 노래를 잘 부르는 사람이에요. 잘생기고 착한 가수예요. |
-| 5.5 | Câu 1: ② (안경을 쓰고 파란 모자를 쓰고 있어요). Câu 2: ② (큰 가방을 하나 더 살 거예요). Câu 3: ② (베트남 4 명, 일본 3 명, 중국 3 명). Câu 4: ② 읽은 (어제 → đã xảy ra). |
+| 5.5 | Câu 1: ② (người **đứng** cạnh cửa sổ, đeo kính, đội mũ **xanh** 파란 모자). Câu 2: ③ (큰 가방을 하나 더 살 거예요; túi mua hôm qua, nhỏ, màu đẹp). Câu 3: ② 그린 (지난주 → việc vẽ đã xảy ra, định ngữ quá khứ). Câu 4: ② (베트남 4 명, 일본 3 명, 중국 3 명). |
 | 5.6 | Bài mẫu: 제가 존경하는 사람은 우리 할머니세요. 할머니는 시골에 사시는 조용한 분이세요. 제가 어릴 때 할머니가 만드신 음식을 자주 먹었어요. 제가 아끼는 물건은 작은 필통이에요. 이건 고등학교 때 친구가 준 선물이에요. 다음 달에 친구한테 줄 선물을 고를 거예요. |
 | 5.7 | 1. 긴 머리, 사는 사람, 만든 케이크, 들은 노래, 할 일. 2. 맛있는 음식 / 어제 먹은 빵 / 추운 날씨. 3. Một thầy (cô) giáo mới đến; người cao, thân thiện, đến từ Hàn Quốc. Cuối tuần người viết sẽ chọn phim để xem cùng thầy (cô). |
 | 6.1 | (1) 음악을 듣는 걸 좋아해요. (2) 일찍 일어나는 걸 싫어해요. (3) 단어를 외우는 게 어려워요. (4) 제 동생의 취미는 그림을 그리는 거예요. (5) 제 친구는 요리하는 걸 잘해요. |
 | 6.2 | (1) 외우기 어려워요 (2) 살기 좋아요 (3) 오기 시작했어요 (4) 쓰기 편해요 (5) Bài mẫu: 숙제하기, 장보기, 엄마한테 전화하기. |
 | 6.3 | (1) 피곤한 것 같아요. (2) 비가 올 것 같아요. (3) 자는 것 같아요. (4) 모두 간 것 같아요. (5) 매울 것 같아요 (chưa ăn, đoán trước); 매운 것 같아요 cũng được. |
 | 6.4 | Bài mẫu: (1) 하늘이 흐려요. 곧 비가 올 것 같아요. (2) 친구가 계속 웃고 있어요. 기쁜 일이 있는 것 같아요. (3) 란 씨가 혼자 앉아 있어요. 기분이 안 좋은 것 같아요. (4) 바람이 많이 불어요. 밖이 추울 것 같아요. |
-| 6.5 | Câu 1: ② (산에 가는 걸 좋아해요, 등산을 해요). Câu 2: ② (우산을 가지고 가세요 → 네). Câu 3: ① 어렵지만 (khó nhưng bạn bè ăn ngon nên vui: hai vế trái ngược). Câu 4: ③. |
+| 6.5 | Câu 1: ② 취미 (산에 가는 걸 좋아해요, 등산을 해요). Câu 2: ④ (비가 올 것 같아요: chưa mưa, chỉ đoán chiều sẽ mưa). Câu 3: ① 어렵지만 (khó nhưng bạn bè ăn ngon nên vui: hai vế trái ngược). Câu 4: ③. |
 | 6.6 | Bài mẫu: 제 취미는 노래를 부르는 거예요. 노래를 부르는 동안 스트레스를 다 잊어버려서 좋아요. 한국 노래는 발음이 빨라서 부르기 어려워요. 그런데 요즘은 조금 잘 부르는 것 같아요. 이번 주말에는 친구들하고 노래방에 갈 거예요. 날씨가 따뜻할 것 같아요. 정말 신날 것 같아요. |
 | 6.7 | 1. 듣는, 살기, 오는, 추울. 2. 산책하는 걸 좋아해요. / 민수 씨가 벌써 집에 간 것 같아요. / 이 음식은 매울 것 같아요. 3. Trời rất đẹp, quang và ấm. Hai người sẽ cùng đi dạo trong công viên. |
 | 7.1 | (1) 피곤하면 좀 쉬세요. (2) 날씨가 좋으면 공원에 갈 거예요. (3) 한국에 가면 뭐 하고 싶어요? (4) 음악을 들으면 기분이 좋아요. (5) 내일 바쁘면 다음 주에 만나요. |
 | 7.2 | (1) 길이 막히니까 지하철을 타세요. (2) 머리가 아파서 학교에 못 갔어요. (3) 내일 시험이 있으니까 오늘은 일찍 잘까요? (4) 너무 더우니까 에어컨을 켜 주세요. (5) 친구를 오랜만에 만나서 정말 반가웠어요. Câu (1), (3), (4) có mệnh lệnh, rủ rê nên bắt buộc (으)니까; câu (2), (5) kể lý do, cảm xúc nên 아서/어서 tự nhiên hơn. |
 | 7.3 | (1) 일이 많기 때문에 주말에도 회사에 가요. (2) 눈이 왔기 때문에 길이 미끄러워요. (3) 숙제 때문에 못 잤어요. (4) Bài mẫu: 왜냐하면 한국 회사에서 일하고 싶기 때문이에요. |
 | 7.4 | Bài mẫu: (1) 목이 아프니까 따뜻한 물을 자주 마시세요. (2) 열이 나면 약을 먹고 푹 쉬는 게 좋아요. (3) 스트레스를 많이 받으면 운동하는 게 좋아요. (4) 배탈이 났으니까 오늘은 죽을 먹는 게 좋아요. |
-| 7.5 | Câu 1: ① · Câu 2: ② (uống thuốc ba lần sau bữa ăn: hiệu thuốc) · Câu 3: ② · Câu 4: ② (táo, dâu, quýt đều là trái cây) · Câu 5: ① · Câu 6: ② (thứ Bảy đóng cửa để dọn dẹp, Chủ nhật mở lại từ 10 giờ sáng) |
+| 7.5 | Câu 1: ① · Câu 2: ② (uống thuốc ba lần sau bữa ăn: hiệu thuốc) · Câu 3: ② (집에서 영화를 볼까요? – 좋아요) · Câu 4: ② (táo, dâu, quýt đều là trái cây) · Câu 5: ① (vế trước là lý do → 기 때문에) · Câu 6: ④ là câu sai: Chủ nhật mở lại từ 10 giờ sáng, chỉ thứ Bảy đóng cửa để dọn dẹp |
 | 7.6 | Bài mẫu (học tiếng Hàn không tiến bộ): 한국어 실력이 안 늘면 매일 조금씩 공부하는 게 좋아요. 혼자 공부하면 지루하니까 친구하고 같이 공부하세요. 한국 드라마를 보면 듣기에 도움이 돼요. 말하기가 중요하기 때문에 매일 한국어로 말해 보세요. 밤에 늦게 공부하면 피곤하니까 아침에 공부하는 게 좋아요. |
 | 7.7 | 1. 들으면, 추우니까, 만드니까, 바쁘기 때문에, 학생이기 때문에. 2. 비가 오니까 우산을 가져가세요. / 감기에 걸렸으니까 푹 쉬세요. (때문에 không đi với mệnh lệnh) / 내일 시간이 있으면 영화를 볼 거예요. (việc chưa xảy ra, vế sau không chia quá khứ) 3. Minh không đến vì bị sốt từ hôm qua, đang nghỉ ở nhà. Lan khuyên nếu sốt nhiều thì nhất định đi bệnh viện, và nên uống nhiều nước. |
 | 8.1 | (1) 날씨가 추운데 따뜻한 차를 마실까요? (2) 내일 친구 생일인데 무슨 선물이 좋아요? (3) 이 식당은 싼데 맛있어요. (4) 한국어를 배우는데 발음이 어려워요. (5) 어제 백화점에 갔는데 사람이 너무 많았어요. |
 | 8.2 | Bài mẫu: (1) 노래를 부르거나 산책해요. (2) 빵이나 밥을 먹어요. (3) 제주도나 부산에 가고 싶어요. (4) 같이 밥을 먹거나 카페에서 이야기해요. |
 | 8.3 | (1) 커피를 마시면서 신문을 읽어요. (2) 동생이 노래를 부르면서 춤을 춰요. (3) 걸으면서 휴대폰을 보지 않는 게 좋아요. (4) 회사에 다니면서 한국어를 공부해요. (5) 제가 요리하는 동안 남편이 청소해요. (hai người khác nhau nên dùng 는 동안, không dùng (으)면서) |
 | 8.4 | (1) 비행기 표를 사려고 돈을 모아요. (2) 한국 친구를 사귀려고 동아리에 가입했어요. (3) 아침을 만들려고 일찍 일어났어요. (4) 시험을 잘 보려고 열심히 공부하고 있어요. (5) 사진을 찍으려고 카메라를 샀어요. Vế sau là 사다, không phải 가다/오다, nên không dùng (으)러. |
-| 8.5 | Câu 1: ① · Câu 2: ① (bưu điện ở cạnh ngân hàng, hôm nay Chủ nhật nên đóng cửa) · Câu 3: ② · Câu 4: ① (xem không phụ đề là mục đích của việc học) · Câu 5: ④ · Câu 6: ① |
+| 8.5 | Câu 1: ① (hỏi 뭐 해요 → trả lời việc làm) · Câu 2: ① (bưu điện ở cạnh ngân hàng, hôm nay Chủ nhật nên đóng cửa) · Câu 3: ② · Câu 4: ① (내년에 xem không phụ đề là mục đích của việc học bây giờ → (으)려고) · Câu 5: ④ · Câu 6: ① |
 | 8.6 | Bài mẫu: (1) 이번 주 토요일에 가족 모임이 있는데 저하고 근무 시간을 바꿔 주실 수 있어요? (2) 실례지만 여기에서 사진을 찍고 싶은데 사진 좀 찍어 주실 수 있어요? (3) 선생님, 이 문법을 잘 이해하지 못했는데 한 번 더 설명해 주실 수 있어요? Từ chối: 미안한데 지금은 바쁘니까 내일 도와줄 수 있어요. |
 | 8.7 | 1. 작은데, 사는데, 학생인데, 들으면서, 만들려고. 2. 들으면서, 하거나, 모으려고, 오는데. 3. Người phụ nữ đang ở trước công ty mà không có ô, trời mưa to nên nhờ mang ô đến. Người đàn ông sẽ mang ô đến trước công ty, bảo cô ấy đợi một chút. |
 | 9.1 | (1) 제가 창문을 열게요. (2) 다음부터 일찍 올게요. (3) 다 읽고 나서 돌려줄게요. (4) 저는 김치찌개 먹을게요. (5) 제가 지도를 보내 줄게요. |
 | 9.2 | (1) Bài mẫu: 이번 주말에 친구하고 등산하려고 해요. (2) Bài mẫu: 내년에 한국에 유학 가려고 해요. (3) 새 휴대폰을 사려고 해요. (4) 시장에 가려고 했는데 비가 왔어요. (5) 다음 달부터 매일 아침에 한국어를 공부하려고 해요. |
 | 9.3 | (1) 란 씨하고 주말마다 같이 공부하기로 했어요. (2) 이제 밤에 늦게 안 자기로 했어요. (3) 우리는 일곱 시에 영화관 앞에서 만나기로 했어요. (4) 가기로 했어요 (đã bàn với gia đình và chốt). (5) 그만두려고 해요 (mới là ý định riêng, chưa chốt). |
 | 9.4 | (1) 택시를 탑시다. (2) 사진을 찍읍시다. (3) 음악을 들읍시다. (4) 케이크를 만듭시다 (ㄹ rơi). (5) 공원까지 걸읍시다 (ㄷ → ㄹ). (6) 선생님, 같이 식사하실까요? Không dùng 먹읍시다 với cô giáo. |
-| 9.5 | Câu 1: ② (đổi giờ hẹn từ 3 giờ sang 4 giờ). Câu 2: ③ (người viết bận lúc 3 giờ; người viết mới là người mua cà phê, chỗ hẹn giữ nguyên). Câu 3: ① Câu 4: ② |
+| 9.5 | Câu 1: ② (đổi giờ hẹn từ 3 giờ sang 4 giờ). Câu 2: ③ (người viết bận lúc 3 giờ; người viết mới là người mua cà phê, chỗ hẹn giữ nguyên). Câu 3: ④ (그럼 제가 표를 예매할게요: người nữ đặt vé). Câu 4: ② |
 | 9.6 | Bài mẫu: A: 유키 씨, 토요일에 같이 한강 공원에 갈까요? B: 좋아요. 몇 시에 만날까요? A: 열한 시에 지하철역 앞에서 만납시다. B: 네. 제가 김밥을 만들게요. A: 그럼 저는 음료수를 살게요. B: 비가 오면 어떻게 해요? A: 비가 오면 영화를 보기로 해요. B: 좋아요. 늦으면 꼭 연락할게요. |
 | 9.7 | 1. 들을게요, 만듭시다, 걸으려고 해요, 끊기로 했어요. 2. (1) 할게요 (2) 갑시다 (3) 하려고 했는데 (4) 만나기로 했어요. 3. Hai người hẹn cùng đi xem trận bóng đá vào Chủ nhật tuần sau. Người viết tin nhắn sẽ mua vé. Gặp lúc 1 giờ rưỡi trước sân vận động. |
 | 10.1 | (1) 방이 정말 깨끗하네요! (2) 벌써 열두 시네요. (3) 국이 좀 짜네요. (4) 아이가 정말 귀엽네요! (ㅂ giữ nguyên trước 네요) (5) 한국에서 오래 사셨네요. |
@@ -74,20 +74,20 @@ Chỉ xem sau khi đã tự làm và đọc to. Trong app, đáp án nằm ngay 
 | 10.5 | (1) 한국어를 배우면서 한국 친구를 많이 사귀게 됐어요. (2) Bài mẫu: 지금은 잘 먹게 됐어요. (3) 추워졌어요 / 다니게 됐어요 / 깨끗해졌어요. (4) Bài mẫu: 한국 노래를 좋아해서 한국어를 공부하게 됐어요. |
 | 10.6 | Câu 1: ② Câu 2: ② Câu 3: ① Câu 4: ② Câu 5 bài mẫu: 처음에는 한국어를 하나도 몰랐어요. 그래서 한국 드라마를 볼 때 자막을 봤어요. 그런데 매일 공부하면서 한국어가 점점 쉬워졌어요. 지금은 간단한 말을 알아듣게 됐어요. 한국 친구도 사귀게 됐어요. 요즘은 한국어 공부가 정말 재미있어요. |
 | 10.7 | 1. 하얘요, 어땠어요, 지으면, 웃어요, 머네요. 2. (1) 맛있네요 (2) 있지요? (3) 더워졌어요 (4) 가게 됐어요. 3. Trước đây Minh hay bỏ bữa sáng nên chiều nào cũng mệt. Từ năm ngoái Minh luôn ăn sáng, nên bây giờ khỏe hơn nhiều, mặt cũng tươi tắn hơn. |
-| 11.1 | 1. ② 2. ① 3. 월요일부터 감기에 걸렸어요. 기침을 많이 하고 콧물이 나요. 4. 약을 먹어야 해요? (약을 먹어야 돼요? cũng đúng) |
+| 11.1 | Câu 1: ② Câu 2: ① Câu 3: 월요일부터 감기에 걸렸어요. 기침을 많이 하고 콧물이 나요. Câu 4: 약을 먹어야 해요? (약을 먹어야 돼요? cũng đúng) |
 | 11.2 | (1) Ngày ba lần. (2) 30 phút sau bữa ăn. (3) Thuốc có thể gây buồn ngủ, uống xong không được lái xe. (4) 3 ngày. (5) 배가 아파요. 소화제 있어요? |
 | 11.3 | (1) 통장을 만들고 싶어요. / 통장을 만들려고 왔어요. (2) 100달러를 원으로 환전하고 싶어요. (3) 베트남에 송금하고 싶어요. / 베트남으로 돈을 보내고 싶어요. (4) 비밀번호를 잊어버렸어요. (5) 여기 외국인 등록증이요. |
 | 11.4 | 1. 우표 2. 주소 3. 무게 4. 항공편 5. 택배 6. Hàng đến chiều nay, từ 2 đến 4 giờ. Không có nhà thì người giao để hàng trước cửa. |
-| 11.5 | 1. ③ 2. ④ – hạn đăng ký chỉ đến 10/5, ngày 20/5 là ngày thi. 3. 금연: cấm hút thuốc. 출입 금지: cấm vào. 촬영 금지: cấm chụp ảnh. 오늘 휴관: hôm nay đóng cửa nghỉ. |
-| 11.6 | 1. ① 2. Lan báo thứ Hai tuần sau phải về quê nên nghỉ học; Lan sẽ gửi bài tập qua email trước thứ Sáu. 3. Bài mẫu: 미안해요. 오늘 갑자기 일이 생겨서 못 가요. 내일 저녁 일곱 시에 만나는 게 어때요? 답장 주세요. |
-| 11.7 | 1. ② – đau bụng, sốt là ở bệnh viện. 2. ③ – gửi thư, mua tem. 3. ② – 돈을 찾다 là rút tiền. 4. ① – ngày thường mở đến 10 giờ tối, cuối tuần mở lúc 10 giờ, không được mang đồ ăn vào. |
+| 11.5 | Câu 1: ④ là câu sai – cuộc thi ở hội trường tầng 3 (3층), không phải tầng 2. Câu 2: ① là câu sai – hạn đăng ký chỉ đến 10/5, ngày 20/5 là ngày thi. Câu 3: 금연: cấm hút thuốc. 출입 금지: cấm vào. 촬영 금지: cấm chụp ảnh. 오늘 휴관: hôm nay đóng cửa nghỉ. |
+| 11.6 | Câu 1: ① (hẹn 7 giờ không đến được, đề nghị 8 giờ) Câu 2: Lan báo thứ Hai tuần sau phải về quê nên nghỉ học; Lan sẽ gửi bài tập qua email trước thứ Sáu. Câu 3: Bài mẫu: 미안해요. 오늘 갑자기 일이 생겨서 못 가요. 내일 저녁 일곱 시에 만나는 게 어때요? 답장 주세요. |
+| 11.7 | Câu 1: ② – đau bụng, sốt là ở bệnh viện. Câu 2: ③ – gửi thư, mua tem. Câu 3: ① – 돈을 찾다 là rút tiền; không mang sổ nên phải đưa giấy tờ tùy thân. Câu 4: ④ là câu sai – ngày thường mở đến 10 giờ tối, không phải 9 giờ. |
 | 12.1 | 1. 먹습니다, 삽니다, 학생입니다, 갔습니다, 만듭니다. 2. 할아버지께서 주무세요. / 선생님께서 말씀하세요. / 어머니께서 집에 계세요. / 사장님께서 식사하셨어요 (밥을 드셨어요). 3. 걸어요, 불러요, 만들어요, 그래요, 지어요. 4. 한테 (người trên thì 께) / 에서, 까지, 로 / 보다 / 밖에. |
 | 12.2 | 1. 읽은, 노래하는, 만들, 추운. 2. 앉아 있어요, 쓰고 있어요, 켜져 있어요. 3. (1) 한국에 오기 전에 한국어를 배웠어요. (2) 떡볶이를 먹어 본 적이 있어요? (3) 그 사람은 피곤한 것 같아요. (4) 제 취미는 사진을 찍는 거예요. |
 | 12.3 | 1. 추우니까 – vế sau là lời khuyên nên không dùng 기 때문에. 2. 저는 커피를 마시면서 신문을 읽어요. 3. Bài mẫu: 열 시까지 갈게요. 4. (1) 날씨가 좋으면 산책합시다. (2) 한국에서 대학원에 가려고 해요. (3) 요즘 한국어 실력이 좋아졌어요. (4) 이 음식이 정말 맛있네요! 5. Bài mẫu: 내년에 한국에 가려고 해요. 그래서 친구하고 같이 한국어 학원에 다니기로 했어요. 돈을 모으려고 아르바이트를 하고 있어요. 한국에 가면 여행도 많이 할 거예요. |
 | 12.4 | 1. 70 câu (nghe 30, đọc 40), tổng 100 phút; cấp 2 cần từ 140/200 điểm. 2. Còn 40 phút, tức 2 phút mỗi câu. 3. Bài mẫu: 매일 단어를 스무 개씩 외우려고 해요. 친구하고 같이 기출문제를 풀기로 했어요. 시험 전날에는 일찍 자려고 해요. (기출문제: đề thi các năm trước, 풀다: giải) |
-| 12.5 | 1. ② – câu hỏi có/không về việc có ô. 2. ① – hỏi thăm "dạo này khoẻ không" thì đáp 잘 지냈어요. 3. ① – mặc thử quần là ở cửa hàng quần áo. 4. ② – mưa, gió là thời tiết. 5. ② – bạn bị ốm nên người phụ nữ ở nhà nghỉ, không xem phim. 6. ① – người đàn ông mua túi và trả bằng thẻ. |
-| 12.6 | 1. ① 2. ④ – tuổi 스물다섯, 서른. 3. ② 4. ② – tắc đường nên đến muộn. 5. ① 나-다-가: mất ô hôm qua, nghe nói chiều mưa, nên mua ô. 6. ③ – ① sống ở Hà Nội; ② xem phim mỗi cuối tuần, không phải mỗi ngày; ④ đã có bạn Hàn. |
-| 12.7 | Nghe: 1 ① 2 ② 3 ① (đáp lời chào lần đầu gặp) 4 ② (gửi thư đường hàng không) 5 ③ (hỏi cách uống thuốc) 6 ① (leo núi mỗi cuối tuần) 7 ② (xuân, đông) 8 ① (mai anh ấy họp, ngày kia rảnh) 9 ② (ngân hàng cạnh cửa hàng tiện lợi) 10 ③ (thi xong định đi du lịch). Đọc: 11 ① (nghề của bố mẹ) 12 ② 13 ① (đi đến quán rồi ăn ở đó: 아서/어서) 14 ③ 15 ① ((으)니까 + lời khuyên) 16 ② (trẻ em 3.000 won, không miễn phí) 17 ② 18 ① 나-가-다 19 ② 20 ③. Mỗi câu 10 điểm, từ 140 điểm là đạt mức cấp 2. |
+| 12.5 | Câu 1: ② – câu hỏi có/không về việc có ô, trả lời lặp lại 있어요. Câu 2: ① – hỏi thăm "dạo này khoẻ không" thì đáp 잘 지냈어요. Câu 3: ① – mặc thử quần là ở cửa hàng quần áo. Câu 4: ② – mưa, gió là thời tiết. Câu 5: ② – bạn bị ốm nên người phụ nữ ở nhà nghỉ, không xem phim. Câu 6: ① – người đàn ông mua túi (이걸로 주세요) và trả bằng thẻ. Câu 7: ② – ý của người nữ nằm ở câu cuối 평일 저녁에 가는 게 좋아요. |
+| 12.6 | Câu 1: ① Câu 2: ④ – tuổi 스물다섯, 서른. Câu 3: ② Câu 4: ② – tắc đường nên đến muộn. Câu 5: ③ – ① sống ở Hà Nội; ② xem phim mỗi cuối tuần, không phải mỗi ngày; ④ thích phim Hàn. Câu 6: ① (나)-(라)-(가)-(다): hôm qua mất ô → sáng nay mưa to → nhưng ở nhà không có ô → nên mua ô mới. |
+| 12.7 | Nghe: 1 ① 2 ② 5 ① (đáp lời chào lần đầu gặp) 7 ② (gửi thư đường hàng không) 8 ③ (hỏi cách uống thuốc) 11 ① (leo núi mỗi cuối tuần) 12 ② (xuân, đông) 17 ① (mai anh ấy họp, ngày kia rảnh) 18 ② (ngân hàng cạnh cửa hàng tiện lợi) 22 ② (ý của người nữ ở câu cuối: 연습해야 해요). Đọc: 31 ① (nghề của bố mẹ) 32 ② 34 ① (에서: nơi diễn ra việc mua) 35 ③ 36 ① (우산을 쓰다: che ô) 40 ② là câu sai (trẻ em 3.000 won, không miễn phí) 41 ③ là câu sai (người viết nói 제가 살게요: mình sẽ trả) 49 ① (vừa nói chuyện vừa luyện: (으)면서) 50 ③ 57 ① (나)-(가)-(다)-(라). Quy đổi ước lượng: mỗi câu đúng 10 điểm, từ 140 điểm là đạt mức cấp 2. |
 
 ### Đáp án bài đào sâu kỹ năng
 
@@ -126,13 +126,13 @@ Mã bài là tên kỹ năng kèm số bài (vd. Nghe 3). Đáp án có chữ "G
 | Nghe 5 | 1 ② 2 ③ 3 ①. Chọn người khớp đủ mọi định ngữ nghe được (đeo kính, cao, mặc áo…). |
 | Nghe 6 | 1 ① 2 ② 3 ③. Chủ đề lấy từ từ khoá lặp lại trong hội thoại, không lấy từ chỉ xuất hiện một lần. |
 | Nghe 7 | 1 ② 2 ③ 3 ②. Phương án đúng nói lại lý do bằng từ khác; phương án sai đổi người làm hoặc đảo lý do. |
-| Nghe 8 | 1 ② 2 ③ 3 ②. Ý chính thường nằm ở câu cuối; thông báo cần nghe kỹ thời gian, địa điểm và đối tượng. |
+| Nghe 8 | 1 ② 2 ① 3 ③. Câu 1: đề hỏi ý của người nữ, nằm ở câu cuối 보지 않는 게 좋아요. Câu 2: 안내 말씀 드리겠습니다 là lời thông báo sự kiện. Câu 3: 할인 행사 = bán giảm giá, chiều nay, ở tầng 1. |
 | Đọc 1 | (1) ② (bố làm ở ngân hàng, Jihun làm công ty thương mại, sống ở Seoul, cuối tuần về nhà bố mẹ). (2) 일하십니다 → 일하다, 선생님이십니다 → 이다, 사십니다 → 살다 (ㄹ rơi). |
 | Đọc 2 | (1) ④ (chỉ đăng ký qua điện thoại). (2) 오후 여섯 시까지 있습니다. |
 | Đọc 3 | (1) ① (chạy bộ, bơi) (2) ① (hè, đông) (3) ② (nghề của bố và chị) (4) ① (đi biển, chụp ảnh) |
 | Đọc 4 | (1) ① (2) ① (3) ② (4) ② (어제 → định ngữ quá khứ) (5) ① (kết quả: ngon nên đông) |
 | Đọc 5 | (1) ③ (ví màu đen, ít tiền, chưa tìm thấy). (2) Vì đó là ví bố tặng. |
-| Đọc 6 | (1) ① 라-나-가-다: sáng trời nắng → tan học thì mưa → nhưng không có ô → nên mua ô. (2) ③ 나-다-가: có buổi hòa nhạc → bạn tôi chơi piano ở đó → vậy nên đi cùng nhé. |
+| Đọc 6 | (1) ① (라)-(나)-(가)-(다): sáng trời nắng → tan học thì mưa → nhưng không có ô → nên mua ô. (2) ② (나)-(다)-(라)-(가): có buổi hòa nhạc → bạn tôi chơi piano ở đó → bạn đã tập cả tháng → vậy nên tôi cũng định đi. (다) có 그 nên không đứng đầu được. |
 | Đọc 7 | (1) ② (giờ giữ nguyên, chỉ đổi địa điểm). (2) ③ (người viết sẽ liên lạc với các thành viên, không phải Minji). |
 | Đọc 8 | (1) ② ㉡: câu trước nói lý do (ở Việt Nam sống với bố mẹ nên hầu như không nấu, dọn), câu chèn nói kết quả, câu sau là ví dụ (mua đồ ăn ngoài). (2) ③ |
 | Nói 1 | Gợi ý: 안녕하십니까? 저는 응우옌 란입니다. 베트남 하노이에서 왔습니다. 대학교에서 한국어를 공부했습니다. 지금은 무역 회사에서 일하고 있습니다. 제 취미는 요리입니다. 잘 부탁드립니다. |

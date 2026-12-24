@@ -24,7 +24,8 @@ Giáo trình chia theo cấp độ. Mỗi cấp là một thư mục trong `cont
 | `cap-0-nhap-mon/` | Nhập môn: học bảng chữ cái, 2 tuần; `00-` Tổng quan, `10-` các buổi, `22-` Đáp án |
 | `cap-1-so-cap-1/` | Sơ cấp 1 (TOPIK I cấp 1): `00-`, `01-` Tổng quan, Lộ trình; `10-`…`15-` các giai đoạn, mỗi file 2 tuần; `20-` Ngân hàng câu hỏi; `22-` Đáp án; `30-`…`36-` bài đào sâu 7 kỹ năng |
 | `cap-2-so-cap-2/` | Sơ cấp 2 (TOPIK I cấp 2), 84 buổi: `00-`, `01-` Tổng quan, Lộ trình; `10-` trở đi các giai đoạn, mỗi file 2 tuần; `22-` Đáp án; `30-`…`36-` bài đào sâu kỹ năng |
-| `cap-3-trung-cap-1/`, `cap-4-trung-cap-2/` | Trung cấp 1–2 (sắp có) |
+| `cap-3-trung-cap-1/` | Trung cấp 1 (TOPIK II cấp 3), 84 buổi, cấu trúc như Sơ cấp 2 |
+| `cap-4-trung-cap-2/` | Trung cấp 2 (sắp có) |
 | `tai-lieu/` | Tài liệu dùng chung mọi cấp: Đề TOPIK, Công cụ phản xạ |
 | `xep-lop/` | Ngân hàng câu hỏi bài test xếp lớp (quy ước soạn câu ghi ngay đầu file) |
 | `huong-dan/` | Hướng dẫn sử dụng app cho người học (`#huong-dan`); sửa khi app thêm hoặc đổi tính năng |
