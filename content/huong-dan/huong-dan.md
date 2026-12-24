@@ -29,11 +29,11 @@ App hỏi 3 điều, đổi lại lúc nào cũng được ở tab **Tôi › Đ
 | Sơ cấp 1 | Đã đọc được chữ, bắt đầu ngữ pháp và giao tiếp (TOPIK I cấp 1) | 81 buổi, có bài đào sâu |
 | Sơ cấp 2 | Kính ngữ, định ngữ, nối câu, tình huống và thi thử (TOPIK I cấp 2) | 84 buổi, có bài đào sâu |
 | Trung cấp 1 | Văn viết, kể lại lời nói, phỏng đoán, nguyên nhân, bị động, Viết TOPIK II câu 51–53 và thi thử (TOPIK II cấp 3) | 84 buổi, có bài đào sâu |
-| Trung cấp 2 | TOPIK II cấp 4 | Sắp có |
+| Trung cấp 2 | Văn viết học thuật, nêu ý kiến, nhấn mạnh, điều kiện, nguyên nhân, mức độ, Viết TOPIK II câu 54 và thi thử (TOPIK II cấp 4) | 84 buổi, có bài đào sâu |
 
 **Bài test xếp lớp** (5–10 phút): câu hỏi đi từ dễ đến khó theo từng nhóm cấp, có câu nghe (bấm **🔊 Nghe**, nghe lại thoải mái). Không biết thì bấm **Chưa biết**, đừng đoán. Bài dừng ở nhóm đầu tiên bạn đúng dưới 60% và đề xuất cấp đó. Nếu cấp đề xuất chưa có bài, app gợi ý cấp gần nhất đã có.
 
-**2. Kỹ năng muốn đào sâu:** Phát âm, Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết. Mỗi kỹ năng thêm 8 bài đào sâu, chèn ngay sau buổi học có kiến thức nền của bài đó. Chọn bao nhiêu cũng được, hoặc bỏ trống. Hiện có ở Sơ cấp 1, Sơ cấp 2 và Trung cấp 1.
+**2. Kỹ năng muốn đào sâu:** Phát âm, Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết. Mỗi kỹ năng thêm 8 bài đào sâu, chèn ngay sau buổi học có kiến thức nền của bài đó. Chọn bao nhiêu cũng được, hoặc bỏ trống. Hiện có ở Sơ cấp 1, Sơ cấp 2, Trung cấp 1 và Trung cấp 2.
 
 **3. Mỗi ngày học bao lâu:** 15, 30 hoặc 45 phút. Buổi học vẫn đủ 5 phần, chỉ co giãn thời gian.
 

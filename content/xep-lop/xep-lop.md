@@ -167,3 +167,41 @@ Quy ước soạn câu hỏi:
 3. Người Hàn ăn bánh tteok trước khi chuyển nhà
 4. Chuyển nhà ở Hàn Quốc thường vào ngày lễ
 Đáp án: 1
+
+### Trung cấp 2 (cap-4)
+
+**Câu 22:** Chọn từ đúng: 조금만 더 늦었으면 기차를 \_\_.
+1. 놓칠 뻔했어요
+2. 놓칠 만해요
+3. 놓칠 리가 없어요
+4. 놓친 채로 있어요
+Đáp án: 1
+
+**Câu 23:** Chọn từ đúng: 시간이 없어서 밥\_\_ 물도 못 마셨어요.
+1. 이야말로
+2. 은커녕
+3. 에 불과하고
+4. 만 하면
+Đáp án: 2
+
+**Câu 24:** Chọn ý gần nghĩa nhất với phần in đậm: 사람은 누구나 실수를 **하기 마련이다**.
+1. 하려고 한다
+2. 할 리가 없다
+3. 하게 되어 있다
+4. 한 적이 없다
+Đáp án: 3
+
+**Câu 25:** Nghe và chọn ý chính của người nói.
+🔊 요즘 일회용 컵 사용이 크게 늘었습니다. 편리하다는 이유로 계속 사용하다가는 환경 문제가 더 심각해질 것입니다. 개인 컵을 쓰는 습관을 만들 필요가 있습니다.
+1. Cốc dùng một lần rất tiện lợi
+2. Nên tập thói quen dùng cốc cá nhân
+3. Vấn đề môi trường đã được giải quyết
+4. Quán cà phê nên bán cốc cá nhân
+Đáp án: 2
+
+**Câu 26:** Đọc và chọn ý đúng: 재택근무는 출퇴근 시간을 줄여 준다는 장점이 있는 데 반해 동료와의 소통이 어려워진다는 단점도 있다. 따라서 회사마다 자기 상황에 맞는 방식을 찾을 필요가 있다.
+1. Làm việc tại nhà chỉ có ưu điểm
+2. Mọi công ty nên bỏ làm việc tại nhà
+3. Làm việc tại nhà giúp trao đổi với đồng nghiệp dễ hơn
+4. Mỗi công ty cần tìm cách làm phù hợp với mình
+Đáp án: 4
