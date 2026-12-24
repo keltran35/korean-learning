@@ -1,11 +1,12 @@
-// Màn chơi mini-game (#game-nghe, #game-lat-the, #game-xep-cau, #game-di-cho).
+// Màn chơi mini-game (#game-nghe, #game-lat-the, #game-xep-cau, #game-di-cho, #game-chia-dong-tu).
 import { esc } from '../lib/util.js';
 import {
-  gameById, LIVES, choiceQuestions, matchTiles, sentenceQuestions, priceQuestions,
+  gameById, LIVES, choiceQuestions, matchTiles, sentenceQuestions, priceQuestions, verbQuestions,
   comboPoints, matchScore, sentencePoints, sameOrder, lockReason,
 } from '../lib/games.js';
+import { FORMS } from '../lib/conjugate.js';
 import { daySlug } from '../lib/levels.js';
-import { state, today, learnedCards, reviewSoon, savePlay, logPlay } from '../state.js';
+import { state, today, learnedCards, reviewSoon, savePlay, logPlay, conjScope } from '../state.js';
 import { enter, onLeave, view } from '../ui/shell.js';
 import { say } from '../ui/speech.js';
 import { showPractice } from './practice.js';
@@ -16,7 +17,7 @@ export function showGame(id) {
   const g = gameById(id);
   if (!g) return showPractice();
   enter('practice');
-  const pool = learnedCards(), why = lockReason(id, pool);
+  const pool = learnedCards(), scope = conjScope(), why = lockReason(id, pool, scope);
 
   view().innerHTML = `<section class="band"><div class="wrap narrow">
     <a class="back" href="#practice">‹ Luyện tập</a>
@@ -57,14 +58,15 @@ export function showGame(id) {
   };
 
   const ctx = { box, later, every, end };
-  ({ nghe: runListen, 'lat-the': runMatch, 'xep-cau': runSentence, 'di-cho': runPrice })[id](ctx, pool);
+  ({ nghe: runListen, 'lat-the': runMatch, 'xep-cau': runSentence, 'di-cho': runPrice, 'chia-dong-tu': runVerbs })[id](ctx, pool, scope);
 }
 
-// ---- Trắc nghiệm có mạng và combo (dùng cho "Nghe chọn đúng" và "Đi chợ")
+// ---- Trắc nghiệm có mạng và combo (dùng cho "Nghe chọn đúng", "Đi chợ" và "Chia động từ")
 
 /**
  * `qs`: [{ ko, vi, options, answer, audio?, show?, koOptions? }]
- * - audio: câu app đọc khi hiện câu hỏi; show: chữ hiện to (khi không nghe); koOptions: lựa chọn là chữ Hàn.
+ * - audio: câu app đọc khi hiện câu hỏi; show: chữ hiện to (khi không nghe); koOptions: lựa chọn là chữ Hàn;
+ *   miss: mục ghi vào "Cần ôn lại" khi sai (mặc định { ko, vi }).
  */
 function choiceGame({ box, later, end }, qs, ask) {
   let i = 0, lives = LIVES, streak = 0, score = 0, lock = false;
@@ -91,7 +93,7 @@ function choiceGame({ box, later, end }, qs, ask) {
     const btns = box.querySelectorAll('[data-k]');
     btns.forEach(b => (b.disabled = true));
     btns[q.answer].classList.add('ok');
-    if (ok) { streak++; score += comboPoints(streak); } else { btns[k].classList.add('bad'); streak = 0; lives--; missed.push({ ko: q.ko, vi: q.vi }); }
+    if (ok) { streak++; score += comboPoints(streak); } else { btns[k].classList.add('bad'); streak = 0; lives--; missed.push(q.miss || { ko: q.ko, vi: q.vi }); }
     box.querySelector('#gmFb').innerHTML = `${ok ? '✓ Đúng' : '✗ Chưa đúng'}: <b class="gm-ko">${esc(q.ko)}</b> = ${esc(q.vi)}`;
     if (!q.audio || !ok) say(q.ko);
     later(() => (++i < qs.length && lives > 0 ? render() : end(score, missed)), ok ? 1100 : 2200);
@@ -113,6 +115,10 @@ function runPrice(ctx) {
     return listen ? { ...q, audio: q.ko } : { ...q, show: q.vi, koOptions: true };
   });
   choiceGame(ctx, qs, q => (q.audio ? 'Người bán nói giá. Bạn trả bao nhiêu?' : q.koOptions ? 'Đọc giá này thế nào?' : 'Giá này là bao nhiêu?'));
+}
+
+function runVerbs(ctx, pool, scope) {
+  choiceGame(ctx, verbQuestions(scope, 10), q => `Chia từ này (${q.verb.vi}) ở dạng ${FORMS[q.form]}:`);
 }
 
 // ---- Lật thẻ ghép đôi

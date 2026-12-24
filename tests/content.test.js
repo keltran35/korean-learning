@@ -194,6 +194,17 @@ it('PLAN đủ 30 phút', () => {
   expect(PLAN.reduce((a, p) => a + p[1], 0)).toBe(30);
 });
 
+describe('game chia động từ mở đúng buổi', () => {
+  // verbScope (src/lib/conjugate.js) mở dạng chia theo số buổi của Sơ cấp 1; đổi thứ tự buổi thì sửa cả ở đó.
+  const days = parse(loadDir('cap-1-so-cap-1'), 'cap-1').days;
+  const title = n => days.find(d => d.n === n)?.title || '';
+  it('buổi 29 dạy 아요/어요, buổi 33 dạy bất quy tắc ㅂ, buổi 51 dạy quá khứ', () => {
+    expect(title(29)).toMatch(/아요 \/ 어요/);
+    expect(days.find(d => d.n === 33)?.md).toMatch(/Bất quy tắc ㅂ/);
+    expect(title(51)).toMatch(/Quá khứ/);
+  });
+});
+
 describe('hướng dẫn sử dụng', () => {
   const guide = readFileSync(join(contentDir, 'huong-dan', 'huong-dan.md'), 'utf8');
   const tabs = [...readFileSync(join(contentDir, '..', 'index.html'), 'utf8').matchAll(/<\/svg>\s*([^<]+?)\s*</g)].map(m => m[1]);

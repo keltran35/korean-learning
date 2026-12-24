@@ -1,11 +1,13 @@
 // Mini-game ôn bài: tạo câu hỏi, đọc số, chấm điểm, lưu kỷ lục. Hàm thuần, không đụng DOM.
 // `rng` (hàm trả số trong [0, 1)) truyền vào để test được; mặc định Math.random.
+import { VERBS, FORMS, typeOf, conjugate, mistakes, variants, noteFor } from './conjugate.js';
 
 export const GAMES = [
   { id: 'nghe', icon: '🎧', name: 'Nghe chọn đúng', skill: 'Nghe', desc: 'Nghe một từ hoặc câu, chọn nghĩa đúng. Sai 3 lần là hết lượt.' },
   { id: 'lat-the', icon: '🃏', name: 'Lật thẻ ghép đôi', skill: 'Từ vựng', desc: 'Lật thẻ, ghép chữ Hàn với nghĩa. Nhanh và ít lần lật sai thì nhiều điểm.' },
   { id: 'xep-cau', icon: '🧩', name: 'Xếp câu', skill: 'Ngữ pháp', desc: 'Xếp các mảnh thành câu tiếng Hàn đúng thứ tự.' },
   { id: 'di-cho', icon: '🛒', name: 'Đi chợ, trả tiền', skill: 'Nghe', desc: 'Nghe hoặc đọc giá tiền bằng số Hán-Hàn, chọn đúng số tiền.' },
+  { id: 'chia-dong-tu', icon: '⚡', name: 'Chia động từ', skill: 'Ngữ pháp', desc: 'Chọn cách chia đúng: 아요/어요, quá khứ, 습니다, (으)세요 và bất quy tắc.' },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);
 
@@ -159,6 +161,33 @@ export function priceQuestions(n = 10, rng = Math.random) {
   return out;
 }
 
+// ---- Chia động từ
+
+const FORM_SHORT = { 'hien-tai': 'hiện tại', 'qua-khu': 'quá khứ', 'trang-trong': 'trang trọng', 'kinh-ngu': 'kính ngữ' };
+
+/**
+ * Câu hỏi chia động từ trong phạm vi `scope` ({ forms, types } từ `verbScope`): mỗi câu một từ khác nhau,
+ * { verb, form, ko (dạng đúng), vi, miss, options (4 dạng chữ Hàn), answer }.
+ * Lựa chọn sai ưu tiên lỗi hay gặp (chia như có quy tắc, sai 아/어, sai 습니다/(으)세요), thiếu thì lấy dạng khác của cùng từ.
+ */
+export function verbQuestions(scope, n = 10, rng = Math.random) {
+  const forms = scope?.forms || [], types = scope?.types || [];
+  const pairs = VERBS.filter(v => types.includes(typeOf(v)))
+    .flatMap(v => forms.filter(f => conjugate(v, f)).map(form => ({ v, form })));
+  return distinctBy(shuffle(pairs, rng), p => p.v.ko, n).map(({ v, form }) => {
+    const ko = conjugate(v, form), ok = variants(v, form);
+    const near = forms.filter(f => f !== form), far = Object.keys(FORMS).filter(f => !forms.includes(f));
+    const other = [...shuffle(near, rng), ...shuffle(far, rng)].map(f => conjugate(v, f));
+    const wrong = [...new Set([...shuffle(mistakes(v, form), rng), ...other])].filter(x => x && !ok.has(x)).slice(0, 3);
+    const options = shuffle([ko, ...wrong], rng), note = noteFor(v, form) ? ` (${noteFor(v, form)})` : '';
+    return {
+      verb: v, form, ko, options, answer: options.indexOf(ko), koOptions: true, show: v.ko,
+      vi: `${v.vi}, ${FORM_SHORT[form]}${note}`,
+      miss: { ko: v.ko, vi: `${v.vi} → ${ko}${note}` },
+    };
+  });
+}
+
 // ---- Điểm
 
 /** Điểm một câu đúng theo chuỗi đúng liên tiếp (tính cả câu này): 10, 20, … tối đa 50. */
@@ -203,16 +232,20 @@ export function buyFreeze(store) {
 
 // ---- Kỷ lục, thử thách hôm nay
 
-/** Lý do game còn khoá (kho từ đã học chưa đủ), hoặc '' nếu chơi được. "Đi chợ" không cần từ đã học. */
-export function lockReason(id, pool) {
+/**
+ * Lý do game còn khoá (kho từ đã học chưa đủ), hoặc '' nếu chơi được. "Đi chợ" không cần từ đã học;
+ * "Chia động từ" mở theo tiến độ (`scope` từ `verbScope`, không có thì coi như khoá).
+ */
+export function lockReason(id, pool, scope = null) {
   if (id === 'nghe' && !choiceQuestions(pool, 4).length) return 'Cần học thêm vài buổi để có đủ từ.';
   if (id === 'lat-the' && !matchTiles(pool).tiles.length) return 'Cần học thêm vài buổi để có đủ từ.';
   if (id === 'xep-cau' && cleanPool(pool).filter(isSentence).length < 3) return 'Cần học thêm vài buổi có câu ví dụ dài.';
+  if (id === 'chia-dong-tu' && !verbQuestions(scope, 1).length) return 'Mở sau buổi chia 아요/어요 (Sơ cấp 1, ngày 29).';
   return '';
 }
 
-/** Mã các game đang chơi được với kho từ `pool`. */
-export const playableGames = pool => GAMES.map(g => g.id).filter(id => !lockReason(id, pool));
+/** Mã các game đang chơi được với kho từ `pool` và phạm vi chia động từ `scope`. */
+export const playableGames = (pool, scope = null) => GAMES.map(g => g.id).filter(id => !lockReason(id, pool, scope));
 
 /**
  * Game của thử thách hôm nay: cố định theo ngày, đổi mỗi ngày, chỉ chọn trong `playable`.

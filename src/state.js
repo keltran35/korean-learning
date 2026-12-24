@@ -4,6 +4,7 @@ import { buildPath, normalizeProfile } from './lib/plan.js';
 import { addCards, grade, queue, isNew, dayKey, newPerDay, dueToday } from './lib/srs.js';
 import { cardsOf } from './lib/course.js';
 import { recordPlay, emptyGameStore, buyFreeze as buy, dailyGame, playableGames } from './lib/games.js';
+import { verbScope } from './lib/conjugate.js';
 import { add, dayLog, prune, applyFreezes } from './lib/stats.js';
 import { KEYS, makeBackup } from './lib/backup.js';
 
@@ -174,8 +175,11 @@ export function buyFreeze() {
   return { ...r, used };
 }
 
+/** Phạm vi game chia động từ theo cấp và các buổi đã xong ({ forms, types }). */
+export const conjScope = () => verbScope(profile().level, id => state.done.has(id));
+
 /** Game của thử thách hôm nay, chỉ trong các game đang chơi được (null nếu chưa game nào chơi được). */
-export const todayGame = (pool = learnedCards()) => dailyGame(today0(), playableGames(pool));
+export const todayGame = (pool = learnedCards()) => dailyGame(today0(), playableGames(pool, conjScope()));
 
 /** Ghi điểm một lượt chơi; trả về { best, daily } để báo kỷ lục mới / xong thử thách hôm nay. */
 export function savePlay(id, score) {

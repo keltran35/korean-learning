@@ -2,25 +2,25 @@
 import { esc } from '../lib/util.js';
 import { GAMES, lockReason, rankOf, FREEZE_PRICE, FREEZE_MAX } from '../lib/games.js';
 import { daySlug } from '../lib/levels.js';
-import { state, today, today0, learnedCards, buyFreeze, todayGame } from '../state.js';
+import { state, today, today0, learnedCards, buyFreeze, todayGame, conjScope } from '../state.js';
 import { toast } from '../ui/dom.js';
 import { enter, view } from '../ui/shell.js';
 
 export function showPractice() {
   enter('practice');
-  const pool = learnedCards(), daily = todayGame(pool), dailyDone = state.game.daily === today0();
+  const pool = learnedCards(), scope = conjScope(), daily = todayGame(pool), dailyDone = state.game.daily === today0();
   const g = GAMES.find(x => x.id === daily);
 
   view().innerHTML = `<section class="band"><div class="wrap narrow">
     <h1>Luyện tập</h1>
-    <p class="lead">Viết tay và chơi game. Game chỉ dùng từ và câu trong các buổi bạn đã học. Từ nào trả lời sai sẽ được hẹn ôn lại trong Flashcard.</p>
+    <p class="lead">Viết tay và chơi game. Game dùng từ, câu và ngữ pháp trong các buổi bạn đã học. Từ nào trả lời sai sẽ được hẹn ôn lại trong Flashcard.</p>
     <a class="gm-card gm-write" href="#write-${daySlug(today())}"><span class="gm-ic">✍️</span>
       <span><b>Luyện viết</b><small>Tô chữ theo mẫu, xem thứ tự nét, viết nhớ và chấm điểm.</small></span></a>
     <h2>Game</h2>
     ${pointsHTML()}
     ${g ? `<p class="note">${dailyDone ? '✓ Đã xong thử thách hôm nay' : 'Thử thách hôm nay'}: <a href="#game-${g.id}">${g.icon} ${esc(g.name)}</a>${dailyDone ? '. Mai có game khác.' : '. Chơi một lượt để hoàn thành.'}</p>` : ''}
     <div class="gm-list">${GAMES.map(x => {
-      const why = lockReason(x.id, pool), best = state.game.best[x.id];
+      const why = lockReason(x.id, pool, scope), best = state.game.best[x.id];
       const meta = why || (best ? `Kỷ lục: ${best} điểm` : 'Chưa chơi lần nào');
       return why
         ? `<div class="gm-card off" aria-disabled="true"><span class="gm-ic">${x.icon}</span><span><b>${esc(x.name)}</b><small>${esc(x.desc)}</small><em>${esc(meta)}</em></span></div>`
