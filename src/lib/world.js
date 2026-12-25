@@ -1,0 +1,376 @@
+// "Một năm ở Seoul": thế giới ảo luyện giao tiếp. Mỗi ngày thật là một ngày trong game (thứ 2–6 đi làm,
+// thứ 7–CN nghỉ). Người chơi tự đi lại trong khu phố (bản đồ, đồng hồ, ví: src/lib/town.js), chạm vào người để
+// nói chuyện theo cảnh viết trong content/the-gioi/*.md. Hàm thuần, không đụng DOM; ngày truyền vào dạng
+// 'YYYY-MM-DD' để test được.
+import { compare } from './dictation.js';
+import { START, START_CASH, DAILY_CASH, DENOMS, addCash, MAP } from './town.js';
+
+/** Khung giờ trong ngày, theo thứ tự. */
+export const SLOTS = [
+  { id: 'sang', name: 'Sáng', icon: '🌅' },
+  { id: 'trua', name: 'Trưa', icon: '☀️' },
+  { id: 'chieu', name: 'Chiều', icon: '🌤️' },
+  { id: 'toi', name: 'Tối', icon: '🌙' },
+];
+const SLOT_BY_NAME = Object.fromEntries(SLOTS.map(s => [s.name.toLowerCase(), s.id]));
+
+/** Cách trả lời, khó dần theo số lần đã chơi tốt cảnh đó (độ thạo 0–3). */
+export const MODES = ['chon', 'ghep', 'go', 'noi'];
+export const MODE_NAMES = { chon: 'Chọn câu', ghep: 'Ghép câu', go: 'Tự gõ', noi: 'Nói' };
+export const MASTERY_MAX = 3;
+
+// ---- Đọc cảnh từ Markdown (định dạng: mục "Thế giới ảo" trong CONTRIBUTING.md)
+
+/** Hành động chèn giữa cảnh (dòng `! mã`): trả tiền mặt ở quầy. */
+export const ACTS = ['tra-tien'];
+
+/**
+ * Chỗ điền trong câu, thay lúc chơi: tên người chơi (Hàn, Việt; kèm 이에요/예요, 이야/야 theo patchim),
+ * hàng trong giỏ và tổng tiền (đọc bằng số Hán-Hàn, và viết bằng số).
+ */
+export const FILLS = ['tên', 'tên-vi', 'tên+이에요', 'tên+이야', 'hàng', 'hàng-vi', 'giá', 'giá-số'];
+
+const pair = s => {
+  const [ko, vi = ''] = s.split(/\s=\s/);
+  return { ko: ko.trim(), vi: vi.trim() };
+};
+
+/**
+ * Đọc các cảnh trong Markdown. Mỗi cảnh:
+ *   ## Cảnh: ca-phe – Mua cà phê
+ *   Khung: Sáng · Nơi: ca-phe · Người: nv-cafe · Mở sau: 45 · Việc: Mua cà phê mang đi · Cần thân: minji 2 · Ngày: thường
+ *   > nv-cafe: 어서 오세요. = Xin mời vào.      (nhân vật nói)
+ *   * Bạn đưa thẻ.                              (lời dẫn)
+ *   ! tra-tien                                  (hành động: mở ví trả tiền, xem ACTS)
+ *   + 아메리카노 주세요. = Cho tôi americano. | ghi chú   (câu đáp hay nhất, đúng 1 câu sau mỗi lượt hỏi)
+ *     Chấp nhận: 아메리카노 한 잔 주세요 / …       (cách nói khác cũng đúng khi tự gõ, nói)
+ *   ~ 아메리카노 줘. = … | ghi chú                (hiểu được nhưng chưa hợp, vd. sai mức lịch sự)
+ *   - 아메리카노예요. = … | ghi chú                (sai, người kia không hiểu, phải nói lại)
+ * Trả về [{ id, name, slot, place, npc, after (buổi Sơ cấp 1), task, need: { who, n } | null, days: 'thuong'|'cuoi'|'ca',
+ *   steps: [{ type: 'say', who, ko, vi, replies: [{ kind: '+'|'~'|'-', ko, vi, note }], accept: [] } | { type: 'note', text }
+ *   | { type: 'act', act }] }]. Câu có thể chứa chỗ điền {tên}, {giá}… (FILLS), thay bằng fillScene trước khi chơi.
+ */
+export function parseScenes(md) {
+  const scenes = [];
+  let sc = null, last = null;
+  for (const raw of String(md).replace(/\r/g, '').split('\n')) {
+    const line = raw.trim();
+    let m;
+    if ((m = raw.match(/^## Cảnh:\s*([a-z0-9-]+)\s*[–-]\s*(.+)$/))) {
+      sc = { id: m[1], name: m[2].trim(), slot: '', place: '', npc: '', after: 0, task: '', need: null, days: 'thuong', steps: [] };
+      scenes.push(sc);
+      last = null;
+    } else if (/^## /.test(raw)) {
+      // Mục khác (vd. "## Hàng:") kết thúc cảnh đang đọc.
+      sc = null;
+      last = null;
+    } else if (!sc || !line) {
+      continue;
+    } else if (/^Khung:/.test(line)) {
+      for (const part of line.split(' · ')) {
+        const [k, ...v] = part.split(':'), val = v.join(':').trim();
+        const key = k.trim();
+        if (key === 'Khung') sc.slot = SLOT_BY_NAME[val.toLowerCase()] || '';
+        else if (key === 'Nơi') sc.place = val;
+        else if (key === 'Người') sc.npc = val;
+        else if (key === 'Mở sau') sc.after = Number(val) || 0;
+        else if (key === 'Việc') sc.task = val;
+        else if (key === 'Ngày') sc.days = val === 'cuối tuần' ? 'cuoi' : val === 'cả tuần' ? 'ca' : 'thuong';
+        else if (key === 'Cần thân') { const [who, n] = val.split(/\s+/); sc.need = { who, n: Number(n) || 1 }; }
+      }
+    } else if ((m = line.match(/^>\s*([a-z0-9-]+):\s*(.+)$/))) {
+      last = { type: 'say', who: m[1], ...pair(m[2]), replies: [], accept: [] };
+      sc.steps.push(last);
+    } else if ((m = line.match(/^!\s*([a-z0-9-]+)$/))) {
+      sc.steps.push({ type: 'act', act: m[1] });
+      last = null;
+    } else if ((m = line.match(/^\*\s+(.+)$/))) {
+      sc.steps.push({ type: 'note', text: m[1] });
+      last = null;
+    } else if ((m = line.match(/^([+~-])\s+(.+)$/)) && last) {
+      const [body, note = ''] = m[2].split(/\s\|\s/);
+      last.replies.push({ kind: m[1], ...pair(body), note: note.trim() });
+    } else if ((m = line.match(/^Chấp nhận:\s*(.+)$/)) && last) {
+      last.accept.push(...m[1].split(' / ').map(x => x.trim()).filter(Boolean));
+    }
+  }
+  return scenes;
+}
+
+/** Câu đáp hay nhất của một lượt (null nếu lượt đó không cần đáp). */
+export const bestReply = step => step.replies?.find(r => r.kind === '+') || null;
+
+/**
+ * Kiểm tra cảnh: mỗi lượt có đáp thì đúng 1 câu '+', có ít nhất 1 lựa chọn khác; khung, nơi, người hợp lệ.
+ * `known`: { places: Set, people: Set }. Trả về danh sách lỗi (chuỗi), rỗng là ổn.
+ */
+export function checkScenes(scenes, known) {
+  const errs = [], ids = new Set();
+  for (const s of scenes) {
+    const at = `Cảnh ${s.id}`;
+    if (ids.has(s.id)) errs.push(`${at}: trùng mã`);
+    ids.add(s.id);
+    if (!s.slot) errs.push(`${at}: thiếu hoặc sai Khung (Sáng, Trưa, Chiều, Tối)`);
+    if (!known.places.has(s.place)) errs.push(`${at}: chưa có hình cho nơi "${s.place}"`);
+    if (!known.people.has(s.npc)) errs.push(`${at}: chưa có nhân vật "${s.npc}"`);
+    if (s.need && !known.people.has(s.need.who)) errs.push(`${at}: Cần thân với người lạ "${s.need.who}"`);
+    if (!s.task) errs.push(`${at}: thiếu Việc`);
+    if (!s.steps.some(st => st.replies?.length)) errs.push(`${at}: không có lượt nào để người chơi đáp`);
+    const fills = JSON.stringify(s.steps).match(/\{[^{}"]+\}/g) || [];
+    for (const f of new Set(fills)) if (!FILLS.includes(f.slice(1, -1))) errs.push(`${at}: chỗ điền lạ ${f}`);
+    for (const st of s.steps) {
+      if (st.type === 'act' && !ACTS.includes(st.act)) errs.push(`${at}: hành động lạ "! ${st.act}"`);
+      if (st.type !== 'say') continue;
+      if (!known.people.has(st.who)) errs.push(`${at}: nhân vật "${st.who}" chưa có`);
+      if (!st.vi) errs.push(`${at}: câu "${st.ko}" thiếu nghĩa`);
+      if (!st.replies.length) continue;
+      const best = st.replies.filter(r => r.kind === '+');
+      if (best.length !== 1) errs.push(`${at}: lượt "${st.ko}" phải có đúng 1 câu '+' (đang có ${best.length})`);
+      if (st.replies.length < 2) errs.push(`${at}: lượt "${st.ko}" cần thêm lựa chọn '~' hoặc '-'`);
+      for (const r of st.replies) {
+        if (!r.vi) errs.push(`${at}: câu đáp "${r.ko}" thiếu nghĩa`);
+        if (r.kind !== '+' && !r.note) errs.push(`${at}: câu đáp "${r.ko}" thiếu ghi chú vì sao chưa hợp`);
+      }
+      if (new Set(st.replies.map(r => r.ko)).size !== st.replies.length) errs.push(`${at}: lượt "${st.ko}" có câu đáp trùng`);
+    }
+  }
+  return errs;
+}
+
+// ---- Lịch: ngày thật → ngày trong game
+
+/** Thứ trong tuần của 'YYYY-MM-DD' (0 = Chủ nhật … 6 = Thứ 7), tính theo lịch, không phụ thuộc múi giờ. */
+export function weekday(date) {
+  const [y, m, d] = date.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+}
+export const isWeekend = date => [0, 6].includes(weekday(date));
+const DAY_NAMES = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+export const dayName = date => DAY_NAMES[weekday(date)];
+
+/**
+ * Cảnh chơi được: đã học tới buổi `after` (Sơ cấp 1; từ Sơ cấp 2 trở lên mở hết), đủ độ thân nếu cảnh cần.
+ * `ctx`: { level ('cap-1'…), isDone(mã buổi), rel: { người: điểm } }.
+ */
+export function sceneOpen(s, { level = 'cap-1', isDone = () => false, rel = {} } = {}) {
+  const n = Number(String(level).replace('cap-', '')) || 0;
+  const learned = n >= 2 || (n === 1 && (!s.after || isDone(`cap-1:${s.after}`)));
+  return learned && (!s.need || (rel[s.need.who] || 0) >= s.need.n);
+}
+
+/** Lý do một cảnh còn khoá (để hiện cho người chơi), '' nếu mở. */
+export function sceneLock(s, ctx = {}) {
+  if (sceneOpen(s, ctx)) return '';
+  const n = Number(String(ctx.level || 'cap-1').replace('cap-', '')) || 0;
+  if (n < 1 || (n === 1 && s.after && !ctx.isDone?.(`cap-1:${s.after}`))) return `Mở sau buổi ${s.after} (Sơ cấp 1).`;
+  return `Cần thân hơn với ${s.need.who}.`;
+}
+
+// ---- Tên nhân vật
+
+/** Âm tiết cuối có patchim không (để chọn 이에요/예요). */
+export const hasFinal = word => {
+  const c = String(word).trim().slice(-1).charCodeAt(0) - 0xac00;
+  return c >= 0 && c < 11172 && c % 28 !== 0;
+};
+
+/** Tên tiếng Hàn hợp lệ: 1–4 âm tiết Hangul. Trả về tên đã cắt khoảng trắng, hoặc '' nếu không hợp lệ. */
+export const cleanName = s => (/^[가-힣]{1,4}$/.test(String(s ?? '').trim()) ? String(s).trim() : '');
+
+/** Tên tiếng Việt để hiện: tối đa 20 ký tự, bỏ ký tự điều khiển; '' nếu rỗng. */
+export const cleanViName = s => String(s ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
+
+/** Tên gợi ý cho người Việt (phiên âm thường dùng). */
+export const NAMES = [['Lan', '란'], ['Mai', '마이'], ['Hoa', '호아'], ['Linh', '린'], ['Hà', '하'], ['An', '안'], ['Nam', '남'], ['Minh', '민']];
+
+/** Giá trị cho các chỗ điền về tên. */
+export function nameFills(ko, vi) {
+  const f = hasFinal(ko);
+  return { 'tên': ko, 'tên-vi': vi, 'tên+이에요': ko + (f ? '이에요' : '예요'), 'tên+이야': ko + (f ? '이야' : '야') };
+}
+
+/** Thay các chỗ điền {…} trong một câu; chỗ không có giá trị giữ nguyên. */
+export const fillText = (t, vals) => (typeof t === 'string' ? t.replace(/\{([^{}]+)\}/g, (all, k) => (k in vals ? String(vals[k]) : all)) : t);
+
+/** Bản sao của cảnh với các chỗ điền đã thay (fillText). Không sửa cảnh gốc. */
+export function fillScene(scene, vals) {
+  const f = t => fillText(t, vals);
+  return {
+    ...scene,
+    steps: scene.steps.map(st => ({
+      ...st,
+      ...(st.ko !== undefined && { ko: f(st.ko), vi: f(st.vi) }),
+      ...(st.text !== undefined && { text: f(st.text) }),
+      ...(st.replies && { replies: st.replies.map(r => ({ ...r, ko: f(r.ko), vi: f(r.vi), note: f(r.note) })) }),
+      ...(st.accept && { accept: st.accept.map(f) }),
+    })),
+  };
+}
+
+// ---- Tiến độ thế giới (khoá kh_world)
+
+/**
+ * Một buổi sáng: { date, t: giờ trong game (phút), loc: nơi đang đứng, x, y: vị trí, list: món cần mua (chữ Hàn),
+ * bag: giỏ hàng, did: { việc: true }, cup: 0 chưa gọi / 1 đang chờ chuông / 2 đã lấy, end: đã xong buổi, pts: điểm }.
+ */
+export const newToday = (date, list = []) => ({ date, t: START, loc: 'pho', x: MAP.pho.start[0], y: MAP.pho.start[1], list, bag: [], did: {}, cup: 0, end: false, pts: 0 });
+
+/**
+ * { day: số ngày đã sống ở Seoul, date: ngày thật của ngày game hiện tại, rel: { người: độ thân },
+ *   m: { cảnh: độ thạo 0–3 }, plays: số cảnh đã chơi, name/vi: tên nhân vật (Hàn/Việt), look: 'nu' | 'nam',
+ *   cash: ví { mệnh giá: số tờ }, today: buổi sáng đang chơi (newToday) hoặc null }
+ */
+export const emptyWorld = () => ({ day: 0, date: null, rel: {}, m: {}, plays: 0, name: '란', vi: 'Lan', look: 'nu', cash: { ...START_CASH }, today: null });
+
+/** Sang ngày thật mới thì mở ngày game mới: đếm ngày, nạp tiền tiêu trong ngày, buổi sáng mới với danh sách mua `list`. */
+export function startDay(w, date, list = []) {
+  const s = { ...emptyWorld(), ...w };
+  if (s.date === date) return s.today?.date === date ? s : { ...s, today: newToday(date, list) };
+  return { ...s, date, day: s.day + 1, cash: addCash(s.cash, DAILY_CASH), today: newToday(date, list) };
+}
+
+/** Chơi lại buổi sáng hôm nay (giữ ví, độ thân, độ thạo). */
+export const replayDay = (w, list = []) => ({ ...w, today: newToday(w.date, list) });
+
+/**
+ * Ghi kết quả một cảnh. `res`: { first (số lượt đáp đúng ngay lần đầu), total (số lượt cần đáp), rel: { người: ±n },
+ * easy (đã bấm "Dễ hơn") }. Độ thạo +1 khi đúng ngay ≥ 80% số lượt và không bấm Dễ hơn (tối đa 3), −1 khi dưới 50%.
+ */
+export function finishScene(w, scene, res) {
+  const s = { ...emptyWorld(), ...w, rel: { ...(w?.rel || {}) }, m: { ...(w?.m || {}) } };
+  const ratio = res.total ? res.first / res.total : 1;
+  const cur = s.m[scene.id] || 0;
+  s.m[scene.id] = ratio >= 0.8 && !res.easy ? Math.min(MASTERY_MAX, cur + 1) : ratio < 0.5 ? Math.max(0, cur - 1) : cur;
+  addRel(s.rel, res.rel);
+  s.plays += 1;
+  return s;
+}
+
+/** Cộng độ thân (0–10) vào bảng `rel` (sửa tại chỗ). */
+function addRel(rel, d = {}) {
+  for (const [who, n] of Object.entries(d)) rel[who] = Math.max(0, Math.min(10, (rel[who] || 0) + n));
+}
+
+/** Đổi độ thân ngoài cảnh (vd. đi làm muộn). */
+export const bumpRel = (w, d) => { const rel = { ...w.rel }; addRel(rel, d); return { ...w, rel }; };
+
+/**
+ * Việc buổi sáng theo những gì đang mở. `open`: { chao, mua, cafe } (cảnh tương ứng đã mở), `weekend`.
+ * Ngày thường phải xuống ga trước giờ tàu; cuối tuần xong việc thì về nhà.
+ */
+export function morningTasks(today, open, weekend, goodsVi = {}) {
+  const t = [];
+  if (open.chao) t.push({ id: 'chao', vi: 'Chào bà Kim hàng xóm' });
+  if (open.mua) t.push({ id: 'mua', vi: `Mua ${today.list.map(k => (goodsVi[k] || k).toLowerCase()).join(' và ')} ở cửa hàng tiện lợi` });
+  if (open.cafe) t.push({ id: 'cafe', vi: 'Mua một ly americano đá mang đi' });
+  t.push(weekend ? { id: 've', vi: 'Xong việc thì về nhà nghỉ' } : { id: 'ga', vi: 'Xuống ga trước 8:30 để đi làm' });
+  return t.map(x => ({ ...x, done: !!today.did[x.id] }));
+}
+
+/**
+ * Độ thân với người trong cảnh sau khi chơi: nói đúng mực (không câu '~' nào) và đáp được ít nhất nửa số lượt
+ * ngay lần đầu thì +1; nói sai mức lịch sự từ 2 lần thì −1; còn lại giữ nguyên.
+ */
+export function relChange({ first = 0, total = 0, rude = 0 }) {
+  if (rude >= 2) return -1;
+  if (!rude && total && first / total >= 0.5) return 1;
+  return 0;
+}
+
+/** Điểm một cảnh: mỗi lượt đáp đúng ngay 10 điểm, đáp được sau khi sửa 3 điểm; cách đáp càng khó thì nhân càng cao. */
+export function scenePoints({ first = 0, total = 0 }, mode = 'chon') {
+  const k = { chon: 1, ghep: 1.5, go: 2, noi: 2 }[mode] || 1;
+  return Math.round((first * 10 + Math.max(0, total - first) * 3) * k);
+}
+
+/** Làm sạch kh_world đọc từ bản sao lưu; sai cấu trúc thì null. Bản cũ (có `slot`, chưa có ví, tên) được bổ sung mặc định. */
+export function cleanWorld(v) {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+  const int = (x, max) => (Number.isInteger(x) && x >= 0 ? Math.min(x, max) : 0);
+  const key = k => /^[a-z0-9-]+$/.test(k);
+  const map = (o, max) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {})
+    .filter(([k, x]) => key(k) && Number.isInteger(x) && x >= 0).map(([k, x]) => [k, Math.min(x, max)]));
+  const isDate = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+  const base = emptyWorld();
+  const cash = v.cash && typeof v.cash === 'object'
+    ? Object.fromEntries(DENOMS.filter(d => Number.isInteger(v.cash[d]) && v.cash[d] > 0).map(d => [d, Math.min(v.cash[d], 999)]))
+    : base.cash;
+  const words = a => (Array.isArray(a) ? a.filter(x => typeof x === 'string' && /^[가-힣 ]{1,12}$/.test(x)).slice(0, 12) : []);
+  const t = v.today;
+  const today = t && typeof t === 'object' && isDate(t.date) && typeof t.loc === 'string' && key(t.loc) && MAP[t.loc] ? {
+    date: t.date,
+    t: Number.isFinite(t.t) ? Math.max(0, Math.min(24 * 60, t.t)) : START,
+    loc: t.loc,
+    x: Number.isFinite(t.x) ? Math.max(0, Math.min(5000, t.x)) : MAP.pho.start[0],
+    y: Number.isFinite(t.y) ? Math.max(0, Math.min(5000, t.y)) : MAP.pho.start[1],
+    list: words(t.list), bag: words(t.bag),
+    did: Object.fromEntries(Object.entries(t.did && typeof t.did === 'object' ? t.did : {}).filter(([k, x]) => key(k) && x === true)),
+    cup: [0, 1, 2].includes(t.cup) ? t.cup : 0,
+    end: t.end === true,
+    pts: int(t.pts, 1e6),
+  } : null;
+  return {
+    day: int(v.day, 1e6),
+    date: isDate(v.date) ? v.date : null,
+    rel: map(v.rel, 10),
+    m: map(v.m, MASTERY_MAX),
+    plays: int(v.plays, 1e9),
+    name: cleanName(v.name) || base.name,
+    vi: cleanViName(v.vi) || (cleanName(v.name) ? cleanName(v.name) : base.vi),
+    look: v.look === 'nam' ? 'nam' : 'nu',
+    cash,
+    today: today && today.date === v.date ? today : null,
+  };
+}
+
+// ---- Cách trả lời và chấm
+
+/** Cách trả lời theo độ thạo; máy không nghe được thì bậc Nói thành Tự gõ. */
+export function modeFor(mastery = 0, canListen = false) {
+  const m = MODES[Math.max(0, Math.min(MASTERY_MAX, mastery))];
+  return m === 'noi' && !canListen ? 'go' : m;
+}
+
+/** Tách câu thành mảnh để ghép (theo khoảng trắng, dấu câu dính vào mảnh trước). */
+export const tiles = ko => ko.trim().split(/\s+/).filter(Boolean);
+
+/**
+ * Mảnh để ghép câu: các mảnh của câu '+', thêm tối đa `extra` mảnh nhiễu lấy từ câu đáp khác (không trùng mảnh đúng).
+ * Trả về { answer: [mảnh theo thứ tự đúng], pool: [mảnh đã xáo] }.
+ */
+export function tileSet(step, rng = Math.random, extra = 2) {
+  const best = bestReply(step), answer = tiles(best.ko);
+  const strip = t => t.replace(/[?!.,]/g, '');
+  const used = new Set(answer.map(strip));
+  const decoys = [...new Set(step.replies.filter(r => r !== best).flatMap(r => tiles(r.ko)))].filter(t => !used.has(strip(t)));
+  const pick = [];
+  while (decoys.length && pick.length < extra) pick.push(decoys.splice(Math.floor(rng() * decoys.length), 1)[0]);
+  const pool = [...answer, ...pick];
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  return { answer, pool };
+}
+
+/**
+ * Chấm câu tự gõ hoặc nói so với câu '+' và các cách nói được chấp nhận. Bỏ khoảng trắng, dấu câu khi so.
+ * `loose`: nói (giọng nhận dạng hay sai chính tả nhỏ) thì dễ hơn gõ.
+ * Trả về { verdict: 'dung' | 'gan' | 'sai', target (câu gần nhất), score (0–1) }.
+ * 'gan' = hiểu được (sai ≤ 20% âm tiết khi gõ, ≤ 30% khi nói), vẫn tính là đáp được nhưng hiện câu chuẩn để sửa.
+ */
+export function judge(step, input, loose = false) {
+  const best = bestReply(step);
+  const targets = [best.ko, ...(step.accept || [])];
+  let top = { target: best.ko, score: 0, exact: false };
+  for (const t of targets) {
+    const r = compare(t, input);
+    if (r.exact) return { verdict: 'dung', target: t, score: 1 };
+    if (r.score > top.score) top = { target: t, score: r.score };
+  }
+  // Câu ngắn lệch 1 âm tiết cũng đổi nghĩa (주세요 → 주요), nên chỉ coi là gần đúng khi câu đủ dài.
+  const okRatio = loose ? 0.7 : 0.8;
+  return { ...top, verdict: top.score >= okRatio && top.target.replace(/\s/g, '').length >= 4 ? 'gan' : 'sai' };
+}
+
+/** Một câu đáp '~' hoặc '-' có trùng với câu người chơi gõ không (để hiện đúng ghi chú, vd. nói trống không). */
+export function matchReply(step, input) {
+  return step.replies.find(r => r.kind !== '+' && compare(r.ko, input).exact) || null;
+}

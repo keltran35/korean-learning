@@ -93,6 +93,32 @@ Phiên âm để trong ngoặc vuông có dấu `\`: `학교 \[학꾜\]`. App s�
 - Câu trắc nghiệm viết 4 lựa chọn trên 4 dòng liền nhau bắt đầu bằng `①` `②` `③` `④` (hoặc cả 4 trên cùng dòng với đề), dòng đề ghi `Câu N:`. Trong ô đáp án ghi `Câu N: ②` cho từng câu: app dùng chỗ này để biến lựa chọn thành nút bấm và chấm ngay, `npm test` báo lỗi nếu không tìm được đáp án của câu nào.
 - Nội dung bạn đóng góp được phát hành theo CC BY-NC 4.0 (xem `LICENSE`).
 
+### Thế giới ảo "Một năm ở Seoul" (`content/the-gioi/`)
+
+Mỗi cảnh là một mục `## Cảnh:`; app gộp các file theo thứ tự tên. Người chơi gặp cảnh khi chạm vào nhân vật trong khu phố (vị trí người, cửa, kệ nằm trong `MAP` của `src/lib/town.js`).
+
+```
+## Cảnh: ca-phe – Mua cà phê trước giờ làm
+Khung: Sáng · Nơi: ca-phe · Người: nv-cafe · Mở sau: 45 · Việc: Mua một ly cà phê mang đi
+
+* Lời dẫn bằng tiếng Việt (in nghiêng giữa màn hình).
+> nv-cafe: 어서 오세요. 주문하시겠어요? = Xin mời. Anh/chị gọi món ạ?
++ 아이스 아메리카노 한 잔 주세요. = Cho tôi một ly americano đá.
+  Chấp nhận: 아이스 아메리카노 주세요 / 아메리카노 한 잔 주세요
+~ 아이스 아메리카노 줘. = Đưa americano đá đây. | 줘 là 반말, nói với nhân viên nghe cộc lốc. Dùng 주세요.
+- 아이스 아메리카노 일 잔 주세요. = (sai cách đếm) | Đếm ly dùng số thuần Hàn: 한 잔.
+```
+
+- `Khung`: Sáng, Trưa, Chiều hoặc Tối. `Nơi` và `Người`: mã có hình trong `src/ui/seoul-art.js` (`PLACES`, `PEOPLE`); thêm nơi hay nhân vật mới thì vẽ thêm ở đó. `Mở sau`: số buổi Sơ cấp 1 dạy ngữ pháp cảnh cần dùng. Tuỳ chọn: `Cần thân: minji 2` (mở khi đủ độ thân), `Ngày: cuối tuần` hoặc `Ngày: cả tuần` (mặc định ngày thường).
+- Sau mỗi câu `>` cần người chơi đáp: đúng một câu `+` (hay nhất), thêm ít nhất một câu `~` (hiểu được nhưng chưa hợp, thường là sai mức lịch sự) hoặc `-` (sai, người kia không hiểu). Câu `~` và `-` bắt buộc có ghi chú sau `|` giải thích vì sao. Câu `>` không có câu đáp nào thì chỉ để nghe rồi bấm Tiếp.
+- `Chấp nhận:` liệt kê cách nói khác cũng đúng khi người chơi tự gõ hoặc nói (ngăn cách bằng ` / `).
+- Câu `+` nên chỉ dùng ngữ pháp đã học tới buổi `Mở sau`.
+- Người chơi tự đặt tên, nên không viết thẳng tên mà dùng chỗ điền: `{tên}` (tên Hàn), `{tên-vi}` (tên Việt), `{tên+이에요}` và `{tên+이야}` (tự chọn 이에요/예요, 이야/야 theo patchim). Ở quầy: `{giá}` (tổng tiền đọc bằng chữ Hàn), `{giá-số}` (bằng số), `{hàng}` / `{hàng-vi}` (các món trong giỏ).
+- Dòng `! tra-tien` mở ví để người chơi tự đếm tiền mặt trả (cảnh có dòng này phải có `{giá}`).
+- `npm test` báo lỗi nếu cảnh sai định dạng, thiếu ghi chú, dùng nơi/nhân vật chưa có hình, chỗ điền hay hành động lạ.
+
+Hàng bày trong cửa hàng và trên bảng menu nằm ở mục `## Hàng: <nơi>`, mỗi dòng `- 우유 = Sữa · 1.500 · tu-lanh` (chữ Hàn = nghĩa · giá won, bội của 100 · kệ). Kệ phải có trên bản đồ (`shelf` của điểm chạm, hoặc `look` cho bảng menu). Danh sách mua mỗi sáng lấy ngẫu nhiên 2 món của cửa hàng tiện lợi.
+
 ## Sửa code
 
 ```bash

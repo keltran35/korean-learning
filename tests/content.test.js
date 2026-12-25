@@ -7,12 +7,15 @@ import { LEVELS, SKILLS, levelByDir } from '../src/lib/levels.js';
 import { parseQuiz } from '../src/lib/quiz.js';
 import { splitMcq, mcqKeys } from '../src/lib/mcq.js';
 import { contentFiles, contentDir, levelDirs, loadDir } from './helpers.js';
+import { parseScenes, checkScenes } from '../src/lib/world.js';
+import { parseGoods, checkGoods, MAP } from '../src/lib/town.js';
+import { PEOPLE, PLACES } from '../src/ui/seoul-art.js';
 
 const shared = parse(loadDir('tai-lieu'));
 
 describe('cấu trúc thư mục', () => {
-  it('content/ chỉ chứa thư mục tai-lieu/, xep-lop/ và thư mục của các cấp trong LEVELS', () => {
-    const allowed = new Set(['tai-lieu', 'xep-lop', 'huong-dan', ...LEVELS.map(l => l.dir)]);
+  it('content/ chỉ chứa thư mục tai-lieu/, xep-lop/, huong-dan/, the-gioi/ và thư mục của các cấp trong LEVELS', () => {
+    const allowed = new Set(['tai-lieu', 'xep-lop', 'huong-dan', 'the-gioi', ...LEVELS.map(l => l.dir)]);
     const extra = readdirSync(contentDir).filter(f => !allowed.has(f) || !statSync(join(contentDir, f)).isDirectory());
     expect(extra, 'File để thẳng trong content/ sẽ không được app nạp').toEqual([]);
   });
@@ -208,6 +211,28 @@ describe('game chia động từ mở đúng buổi', () => {
   it('buổi trợ từ, số thuần Hàn và giờ giấc đúng số buổi', () => {
     const want = { 17: /은 \/ 는/, 19: /이 \/ 가/, 24: /에 있어요/, 25: /의/, 32: /을 \/ 를/, 39: /랑/, 45: /Số thuần Hàn/, 46: /Giờ/, 48: /에/, 50: /에서/ };
     for (const [n, re] of Object.entries(want)) expect(title(+n)).toMatch(re);
+  });
+});
+
+describe('một năm ở Seoul', () => {
+  const scenes = parseScenes(loadDir('the-gioi'));
+  it('cảnh đúng định dạng, có hình cho mọi nơi và nhân vật', () => {
+    expect(scenes.length).toBeGreaterThan(0);
+    expect(checkScenes(scenes, { places: new Set(Object.keys(PLACES)), people: new Set(Object.keys(PEOPLE)) })).toEqual([]);
+  });
+  it('hàng đúng định dạng; cảnh mà khu phố dùng đều có', () => {
+    const goods = parseGoods(loadDir('the-gioi'));
+    expect(goods['tien-loi']?.length).toBeGreaterThanOrEqual(4);
+    expect(goods['ca-phe']?.some(g => g.ko === '아이스 아메리카노')).toBe(true);
+    expect(checkGoods(goods)).toEqual([]);
+    for (const m of Object.values(MAP)) for (const s of m.spots) if (s.scene) expect(scenes.some(x => x.id === s.scene), s.scene).toBe(true);
+    // Cảnh có trả tiền thì phải biết giá ({giá}).
+    for (const s of scenes) if (s.steps.some(st => st.act === 'tra-tien')) expect(JSON.stringify(s.steps), s.id).toContain('{giá}');
+  });
+  it('mỗi khung giờ có cảnh, cảnh mở theo buổi Sơ cấp 1 có thật', () => {
+    for (const slot of ['sang', 'trua', 'chieu', 'toi']) expect(scenes.some(s => s.slot === slot), slot).toBe(true);
+    const days = new Set(parse(loadDir('cap-1-so-cap-1'), 'cap-1').days.map(d => d.n));
+    for (const s of scenes) expect(days.has(s.after), `${s.id}: Mở sau ${s.after}`).toBe(true);
   });
 });
 

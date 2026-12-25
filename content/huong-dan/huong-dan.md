@@ -4,7 +4,7 @@
 2. Mỗi ngày vào tab **Hôm nay**, bấm **Vào bài hôm nay** và học lần lượt 5 phần của buổi.
 3. Học xong bấm **Hoàn thành buổi này**: từ mới tự vào bộ **Flashcard**.
 4. Hôm sau mở tab **Flashcard** ôn các thẻ đến hạn, rồi học buổi mới.
-5. Rảnh vài phút thì vào tab **Luyện tập** viết chữ hoặc chơi game ôn từ.
+5. Rảnh vài phút thì vào tab **Luyện tập** viết chữ, sống một ngày ở Seoul hoặc chơi game ôn từ.
 
 Cứ đều đặn như vậy là đủ. Phần dưới giải thích chi tiết từng chỗ trong app.
 
@@ -116,6 +116,29 @@ Mỗi ngày app chỉ đưa thêm một ít thẻ mới (5 thẻ với 15 phút,
 - Thứ tự chung: trên → dưới, trái → phải.
 - Trong một âm tiết: phụ âm đầu → nguyên âm → patchim.
 
+**🏙️ Một năm ở Seoul:** thế giới ảo để luyện nói như ngoài đời. Bạn vào vai một người Việt mới sang Seoul đi làm.
+
+- **Lần đầu** bạn đặt tên (tiếng Việt và chữ Hàn, có gợi ý như Lan 란, Minh 민) và chọn nhân vật nam/nữ. Mọi người trong game gọi bạn bằng tên chữ Hàn. Đổi lại bất cứ lúc nào bằng nút ⚙️.
+- **Màn chơi** chiếm cả màn hình như một game: thanh trên cùng có nút ‹ (thoát), đồng hồ, ví tiền, nút 📋 và ⚙️. Số đỏ trên 📋 là số việc còn lại; bấm 📋 để mở menu **Việc sáng nay** ở bên phải (danh sách việc, giỏ hàng khi ở trong cửa hàng). Menu tự mở lúc bắt đầu buổi sáng.
+- **Đi lại:** khu phố nhìn từ trên xuống. Chạm vào chỗ nào thì nhân vật tự đi tới đó (tự tìm đường, qua đường ở vạch kẻ); chạm vào cửa, người hay kệ hàng thì đi tới rồi làm luôn. Có thể giữ nút ▲▼◀▶ (máy tính: phím mũi tên hoặc W A S D). Đứng gần chỗ nào thì nút tròn ở góc phải hiện việc làm được (Vào, Nói chuyện, Xem kệ, Tính tiền…). 💬 trên đầu là người chưa nói chuyện hôm nay.
+- **Một buổi sáng ngày thường:** ra khỏi nhà lúc 7:50, làm các việc trong **Việc sáng nay** rồi xuống ga trước 8:30 để kịp vào làm:
+  - Chào bà Kim hàng xóm trước cửa chung cư.
+  - Vào cửa hàng tiện lợi mua 2 món trong danh sách. Danh sách viết bằng tiếng Việt, còn hàng trên kệ chỉ có nhãn tiếng Hàn: phải đọc nhãn để tìm đúng món. Chạm món để bỏ vào giỏ, ra quầy 계산대 tính tiền.
+  - Vào quán cà phê đọc menu, gọi một ly americano đá ở quầy 주문하는 곳, chờ chuông rung rồi ra quầy 픽업 lấy.
+  - Trên phố còn một người đi đường bên kia đường, có thể hỏi đường tới ga.
+- **Trả tiền mặt:** nhân viên đọc giá bằng tiếng Hàn (vd. 사천오백 원), bạn tự chạm các tờ tiền, đồng xu trong ví để đưa. Đưa thiếu thì nhân viên báo còn thiếu bao nhiêu; đưa đủ thì được thối lại tiền lẻ. Đưa vừa đủ được 10 điểm, đưa hợp lý (không thừa tờ nào) 5 điểm. Ví lúc mới sang có 50.000원, mỗi ngày mới được nạp thêm 15.000원.
+- **Đồng hồ trong game** chỉ chạy theo việc bạn làm, không theo giờ thật: đi bộ, mỗi lượt đáp, mỗi lần nói sai phải nói lại, trả tiền, chờ cà phê đều tốn vài phút. Xuống ga sau 8:30 thì tới công ty muộn: trưởng nhóm Park nhắc nhở và bớt thân (−1). Đúng giờ được 20 điểm. Không có thua.
+- **Hết buổi sáng** khi xuống ga (cuối tuần: không đi làm, xong việc thì về nhà). Màn tổng kết cho biết số việc đã làm, giờ và điểm. Bạn có thể **Chơi lại sáng nay** (giữ ví và độ thân). Phần ở công ty, ăn trưa, buổi tối và cuối tuần đi chơi đang được làm.
+- Khi nói chuyện, hộp hội thoại hiện ngay trong khung game, phía dưới (có hình người đang nói, không phải kéo trang): nhân vật nói bằng tiếng Hàn (bấm câu để nghe lại, bấm **Nghĩa** để xem nghĩa), bạn đáp lại và câu bạn nói hiện thành bong bóng trên đầu nhân vật của bạn. Kệ hàng, menu, trả tiền và tổng kết cũng hiện trong hộp này; đi tiếp thì hộp tự đóng. Có 3 loại câu đáp:
+  - Câu hay nhất: nhân vật vui, cuộc nói chuyện tiếp tục.
+  - Câu hiểu được nhưng chưa hợp, thường là sai mức lịch sự (nói trống không 반말 với người lớn, nói cụt một từ): vẫn đi tiếp, app giải thích và cho câu nên nói.
+  - Câu sai: nhân vật không hiểu, hỏi lại "네? 다시 한번 말해 주세요." và bạn nói lại.
+- **Cách đáp khó dần** theo độ thạo của từng cuộc nói chuyện: lần đầu **chọn câu**, nói tốt (đáp đúng ngay từ 80% số lượt) thì lần sau **ghép câu** từ các mảnh, rồi **tự gõ**, rồi **nói** vào micro. Máy không nhận được giọng nói (Safari, Firefox, không có mạng) thì bậc Nói thành tự gõ; khi nói cũng có nút **⌨️ Gõ thay**. Thấy khó thì bấm **Dễ hơn** để chọn câu (lần đó không tăng độ thạo).
+- **Độ thân:** nói đúng mực (không có câu chưa hợp) và đáp đúng ngay từ nửa số lượt thì nhân vật thân hơn (❤️ +1); nói sai mức lịch sự từ 2 lần trở lên thì họ hơi phật ý (−1).
+- Nơi và người mở theo bài đã học ở Sơ cấp 1: bà Kim sau buổi 18, cửa hàng tiện lợi sau buổi 44, quán cà phê sau buổi 45, người đi đường ở ga sau buổi 48. Chưa mở thì cửa treo biển 준비 중. Từ Sơ cấp 2 trở lên mở hết.
+- **Điểm:** mỗi lượt đáp đúng ngay 10 điểm, đáp được sau khi sửa 3 điểm (ghép câu nhân 1,5, tự gõ và nói nhân 2); mua đúng mỗi món trong danh sách 5 điểm; lấy cà phê 5 điểm. Điểm cộng vào điểm tích lũy như game.
+- Câu bạn đáp chưa tốt, món mua nhầm hoặc còn thiếu được thêm vào Flashcard và hẹn ôn hôm nay. Thời gian chơi tính vào số phút học.
+
 **4 mini-game**, mỗi game một kiểu chơi khác nhau (mỗi lượt khoảng 2 phút, chỉ dùng từ và ngữ pháp trong các buổi bạn đã học):
 
 | Game | Cách chơi | Điểm |
@@ -192,7 +215,7 @@ Vào **Tôi › Sao lưu & chuyển máy**:
 - **Chép mã tiến độ:** chép một đoạn mã bắt đầu bằng `KH1.`, gửi sang máy kia qua Zalo, email…
 - **Nhập từ file** hoặc **Dán mã** trên máy mới. App hiện tóm tắt bản sao lưu (cấp độ, số buổi đã xong, số flashcard, số ngày có nhật ký học) để bạn xác nhận trước khi ghi đè.
 
-Bản sao lưu gồm: hồ sơ lộ trình, buổi đã xong, chữ đã viết đạt, bộ flashcard, nhật ký học, điểm và kỷ lục game.
+Bản sao lưu gồm: hồ sơ lộ trình, buổi đã xong, chữ đã viết đạt, bộ flashcard, nhật ký học, điểm và kỷ lục game, tiến độ Một năm ở Seoul.
 
 ## Báo lỗi, góp ý
 

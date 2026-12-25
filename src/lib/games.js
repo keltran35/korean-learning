@@ -318,6 +318,16 @@ export function rankOf(xp = 0) {
   return { i, ...RANKS[i], next: RANKS[i + 1]?.min ?? null };
 }
 
+/** Cộng `n` điểm (vd. điểm một cảnh Một năm ở Seoul) vào tích lũy và điểm tiêu được. Trả về { store, rankUp }. */
+export function addPoints(store, n) {
+  const s = { ...emptyGameStore(), ...store };
+  n = Math.max(0, Math.round(n) || 0);
+  const before = rankOf(s.xp);
+  s.xp += n; s.coins += n;
+  const after = rankOf(s.xp);
+  return { store: s, rankUp: after.i > before.i ? after : null };
+}
+
 /** Giá một lần đóng băng chuỗi và số lượng giữ tối đa. */
 export const FREEZE_PRICE = 500;
 export const FREEZE_MAX = 2;

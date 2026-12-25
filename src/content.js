@@ -24,6 +24,15 @@ export async function levelMarkdown(dir) {
   return parts.join('\n\n');
 }
 
+const worldFiles = import.meta.glob('../content/the-gioi/*.md', { query: '?raw', import: 'default' });
+let worldMd = null;
+
+/** Markdown các cảnh "Một năm ở Seoul" (tải riêng ở lần đầu mở game). */
+export async function worldMarkdown() {
+  worldMd ??= (await Promise.all(Object.keys(worldFiles).sort().map(k => worldFiles[k]()))).join('\n\n');
+  return worldMd;
+}
+
 /** Cấp có nội dung hay chưa. */
 export const hasContent = id => levelDirs.includes(levelById(id)?.dir);
 

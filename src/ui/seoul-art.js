@@ -1,0 +1,312 @@
+// Hình vẽ "Một năm ở Seoul": vector phẳng vẽ bằng SVG, không dùng file ảnh. Nhân vật ghép từ bộ phận
+// (da, tóc, áo, phụ kiện), vẽ trong ô 100×150 (nửa người); `walker` thêm chân, bóng, dáng quay lưng để đi lại.
+// Thế giới nhìn từ trên xuống 3/4 (`mapArt`): đồ vật là khối có mặt trên + mặt trước, xếp chồng theo y.
+// PLACES là nền cảnh hội thoại cũ, giữ để kiểm tra mã nơi trong cảnh và dùng cho các nơi trong nhà ở bản sau.
+
+const SKIN = ['#f6d3b3', '#eec19a', '#d9a27a', '#b97f57'];
+
+/**
+ * Nhân vật: { name (tên tiếng Hàn), vi (vai trò tiếng Việt), skin (0–3), hair: kiểu ('ngan' | 'dai' | 'bui' | 'xoan' | 'hoi'),
+ * hairColor, top (màu áo), extra: ['kinh', 'tap-de', 'ca-vat', 'mu', 'the', 'khan', 'cardigan'], apron, accent }.
+ */
+export const PEOPLE = {
+  'ba-kim': { name: '김 할머니', vi: 'Bà Kim, hàng xóm', skin: 0, hair: 'bui', hairColor: '#b9b6b0', top: '#8e6bbf', extra: ['kinh'], old: true },
+  'nv-cafe': { name: '바리스타', vi: 'Nhân viên quán cà phê', skin: 1, hair: 'ngan', hairColor: '#6b4428', top: '#f4f1ea', extra: ['tap-de', 'mu'], apron: '#2f7d5b' },
+  'nguoi-ga': { name: '행인', vi: 'Người đi đường', skin: 1, hair: 'xoan', hairColor: '#232020', top: '#3d6fb6', extra: [] },
+  minji: { name: '민지 씨', vi: 'Minji, đồng nghiệp', skin: 0, hair: 'dai', hairColor: '#2a1f1d', top: '#ffffff', extra: ['cardigan', 'the'], accent: '#f3a6b8' },
+  'truong-phong': { name: '박 팀장님', vi: 'Trưởng nhóm Park', skin: 1, hair: 'hoi', hairColor: '#4a4644', top: '#5a5f6b', extra: ['kinh', 'ca-vat', 'the'], accent: '#b23a48' },
+  'nv-quan-an': { name: '사장님', vi: 'Cô chủ quán ăn', skin: 2, hair: 'ngan', hairColor: '#3b2a22', top: '#f0e6d8', extra: ['khan', 'tap-de'], apron: '#c0392b' },
+  'nv-tien-loi': { name: '직원', vi: 'Nhân viên cửa hàng tiện lợi', skin: 0, hair: 'xoan', hairColor: '#7a4b2a', top: '#2a8fbd', extra: ['the'], accent: '#ffd23f' },
+};
+
+/** Nhân vật người chơi theo kiểu chọn ('nu' | 'nam'). */
+export const playerDef = look => (look === 'nam'
+  ? { skin: 1, hair: 'ngan', hairColor: '#1f1a17', top: '#4f7cac', extra: ['the'], accent: '#ffd23f', legs: '#2f3542' }
+  : { skin: 0, hair: 'dai', hairColor: '#2a1f1d', top: '#ff8a65', extra: ['the'], accent: '#3d6fb6', legs: '#3b4a6b' });
+
+/**
+ * Hình nhân vật (nhóm SVG, ô 100×150). `who`: mã trong PEOPLE hoặc một bộ nhân vật. `mood`: 'vui' | 'bt' | 'ngac'.
+ * `rear`: quay lưng (đi lên phía trên màn hình).
+ */
+export function person(who, mood = 'bt', rear = false) {
+  const p = typeof who === 'string' ? PEOPLE[who] : who;
+  if (!p) return '';
+  const skin = SKIN[p.skin] || SKIN[0], hc = p.hairColor, x = p.extra || [];
+  const has = k => x.includes(k);
+  // Thân: vai bo tròn, áo, phụ kiện.
+  let body = `<path d="M18 150 Q18 104 50 100 Q82 104 82 150 Z" fill="${p.top}"/>`;
+  if (rear) {
+    // Sau lưng: áo, gáy, cả đầu là tóc (tóc dài buông xuống lưng, búi tóc, mũ).
+    const cap = has('mu') ? p.apron : has('khan') ? '#d84a3a' : hc;
+    return `<g>${body}<rect x="44" y="86" width="12" height="16" rx="5" fill="${skin}"/>
+      <circle cx="22" cy="58" r="6" fill="${skin}"/><circle cx="78" cy="58" r="6" fill="${skin}"/>
+      <ellipse cx="50" cy="54" rx="28" ry="32" fill="${skin}"/>
+      <path d="M21 62 Q16 18 50 16 Q84 18 79 62 Q78 80 50 82 Q22 80 21 62 Z" fill="${hc}"/>
+      ${p.hair === 'dai' ? `<path d="M22 60 Q26 100 34 112 L66 112 Q74 100 78 60 Z" fill="${hc}"/>` : ''}
+      ${p.hair === 'bui' ? `<circle cx="50" cy="22" r="13" fill="${hc}"/>` : ''}
+      ${cap !== hc ? `<path d="M20 44 Q22 14 50 14 Q78 14 80 44 Z" fill="${cap}"/>` : ''}</g>`;
+  }
+  if (has('cardigan')) body += `<path d="M18 150 Q18 104 44 100 L46 150 Z M82 150 Q82 104 56 100 L54 150 Z" fill="${p.accent}"/>`;
+  if (p.top === '#5a5f6b') body += `<path d="M42 100 L50 116 L58 100 Z" fill="#fff"/>`;
+  if (has('ca-vat')) body += `<path d="M48 104 L52 104 L54 128 L50 134 L46 128 Z" fill="${p.accent}"/>`;
+  if (has('tap-de')) body += `<path d="M30 112 Q50 118 70 112 L72 150 L28 150 Z" fill="${p.apron}"/><path d="M36 112 L40 100 M64 112 L60 100" stroke="${p.apron}" stroke-width="3"/>`;
+  if (has('the')) body += `<path d="M40 100 L50 122 L60 100" fill="none" stroke="${p.accent || '#3d6fb6'}" stroke-width="2"/><rect x="44" y="120" width="12" height="15" rx="2" fill="#fff" stroke="#c9ced6"/><rect x="46" y="123" width="8" height="5" fill="${p.accent || '#3d6fb6'}"/>`;
+  // Cổ, đầu, tai.
+  const head = `<rect x="44" y="86" width="12" height="16" rx="5" fill="${skin}"/>
+    <circle cx="22" cy="58" r="6" fill="${skin}"/><circle cx="78" cy="58" r="6" fill="${skin}"/>
+    <ellipse cx="50" cy="54" rx="28" ry="32" fill="${skin}"/>`;
+  // Tóc: phần sau đầu (vẽ trước mặt) và phần mái.
+  const back = {
+    dai: `<path d="M20 52 Q18 18 50 16 Q82 18 80 52 L84 100 Q66 96 64 80 L36 80 Q34 96 16 100 Z" fill="${hc}"/>`,
+    bui: `<circle cx="50" cy="16" r="13" fill="${hc}"/>`,
+    ngan: '', xoan: '', hoi: '',
+  }[p.hair] || '';
+  const fringe = {
+    dai: `<path d="M22 50 Q24 20 50 20 Q76 20 78 50 Q70 34 52 32 Q40 40 22 50 Z" fill="${hc}"/>`,
+    bui: `<path d="M22 50 Q24 22 50 22 Q76 22 78 50 Q64 34 50 34 Q36 34 22 50 Z" fill="${hc}"/>`,
+    ngan: `<path d="M21 54 Q20 20 50 18 Q80 20 79 54 Q74 36 60 32 Q50 40 34 36 Q26 42 21 54 Z" fill="${hc}"/>`,
+    xoan: `<path d="M21 52 Q16 22 40 18 Q48 10 60 16 Q84 18 79 52 Q76 36 66 34 Q60 42 50 36 Q40 42 32 34 Q24 40 21 52 Z" fill="${hc}"/>`,
+    hoi: `<path d="M22 48 Q22 22 50 20 Q78 22 78 48 Q72 32 50 32 L44 26 Q34 34 22 48 Z" fill="${hc}"/>`,
+  }[p.hair] || '';
+  // Mặt: mắt, má, miệng theo tâm trạng.
+  const eyes = mood === 'ngac'
+    ? `<circle cx="39" cy="58" r="4" fill="#fff" stroke="#2b2b2b" stroke-width="2"/><circle cx="61" cy="58" r="4" fill="#fff" stroke="#2b2b2b" stroke-width="2"/>`
+    : mood === 'vui'
+      ? `<path d="M34 59 Q39 53 44 59 M56 59 Q61 53 66 59" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>`
+      : `<ellipse cx="39" cy="58" rx="3.2" ry="4" fill="#2b2b2b"/><ellipse cx="61" cy="58" rx="3.2" ry="4" fill="#2b2b2b"/>`;
+  const mouth = mood === 'ngac' ? `<ellipse cx="50" cy="74" rx="4" ry="5" fill="#8a3b3b"/>`
+    : mood === 'vui' ? `<path d="M42 71 Q50 80 58 71 Z" fill="#8a3b3b"/>`
+      : `<path d="M44 72 Q50 77 56 72" stroke="#8a3b3b" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  let face = `${eyes}<circle cx="32" cy="68" r="5" fill="#f29b9b" opacity=".55"/><circle cx="68" cy="68" r="5" fill="#f29b9b" opacity=".55"/>${mouth}`;
+  if (p.old) face += `<path d="M30 48 Q34 46 38 48 M62 48 Q66 46 70 48" stroke="#9a8f86" stroke-width="1.5" fill="none"/>`;
+  if (has('kinh')) face += `<g fill="none" stroke="#3a3a3a" stroke-width="2"><circle cx="39" cy="58" r="8"/><circle cx="61" cy="58" r="8"/><path d="M47 58 L53 58"/></g>`;
+  let hat = '';
+  if (has('mu')) hat = `<path d="M22 40 Q24 16 50 16 Q76 16 78 40 Z" fill="${p.apron}"/><path d="M20 40 L86 40 Q84 46 70 44 L22 44 Z" fill="${p.apron}"/>`;
+  if (has('khan')) hat = `<path d="M20 46 Q22 16 50 16 Q78 16 80 46 Q66 36 50 36 Q34 36 20 46 Z" fill="#d84a3a"/><circle cx="80" cy="38" r="5" fill="#d84a3a"/>`;
+  return `<g>${back}${body}${head}${fringe}${hat}${face}</g>`;
+}
+
+// ---- Địa điểm
+
+/** Màu trời theo khung giờ (cửa sổ, nền ngoài trời). */
+const SKY = { sang: ['#bfe3ff', '#fdf1d6'], trua: ['#8ccfff', '#d6efff'], chieu: ['#ffc98b', '#ffe8c9'], toi: ['#26315c', '#4b4f86'] };
+
+const sky = (slot, id) => {
+  const [a, b] = SKY[slot] || SKY.sang;
+  return `<linearGradient id="sky-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+};
+const skyline = (y, night) => `<g fill="${night ? '#1b2142' : '#a9bdd6'}" opacity=".9"><rect x="0" y="${y - 30}" width="40" height="40"/><rect x="44" y="${y - 52}" width="30" height="62"/><rect x="78" y="${y - 24}" width="36" height="34"/><rect x="118" y="${y - 64}" width="22" height="74"/><path d="M125 ${y - 64} L129 ${y - 84} L133 ${y - 64} Z"/></g>`;
+
+/**
+ * Các địa điểm: { name (tiếng Hàn), vi, back(slot), front(slot) }. Lớp trước dùng cho quầy/bàn che thân dưới nhân vật.
+ */
+export const PLACES = {
+  nha: {
+    name: '아파트', vi: 'Hành lang chung cư',
+    back: slot => `<defs>${sky(slot, 'nha')}</defs>
+      <rect width="360" height="200" fill="#efe6d8"/><rect y="150" width="360" height="50" fill="#cdbb9f"/>
+      <clipPath id="win-nha"><rect x="24" y="28" width="96" height="72" rx="4"/></clipPath>
+      <rect x="24" y="28" width="96" height="72" rx="4" fill="url(#sky-nha)"/><g clip-path="url(#win-nha)" transform="translate(0 0)">${skyline(100, slot === 'toi')}</g>
+      <rect x="24" y="28" width="96" height="72" rx="4" fill="none" stroke="#fff" stroke-width="6"/><path d="M72 28 V100" stroke="#fff" stroke-width="4"/>
+      <rect x="130" y="40" width="70" height="110" rx="3" fill="#b5c0c9"/><rect x="134" y="44" width="30" height="106" fill="#c9d2d9"/><rect x="166" y="44" width="30" height="106" fill="#c9d2d9"/>
+      <rect x="152" y="22" width="26" height="12" rx="3" fill="#2b2b2b"/><text x="165" y="31" font-size="9" fill="#ff7a59" text-anchor="middle" font-family="monospace">7▲</text>
+      <circle cx="210" cy="96" r="5" fill="#e8e1d4" stroke="#9aa4ad"/><path d="M0 150 L360 150" stroke="#b39f80" stroke-width="2"/>`,
+    front: () => '',
+  },
+  'ca-phe': {
+    name: '카페', vi: 'Quán cà phê',
+    back: slot => `<defs>${sky(slot, 'cf')}</defs>
+      <rect width="360" height="200" fill="#f3e3cc"/><rect x="0" y="0" width="360" height="14" fill="#7a4e2d"/>
+      <rect x="20" y="30" width="120" height="70" rx="6" fill="#2f2a26"/>
+      <text x="80" y="48" font-size="11" fill="#f3e3cc" text-anchor="middle" font-weight="700">MENU 메뉴</text>
+      <g font-size="9" fill="#f3e3cc"><text x="30" y="64">아메리카노</text><text x="130" y="64" text-anchor="end">4,500</text><text x="30" y="78">카페라테</text><text x="130" y="78" text-anchor="end">5,000</text><text x="30" y="92">녹차라테</text><text x="130" y="92" text-anchor="end">5,500</text></g>
+      <rect x="150" y="30" width="50" height="56" rx="6" fill="url(#sky-cf)" stroke="#7a4e2d" stroke-width="4"/>
+      <g fill="#2f7d5b"><circle cx="300" cy="40" r="14"/><rect x="296" y="52" width="8" height="20" fill="#7a4e2d"/></g>`,
+    front: () => `<rect x="0" y="146" width="360" height="54" fill="#8a5a36"/><rect x="0" y="140" width="360" height="10" fill="#a8744a"/>
+      <rect x="40" y="112" width="40" height="30" rx="4" fill="#c8ccd2"/><rect x="46" y="118" width="28" height="10" fill="#2b2b2b"/><circle cx="60" cy="136" r="3" fill="#ff7a59"/>
+      <rect x="100" y="126" width="14" height="16" rx="2" fill="#fff"/><path d="M114 130 Q120 132 114 138" stroke="#fff" stroke-width="2" fill="none"/>
+      <rect x="128" y="120" width="12" height="22" rx="2" fill="#e8d6bf"/><rect x="128" y="126" width="12" height="6" fill="#2f7d5b"/>`,
+  },
+  ga: {
+    name: '지하철역', vi: 'Ga tàu điện ngầm',
+    back: () => `<rect width="360" height="200" fill="#dfe5ea"/><rect y="0" width="360" height="22" fill="#b8c3cc"/>
+      <rect x="20" y="40" width="150" height="34" rx="6" fill="#2e7d4f"/><circle cx="40" cy="57" r="11" fill="#fff"/><text x="40" y="61" font-size="11" text-anchor="middle" font-weight="700" fill="#2e7d4f">2</text>
+      <text x="100" y="55" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">강남 → 역삼</text><text x="100" y="68" font-size="8" fill="#e6f3ea" text-anchor="middle">Gangnam → Yeoksam</text>
+      <rect x="0" y="120" width="360" height="12" fill="#ffd23f"/><rect x="0" y="132" width="360" height="68" fill="#9aa6b0"/>
+      <g fill="#7d8a95"><rect x="190" y="30" width="6" height="90"/><rect x="250" y="30" width="6" height="90"/></g>
+      <rect x="200" y="36" width="50" height="22" rx="3" fill="#20262c"/><text x="225" y="51" font-size="9" fill="#ff9f43" text-anchor="middle" font-family="monospace">2분 후</text>`,
+    front: () => `<rect x="0" y="182" width="360" height="18" fill="#7d8a95"/>`,
+  },
+  'cong-ty': {
+    name: '회사', vi: 'Văn phòng công ty',
+    back: slot => `<defs>${sky(slot, 'ct')}</defs>
+      <rect width="360" height="200" fill="#eef1f5"/><rect x="10" y="16" width="200" height="96" fill="url(#sky-ct)"/>${skyline(112, slot === 'toi')}
+      <g stroke="#cfd6de" stroke-width="5"><path d="M10 16 H210 V112 H10 Z M76 16 V112 M143 16 V112" fill="none"/></g>
+      <rect x="226" y="24" width="56" height="40" rx="3" fill="#fff" stroke="#cfd6de"/><path d="M232 54 L246 42 L258 50 L274 34" stroke="#3d6fb6" stroke-width="3" fill="none"/>
+      <g fill="#3f9b6a"><ellipse cx="320" cy="96" rx="16" ry="22"/></g><rect x="312" y="112" width="16" height="22" fill="#c9b79c"/>`,
+    front: () => `<rect x="0" y="150" width="360" height="50" fill="#d8dee6"/><rect x="0" y="144" width="360" height="10" fill="#b9c3ce"/>
+      <rect x="28" y="104" width="62" height="40" rx="4" fill="#2b2f36"/><rect x="32" y="108" width="54" height="30" fill="#7fb2e6"/><rect x="54" y="144" width="10" height="4" fill="#2b2f36"/>
+      <rect x="104" y="132" width="26" height="12" rx="2" fill="#fff" stroke="#cfd6de"/><rect x="140" y="126" width="12" height="18" rx="3" fill="#f4a261"/>`,
+  },
+  'quan-an': {
+    name: '식당', vi: 'Quán ăn',
+    back: () => `<rect width="360" height="200" fill="#f7e4c8"/><rect y="0" width="360" height="12" fill="#b3412e"/>
+      <g fill="#fffaf0" stroke="#b3412e" stroke-width="1.5"><rect x="14" y="26" width="34" height="70"/><rect x="52" y="26" width="34" height="70"/><rect x="90" y="26" width="34" height="70"/><rect x="128" y="26" width="34" height="70"/></g>
+      <g font-size="10" fill="#3b2a22" text-anchor="middle" font-weight="700"><text x="31" y="46">김치</text><text x="31" y="58">찌개</text><text x="69" y="46">된장</text><text x="69" y="58">찌개</text><text x="107" y="46">비빔</text><text x="107" y="58">밥</text><text x="145" y="46">불고</text><text x="145" y="58">기</text></g>
+      <g font-size="8" fill="#b3412e" text-anchor="middle"><text x="31" y="86">9,000</text><text x="69" y="86">9,000</text><text x="107" y="86">10,000</text><text x="145" y="86">13,000</text></g>
+      <circle cx="300" cy="30" r="12" fill="#ffd23f" opacity=".8"/><path d="M300 42 V60" stroke="#3b2a22"/>`,
+    front: () => `<rect x="0" y="150" width="360" height="50" fill="#9c6b43"/><rect x="0" y="144" width="360" height="8" fill="#b8835a"/>
+      <ellipse cx="80" cy="140" rx="30" ry="8" fill="#fff"/><ellipse cx="80" cy="136" rx="22" ry="7" fill="#c0392b"/><ellipse cx="80" cy="134" rx="14" ry="4" fill="#e67e22"/>
+      <rect x="126" y="126" width="16" height="18" rx="3" fill="#cfd6de"/><path d="M160 122 L164 144 M168 122 L168 144" stroke="#c9b79c" stroke-width="3"/>`,
+  },
+  'tien-loi': {
+    name: '편의점', vi: 'Cửa hàng tiện lợi',
+    back: () => `<rect width="360" height="200" fill="#f4f7fa"/><rect x="0" y="0" width="360" height="18" fill="#2a8fbd"/><rect x="0" y="18" width="360" height="5" fill="#ffd23f"/>
+      ${[40, 80, 120].map(y => `<rect x="12" y="${y}" width="170" height="6" fill="#b9c3ce"/>`).join('')}
+      ${[0, 1, 2, 3, 4, 5, 6].map(i => `<rect x="${18 + i * 23}" y="24" width="16" height="16" rx="3" fill="${['#e74c3c', '#3498db', '#f1c40f', '#2ecc71', '#9b59b6', '#e67e22', '#1abc9c'][i]}"/>`).join('')}
+      ${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${20 + i * 26}" y="60" width="18" height="20" rx="2" fill="${['#fff', '#ffe08a', '#fff', '#c7ecff', '#fff', '#ffd6e0'][i]}" stroke="#cfd6de"/>`).join('')}
+      ${[0, 1, 2, 3, 4].map(i => `<circle cx="${30 + i * 32}" cy="106" r="11" fill="${['#ff7a59', '#ffd23f', '#9bd36a', '#ff7a59', '#c39bd3'][i]}"/>`).join('')}
+      <rect x="230" y="34" width="110" height="64" rx="6" fill="#dff1fb" stroke="#2a8fbd" stroke-width="3"/><text x="285" y="62" font-size="13" text-anchor="middle" fill="#2a8fbd" font-weight="700">편의점</text><text x="285" y="80" font-size="9" text-anchor="middle" fill="#2a8fbd">24시간</text>`,
+    front: () => `<rect x="0" y="146" width="360" height="54" fill="#cfd8e0"/><rect x="0" y="140" width="360" height="9" fill="#2a8fbd"/>
+      <rect x="40" y="114" width="44" height="28" rx="4" fill="#2b2f36"/><rect x="45" y="118" width="34" height="12" fill="#9fe2bf"/><text x="62" y="128" font-size="8" text-anchor="middle" font-family="monospace" fill="#1b4332">₩</text>
+      <rect x="110" y="122" width="16" height="20" rx="2" fill="#fff" stroke="#2a8fbd"/><rect x="112" y="128" width="12" height="5" fill="#2a8fbd"/>`,
+  },
+};
+
+// ---- Thế giới đi lại (nhìn từ trên xuống 3/4, bản đồ ở src/lib/town.js)
+
+/** Cỡ nhân vật khi đi lại (so với ô 100×186 có chân). */
+export const WALK_SCALE = 0.4;
+const FIG_H = 186;
+
+/**
+ * Nhân vật đứng/đi, chân ở (x, y). `frame`: pha bước chân (0 = đứng yên), `dir`: 'down' | 'up' | 'left' | 'right'.
+ */
+export function walker(who, x, y, { frame = 0, dir = 'down', mood = 'bt' } = {}) {
+  const p = typeof who === 'string' ? PEOPLE[who] : who;
+  if (!p) return '';
+  const a = Math.sin(frame) * 16, bob = frame ? Math.abs(Math.cos(frame)) * 3 : 0;
+  const legs = p.legs || '#3d4450';
+  const leg = (cx, ang) => `<g transform="rotate(${ang.toFixed(1)} ${cx} 140)"><rect x="${cx - 7}" y="136" width="14" height="40" rx="6" fill="${legs}"/><rect x="${cx - 9}" y="172" width="20" height="10" rx="5" fill="#2b2b2b"/></g>`;
+  const s = WALK_SCALE, flip = dir === 'left' ? -1 : 1;
+  return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="15" ry="5" fill="#000" opacity=".18"/>
+    <g transform="translate(${x.toFixed(1)} ${(y - FIG_H * s - bob).toFixed(1)}) scale(${flip * s} ${s}) translate(-50 0)">${leg(40, a)}${leg(60, -a)}${person(p, mood, dir === 'up')}</g>`;
+}
+
+/** Khối đồ vật nhìn 3/4: mặt trên (sáng) + mặt trước (tối), chiếm sàn `box` = [x, y, rộng, sâu], cao `h`. */
+const block = ([x, y, w, d], h, top, front) => `<rect x="${x}" y="${y - h}" width="${w}" height="${d}" fill="${top}"/><rect x="${x}" y="${y + d - h}" width="${w}" height="${h}" fill="${front}"/>`;
+const label = (x, y, text, size = 10, fill = '#fff') => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" font-weight="700" fill="${fill}">${text}</text>`;
+const closedSign = x => `<g transform="translate(${x} 150)"><rect x="-26" y="-12" width="52" height="20" rx="4" fill="#fff6e0" stroke="#c0392b" stroke-width="2"/>${label(0, 2, '준비 중', 10, '#c0392b')}</g>`;
+
+/** Mặt tiền một toà nhà: mái (mặt trên) + tường trước có cửa ở `door`. */
+function building([x, y, w, d], h, { roof, wall, sign, signBg, signFg = '#fff', door, win = '#cfe8f7', extra = '' }) {
+  const top = y - h, face = y + d - h, base = y + d;
+  const wins = Array.from({ length: Math.floor((w - 20) / 34) }, (_, i) => x + 14 + i * 34).filter(wx => Math.abs(wx + 11 - door) > 34)
+    .map(wx => `<rect x="${wx}" y="${base - 66}" width="22" height="30" rx="2" fill="${win}" stroke="#fff" stroke-width="2"/>`).join('');
+  return `<rect x="${x}" y="${top}" width="${w}" height="${d}" fill="${roof}"/><rect x="${x}" y="${top + d - 6}" width="${w}" height="6" fill="#000" opacity=".12"/>
+    <rect x="${x}" y="${face}" width="${w}" height="${h}" fill="${wall}"/>
+    <rect x="${x + 10}" y="${face + 8}" width="${w - 20}" height="22" rx="4" fill="${signBg}"/>${label(x + w / 2, face + 24, sign, 13, signFg)}
+    ${extra}${wins}
+    <rect x="${door - 22}" y="${base - 58}" width="44" height="58" rx="2" fill="#9fc6dd" stroke="#5a6b7c" stroke-width="3"/><path d="M${door} ${base - 58} V${base}" stroke="#5a6b7c" stroke-width="2"/>`;
+}
+
+function tree(x, y) {
+  return `<rect x="${x - 4}" y="${y - 30}" width="8" height="32" fill="#8b5e3c"/><ellipse cx="${x}" cy="${y + 2}" rx="12" ry="4" fill="#000" opacity=".15"/>
+    <circle cx="${x}" cy="${y - 46}" r="24" fill="#5fae6b"/><circle cx="${x - 14}" cy="${y - 34}" r="14" fill="#4f9d5c"/><circle cx="${x + 14}" cy="${y - 36}" r="15" fill="#4f9d5c"/>`;
+}
+
+/** Hàng hoá vẽ trên mặt trước kệ (chỉ để trang trí; tên hàng đọc trong bảng bên dưới). */
+function goodsRows(x, y, w, h, colors, shape) {
+  let out = '';
+  const rows = Math.max(1, Math.floor(h / 24));
+  for (let r = 0; r < rows; r++) {
+    const by = y + 22 + r * 24;
+    out += `<rect x="${x + 2}" y="${by}" width="${w - 4}" height="3" fill="#9fb3c3"/>`;
+    for (let i = 0; i < Math.floor((w - 8) / 14); i++) {
+      const cx = x + 6 + i * 14, c = colors[(i + r) % colors.length];
+      out += shape === 'chai' ? `<rect x="${cx}" y="${by - 17}" width="9" height="17" rx="3" fill="${c}"/>`
+        : shape === 'com' ? `<path d="M${cx} ${by} L${cx + 5} ${by - 13} L${cx + 10} ${by} Z" fill="${c}"/><rect x="${cx + 2}" y="${by - 4}" width="6" height="3" fill="#1d1d1d"/>`
+          : `<rect x="${cx}" y="${by - 15}" width="10" height="15" rx="2" fill="${c}"/>`;
+    }
+  }
+  return out;
+}
+
+function propArt(p, { closed, cup }) {
+  const [x, y, w, d] = p.box, h = p.h;
+  switch (p.kind) {
+    case 'apt': return building(p.box, h, { roof: '#b9a382', wall: '#eadfca', sign: '행복아파트', signBg: '#5a6b7c', door: 125 });
+    case 'store': return building(p.box, h, {
+      roof: '#9fb3c3', wall: '#f7fafc', sign: '편의점 24', signBg: '#2a8fbd', door: 360, win: '#dff1fb',
+      extra: `<rect x="${x}" y="${y + d - h + 30}" width="${w}" height="4" fill="#ffd23f"/>${closed.has('tien-loi') ? closedSign(360) : ''}`,
+    });
+    case 'cafe': return building(p.box, h, {
+      roof: '#5a3a20', wall: '#7a4e2d', sign: '카페 봄 ☕', signBg: '#f4efe6', signFg: '#7a4e2d', door: 595, win: '#ffe8c9',
+      extra: `<path d="M${x + 4} ${y + d - h + 34} H${x + w - 4} L${x + w - 12} ${y + d - h + 48} H${x + 12} Z" fill="#2f7d5b"/>${closed.has('ca-phe') ? closedSign(595) : ''}`,
+    });
+    case 'tree': return tree(x + w / 2, y + d);
+    case 'bench': return `${block(p.box, h, '#b07a4a', '#8a5a36')}<rect x="${x + 8}" y="${y + d - 4}" width="6" height="6" fill="#596270"/><rect x="${x + w - 14}" y="${y + d - 4}" width="6" height="6" fill="#596270"/>
+      <rect x="${x - 14}" y="${y - 70}" width="4" height="${70 + d}" fill="#596270"/><rect x="${x - 26}" y="${y - 84}" width="40" height="18" rx="3" fill="#3d6fb6"/>${label(x - 6, y - 71, '버스', 10)}`;
+    case 'subway': return `<rect x="${x}" y="${y - h}" width="${w}" height="${d}" fill="#7d8a95"/>
+      ${Array.from({ length: 7 }, (_, i) => `<rect x="${x + 14}" y="${y - h + 6 + i * 10}" width="${w - 28}" height="6" fill="${['#9aa6b0', '#8d99a3', '#808c96', '#737f89', '#66727c', '#59656f', '#4c5862'][i]}"/>`).join('')}
+      <rect x="${x}" y="${y - h}" width="10" height="${d + h}" fill="#5d6873"/><rect x="${x + w - 10}" y="${y - h}" width="10" height="${d + h}" fill="#5d6873"/>
+      <rect x="${x}" y="${y + d - h}" width="${w}" height="${h}" fill="#5d6873"/>
+      <rect x="${x + w + 4}" y="${y - 120}" width="5" height="${120 + d - h}" fill="#596270"/>
+      <rect x="${x + w - 64}" y="${y - 136}" width="86" height="30" rx="5" fill="#2e7d4f"/><circle cx="${x + w - 50}" cy="${y - 121}" r="9" fill="#fff"/>${label(x + w - 50, y - 117, '2', 10, '#2e7d4f')}
+      ${label(x + w - 6, y - 123, '강남역', 10)}${label(x + w - 6, y - 111, '3번 출구', 8, '#dff3e6')}`;
+    case 'fridge': return `${block(p.box, h, '#c9d6e0', '#e3edf4')}<rect x="${x}" y="${y + d - h}" width="${w}" height="${h}" fill="none" stroke="#9fb3c3" stroke-width="3"/>
+      ${goodsRows(x, y + d - h, w, h - 8, ['#fff', '#ffe08a', '#c7ecff', '#ffb3c1', '#b5e48c'], 'chai')}<path d="M${x + w / 2} ${y + d - h} V${y + d}" stroke="#9fb3c3" stroke-width="2"/>
+      <rect x="${x + w / 2 - 24}" y="${y - h - 4}" width="48" height="16" rx="3" fill="#2a8fbd"/>${label(x + w / 2, y - h + 8, '음료')}`;
+    case 'shelf-com': case 'shelf-mi': {
+      const com = p.kind === 'shelf-com';
+      return `${block(p.box, h, '#d5dde4', '#e9eef2')}${goodsRows(x, y + d - h, w, h, com ? ['#2d6a4f', '#40916c', '#e9c46a', '#f4a261'] : ['#e63946', '#f4a261', '#ffd166', '#8338ec', '#06d6a0'], com ? 'com' : 'hop')}
+        <rect x="${x + w / 2 - 36}" y="${y - h - 4}" width="72" height="16" rx="3" fill="#2a8fbd"/>${label(x + w / 2, y - h + 8, com ? '김밥·도시락' : '라면·과자')}`;
+    }
+    case 'counter': return `${block(p.box, h, '#e1e8ee', '#2a8fbd')}<rect x="${x}" y="${y + d - h}" width="${w}" height="5" fill="#ffd23f"/>
+      <rect x="${x + 12}" y="${y - h + 4}" width="34" height="22" rx="3" fill="#2b2f36"/><rect x="${x + 15}" y="${y - h + 7}" width="28" height="9" fill="#9fe2bf"/>
+      ${label(x + w / 2 + 20, y + d - h + 26, '계산대', 12)}`;
+    case 'cafe-counter': return `${block(p.box, h, '#c49a6c', '#8a5a36')}<rect x="${x + 80}" y="${y - h + 4}" width="28" height="22" rx="3" fill="#c8ccd2"/><rect x="${x + 83}" y="${y - h + 7}" width="22" height="8" fill="#2b2b2b"/>
+      ${label(x + w / 2, y + d - h + 26, '주문하는 곳', 11, '#f4efe6')}`;
+    case 'pickup': return `${block(p.box, h, '#c49a6c', '#8a5a36')}${label(x + w / 2, y + d - h + 26, '픽업', 11, '#f4efe6')}
+      ${cup === 1 ? `<rect x="${x + 8}" y="${y - h + 8}" width="18" height="14" rx="4" fill="#ff7a59"/><circle cx="${x + 17}" cy="${y - h + 15}" r="3" fill="#fff"/><rect x="${x + 36}" y="${y - h - 6}" width="14" height="24" rx="2" fill="#e8d6bf"/><rect x="${x + 36}" y="${y - h + 2}" width="14" height="6" fill="#2f7d5b"/>` : ''}`;
+    case 'table': return `<ellipse cx="${x + w / 2}" cy="${y + d - h + 8}" rx="${w / 2}" ry="${d / 2}" fill="#d9b88f"/><rect x="${x + w / 2 - 4}" y="${y + d - h + 8}" width="8" height="${h}" fill="#7a4e2d"/>
+      <rect x="${x - 12}" y="${y + 4}" width="14" height="22" rx="3" fill="#2f7d5b"/><rect x="${x + w - 2}" y="${y + 4}" width="14" height="22" rx="3" fill="#2f7d5b"/>`;
+    case 'plant': return `<rect x="${x + 4}" y="${y + d - 18}" width="${w - 8}" height="18" rx="3" fill="#b07a4a"/><circle cx="${x + w / 2}" cy="${y + d - 30}" r="16" fill="#2f7d5b"/><circle cx="${x + w / 2 - 8}" cy="${y + d - 40}" r="10" fill="#3f9b6a"/>`;
+    case 'wall-bottom': return `<rect x="${x}" y="${y}" width="60" height="${d}" fill="#596270"/><rect x="120" y="${y}" width="${w - 120}" height="${d}" fill="#596270"/><rect x="62" y="${y + 4}" width="56" height="${d - 4}" fill="#8d6e63" opacity=".6"/>`;
+    default: return '';
+  }
+}
+
+/** Sàn, tường, mặt đường (vẽ dưới mọi thứ). */
+function floorArt(loc, map) {
+  if (loc === 'pho') {
+    return `<rect width="${map.w}" height="${map.h}" fill="#ddd5c8"/>
+      <g stroke="#cbc2b2">${Array.from({ length: 18 }, (_, i) => `<path d="M${i * 40} 196 V300 M${i * 40} 420 V600"/>`).join('')}<path d="M0 248 H720 M0 470 H720 M0 530 H720"/></g>
+      <rect x="0" y="0" width="${map.w}" height="196" fill="#b7c7db"/>
+      <rect x="0" y="296" width="${map.w}" height="6" fill="#a89f90"/><rect x="0" y="300" width="${map.w}" height="120" fill="#5b6470"/><rect x="0" y="418" width="${map.w}" height="6" fill="#a89f90"/>
+      <g fill="#e9e3d6">${Array.from({ length: 18 }, (_, i) => `<rect x="${i * 40 + 6}" y="358" width="24" height="4"/>`).join('')}</g>
+      <rect x="316" y="300" width="88" height="120" fill="#5b6470"/><g fill="#f4f1ea">${Array.from({ length: 6 }, (_, i) => `<rect x="320" y="${304 + i * 20}" width="80" height="11"/>`).join('')}</g>`;
+  }
+  const cafe = loc === 'ca-phe';
+  const wallH = cafe ? 72 : 92;
+  const tile = cafe ? '#b98b5e' : '#dfe6ec', line = cafe ? '#a87b50' : '#cfd8e0';
+  return `<rect width="${map.w}" height="${map.h}" fill="${tile}"/>
+    <g stroke="${line}">${Array.from({ length: 9 }, (_, i) => `<path d="M${i * 40 + 20} ${wallH} V${map.h}"/>`).join('')}${Array.from({ length: 9 }, (_, j) => `<path d="M0 ${wallH + j * 40 + 20} H${map.w}"/>`).join('')}</g>
+    <rect width="${map.w}" height="${wallH}" fill="${cafe ? '#f3e3cc' : '#f4f7fa'}"/><rect y="${wallH - 6}" width="${map.w}" height="6" fill="${cafe ? '#7a4e2d' : '#2a8fbd'}"/>
+    <rect width="10" height="${map.h}" fill="#596270"/><rect x="${map.w - 10}" width="10" height="${map.h}" fill="#596270"/>
+    ${cafe ? `<rect x="40" y="8" width="116" height="58" rx="5" fill="#2f2a26"/>${label(98, 22, 'MENU 메뉴', 10, '#f3e3cc')}
+      <g font-size="8" fill="#f3e3cc"><text x="46" y="36">아이스 아메리카노</text><text x="150" y="36" text-anchor="end">4,500</text><text x="46" y="48">카페라테</text><text x="150" y="48" text-anchor="end">5,000</text><text x="46" y="60">녹차라테</text><text x="150" y="60" text-anchor="end">5,500</text></g>
+      <rect x="296" y="10" width="46" height="20" rx="4" fill="#f4efe6" stroke="#7a4e2d" stroke-width="2"/>${label(319, 24, '픽업', 10, '#7a4e2d')}`
+    : `<rect x="246" y="10" width="100" height="22" rx="4" fill="#dff1fb" stroke="#2a8fbd" stroke-width="2"/>${label(296, 25, '편의점 24시', 11, '#2a8fbd')}`}`;
+}
+
+/**
+ * Hình một nơi: { floor (dưới cùng), props: [{ y, svg }] (đồ vật, xếp chồng theo y cùng nhân vật) }.
+ * `opts`: { closed: Set cửa còn khoá, cup: trạng thái ly cà phê }.
+ */
+export function mapArt(loc, map, { closed = new Set(), cup = 0 } = {}) {
+  return {
+    floor: floorArt(loc, map),
+    props: map.props.map(p => ({ y: p.box[1] + p.box[3], svg: propArt(p, { closed, cup }) })),
+  };
+}

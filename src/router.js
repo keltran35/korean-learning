@@ -13,6 +13,7 @@ import { showPractice } from './views/practice.js';
 import { showGame } from './views/game.js';
 import { showGuide } from './views/guide.js';
 import { showLookup, showGrammar } from './views/lookup.js';
+import { showSeoul } from './views/seoul.js';
 import { parseSlug } from './lib/levels.js';
 
 // Buổi học: #day-cap-1-15, bài đào sâu: #day-cap-1-nghe-3 (dạng cũ #day-15 vẫn mở được, hiểu là Sơ cấp 1).
@@ -29,6 +30,7 @@ const ROUTES = [
   [/^review$/, () => showReview()],
   [/^practice$/, () => showPractice()],
   [/^game-([a-z]+(?:-[a-z]+)*)$/, m => showGame(m[1])],
+  [/^seoul(?:-([a-z0-9-]+))?$/, m => showSeoul(m[1] || '')],
   [/^huong-dan$/, () => showGuide()],
   [/^tra-cuu$/, () => showLookup()],
   [/^so-tay$/, () => showGrammar()],

@@ -3,7 +3,8 @@ import { migrateDone } from './lib/levels.js';
 import { buildPath, normalizeProfile } from './lib/plan.js';
 import { addCards, grade, queue, isNew, dayKey, newPerDay, dueToday } from './lib/srs.js';
 import { cardsOf } from './lib/course.js';
-import { recordPlay, emptyGameStore, buyFreeze as buy, dailyGame, lockReason, GAMES, numberScope, migrateBest } from './lib/games.js';
+import { recordPlay, emptyGameStore, buyFreeze as buy, dailyGame, lockReason, GAMES, numberScope, migrateBest, addPoints } from './lib/games.js';
+import { emptyWorld, cleanWorld } from './lib/world.js';
 import { particleRoles } from './lib/particles.js';
 import { topicLock } from './lib/quick.js';
 import { verbScope } from './lib/conjugate.js';
@@ -44,9 +45,28 @@ export const state = {
   log: store.get('kh_log', {}),
   /** Game: { best: { mã game: điểm }, plays, daily: ngày đã xong thử thách, xp, coins, freezes } */
   game: (g => ({ ...emptyGameStore(), ...g, best: migrateBest(g?.best) }))(store.get('kh_game', {})),
+  /** Một năm ở Seoul: { day, date, rel, m, plays, name, vi, look, cash, today } (xem src/lib/world.js) */
+  world: cleanWorld(store.get('kh_world', null)) || emptyWorld(),
   /** Các ngày nghỉ vừa được đóng băng tự động lần mở app này (để báo cho người học). */
   frozenNow: [],
 };
+
+/** Ghi tiến độ Một năm ở Seoul. */
+export function saveWorld(w) {
+  state.world = w;
+  store.set('kh_world', w);
+}
+
+/** Bối cảnh mở cảnh Seoul: cấp, buổi đã xong, độ thân. */
+export const worldCtx = () => ({ level: profile().level, isDone: id => state.done.has(id), rel: state.world.rel });
+
+/** Cộng điểm (không thuộc game nào, vd. cảnh Seoul) vào điểm tích lũy. Trả về hạng mới nếu vừa lên hạng. */
+export function gainPoints(n) {
+  const r = addPoints(state.game, n);
+  state.game = r.store;
+  store.set('kh_game', r.store);
+  return r.rankUp;
+}
 
 /** Ngày hôm nay theo giờ máy, 'YYYY-MM-DD'. */
 export const today0 = () => dayKey();
