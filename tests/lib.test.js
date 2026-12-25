@@ -1121,6 +1121,23 @@ Khung: Sáng · Nơi: tien-loi · Người: nv-tien-loi · Việc: x
     expect(Town.spotNear(pho.spots, 260, 250)).toBeNull();
     expect(Town.spotAt(pho.spots, 360, 150).id).toBe('tien-loi');
     expect(Town.spotAt(pho.spots, 300, 250)).toBeNull();
+  });
+  it('chạm đồ vật ra tên tiếng Hàn và nghĩa', () => {
+    const ko = (...a) => Town.thingAt(...a)?.ko;
+    expect(ko('pho', 243, 230)).toBe('나무');
+    expect(ko('pho', 414, 230, true)).toBe('신호등');
+    expect(ko('pho', 414, 230)).toBeUndefined(); // bản SVG không vẽ đèn giao thông
+    expect(ko('pho', 110, 310, true)).toBe('택시');
+    expect(ko('pho', 74, 140, true)).toBe('창문');
+    expect(ko('pho', 74, 140)).toBe('아파트');
+    expect(Town.thingAt('pho', 360, 360).walk).toBe(true);
+    expect(Town.thingAt('pho', 300, 250)).toBeNull();
+    expect(ko('cong-ty', 318, 330)).toBe('프린터');
+    // Mọi đồ vật đều có tên (trừ tường), tên là chữ Hàn.
+    for (const [loc, m] of Object.entries(Town.MAP)) {
+      for (const p of [...m.props, ...(Town.DECOR[loc] || [])]) if (!p.kind.startsWith('wall-')) expect(Town.THINGS[p.kind], `${loc}: ${p.kind}`).toBeTruthy();
+    }
+    for (const [k, vi] of Object.values(Town.THINGS)) { expect(k).toMatch(/^[가-힣 ]+$/); expect(vi).toBeTruthy(); }
     for (const [id, m] of Object.entries(Town.MAP)) {
       for (const s of [...m.spots.map(s => [s.id, s.at]), ['start', m.start]]) {
         expect(Town.blocked(m, ...s[1]), `${id}/${s[0]} bị chặn`).toBe(false);

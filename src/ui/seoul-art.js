@@ -3,7 +3,7 @@
 // Thế giới nhìn từ trên xuống 3/4 (`mapArt`): đồ vật là khối có mặt trên + mặt trước, xếp chồng theo y.
 // PLACES là nền cảnh hội thoại cũ, giữ để kiểm tra mã nơi trong cảnh và dùng cho các nơi trong nhà ở bản sau.
 
-const SKIN = ['#f6d3b3', '#eec19a', '#d9a27a', '#b97f57'];
+export const SKIN = ['#f6d3b3', '#eec19a', '#d9a27a', '#b97f57'];
 
 /**
  * Nhân vật: { name (tên tiếng Hàn), vi (vai trò tiếng Việt), skin (0–3), hair: kiểu ('ngan' | 'dai' | 'bui' | 'xoan' | 'hoi'),

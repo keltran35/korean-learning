@@ -299,6 +299,73 @@ export function spotAt(spots, x, y) {
   return spots.filter(s => s.hit && inRect(x, y, s.hit)).sort((a, b) => a.hit[2] * a.hit[3] - b.hit[2] * b.hit[3])[0] || null;
 }
 
+// ---- Tên đồ vật: chạm vào vật thì hiện tên tiếng Hàn và nghĩa
+
+/** Tên theo loại đồ vật (`kind` của props và DECOR): [tiếng Hàn, nghĩa]. */
+export const THINGS = {
+  apt: ['아파트', 'chung cư'], store: ['편의점', 'cửa hàng tiện lợi'], cafe: ['카페', 'quán cà phê'],
+  tree: ['나무', 'cái cây'], bench: ['벤치', 'ghế dài'], 'park-bench': ['벤치', 'ghế dài'], subway: ['지하철역', 'ga tàu điện ngầm'],
+  office: ['회사', 'công ty'], restaurant: ['식당', 'quán ăn'], bank: ['은행', 'ngân hàng'], pond: ['연못', 'hồ nước nhỏ'],
+  lamp: ['가로등', 'đèn đường'], light: ['신호등', 'đèn giao thông'], car: ['자동차', 'ô tô'], taxi: ['택시', 'xe taxi'],
+  bin: ['쓰레기통', 'thùng rác'], stop: ['버스 정류장', 'trạm xe buýt'], road: ['도로', 'đường xe chạy'], crosswalk: ['횡단보도', 'vạch qua đường'],
+  bush: ['덤불', 'bụi cây'], window: ['창문', 'cửa sổ'], flower: ['화분', 'chậu hoa, chậu cây'], plant: ['화분', 'chậu hoa, chậu cây'],
+  aircon: ['에어컨', 'máy điều hoà'], tank: ['물탱크', 'bồn nước'], laundry: ['빨래', 'quần áo phơi'], parasol: ['파라솔', 'dù che nắng'],
+  door: ['문', 'cửa'], stairs: ['계단', 'cầu thang'], lift: ['엘리베이터', 'thang máy'], train: ['지하철', 'tàu điện ngầm'],
+  ticket: ['교통카드 충전기', 'máy nạp thẻ giao thông'], gate: ['개찰구', 'cổng soát vé'],
+  fridge: ['냉장고', 'tủ lạnh'], 'shelf-com': ['진열대', 'kệ hàng'], 'shelf-mi': ['진열대', 'kệ hàng'], counter: ['계산대', 'quầy tính tiền'],
+  'cafe-counter': ['카운터', 'quầy gọi món'], 'food-counter': ['계산대', 'quầy tính tiền'], pickup: ['픽업대', 'quầy lấy đồ'],
+  menu: ['메뉴판', 'bảng thực đơn'], table: ['테이블', 'cái bàn'], desk: ['책상', 'bàn làm việc'], cabinet: ['캐비닛', 'tủ tài liệu'], printer: ['프린터', 'máy in'],
+};
+
+/**
+ * Đồ vật ngoài `props`: { kind, hit } ([x, y, rộng, cao] trên màn hình). `d3`: chỉ có trong cảnh 3D. `solo`: được chạm
+ * trước cả cửa, kệ nằm chồng lên nó. `walk`: mặt đường đi được, chạm thì vẫn đi tới. Đèn, xe, thùng rác của khu phố
+ * có vị trí `x`, `y` để src/ui/seoul-3d.js dựng đúng chỗ.
+ */
+const lampAt = (x, y, side = 1) => ({ kind: 'lamp', d3: true, x, y, side, hit: [side > 0 ? x - 5 : x - 23, y - 88, 28, 92] });
+/** Ô tô 3D to hơn số đo gốc bao nhiêu lần. */
+export const CAR_SCALE = 1.25;
+const carAt = (x, y, long, body, o = {}) => ({ kind: o.taxi ? 'taxi' : 'car', d3: true, solo: true, x, y, long, body, ...o, hit: [x, y - 29, long * CAR_SCALE, 66] });
+const flat = (kind, list, o = { d3: true }) => list.map(hit => ({ kind, hit, ...o }));
+export const DECOR = {
+  pho: [
+    lampAt(14, 303), lampAt(288, 303, -1), lampAt(702, 303, -1), lampAt(470, 417, -1), lampAt(30, 417),
+    carAt(66, 305, 74, '#f0a43c', { taxi: true, right: false }), carAt(184, 305, 70, '#f4f5f6', { right: false }),
+    carAt(484, 382, 78, '#4a8ecb', { right: true }), carAt(604, 382, 72, '#d85c52', { right: true }),
+    ...[232, 466].map(x => ({ kind: 'bin', d3: true, x, y: 172, hit: [x, 152, 20, 34] })),
+    { kind: 'light', d3: true, x: 414, y: 304, hit: [403, 218, 22, 90] },
+    { kind: 'stop', hit: [82, 412, 44, 112] },
+    { kind: 'crosswalk', walk: true, hit: [320, 300, 80, 120] },
+    ...flat('road', [[0, 300, 320, 120], [400, 300, 320, 120]], {}),
+    ...flat('window', [[34, 126, 20, 32], [64, 126, 20, 32], [164, 126, 20, 32], [194, 126, 20, 32], [268, 130, 56, 46], [396, 130, 56, 46], [504, 136, 48, 34], [638, 136, 48, 34]]),
+    ...flat('flower', [[30, 156, 28, 15], [60, 156, 28, 15], [160, 156, 28, 15], [190, 156, 28, 15], [504, 170, 48, 14], [638, 170, 48, 14], [632, 2, 56, 30]]),
+    ...flat('aircon', [[84, 0, 28, 30], [280, 0, 28, 30], [316, 0, 28, 30]]),
+    ...flat('tank', [[36, 0, 32, 40]]), ...flat('laundry', [[138, 2, 72, 32]]), ...flat('parasol', [[529, 0, 62, 42]]),
+    ...flat('bush', [[-60, 588, 840, 40]]),
+  ],
+  'tien-loi': flat('door', [[60, 380, 60, 40]], {}),
+  'ca-phe': [...flat('door', [[60, 380, 60, 40]], {}), ...flat('menu', [[40, 8, 116, 64]], {})],
+  'quan-an': [...flat('door', [[60, 380, 60, 40]], {}), ...flat('menu', [[30, 8, 150, 60]], {})],
+  'cong-ty': flat('lift', [[150, 440, 60, 40]], {}),
+  ga: [...flat('stairs', [[140, 10, 80, 66]], {}), ...flat('train', [[0, 260, 60, 250], [300, 260, 60, 250]], {})],
+};
+
+/** Vùng chạm của một đồ vật trong `props`. */
+const propHit = ({ kind, box: [x, y, w, d], h }) => (kind === 'tree' ? [x + w / 2 - 28, y + d / 2 - 70, 56, 74] : [x, y - h, w, d + h]);
+
+/**
+ * Đồ vật ở điểm (x, y), ưu tiên vật nhỏ nhất (cửa sổ trước toà nhà): { kind, ko, vi, solo, walk } hoặc null.
+ * `in3d`: đang vẽ cảnh 3D (có thêm xe, đèn đường…).
+ */
+export function thingAt(loc, x, y, in3d = false) {
+  const all = [
+    ...MAP[loc].props.filter(p => THINGS[p.kind]).map(p => ({ kind: p.kind, hit: propHit(p) })),
+    ...(DECOR[loc] || []).filter(t => in3d || !t.d3),
+  ];
+  const t = all.filter(v => inRect(x, y, v.hit)).sort((a, b) => a.hit[2] * a.hit[3] - b.hit[2] * b.hit[3])[0];
+  return t ? { kind: t.kind, ko: THINGS[t.kind][0], vi: THINGS[t.kind][1], solo: !!t.solo, walk: !!t.walk } : null;
+}
+
 /**
  * Camera (góc trên trái của khung nhìn, đơn vị bản đồ). `view`: { w, h, top, bottom } là cỡ khung nhìn và phần bị
  * thanh trên/dưới che. Nhân vật ở giữa phần còn thấy, không lộ ra ngoài mép bản đồ; bản đồ nhỏ hơn phần còn thấy

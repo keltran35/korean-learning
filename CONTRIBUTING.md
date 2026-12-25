@@ -135,7 +135,7 @@ npm test
 - **`src/views/`** mỗi file một màn hình. Màn hình gọi `enter(tab)` khi mở và `onLeave(fn)` để dọn timer/animation.
 - **Thứ tự nét** nằm trong `src/lib/strokes.js`: mỗi chữ là danh sách nét theo đúng thứ tự viết, toạ độ trong ô 100×100. Test sẽ kiểm tra toạ độ hợp lệ.
 - Giao diện phải dùng tốt ở màn hình 360px và cả chế độ tối.
-- Không thêm thư viện nếu không thật cần: app nên nhẹ để tải nhanh và chạy offline.
+- Không thêm thư viện nếu không thật cần: app nên nhẹ để tải nhanh và chạy offline. Ngoại lệ duy nhất là three.js, chỉ tải khi mở Một năm ở Seoul.
 - Mọi chuỗi lấy từ nội dung đều phải qua `esc()` hoặc `textContent` trước khi chèn vào trang.
 
 ## Phát hành

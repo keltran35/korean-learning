@@ -7,7 +7,7 @@ import {
   startDay, replayDay, endMorning, bumpRel, upcomingScenes, pickScene, dayTasks, talkScene, onDay, markSeen, parseGreets, greetFor, weekday, SLOTS, isWeekend, dayName, seasonOf, SEASON_NAMES, cleanName, cleanViName, NAMES,
 } from '../lib/world.js';
 import {
-  MAP, blocked, findPath, slide, stepTo, spotNear, spotAt, cameraAt, dirOf, clockText, START, WORK, LUNCH, OFF, MIDNIGHT, COST, WALK, slotAt, present, workUntil,
+  MAP, blocked, findPath, slide, stepTo, spotNear, spotAt, thingAt, cameraAt, dirOf, clockText, START, WORK, LUNCH, OFF, MIDNIGHT, COST, WALK, slotAt, present, workUntil,
   DENOMS, BILL, DAILY_CASH, cashTotal, pay, parseGoods, shoppingList, listKo, checkBag,
 } from '../lib/town.js';
 import { sino } from '../lib/games.js';
@@ -28,6 +28,12 @@ async function load() {
   goods = parseGoods(md);
   greets = parseGreets(md);
 }
+// Bộ vẽ 3D (three.js) tải riêng, chỉ khi mở Seoul. Không tải được (mất mạng lần đầu) hoặc quá lâu thì chơi bằng hình SVG.
+let art3d = null;
+const load3d = () => Promise.race([
+  import('../ui/seoul-3d.js').then(m => { art3d = m; }).catch(() => {}),
+  new Promise(r => { setTimeout(r, 6000); }),
+]);
 let gen = 0;
 
 /** Mở #seoul hoặc #seoul-ten. */
@@ -35,7 +41,7 @@ export async function showSeoul(arg = '') {
   enter('practice');
   const my = ++gen;
   view().innerHTML = '<section class="band"><div class="wrap narrow"><p class="hint">Đang mở Seoul…</p></div></section>';
-  try { await load(); } catch {
+  try { await Promise.all([load(), load3d()]); } catch {
     if (my === gen) view().innerHTML = '<section class="band"><div class="wrap narrow"><p>Chưa tải được Seoul. Kiểm tra mạng rồi thử lại.</p></div></section>';
     return;
   }
@@ -130,6 +136,7 @@ function town() {
   }, weekend, goodVi);
 
   view().innerHTML = `<div class="sw-game" id="swGame">
+    <canvas class="sw-3d" id="sw3d" aria-hidden="true" hidden></canvas>
     <svg class="sw-svg" id="swSvg" role="img" aria-label="Khu phố ở Seoul">
       <g id="swCam"><g id="swFloor"></g><g id="swBack"></g><g id="swMe"></g><g id="swFront"></g><g id="swMark"></g></g>
       <rect id="swNight" width="100%" height="100%" fill="#0b1a3a" opacity="0" pointer-events="none"/>
@@ -145,12 +152,6 @@ function town() {
     <div class="sw-season" id="swSeason" aria-label="Mùa hiện tại"></div>
     <button class="sw-quest" type="button" id="swQuest" hidden></button>
     <div class="sw-ctl" id="swCtl">
-      <div class="sw-pad">
-        <button class="sw-arrow up" type="button" data-d="0,-1" aria-label="Đi lên">▲</button>
-        <button class="sw-arrow left" type="button" data-d="-1,0" aria-label="Đi sang trái">◀</button>
-        <button class="sw-arrow down" type="button" data-d="0,1" aria-label="Đi xuống">▼</button>
-        <button class="sw-arrow right" type="button" data-d="1,0" aria-label="Đi sang phải">▶</button>
-      </div>
       <button class="sw-a" type="button" id="swAct"></button>
     </div>
     <div class="sw-sheet" id="swSheet" hidden></div>
@@ -161,9 +162,16 @@ function town() {
   const game = $('#swGame'), svg = $('#swSvg'), cam = $('#swCam'), sheet = $('#swSheet'), drawer = $('#swDrawer'), bubs = $('#swBubs');
   document.body.classList.add('sw-lock');
 
+  // ---- Bộ vẽ 3D: nơi đã dựng 3D thì vẽ bằng `stage`, còn lại (hoặc máy không có WebGL) vẽ SVG.
+  let stage = null;
+  try { stage = art3d?.openStage($('#sw3d'), () => { stage = null; drawPlace(); drawMe(); }) || null; } catch { /* máy không vẽ được 3D */ }
+  const in3d = () => !!stage && art3d.has3d(T.loc);
+  // Khoảng từ chân lên dấu 💬 trên đầu (người trong cảnh 3D nhỏ hơn bản SVG).
+  const headY = () => (in3d() ? 62 : 82);
+
   // ---- Trạng thái chơi
   let x = T.x, y = T.y, dir = 'down', frame = 0, path = [], pending = null, raf = 0, last = 0;
-  const keys = new Set(), pads = new Set();
+  const keys = new Set();
   let locked = T.end, stopTalk = null, near = null, buzzed = true, sheetMode = '';
   // Khung nhìn (đơn vị bản đồ), tỉ lệ đơn vị/px, phần bị thanh trên và nút/hộp dưới che.
   const vw = { w: 360, h: 640, top: 0, bottom: 0 };
@@ -194,6 +202,7 @@ function town() {
     vw.top = $('#swHud').offsetHeight * scale;
     const low = sheet.hidden ? $('#swCtl') : sheet;
     vw.bottom = (H - low.getBoundingClientRect().top + game.getBoundingClientRect().top) * scale;
+    stage?.resize(W, H);
     if (raf === 0) drawMe();
   };
   const ro = new ResizeObserver(fit);
@@ -205,6 +214,7 @@ function town() {
   onLeave(() => {
     cancelAnimationFrame(raf); stopTalk?.(); for (const t of timers) clearTimeout(t);
     ro.disconnect();
+    stage?.close(); stage = null;
     window.visualViewport?.removeEventListener('resize', fit);
     window.visualViewport?.removeEventListener('scroll', fit);
     document.removeEventListener('keydown', keyDown); document.removeEventListener('keyup', keyUp); window.removeEventListener('blur', release);
@@ -227,10 +237,11 @@ function town() {
     // Ánh sáng môi trường đổi theo giờ ở các cảnh ngoài trời.
     const outdoors = ['pho', 'pho-cty', 'cong-vien'].includes(T.loc);
     const shade = $('#swNight');
+    if (in3d()) stage.light(T.t);
     const dusk = T.t >= 16 * 60 && T.t < OFF;
     const dawn = T.t < 8 * 60;
     shade.setAttribute('fill', dusk ? '#e98a55' : dawn ? '#e8ba78' : '#0b1a3a');
-    shade.setAttribute('opacity', !outdoors ? 0 : dusk ? 0.12 : dawn ? 0.07 : T.t < OFF ? 0 : T.t < OFF + 120 ? 0.2 : 0.36);
+    shade.setAttribute('opacity', !outdoors || in3d() ? 0 : dusk ? 0.12 : dawn ? 0.07 : T.t < OFF ? 0 : T.t < OFF + 120 ? 0.2 : 0.36);
     // Việc tìm biển: nút nghe lại từ cần tìm, nằm ngay dưới thanh trên.
     const q = $('#swQuest'), i = signOn && !T.end ? signNext() : -1;
     q.hidden = i < 0;
@@ -250,29 +261,38 @@ function town() {
   // đi qua mép một vật.
   let props = [], items = [], split = -1;
   const drawPlace = (mood = {}) => {
-    const art = mapArt(T.loc, map(), { closed: closed(), cup: T.cup, season });
+    const opts = { closed: closed(), cup: T.cup, season };
+    if (in3d()) {
+      // Dựng cảnh lỗi (trình duyệt cũ thiếu hàm vẽ) thì bỏ hẳn 3D, chơi tiếp bằng SVG.
+      try { stage.place(T.loc, map(), opts); $('#swMe').innerHTML = ''; } catch { stage.close(); stage = null; }
+    }
+    const art = in3d() ? { floor: '', props: [] } : mapArt(T.loc, map(), opts);
+    $('#sw3d').hidden = !in3d();
     $('#swFloor').innerHTML = art.floor;
     game.dataset.loc = T.loc;
     props = art.props;
     drawNpcs(mood);
+    drawHud();
   };
   const drawNpcs = (mood = {}) => {
     const all = spots(), npcs = all.filter(s => s.kind === 'npc');
     npcKey = npcs.map(s => s.id).join();
-    items = [...props, ...npcs.map(s => ({ y: s.pos[1], svg: walker(whoOf(s), s.pos[0], s.pos[1], { mood: mood[whoOf(s)] || 'bt' }) }))].sort((a, b) => a.y - b.y);
+    if (in3d()) stage.people(npcs.map(s => ({ id: s.id, who: whoOf(s), x: s.pos[0], y: s.pos[1], mood: mood[whoOf(s)] || 'bt' })));
+    items = in3d() ? [] : [...props, ...npcs.map(s => ({ y: s.pos[1], svg: walker(whoOf(s), s.pos[0], s.pos[1], { mood: mood[whoOf(s)] || 'bt' }) }))].sort((a, b) => a.y - b.y);
     split = -1;
     // 💬 trên đầu người còn chuyện để nói lúc này, 📧 ở bàn có việc mới, 📄 khi có tài liệu chờ lấy/đưa, 🔔 khi có đồ chờ lấy.
     const part = slotAt(T.t);
-    const marks = npcs.filter(s => !s.staff && talkScene(scenes, s.scenes, { ...ctx, weekend }, T.did, part)).map(s => [s.pos[0], s.pos[1] - 82, '💬']);
+    const marks = npcs.filter(s => !s.staff && talkScene(scenes, s.scenes, { ...ctx, weekend }, T.did, part)).map(s => [s.pos[0], s.pos[1] - headY(), '💬']);
     for (const s of all) {
       if (s.kind === 'train' && weekend && s.to) marks.push([s.at[0], s.at[1] - 24, '🚇']);
       if (s.kind === 'desk' && deskItems(s).length) marks.push([s.at[0], s.hit[1] - 4, '📧']);
       if (s.kind === 'printer' && T.did['in-cho'] && !T.did['in-cam']) marks.push([s.at[0], s.hit[1] - 4, '📄']);
-      if (s.id === 'truong-phong' && T.did['in-cam'] && !T.did.in) marks.push([s.pos[0], s.pos[1] - 82, '📄']);
+      if (s.id === 'truong-phong' && T.did['in-cam'] && !T.did.in) marks.push([s.pos[0], s.pos[1] - headY(), '📄']);
     }
     if (T.loc === 'ca-phe' && T.cup === 1) marks.push([318, 40, '🔔']);
     $('#swMark').innerHTML = marks.map(([mx, my, ic]) => `<text class="sw-bob" x="${mx}" y="${my}" font-size="18" text-anchor="middle">${ic}</text>`).join('');
     layers();
+    if (in3d() && !raf) drawMe();
   };
   const layers = () => {
     let k = items.findIndex(it => it.y > y);
@@ -284,8 +304,8 @@ function town() {
   };
   let camXY = [0, 0];
   const drawMe = () => {
-    $('#swMe').innerHTML = walker(me, x, y, { frame, dir });
     camXY = cameraAt(x, y, map(), vw);
+    if (in3d()) { stage.hero(me, x, y, { frame, dir }); stage.view(camXY, vw, T.t); game.dataset.at = `${x.toFixed(1)},${y.toFixed(1)}`; } else $('#swMe').innerHTML = walker(me, x, y, { frame, dir });
     cam.setAttribute('transform', `translate(${(-camXY[0]).toFixed(1)} ${(-camXY[1]).toFixed(1)})`);
     layers();
     placeBubbles();
@@ -318,10 +338,10 @@ function town() {
   const clearBubbles = () => { for (const b of bubbles) b.el.remove(); bubbles.clear(); };
   const npcSay = (who, ko, vi = '') => {
     const s = spots().find(p => whoOf(p) === who);
-    if (s?.pos) bubble(who, s.pos[0], s.pos[1] - 76, `<span class="gm-ko">${esc(ko)}</span>${vi ? `<small class="sw-bvi">${esc(vi)}</small>` : ''}`, { ms: vi ? 4200 : 3200 });
+    if (s?.pos) bubble(who, s.pos[0], s.pos[1] - headY() + 6, `<span class="gm-ko">${esc(ko)}</span>${vi ? `<small class="sw-bvi">${esc(vi)}</small>` : ''}`, { ms: vi ? 4200 : 3200 });
     say(ko);
   };
-  const meSay = (ko, bad) => bubble('me', x, y - 76, `<span class="gm-ko">${esc(ko)}</span>`, { cls: bad ? 'me bad' : 'me', ms: bad ? 2000 : 1600 });
+  const meSay = (ko, bad) => bubble('me', x, y - headY() + 6, `<span class="gm-ko">${esc(ko)}</span>`, { cls: bad ? 'me bad' : 'me', ms: bad ? 2000 : 1600 });
 
   // ---- Nút hành động theo chỗ đang đứng
   const actName = s => {
@@ -353,10 +373,10 @@ function town() {
     if (n?.id !== near?.id) { near = n; drawAct(); } else near = n;
   };
 
-  // ---- Đi lại: giữ nút/phím thì đi theo hướng (trượt theo tường), chạm khung cảnh thì tự tìm đường.
+  // ---- Đi lại: giữ phím thì đi theo hướng (trượt theo tường), chạm khung cảnh thì tự tìm đường.
   const heldDir = () => {
     let dx = 0, dy = 0;
-    for (const d of [...keys, ...pads]) { const [a, b] = d.split(',').map(Number); dx += a; dy += b; }
+    for (const d of keys) { const [a, b] = d.split(',').map(Number); dx += a; dy += b; }
     return [Math.sign(dx), Math.sign(dy)];
   };
   const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
@@ -402,23 +422,28 @@ function town() {
     wake();
   };
 
+  const named = new Set();
+  const nameThing = (t, wx, wy) => {
+    named.add(t.kind);
+    // Hiện ngay trên chỗ chạm, không chui dưới thanh trên.
+    bubble('vat', wx, Math.max(wy - 12, camXY[1] + vw.top + 72 * scale), `<span class="gm-ko">${esc(t.ko)}</span><small class="sw-bvi">${esc(t.vi)}</small>`, { cls: 'thing', ms: 3200 });
+    say(t.ko);
+  };
   svg.addEventListener('click', e => {
     if (locked) return;
     const r = svg.getBoundingClientRect();
     const wx = camXY[0] + (e.clientX - r.left) * scale, wy = camXY[1] + (e.clientY - r.top) * scale;
     // Chạm vào cửa, người, kệ thì đi tới chỗ đứng trước nó rồi làm luôn; chạm chỗ khác thì đi tới đó.
+    // Chạm vào đồ vật thì hiện tên tiếng Hàn và nghĩa của nó; vật không có việc gì để làm thì đứng yên.
     const s = spotAt(spots(), wx, wy);
+    // Người và biển hiệu luôn được ưu tiên (biển ga nằm chồng lên xe đỗ phía sau).
+    const t = ['npc', 'sign'].includes(s?.kind) ? null : thingAt(T.loc, wx, wy, in3d());
+    if (t?.solo || (t && !s && !t.walk)) { nameThing(t, wx, wy); return; }
+    // Vạch qua đường là chỗ đi lại: chỉ nêu tên lần chạm đầu.
+    if (t && (s || !named.has(t.kind))) nameThing(t, wx, wy);
     if (s) {
       if (Math.hypot(s.at[0] - x, s.at[1] - y) <= 30) { startWalk(); doSpot(s); } else walkTo(s.at, s);
     } else walkTo([wx, wy]);
-  });
-  view().querySelectorAll('.sw-arrow').forEach(el => {
-    const d = el.dataset.d;
-    const on = e => { e.preventDefault(); if (locked) return; startWalk(); pads.add(d); wake(); };
-    const off = () => pads.delete(d);
-    el.addEventListener('pointerdown', on);
-    for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) el.addEventListener(ev, off);
-    el.addEventListener('contextmenu', e => e.preventDefault());
   });
   $('#swAct').onclick = () => { if (near && !locked) doSpot(near); };
   const KEYS = { ArrowUp: '0,-1', ArrowDown: '0,1', ArrowLeft: '-1,0', ArrowRight: '1,0', w: '0,-1', s: '0,1', a: '-1,0', d: '1,0' };
@@ -436,8 +461,8 @@ function town() {
     else if ((e.key === 'Enter' || e.key === ' ') && near && e.target === document.body) { e.preventDefault(); doSpot(near); }
   }
   function keyUp(e) { const d = KEYS[e.key]; if (d) keys.delete(d); }
-  // Rời cửa sổ khi đang giữ phím/nút thì không nhận được keyup: thả hết để nhân vật không tự đi mãi.
-  const release = () => { keys.clear(); pads.clear(); };
+  // Rời cửa sổ khi đang giữ phím thì không nhận được keyup: thả hết để nhân vật không tự đi mãi.
+  const release = () => { keys.clear(); };
   document.addEventListener('keydown', keyDown);
   document.addEventListener('keyup', keyUp);
   window.addEventListener('blur', release);
@@ -497,7 +522,7 @@ function town() {
       ${tasksHtml()}
       ${bagHtml()}
       ${soonHtml()}
-      <p class="hint">Chạm vào cửa, người hay kệ hàng để tự đi tới đó, hoặc giữ ▲▼◀▶ (máy tính: phím mũi tên). Đứng gần chỗ nào thì nút tròn hiện việc làm được. Mỗi việc tốn vài phút trong game.</p>`;
+      <p class="hint">Chạm vào cửa, người hay kệ hàng để tự đi tới đó (máy tính: dùng thêm được phím mũi tên). Đứng gần chỗ nào thì nút tròn hiện việc làm được. Chạm vào đồ vật (cây, đèn, xe, bàn…) để biết tên tiếng Hàn. Mỗi việc tốn vài phút trong game.</p>`;
     $('#swDClose').onclick = closeDrawer;
   }
   function openDrawer() { drawDrawer(); drawer.hidden = false; $('#swShade').hidden = false; }
@@ -602,7 +627,7 @@ function town() {
   // ---- Làm việc ở một điểm
   function doSpot(s) {
     if (locked) return;
-    path = []; pending = null; keys.clear(); pads.clear();
+    path = []; pending = null; keys.clear();
     if (s.kind !== 'door') dir = 'up';
     drawMe();
     if (s.kind === 'door') return door(s);
@@ -789,7 +814,7 @@ function town() {
 
   // ---- Hội thoại
   function startTalk(sc, extra, total, after) {
-    locked = true; path = []; keys.clear(); pads.clear();
+    locked = true; path = []; keys.clear();
     closeDrawer();
     clearBubbles();
     drawAct();
@@ -919,7 +944,7 @@ function town() {
     if (T.end) return;
     T.end = true;
     locked = true;
-    path = []; keys.clear(); pads.clear();
+    path = []; keys.clear();
     // Ngày thường không tới công ty: trưởng nhóm không vui (như đi muộn, chỉ tính lần đầu trong ngày).
     save(!weekend && !T.did.vao ? endMorning(state.world, true) : state.world);
     showEnd(note);
