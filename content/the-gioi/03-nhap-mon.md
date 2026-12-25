@@ -35,7 +35,7 @@ Khung: Sáng · Nơi: cong-ty · Người: minji · Kiểu: tin nhắn · Mở s
 - 안녕히 가세요. = Tạm biệt. | Câu tạm biệt người ra về. Minji vừa nói vui được biết bạn: đáp 감사합니다.
 
 ## Cảnh: tien-loi-nm – Tính tiền ở cửa hàng tiện lợi (Nhập môn)
-Khung: Sáng · Nơi: tien-loi · Người: nv-tien-loi · Mở sau: 13 · Cấp: Nhập môn · Thay cho: tien-loi · Việc: Mua đồ ăn sáng ở cửa hàng tiện lợi
+Khung: Sáng · Nơi: tien-loi · Người: nv-tien-loi · Mở sau: 13 · Ngày: cả tuần · Cấp: Nhập môn · Thay cho: tien-loi · Việc: Mua đồ ăn sáng ở cửa hàng tiện lợi
 
 * Bạn mang giỏ hàng ra quầy.
 > nv-tien-loi: 안녕하세요! = Xin chào quý khách!

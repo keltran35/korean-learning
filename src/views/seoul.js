@@ -4,7 +4,7 @@
 import { esc } from '../lib/util.js';
 import {
   parseScenes, sceneOpen, sceneLock, finishScene, modeFor, relChange, scenePoints, fillScene, fillText, nameFills,
-  startDay, replayDay, endMorning, bumpRel, upcomingScenes, pickScene, dayTasks, talkScene, SLOTS, isWeekend, dayName, seasonOf, SEASON_NAMES, cleanName, cleanViName, NAMES,
+  startDay, replayDay, endMorning, bumpRel, upcomingScenes, pickScene, dayTasks, talkScene, onDay, SLOTS, isWeekend, dayName, seasonOf, SEASON_NAMES, cleanName, cleanViName, NAMES,
 } from '../lib/world.js';
 import {
   MAP, blocked, findPath, slide, stepTo, spotNear, spotAt, cameraAt, dirOf, clockText, START, WORK, LUNCH, OFF, MIDNIGHT, COST, WALK, slotAt, present, workUntil,
@@ -94,7 +94,7 @@ function town() {
   // Người học Nhập môn gặp bản rút gọn của cảnh (nếu có), mua món tên từ mượn và có thêm việc tìm biển hiệu.
   const level = Number(String(ctx.level).replace('cap-', '')) || 0;
   const sceneOf = id => pickScene(scenes, id, ctx);
-  const sceneToday = s => s && (s.days !== 'cuoi' || weekend);
+  const sceneToday = s => s && onDay(s, weekend);
   const open = id => { const s = sceneOf(id); return !!s && sceneToday(s) && sceneOpen(s, ctx); };
   const shop = goods['tien-loi'] || [], menu = goods['ca-phe'] || [];
   const listFrom = level < 1 ? shop.filter(g => g.loan) : shop;
@@ -216,7 +216,7 @@ function town() {
     c.textContent = `🕗 ${clockText(T.t)}`;
     c.classList.toggle('late', !weekend && !T.did.vao && T.t > WORK);
     $('#swCash').textContent = `💰 ${won(cashTotal(state.world.cash))}`;
-    $('#swSeason').textContent = `🌿 ${seasonName}`;
+    $('#swSeason').textContent = `${{ spring: '🌸', summer: '☀️', autumn: '🍂', winter: '❄️' }[season] || '🌿'} ${seasonName}`;
     game.dataset.season = season;
     const part = slotAt(T.t);
     const left = tasks().filter(t => !t.done && t.slot === part).length;
@@ -260,7 +260,7 @@ function town() {
     split = -1;
     // 💬 trên đầu người còn chuyện để nói lúc này, 📧 ở bàn có việc mới, 📄 khi có tài liệu chờ lấy/đưa, 🔔 khi có đồ chờ lấy.
     const part = slotAt(T.t);
-    const marks = npcs.filter(s => !s.staff && talkScene(scenes, s.scenes, ctx, T.did, part)).map(s => [s.pos[0], s.pos[1] - 82, '💬']);
+    const marks = npcs.filter(s => !s.staff && talkScene(scenes, s.scenes, { ...ctx, weekend }, T.did, part)).map(s => [s.pos[0], s.pos[1] - 82, '💬']);
     for (const s of all) {
       if (s.kind === 'train' && weekend && s.to) marks.push([s.at[0], s.at[1] - 24, '🚇']);
       if (s.kind === 'desk' && deskItems(s).length) marks.push([s.at[0], s.hit[1] - 4, '📧']);
@@ -490,7 +490,7 @@ function town() {
     drawer.innerHTML = `<div class="sw-dhead"><h2>📋 Việc hôm nay</h2><button class="sw-x" type="button" id="swDClose" aria-label="Đóng">✕</button></div>
       <p class="sw-dsub">${esc(dayName(date))} · ngày ${state.world.day} ở Seoul · ${seasonName}</p>
       ${fresh && T.t === START ? `<p class="sw-tip ok">💰 Ngày mới ở Seoul: ví được nạp ${won(cashTotal(DAILY_CASH))}.</p>` : ''}
-      ${T.t === START && !T.end ? `<p class="sw-tip ok">${weekend ? 'Cuối tuần rồi! Ghé ga 강남, chọn tàu 공원 방면 để tới công viên. Minji thường đi dạo ở đó.' : `Chào buổi sáng, ${esc(state.world.vi)}! 9:00 phải có mặt ở công ty: xuống ga 강남 bên kia đường, đi tàu 1 ga tới 역삼.`}</p>` : ''}
+      ${T.t === START && !T.end ? `<p class="sw-tip ok">${weekend ? `Cuối tuần rồi! Ghé ga 강남, chọn tàu 공원 방면 để tới công viên.${open('di-dao-minji') ? ' Buổi sáng Minji thường đi dạo ở đó.' : ''}` : `Chào buổi sáng, ${esc(state.world.vi)}! 9:00 phải có mặt ở công ty: xuống ga 강남 bên kia đường, đi tàu 1 ga tới 역삼.`}</p>` : ''}
       ${tasksHtml()}
       ${bagHtml()}
       ${soonHtml()}
@@ -609,6 +609,8 @@ function town() {
       addTime(COST.ride);
       return goTo(s.to, `🚇 Tới ${MAP[s.to].vi.toLowerCase()}. Cuối tuần này mình đi dạo một vòng nhé!`);
     }
+    // Cuối tuần công ty nghỉ: tàu đi 역삼 không đưa tới khu công ty.
+    if (weekend) return toast('Cuối tuần công ty nghỉ. Muốn đi chơi thì lên tàu 공원 방면 ở giữa sân ga.');
     if (!s.ok) {
       addTime(COST.ride + COST.lost);
       save();
@@ -715,7 +717,7 @@ function town() {
       return npcSay(who, fillText('{tên} 씨, 고마워요!', fills()));
     }
     const part = slotAt(T.t);
-    const sc = talkScene(scenes, s.scenes, ctx, T.did, part);
+    const sc = talkScene(scenes, s.scenes, { ...ctx, weekend }, T.did, part);
     if (sc) {
       if (sc.steps.some(st => st.act === 'tra-tien')) {
         const total = (goods[T.loc] || [])[0]?.price || 9000;

@@ -323,7 +323,8 @@ function floorArt(loc, map, season = 'spring') {
         <rect x="${tx + 6}" y="300" width="48" height="200" rx="8" fill="#e8ecef"/><rect x="${tx + 6}" y="300" width="48" height="12" fill="#2e7d4f"/>
         ${[330, 390, 450].map(dy => `<rect x="${tx + (tx ? 6 : 44)}" y="${dy}" width="10" height="34" fill="#8fb8d8"/>`).join('')}`).join('')}
       <rect x="62" y="244" width="96" height="18" rx="3" fill="#1f5c3a"/>${label(110, 257, '← 교대·서초 방면', 9)}
-      <rect x="202" y="244" width="96" height="18" rx="3" fill="#1f5c3a"/>${label(250, 257, '역삼·선릉 방면 →', 9)}`;
+      <rect x="202" y="244" width="96" height="18" rx="3" fill="#1f5c3a"/>${label(250, 257, '역삼·선릉 방면 →', 9)}
+      <rect x="138" y="458" width="84" height="30" rx="4" fill="#3f7d3a"/>${label(180, 472, '🌳 공원 방면', 9)}${label(180, 483, '주말 운행', 7, '#dcefd6')}`;
   }
   if (loc === 'pho-cty') {
     return `<rect width="${map.w}" height="${map.h}" fill="${street.paving}"/>
@@ -367,7 +368,8 @@ function floorArt(loc, map, season = 'spring') {
     return `<rect width="${map.w}" height="${map.h}" fill="${grass}"/>
       <path d="M0 282 Q120 250 210 286 T420 282 T560 270 V350 Q430 364 310 340 T80 354 T0 342 Z" fill="#d9cba9"/>
       <path d="M0 392 Q140 362 280 392 T560 382 V420 H0 Z" fill="${season === 'winter' ? '#f3f6f4' : '#829e73'}"/>
-      ${specks}`;
+      ${specks}
+      <rect x="244" y="388" width="72" height="22" rx="4" fill="#2e7d4f"/>${label(280, 403, '🚇 강남역', 10)}`;
   }
   const cafe = loc === 'ca-phe';
   const wallH = cafe ? 72 : 92;

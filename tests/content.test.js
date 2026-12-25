@@ -218,7 +218,7 @@ describe('một năm ở Seoul', () => {
   const scenes = parseScenes(loadDir('the-gioi'));
   it('cảnh đúng định dạng, có hình cho mọi nơi và nhân vật', () => {
     expect(scenes.length).toBeGreaterThan(0);
-    expect(checkScenes(scenes, { places: new Set(Object.keys(PLACES)), people: new Set(Object.keys(PEOPLE)) })).toEqual([]);
+    expect(checkScenes(scenes, { places: new Set([...Object.keys(PLACES), ...Object.keys(MAP)]), people: new Set(Object.keys(PEOPLE)) })).toEqual([]);
   });
   it('hàng đúng định dạng; cảnh mà khu phố dùng đều có', () => {
     const goods = parseGoods(loadDir('the-gioi'));
@@ -238,6 +238,8 @@ describe('một năm ở Seoul', () => {
     }
     for (const s of scenes) expect(s.lv === 0 ? placed.has(s.alt) : placed.has(s.id), `${s.id} chưa có chỗ trên bản đồ`).toBe(true);
     for (const id of Object.keys(goods)) expect(MAP[id], id).toBeTruthy();
+    // Cửa hàng tiện lợi, quán cà phê mở cả cuối tuần: cảnh của cửa phải ghi `Ngày: cả tuần`, không thì cuối tuần cửa đóng.
+    for (const s of scenes.filter(x => ['tien-loi', 'ca-phe'].includes(x.place))) expect(s.days, s.id).toBe('ca');
     // Cảnh có trả tiền thì phải biết giá ({giá}, cảnh Nhập môn chưa học đọc số thì {giá-số}).
     for (const s of scenes) if (s.steps.some(st => st.act === 'tra-tien')) expect(JSON.stringify(s.steps), s.id).toContain(s.lv === 0 ? '{giá-số}' : '{giá}');
     // Người học Nhập môn cần đủ món tên từ mượn để có danh sách mua.

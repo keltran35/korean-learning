@@ -1458,3 +1458,18 @@ describe('trình bày đáp án: giải thích từng lựa chọn', () => {
       .toBe('- Câu 1. ① – vì A\n  - ② sai B\n  - ③ sai C.\n- Câu 2. ④');
   });
 });
+
+describe('onDay: cảnh theo ngày trong tuần', () => {
+  it('ngày thường chỉ hiện ngày thường, cuối tuần chỉ cuối tuần, cả tuần lúc nào cũng hiện', async () => {
+    const { onDay, talkScene } = await import('../src/lib/world.js');
+    expect(onDay({ days: 'thuong' }, false)).toBe(true);
+    expect(onDay({ days: 'thuong' }, true)).toBe(false);
+    expect(onDay({ days: 'cuoi' }, true)).toBe(true);
+    expect(onDay({ days: 'cuoi' }, false)).toBe(false);
+    expect(onDay({ days: 'ca' }, true)).toBe(true);
+    const sc = { id: 'a', lv: 1, after: 0, days: 'thuong', slot: 'sang', need: null };
+    const ctx = { level: 'cap-2', isDone: () => true, rel: {} };
+    expect(talkScene([sc], ['a'], { ...ctx, weekend: true }, {}, 'sang')).toBe(null);
+    expect(talkScene([sc], ['a'], { ...ctx, weekend: false }, {}, 'sang')).toBe(sc);
+  });
+});

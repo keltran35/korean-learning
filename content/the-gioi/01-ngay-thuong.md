@@ -31,7 +31,7 @@ Khung: Sáng · Nơi: nha · Người: ba-kim · Mở sau: 18 · Việc: Chào h
 - 네, 잘 먹겠습니다! = Vâng, cháu xin phép ăn ạ! | 잘 먹겠습니다 nói trước bữa ăn, không dùng để chào tạm biệt.
 
 ## Cảnh: ca-phe – Mua cà phê trước giờ làm
-Khung: Sáng · Nơi: ca-phe · Người: nv-cafe · Mở sau: 45 · Việc: Mua một ly cà phê mang đi
+Khung: Sáng · Nơi: ca-phe · Người: nv-cafe · Mở sau: 45 · Ngày: cả tuần · Việc: Mua một ly cà phê mang đi
 
 > nv-cafe: 어서 오세요. 주문하시겠어요? = Xin mời. Anh/chị gọi món ạ?
 + 아이스 아메리카노 한 잔 주세요. = Cho tôi một ly americano đá.
@@ -221,7 +221,7 @@ Khung: Sáng · Nơi: cong-ty · Người: truong-phong · Mở sau: 46 · Việ
 - 아니요, 괜찮아요. = Không, không sao đâu. | Đây là cách từ chối lịch sự. Sếp giao việc thì đáp 알겠습니다.
 
 ## Cảnh: tien-loi – Tính tiền ở cửa hàng tiện lợi
-Khung: Sáng · Nơi: tien-loi · Người: nv-tien-loi · Mở sau: 44 · Việc: Mua đồ ăn sáng ở cửa hàng tiện lợi
+Khung: Sáng · Nơi: tien-loi · Người: nv-tien-loi · Mở sau: 44 · Ngày: cả tuần · Việc: Mua đồ ăn sáng ở cửa hàng tiện lợi
 
 * Bạn mang giỏ hàng ra quầy.
 > nv-tien-loi: {hàng}, {giá} 원입니다. 봉투 필요하세요? = {hàng-vi}, {giá-số} won ạ. Anh/chị cần túi không?
