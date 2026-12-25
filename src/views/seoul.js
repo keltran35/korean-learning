@@ -249,8 +249,11 @@ function town() {
   };
   // Người đến/đi theo giờ: vẽ lại khi danh sách người có mặt đổi. Quá nửa đêm thì tự về ngủ.
   let npcKey = '';
-  const addTime = n => {
+  const addTime = (n, walking = false) => {
+    const was = Math.floor(T.t);
     T.t += n;
+    // Đang đi thì hàm này chạy mỗi khung hình: đồng hồ chưa sang phút mới thì không có gì để vẽ lại.
+    if (walking && Math.floor(T.t) === was) return;
     drawHud();
     const k = spots().filter(s => s.kind === 'npc').map(s => s.id).join();
     if (k !== npcKey) drawNpcs();
@@ -273,6 +276,10 @@ function town() {
     props = art.props;
     drawNpcs(mood);
     drawHud();
+    if (in3d()) {
+      const next = spots().filter(s => s.kind === 'door').map(s => (s.to === 'tau-ve' ? 'ga' : s.to));
+      stage.warm(next.filter(to => MAP[to] && art3d.has3d(to)).map(to => [to, MAP[to]]), opts);
+    }
   };
   const drawNpcs = (mood = {}) => {
     const all = spots(), npcs = all.filter(s => s.kind === 'npc');
@@ -401,7 +408,7 @@ function town() {
       x = nx; y = ny;
       if (arrived) path.shift();
     }
-    if (moved) { frame += dt * 14; addTime(moved / WALK); }
+    if (moved) { frame += dt * 14; addTime(moved / WALK, true); }
     const moving = !locked && (hx || hy || path.length > 0);
     if (!moving) frame = 0;
     drawMe();
@@ -437,7 +444,9 @@ function town() {
     // Chạm vào đồ vật thì hiện tên tiếng Hàn và nghĩa của nó; vật không có việc gì để làm thì đứng yên.
     const s = spotAt(spots(), wx, wy);
     // Người và biển hiệu luôn được ưu tiên (biển ga nằm chồng lên xe đỗ phía sau).
-    const t = ['npc', 'sign'].includes(s?.kind) ? null : thingAt(T.loc, wx, wy, in3d());
+    // Vùng chạm của nhân viên trùm cả quầy: chỉ chạm đúng thân người mới tính là người.
+    const body = s?.kind === 'npc' && Math.abs(wx - s.pos[0]) < 20 && wy < s.pos[1] && wy > s.pos[1] - headY();
+    const t = s?.kind === 'sign' || body ? null : thingAt(T.loc, wx, wy, in3d());
     if (t?.solo || (t && !s && !t.walk)) { nameThing(t, wx, wy); return; }
     // Vạch qua đường là chỗ đi lại: chỉ nêu tên lần chạm đầu.
     if (t && (s || !named.has(t.kind))) nameThing(t, wx, wy);

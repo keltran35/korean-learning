@@ -315,6 +315,9 @@ export const THINGS = {
   fridge: ['냉장고', 'tủ lạnh'], 'shelf-com': ['진열대', 'kệ hàng'], 'shelf-mi': ['진열대', 'kệ hàng'], counter: ['계산대', 'quầy tính tiền'],
   'cafe-counter': ['카운터', 'quầy gọi món'], 'food-counter': ['계산대', 'quầy tính tiền'], pickup: ['픽업대', 'quầy lấy đồ'],
   menu: ['메뉴판', 'bảng thực đơn'], table: ['테이블', 'cái bàn'], desk: ['책상', 'bàn làm việc'], cabinet: ['캐비닛', 'tủ tài liệu'], printer: ['프린터', 'máy in'],
+  computer: ['컴퓨터', 'máy tính'], board: ['화이트보드', 'bảng trắng'], water: ['정수기', 'máy lọc nước'], room: ['회의실', 'phòng họp'],
+  chair: ['의자', 'cái ghế'], microwave: ['전자레인지', 'lò vi sóng'], coffee: ['커피 머신', 'máy pha cà phê'], cup: ['컵', 'cái cốc'],
+  cake: ['케이크', 'bánh ngọt'], pot: ['냄비', 'cái nồi'], vending: ['자판기', 'máy bán hàng tự động'],
 };
 
 /**
@@ -327,6 +330,9 @@ const lampAt = (x, y, side = 1) => ({ kind: 'lamp', d3: true, x, y, side, hit: [
 export const CAR_SCALE = 1.25;
 const carAt = (x, y, long, body, o = {}) => ({ kind: o.taxi ? 'taxi' : 'car', d3: true, solo: true, x, y, long, body, ...o, hit: [x, y - 29, long * CAR_SCALE, 66] });
 const flat = (kind, list, o = { d3: true }) => list.map(hit => ({ kind, hit, ...o }));
+// Ghế hai bên mỗi bàn (quán cà phê, quán ăn).
+const CHAIRS = Object.fromEntries(['ca-phe', 'quan-an'].map(loc => [loc, flat('chair', MAP[loc].props.filter(p => p.kind === 'table')
+  .flatMap(({ box: [x, y, w, d] }) => [x - 19, x + w - 1].map(cx => [cx, y + d / 2 - 30, 20, 38])))]));
 export const DECOR = {
   pho: [
     lampAt(14, 303), lampAt(288, 303, -1), lampAt(702, 303, -1), lampAt(470, 417, -1), lampAt(30, 417),
@@ -343,11 +349,23 @@ export const DECOR = {
     ...flat('tank', [[36, 0, 32, 40]]), ...flat('laundry', [[138, 2, 72, 32]]), ...flat('parasol', [[529, 0, 62, 42]]),
     ...flat('bush', [[-60, 588, 840, 40]]),
   ],
-  'tien-loi': flat('door', [[60, 380, 60, 40]], {}),
-  'ca-phe': [...flat('door', [[60, 380, 60, 40]], {}), ...flat('menu', [[40, 8, 116, 64]], {})],
-  'quan-an': [...flat('door', [[60, 380, 60, 40]], {}), ...flat('menu', [[30, 8, 150, 60]], {})],
-  'cong-ty': flat('lift', [[150, 440, 60, 40]], {}),
-  ga: [...flat('stairs', [[140, 10, 80, 66]], {}), ...flat('train', [[0, 260, 60, 250], [300, 260, 60, 250]], {})],
+  'pho-cty': [
+    lampAt(20, 334), lampAt(290, 334), lampAt(500, 334, -1), lampAt(706, 334, -1),
+    carAt(80, 338, 74, '#f4f5f6', { right: false }), carAt(330, 338, 74, '#f0a43c', { taxi: true, right: false }),
+    carAt(190, 384, 78, '#5b6b8c', { right: true }), carAt(560, 384, 72, '#58a36b', { right: true }),
+    ...flat('road', [[0, 330, 720, 90]], {}),
+    ...flat('window', [...Array.from({ length: 6 }, (_, i) => [34 + i * 38.6, 78, 29, 28]), [314, 142, 46, 32], [440, 142, 46, 32], [546, 128, 34, 48], [650, 128, 34, 48]]),
+    ...flat('aircon', [[42, -28, 100, 30], [558, 0, 28, 24], [638, 0, 28, 24]]),
+  ],
+  'tien-loi': [...flat('door', [[60, 380, 60, 40]], {}), ...flat('microwave', [[216, 166, 34, 32]]), ...flat('coffee', [[316, 159, 26, 40]])],
+  'ca-phe': [...flat('door', [[60, 380, 60, 40]], {}), ...flat('menu', [[40, 8, 116, 64]], {}), ...flat('cup', [[172, 14, 112, 20]]), ...flat('coffee', [[238, 46, 38, 30]]), ...flat('cake', [[236, 70, 42, 36]]), ...CHAIRS['ca-phe']],
+  'quan-an': [...flat('door', [[60, 380, 60, 40]], {}), ...flat('menu', [[30, 8, 150, 60]], {}), ...flat('pot', [[234, 38, 24, 24], [80, 210, 20, 18], [240, 250, 20, 18], [100, 310, 20, 18]]), ...CHAIRS['quan-an']],
+  'cong-ty': [
+    ...flat('lift', [[150, 440, 60, 40]], {}), ...flat('window', [[18, 12, 64, 50], [98, 12, 64, 50]], {}),
+    ...flat('board', [[176, 14, 74, 44]]), ...flat('room', [[262, 10, 80, 66]], {}), ...flat('water', [[252, 286, 26, 66]]),
+    ...flat('computer', [[137, 70, 32, 32], [47, 170, 32, 32], [237, 170, 32, 32]]), ...flat('chair', [[106, 158, 22, 34]]),
+  ],
+  ga: [...flat('stairs', [[140, 10, 80, 66]], {}), ...flat('train', [[0, 260, 60, 250], [300, 260, 60, 250]], {}), ...flat('vending', [[296, 36, 46, 78]])],
 };
 
 /** Vùng chạm của một đồ vật trong `props`. */
