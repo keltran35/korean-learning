@@ -111,31 +111,48 @@ Khung: Trưa · Nơi: quan-an · Người: nv-quan-an · Mở sau: 45 · Việc:
 ~ 응, 맛있어. = Ừ, ngon. | 반말 với người lớn tuổi là thiếu lễ phép. Nói 네, 맛있어요.
 - 네, 맛없어요. = Vâng, dở lắm. | 맛없어요 là "không ngon". Nói vậy chủ quán buồn đấy! Ngon là 맛있어요.
 
+> nv-quan-an: 김치찌개 하나, {giá} 원입니다. = Một canh kimchi, {giá-số} won ạ.
+! tra-tien
 > nv-quan-an: 감사합니다. 또 오세요! = Cảm ơn. Lần sau lại ghé nhé!
 
-## Cảnh: chuyen-cuoi-tuan – Chuyện cuối tuần giờ nghỉ trưa
-Khung: Trưa · Nơi: cong-ty · Người: minji · Mở sau: 52 · Cần thân: minji 2 · Việc: Nói chuyện với Minji trong giờ nghỉ trưa
+## Cảnh: di-dao-minji – Gặp Minji ở công viên cuối tuần
+Khung: Sáng · Nơi: cong-vien · Người: minji · Mở sau: 52 · Cần thân: minji 2 · Ngày: cuối tuần · Việc: Đi dạo và trò chuyện với Minji ở công viên
 
-> minji: {tên} 씨, 주말에 뭐 했어요? = {tên-vi}, cuối tuần bạn đã làm gì?
-+ 친구하고 영화를 봤어요. = Tôi đã xem phim với bạn.
-  Chấp nhận: 친구랑 영화를 봤어요 / 영화를 봤어요 / 친구하고 영화 봤어요
-~ 친구하고 영화를 봐요. = Tôi xem phim với bạn. | Câu đang ở hiện tại. Kể chuyện cuối tuần đã qua thì dùng quá khứ: 봤어요.
-- 친구하고 영화를 볼 거예요. = Tôi sẽ xem phim với bạn. | (으)ㄹ 거예요 là tương lai. Chuyện đã qua thì dùng 봤어요.
+> minji: {tên} 씨! 여기서 만났어요. 주말에 공원에 자주 와요? = {tên-vi}! Gặp bạn ở đây rồi. Cuối tuần bạn thường tới công viên à?
++ 네, 공원에 왔어요. 산책했어요. = Vâng, tôi tới công viên. Tôi đã đi dạo.
+  Chấp nhận: 네 공원에 왔어요 / 산책했어요 / 네 산책했어요
+~ 응, 공원에 왔어. = Ừ, tớ tới công viên. | Minji là đồng nghiệp, hãy giữ mức lịch sự 요. Nói 네, 공원에 왔어요.
+- 네, 회사에 가요. = Vâng, tôi đi tới công ty. | Hôm nay là cuối tuần, Minji đang hỏi về công viên.
 
-> minji: 재미있었어요? = Có hay không?
-+ 네, 아주 재미있었어요. = Vâng, rất hay.
-  Chấp nhận: 네 재미있었어요 / 재미있었어요 / 네, 정말 재미있었어요
-~ 네, 재미있어요. = Vâng, hay. | Phim đã xem rồi, dùng quá khứ 재미있었어요 tự nhiên hơn.
-- 네, 맛있었어요. = Vâng, ngon lắm. | 맛있다 dùng cho đồ ăn. Phim hay là 재미있다.
+> minji: 저는 여기서 책을 읽었어요. 날씨가 정말 좋아요. = Tôi đã đọc sách ở đây. Thời tiết đẹp lắm.
++ 네, 날씨가 아주 좋아요. = Vâng, thời tiết đẹp lắm.
+  Chấp nhận: 네 좋아요 / 날씨가 좋아요 / 네 날씨가 정말 좋아요
+~ 응, 좋아. = Ừ, đẹp. | Nói với đồng nghiệp bằng 반말 nghe quá suồng sã. Dùng 좋아요.
+- 날씨가 나빠요. = Thời tiết xấu. | Hôm nay trời đẹp: Minji vừa khen 날씨가 좋네요.
 
-> minji: 저는 집에서 쉬었어요. 다음 주말에 같이 영화 봐요! = Tôi nghỉ ở nhà. Cuối tuần sau cùng đi xem phim nhé!
-+ 좋아요! 같이 봐요. = Hay đấy! Cùng xem nhé.
-  Chấp nhận: 좋아요 / 네, 좋아요 / 좋아요 같이 봐요
-~ 싫어요. = Không thích. | 싫어요 là từ chối thẳng, dễ làm người ta buồn. Từ chối khéo: 미안해요, 주말에 바빠요.
-- 네, 쉬었어요. = Vâng, tôi đã nghỉ. | Minji đang rủ đi xem phim. Đồng ý thì nói 좋아요.
+> minji: 다음 주말에도 같이 산책해요! = Cuối tuần sau mình lại đi dạo cùng nhau nhé!
++ 좋아요! 같이 걸어요. = Hay đấy! Mình cùng đi bộ nhé.
+  Chấp nhận: 좋아요 / 네 같이 걸어요 / 좋아요 같이 산책해요
+~ 싫어요. = Không thích. | Từ chối thẳng nghe lạnh lùng. Nếu bận, nói 미안해요, 주말에 바빠요.
+- 네, 책을 읽었어요. = Vâng, tôi đã đọc sách. | Minji đang rủ đi dạo lần sau; hãy trả lời lời rủ.
+
+## Cảnh: chuyen-cuoi-tuan – Nhắc lại buổi đi dạo cuối tuần
+Khung: Trưa · Nơi: cong-ty · Người: minji · Mở sau: 52 · Cần thân: minji 3 · Việc: Nhắc lại buổi đi dạo với Minji và hẹn lần sau
+
+> minji: {tên} 씨, 주말에 공원에서 만나서 좋았어요. = {tên-vi}, cuối tuần gặp bạn ở công viên vui thật.
++ 저도 정말 좋았어요. = Tôi cũng vui lắm.
+  Chấp nhận: 저도 좋았어요 / 저도 정말 좋았어요 / 네 정말 좋았어요
+~ 응, 좋았어. = Ừ, vui thật. | Minji là đồng nghiệp, hãy giữ mức lịch sự 요. Nói 저도 좋았어요.
+- 미안해요. = Xin lỗi. | Đây là lời cảm ơn về buổi đi dạo, không phải chuyện cần xin lỗi.
+
+> minji: 다음 주말에 같이 영화 봐요! = Cuối tuần sau cùng đi xem phim nhé!
++ 좋아요! 같이 봐요. = Hay đấy! Mình cùng xem nhé.
+  Chấp nhận: 좋아요 / 네 좋아요 / 좋아요 같이 봐요
+~ 싫어요. = Không thích. | Từ chối thẳng dễ làm người ta buồn. Nếu bận, nói 미안해요, 주말에 바빠요.
+- 네, 공원에서 산책했어요. = Vâng, tôi đã đi dạo ở công viên. | Minji đang rủ đi xem phim lần sau; hãy trả lời lời rủ.
 
 ## Cảnh: gioi-thieu – Làm quen đồng nghiệp mới
-Khung: Chiều · Nơi: cong-ty · Người: minji · Mở sau: 20 · Việc: Làm quen với đồng nghiệp ngồi bàn bên
+Khung: Sáng · Nơi: cong-ty · Người: minji · Mở sau: 20 · Việc: Làm quen với đồng nghiệp ngồi bàn bên
 
 > minji: 안녕하세요! 저는 김민지예요. 이름이 뭐예요? = Xin chào! Tôi là Kim Minji. Bạn tên là gì?
 + 안녕하세요, 저는 {tên+이에요}. = Xin chào, tôi là {tên-vi}.
@@ -183,7 +200,7 @@ Khung: Chiều · Nơi: cong-ty · Người: minji · Mở sau: 24 · Việc: T�
 - 책상이 없어요. = Không có cái bàn nào. | Có bàn đấy! Câu này làm Minji khó hiểu.
 
 ## Cảnh: lich-hop – Hỏi giờ họp
-Khung: Chiều · Nơi: cong-ty · Người: truong-phong · Mở sau: 46 · Việc: Hỏi trưởng nhóm giờ họp chiều nay
+Khung: Sáng · Nơi: cong-ty · Người: truong-phong · Mở sau: 46 · Việc: Hỏi trưởng nhóm giờ họp chiều nay
 
 > truong-phong: {tên} 씨, 오늘 회의 있어요. = {tên-vi}, hôm nay có họp đấy.
 + 회의가 몇 시예요? = Họp lúc mấy giờ ạ?

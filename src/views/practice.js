@@ -2,7 +2,7 @@
 import { esc } from '../lib/util.js';
 import { GAMES, rankOf, FREEZE_PRICE, FREEZE_MAX } from '../lib/games.js';
 import { daySlug } from '../lib/levels.js';
-import { state, today, today0, learnedCards, buyFreeze, todayGame, gameScope, gameLock, gameHref } from '../state.js';
+import { state, profile, today, today0, learnedCards, buyFreeze, todayGame, gameScope, gameLock, gameHref } from '../state.js';
 import { toast } from '../ui/dom.js';
 import { enter, view } from '../ui/shell.js';
 
@@ -18,7 +18,7 @@ export function showPractice() {
       <span><b>Luyện viết</b><small>Tô chữ theo mẫu, xem thứ tự nét, viết nhớ và chấm điểm.</small></span></a>
     <h2>Game</h2>
     <a class="gm-card gm-feature" href="#seoul"><span class="gm-ic">🏙️</span>
-      <span><b>Một năm ở Seoul</b><small>Tự đi lại trong một khu phố ở Seoul: chào hàng xóm, vào cửa hàng tìm đồ theo nhãn tiếng Hàn, tự đếm tiền trả, gọi cà phê, kịp giờ xuống ga đi làm.</small><em>Mỗi ngày thật là một ngày ở Seoul</em></span></a>
+      <span><b>Một năm ở Seoul</b><small>Tự đi lại trong một khu phố ở Seoul: chào hàng xóm, vào cửa hàng tìm đồ theo nhãn tiếng Hàn, tự đếm tiền trả, gọi cà phê, kịp giờ xuống ga đi làm.</small><em>${profile().level === 'cap-0' ? 'Bản dễ cho Nhập môn: tìm biển hiệu, chào hỏi, mua đồ' : 'Mỗi ngày thật là một ngày ở Seoul'}</em></span></a>
     ${pointsHTML()}
     ${g ? `<p class="note">${dailyDone ? '✓ Đã xong thử thách hôm nay' : 'Thử thách hôm nay'}: <a href="#game-${gameHref(g.id)}">${g.icon} ${esc(g.name)}</a>${dailyDone ? '. Mai có game khác.' : '. Chơi một lượt để hoàn thành.'}</p>` : ''}
     <div class="gm-list">${GAMES.map(x => {

@@ -76,7 +76,8 @@ export function talk(box, sc, { mode: m0, onMood = () => {}, onTime = () => {}, 
     n.hidden = !note;
     n.textContent = note;
     note = '';
-    if (st.type === 'act') return act(st);
+    // Hành động ngay sau lời dẫn: câu cũ của nhân vật không còn liên quan, chỉ giữ lời dẫn.
+    if (st.type === 'act') { if (sc.steps[i - 1]?.type === 'note') $('.tk-line').innerHTML = ''; return act(st); }
     setMood('bt');
     showLine(st.who, st.ko, st.vi);
     say(st.ko);

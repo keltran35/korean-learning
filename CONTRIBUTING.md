@@ -95,7 +95,7 @@ Phiên âm để trong ngoặc vuông có dấu `\`: `학교 \[학꾜\]`. App s�
 
 ### Thế giới ảo "Một năm ở Seoul" (`content/the-gioi/`)
 
-Mỗi cảnh là một mục `## Cảnh:`; app gộp các file theo thứ tự tên. Người chơi gặp cảnh khi chạm vào nhân vật trong khu phố (vị trí người, cửa, kệ nằm trong `MAP` của `src/lib/town.js`).
+Mỗi cảnh là một mục `## Cảnh:`; app gộp các file theo thứ tự tên. Người chơi gặp cảnh khi chạm vào nhân vật trong khu phố, hoặc mở hộp thư ở bàn làm việc trong công ty (vị trí người, cửa, kệ, bàn nằm trong `MAP` của `src/lib/town.js`). Mỗi nhân vật/bàn có danh sách `scenes`; cảnh mới phải được thêm vào danh sách của đúng chỗ (test báo nếu cảnh không nằm ở đâu). Nhân vật có `hours` chỉ có mặt trong khung giờ đó (vd. Minji ra quán ăn lúc 12:00–13:00).
 
 ```
 ## Cảnh: ca-phe – Mua cà phê trước giờ làm
@@ -109,15 +109,16 @@ Khung: Sáng · Nơi: ca-phe · Người: nv-cafe · Mở sau: 45 · Việc: Mua
 - 아이스 아메리카노 일 잔 주세요. = (sai cách đếm) | Đếm ly dùng số thuần Hàn: 한 잔.
 ```
 
-- `Khung`: Sáng, Trưa, Chiều hoặc Tối. `Nơi` và `Người`: mã có hình trong `src/ui/seoul-art.js` (`PLACES`, `PEOPLE`); thêm nơi hay nhân vật mới thì vẽ thêm ở đó. `Mở sau`: số buổi Sơ cấp 1 dạy ngữ pháp cảnh cần dùng. Tuỳ chọn: `Cần thân: minji 2` (mở khi đủ độ thân), `Ngày: cuối tuần` hoặc `Ngày: cả tuần` (mặc định ngày thường).
+- `Khung`: Sáng (trước 12:00), Trưa (12:00–13:00), Chiều (13:00–18:00) hoặc Tối; cảnh chỉ diễn ra trong buổi đó và hiện trong menu Việc hôm nay theo buổi. `Nơi` và `Người`: mã có hình trong `src/ui/seoul-art.js` (`PLACES`, `PEOPLE`); thêm nơi hay nhân vật mới thì vẽ thêm ở đó. `Mở sau`: số buổi Sơ cấp 1 dạy ngữ pháp cảnh cần dùng. Tuỳ chọn: `Cần thân: minji 2` (mở khi đủ độ thân), `Ngày: cuối tuần` hoặc `Ngày: cả tuần` (mặc định ngày thường), `Kiểu: tin nhắn` hoặc `Kiểu: email` (cảnh đọc trên máy tính ở bàn làm việc, phải nằm trong `scenes` của bàn `ban`).
+- Bản rút gọn cho người học Nhập môn: thêm `Cấp: Nhập môn · Thay cho: <mã cảnh Sơ cấp 1 cùng chỗ>` (vd. `content/the-gioi/03-nhap-mon.md`). Khi đó `Mở sau` là số buổi **Nhập môn**, câu `+` chỉ dùng câu đã học ở Nhập môn (안녕하세요, 감사합니다, 네, 아니요, 미안해요, 안녕히 가세요, 저는 … 이에요), cảnh trả tiền ghi giá bằng `{giá-số}` vì chưa học đọc số.
 - Sau mỗi câu `>` cần người chơi đáp: đúng một câu `+` (hay nhất), thêm ít nhất một câu `~` (hiểu được nhưng chưa hợp, thường là sai mức lịch sự) hoặc `-` (sai, người kia không hiểu). Câu `~` và `-` bắt buộc có ghi chú sau `|` giải thích vì sao. Câu `>` không có câu đáp nào thì chỉ để nghe rồi bấm Tiếp.
 - `Chấp nhận:` liệt kê cách nói khác cũng đúng khi người chơi tự gõ hoặc nói (ngăn cách bằng ` / `).
 - Câu `+` nên chỉ dùng ngữ pháp đã học tới buổi `Mở sau`.
 - Người chơi tự đặt tên, nên không viết thẳng tên mà dùng chỗ điền: `{tên}` (tên Hàn), `{tên-vi}` (tên Việt), `{tên+이에요}` và `{tên+이야}` (tự chọn 이에요/예요, 이야/야 theo patchim). Ở quầy: `{giá}` (tổng tiền đọc bằng chữ Hàn), `{giá-số}` (bằng số), `{hàng}` / `{hàng-vi}` (các món trong giỏ).
-- Dòng `! tra-tien` mở ví để người chơi tự đếm tiền mặt trả (cảnh có dòng này phải có `{giá}`).
+- Dòng `! tra-tien` mở ví để người chơi tự đếm tiền mặt trả (cảnh có dòng này phải có `{giá}`; giá là món đầu tiên trong `## Hàng:` của nơi đó nếu không có giỏ hàng). Dòng `! in` gửi tài liệu ra máy in: thêm việc lấy tài liệu ở máy in rồi đưa trưởng nhóm.
 - `npm test` báo lỗi nếu cảnh sai định dạng, thiếu ghi chú, dùng nơi/nhân vật chưa có hình, chỗ điền hay hành động lạ.
 
-Hàng bày trong cửa hàng và trên bảng menu nằm ở mục `## Hàng: <nơi>`, mỗi dòng `- 우유 = Sữa · 1.500 · tu-lanh` (chữ Hàn = nghĩa · giá won, bội của 100 · kệ). Kệ phải có trên bản đồ (`shelf` của điểm chạm, hoặc `look` cho bảng menu). Danh sách mua mỗi sáng lấy ngẫu nhiên 2 món của cửa hàng tiện lợi.
+Hàng bày trong cửa hàng và trên bảng menu nằm ở mục `## Hàng: <nơi>`, mỗi dòng `- 우유 = Sữa · 1.500 · tu-lanh` (chữ Hàn = nghĩa · giá won, bội của 100 · kệ). Kệ phải có trên bản đồ (`shelf` của điểm chạm, hoặc `look` cho bảng menu). Thêm `· mượn` ở cuối dòng nếu tên món là từ mượn (콜라, 바나나…): người học Nhập môn chỉ nhận danh sách mua từ các món này. Danh sách mua mỗi sáng lấy ngẫu nhiên 2 món của cửa hàng tiện lợi. Mục `## Hàng: quan-an` là bảng menu quán ăn trưa.
 
 ## Sửa code
 

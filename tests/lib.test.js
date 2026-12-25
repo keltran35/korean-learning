@@ -319,7 +319,7 @@ describe('sao lưu', () => {
     kh_log: { '2026-03-01': { m: 30, c: 1, n: 1, d: 1 } },
     kh_game: { best: { 'on-nhanh': 120 }, plays: 2, daily: '2026-03-01', xp: 240, coins: 40, freezes: 1 },
     kh_world: {
-      day: 3, date: '2026-03-01', rel: { minji: 2 }, m: { 'ca-phe': 1 }, plays: 7, name: '마이', vi: 'Mai', look: 'nu', cash: { 10000: 2, 500: 1 },
+      day: 3, date: '2026-03-01', ended: '2026-03-01', rel: { minji: 2 }, m: { 'ca-phe': 1 }, plays: 7, name: '마이', vi: 'Mai', look: 'nu', cash: { 10000: 2, 500: 1 },
       today: { date: '2026-03-01', t: 480, loc: 'tien-loi', x: 200, y: 300, list: ['우유', '빵'], bag: ['우유'], did: { chao: true }, cup: 1, end: false, pts: 30 },
     },
     kh_theme: 'dark',
@@ -897,17 +897,38 @@ Khung: Tối · Nơi: tien-loi · Người: nv-tien-loi · Mở sau: 44 · Cần
     expect(W.sceneOpen(sc[1], { level: 'cap-1', isDone, rel: { 'ba-kim': 2 } })).toBe(true);
     expect(W.sceneLock(sc[0], { level: 'cap-1' })).toBe('Mở sau buổi 18 (Sơ cấp 1).');
     expect(W.sceneLock(sc[1], { level: 'cap-1', isDone })).toContain('thân');
+    expect(W.sceneLock(sc[0], { level: 'cap-0' })).toContain('Nhập môn');
+    // Bản rút gọn cho Nhập môn: thay cảnh cùng chỗ, mở theo buổi Nhập môn, chỉ người học Nhập môn gặp.
+    const nm = W.parseScenes(`## Cảnh: nm – N\nKhung: Sáng · Nơi: nha · Người: ba-kim · Mở sau: 13 · Cấp: Nhập môn · Thay cho: ${sc[0].id} · Việc: Chào\n> ba-kim: 안녕하세요! = Chào!\n+ 안녕하세요! = Chào ạ!\n- 아니요. = Không. | x`);
+    expect(nm[0]).toMatchObject({ lv: 0, alt: sc[0].id, after: 13 });
+    const both = [...sc, ...nm];
+    expect(W.checkScenes(nm, known).join()).toContain('Thay cho cảnh lạ');
+    expect(W.checkScenes(both, known).filter(e => e.startsWith('Cảnh nm'))).toEqual([]);
+    expect(W.pickScene(both, sc[0].id, { level: 'cap-0' }).id).toBe('nm');
+    expect(W.pickScene(both, sc[0].id, { level: 'cap-1' }).id).toBe(sc[0].id);
+    expect(W.sceneOpen(nm[0], { level: 'cap-0' })).toBe(false);
+    expect(W.sceneOpen(nm[0], { level: 'cap-0', isDone: id => id === 'cap-0:13' })).toBe(true);
+    expect(W.sceneLock(nm[0], { level: 'cap-0' })).toBe('Mở sau buổi 13 (Nhập môn).');
+    expect(W.upcomingScenes(both, [sc[0].id], { level: 'cap-0' })).toEqual([{ id: 'nm', lv: 0, after: 13, task: 'Chào' }]);
+    expect(W.parseScenes('## Cảnh: x – X\nKhung: Sáng · Cấp: Trung cấp')[0].lv).toBe(-1);
+    // Sắp mở: chỉ cảnh khoá vì chưa học tới (sc[1] mở bài rồi, chỉ thiếu độ thân), theo thứ tự buổi.
+    const ids = sc.map(s => s.id);
+    expect(W.upcomingScenes(sc, ids, { level: 'cap-1', isDone }).map(s => s.id)).not.toContain(sc[1].id);
+    const all = W.upcomingScenes(sc, ids, { level: 'cap-0' });
+    expect(all.length).toBe(sc.length);
+    expect(all.map(s => s.after)).toEqual([...all.map(s => s.after)].sort((x, y) => x - y));
+    expect(W.upcomingScenes(sc, ids, { level: 'cap-2' })).toEqual([]);
   });
 
   it('tiến độ: sang ngày mới (nạp tiền, buổi sáng mới), xong cảnh, độ thạo và độ thân', () => {
     let w = W.startDay(W.emptyWorld(), '2026-12-25', ['우유', '빵']);
     expect(w).toMatchObject({ day: 1, date: '2026-12-25', name: '란', look: 'nu' });
-    expect(Town.cashTotal(w.cash)).toBe(65000);
+    expect(Town.cashTotal(w.cash)).toBe(75000);
     expect(w.today).toMatchObject({ date: '2026-12-25', t: Town.START, loc: 'pho', list: ['우유', '빵'], bag: [], end: false });
     expect(W.startDay(w, '2026-12-25')).toEqual(w);
     // Mất buổi sáng (vd. khôi phục bản cũ) trong cùng ngày: tạo lại, không đếm thêm ngày, không nạp thêm tiền.
     expect(W.startDay({ ...w, today: null }, '2026-12-25', ['물'])).toMatchObject({ day: 1, today: { list: ['물'] } });
-    expect(Town.cashTotal(W.startDay({ ...w, today: null }, '2026-12-25').cash)).toBe(65000);
+    expect(Town.cashTotal(W.startDay({ ...w, today: null }, '2026-12-25').cash)).toBe(75000);
     w = W.finishScene(w, sc[0], { first: 3, total: 3, rel: { 'ba-kim': 1 } });
     expect(w).toMatchObject({ m: { a: 1 }, rel: { 'ba-kim': 1 }, plays: 1 });
     expect(W.finishScene(w, sc[0], { first: 3, total: 3, easy: true }).m.a).toBe(1);
@@ -916,6 +937,12 @@ Khung: Tối · Nơi: tien-loi · Người: nv-tien-loi · Mở sau: 44 · Cần
     expect(next).toMatchObject({ day: 2, m: { a: 1 }, today: { end: false, list: ['물'] } });
     expect(W.replayDay(next, ['김밥']).today).toMatchObject({ date: '2026-12-26', list: ['김밥'], t: Town.START });
     expect(W.bumpRel(w, { 'truong-phong': -1, 'ba-kim': 20 }).rel).toEqual({ 'ba-kim': 10, 'truong-phong': 0 });
+    // Đi muộn chỉ bị trừ độ thân ở lần xong đầu tiên trong ngày; chơi lại không trừ nữa, sang ngày mới tính lại.
+    const late1 = W.endMorning({ ...next, rel: { 'truong-phong': 3 } }, true);
+    expect(late1).toMatchObject({ ended: '2026-12-26', rel: { 'truong-phong': 2 } });
+    expect(W.endMorning(W.replayDay(late1), true).rel['truong-phong']).toBe(2);
+    expect(W.endMorning({ ...late1, date: '2026-12-27' }, true).rel['truong-phong']).toBe(1);
+    expect(W.endMorning(next, false)).toMatchObject({ ended: '2026-12-26', rel: next.rel });
     expect(W.relChange({ first: 3, total: 4, rude: 0 })).toBe(1);
     expect(W.relChange({ first: 1, total: 4, rude: 0 })).toBe(0);
     expect(W.relChange({ first: 4, total: 4, rude: 1 })).toBe(0);
@@ -924,13 +951,40 @@ Khung: Tối · Nơi: tien-loi · Người: nv-tien-loi · Mở sau: 44 · Cần
     expect(W.scenePoints({ first: 3, total: 4 }, 'go')).toBe(66);
   });
 
-  it('việc buổi sáng theo cảnh đã mở; ngày thường xuống ga, cuối tuần về nhà', () => {
-    const t = { ...W.newToday('2026-12-25', ['우유', '김밥']), did: { chao: true } };
+  it('việc trong ngày theo cảnh đã mở và khung giờ; ngày thường đi làm, tối về ngủ', () => {
+    const t = { ...W.newToday('2026-12-25', ['우유', '김밥']), did: { 'thang-may': true } };
     const vi = { 우유: 'Sữa', 김밥: 'Kimbap' };
-    const all = W.morningTasks(t, { chao: true, mua: true, cafe: true }, false, vi);
-    expect(all.map(x => [x.id, x.done])).toEqual([['chao', true], ['mua', false], ['cafe', false], ['ga', false]]);
+    const scenes = [
+      { id: 've-nha', task: 'Chào bà Kim buổi tối', slot: 'toi' },
+      { id: 'thang-may', task: 'Chào hàng xóm', slot: 'sang' },
+      { id: 'tien-loi', task: 'x', slot: 'sang' },
+      { id: 'an-trua', task: 'Ăn trưa', slot: 'trua' },
+      { id: 'email-in', task: 'Đọc email', slot: 'sang', kind: 'email', errand: true },
+    ];
+    const all = W.dayTasks(t, { scenes }, false, vi);
+    expect(all.map(x => [x.id, x.slot, x.done])).toEqual([
+      ['thang-may', 'sang', true], ['mua', 'sang', false], ['email-in', 'sang', false], ['den', 'sang', false],
+      ['an-trua', 'trua', false], ['ve-nha', 'toi', false], ['ngu', 'toi', false]]);
     expect(all[1].vi).toBe('Mua sữa và kimbap ở cửa hàng tiện lợi');
-    expect(W.morningTasks(t, {}, true).map(x => x.id)).toEqual(['ve']);
+    expect(all[2].vi).toBe('📧 Đọc email');
+    // Nhận việc in thì có thêm việc mang tài liệu; hết ngày (đi ngủ) thì xong việc ngủ.
+    const later = W.dayTasks({ ...t, did: { 'in-cho': true }, end: true }, { scenes }, false, vi);
+    expect(later.find(x => x.id === 'in')).toMatchObject({ slot: 'sang', done: false });
+    expect(later.find(x => x.id === 'ngu').done).toBe(true);
+    // Cuối tuần không đi làm; Nhập môn có việc tìm biển hiệu.
+    expect(W.dayTasks({ ...t, did: { bien: true } }, { bien: 2 }, true).map(x => [x.id, x.done])).toEqual([['bien', true], ['ngu', false]]);
+  });
+
+  it('chọn cảnh nói chuyện theo khung giờ, cảnh đã mở, chưa nói hôm nay', () => {
+    const sc = W.parseScenes([['a', 'Sáng', 18], ['b', 'Tối', 18], ['c', 'Sáng', 50]].map(([id, k, n]) =>
+      `## Cảnh: ${id} – X\nKhung: ${k} · Nơi: nha · Người: ba-kim · Mở sau: ${n} · Việc: v\n> ba-kim: 네? = Dạ?\n+ 네. = Vâng.\n- 응. = Ừ. | x`).join('\n'));
+    const ctx = { level: 'cap-1', isDone: id => id === 'cap-1:18' };
+    expect(W.talkScene(sc, ['a', 'b', 'c'], ctx, {}, 'sang').id).toBe('a');
+    expect(W.talkScene(sc, ['a', 'b', 'c'], ctx, { a: true }, 'sang')).toBeNull();
+    expect(W.talkScene(sc, ['a', 'b', 'c'], ctx, {}, 'toi').id).toBe('b');
+    expect(W.talkScene(sc, ['a', 'b', 'c'], { level: 'cap-2' }, { a: true }, 'sang').id).toBe('c');
+    expect(W.parseScenes('## Cảnh: x – X\nKhung: Sáng · Kiểu: email')[0].kind).toBe('email');
+    expect(W.parseScenes('## Cảnh: x – X\nKhung: Sáng · Kiểu: thư')[0].kind).toBe('?');
   });
 
   it('tên nhân vật: kiểm tra, chỗ điền theo patchim', () => {
@@ -1007,6 +1061,8 @@ Khung: Sáng · Nơi: tien-loi · Người: nv-tien-loi · Việc: x
     expect(old).toEqual({ ...W.emptyWorld(), day: 3, date: '2026-03-01', rel: { minji: 10 }, m: { a: 3 }, plays: 0 });
     expect(W.cleanWorld([])).toBeNull();
     expect(W.cleanWorld({ date: 'hôm qua' }).date).toBeNull();
+    expect(W.cleanWorld({ ended: '2026-03-01' }).ended).toBe('2026-03-01');
+    expect(W.cleanWorld({ ended: 1 }).ended).toBeNull();
     const w = W.cleanWorld({
       date: '2026-03-01', name: '<b>', vi: 'x'.repeat(40), look: 'rong', cash: { 10000: 2, 7: 3, 500: -1, 100: 1.5 },
       today: { date: '2026-03-01', t: 99999, loc: 'tien-loi', x: -5, list: ['우유', '<b>', 3], bag: 'x', did: { chao: true, ga: 1 }, cup: 5, end: 'yes', pts: 10 },
@@ -1070,11 +1126,17 @@ Khung: Sáng · Nơi: tien-loi · Người: nv-tien-loi · Việc: x
         expect(Town.blocked(m, ...s[1]), `${id}/${s[0]} bị chặn`).toBe(false);
         expect(Town.findPath(m, m.start, s[1]).length > 0 || s[0] === 'start' || Math.hypot(s[1][0] - m.start[0], s[1][1] - m.start[1]) < 10, `${id}/${s[0]} không tới được`).toBe(true);
       }
-      for (const s of m.spots) if (s.kind === 'door' && s.to !== 'pho' && Town.MAP[s.to]) expect(Town.MAP.pho.spots.some(d => d.to === s.to)).toBe(true);
+      // Cửa sang nơi khác thì nơi đó có cửa dẫn ngược lại (để đứng đúng chỗ khi quay ra).
+      for (const s of m.spots) if (s.kind === 'door' && Town.MAP[s.to]) expect(Town.MAP[s.to].spots.some(d => d.to === id), `${id} → ${s.to}`).toBe(true);
     }
     expect(Town.clockText(Town.START)).toBe('07:50');
-    expect(Town.clockText(Town.TRAIN + 0.9)).toBe('08:30');
-    expect([Town.slotAt(600), Town.slotAt(700), Town.slotAt(1000), Town.slotAt(1200)]).toEqual(['sang', 'trua', 'chieu', 'toi']);
+    expect(Town.clockText(Town.WORK + 0.9)).toBe('09:00');
+    expect([Town.slotAt(600), Town.slotAt(730), Town.slotAt(1000), Town.slotAt(1200)]).toEqual(['sang', 'trua', 'chieu', 'toi']);
+    // Mốc làm việc ở bàn; người có mặt theo giờ.
+    expect([Town.workUntil(500), Town.workUntil(730), Town.workUntil(800), Town.workUntil(1100)]).toEqual([Town.LUNCH, Town.BACK, Town.OFF, null]);
+    const minji = Town.MAP['cong-ty'].spots.find(s => s.id === 'minji');
+    expect([Town.present(minji, 600), Town.present(minji, 750), Town.present(minji, 800)]).toEqual([true, false, true]);
+    expect(Town.present({}, 0)).toBe(true);
   });
 
   it('ví: trả tiền, thối tiền, đưa thừa, đưa thiếu', () => {
@@ -1093,9 +1155,10 @@ Khung: Sáng · Nơi: tien-loi · Người: nv-tien-loi · Việc: x
   });
 
   it('hàng: đọc, kiểm tra, danh sách mua theo ngày, so giỏ', () => {
-    const g = Town.parseGoods('## Hàng: tien-loi\n- 우유 = Sữa · 1.500 · tu-lanh\n- 김밥 = Kimbap · 3000 · ke-com\n- 빵 = Bánh · 1.250 · ke-mi\n\n## Khác\n- 물 = Nước · 1.000 · tu-lanh\n## Hàng: dau\n- 차 = Trà · 1.000 · x');
+    const g = Town.parseGoods('## Hàng: tien-loi\n- 우유 = Sữa · 1.500 · tu-lanh\n- 김밥 = Kimbap · 3000 · ke-com\n- 빵 = Bánh · 1.250 · ke-mi\n- 콜라 = Cola · 1.800 · tu-lanh · mượn\n\n## Khác\n- 물 = Nước · 1.000 · tu-lanh\n## Hàng: dau\n- 차 = Trà · 1.000 · x');
     expect(g['tien-loi']).toEqual([
-      { ko: '우유', vi: 'Sữa', price: 1500, shelf: 'tu-lanh' }, { ko: '김밥', vi: 'Kimbap', price: 3000, shelf: 'ke-com' }, { ko: '빵', vi: 'Bánh', price: 1250, shelf: 'ke-mi' }]);
+      { ko: '우유', vi: 'Sữa', price: 1500, shelf: 'tu-lanh', loan: false }, { ko: '김밥', vi: 'Kimbap', price: 3000, shelf: 'ke-com', loan: false },
+      { ko: '빵', vi: 'Bánh', price: 1250, shelf: 'ke-mi', loan: false }, { ko: '콜라', vi: 'Cola', price: 1800, shelf: 'tu-lanh', loan: true }]);
     const errs = Town.checkGoods(g).join('\n');
     expect(errs).toContain('bội của 100');
     expect(errs).toContain('nơi "dau"');

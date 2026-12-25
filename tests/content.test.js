@@ -225,14 +225,29 @@ describe('một năm ở Seoul', () => {
     expect(goods['tien-loi']?.length).toBeGreaterThanOrEqual(4);
     expect(goods['ca-phe']?.some(g => g.ko === '아이스 아메리카노')).toBe(true);
     expect(checkGoods(goods)).toEqual([]);
-    for (const m of Object.values(MAP)) for (const s of m.spots) if (s.scene) expect(scenes.some(x => x.id === s.scene), s.scene).toBe(true);
-    // Cảnh có trả tiền thì phải biết giá ({giá}).
-    for (const s of scenes) if (s.steps.some(st => st.act === 'tra-tien')) expect(JSON.stringify(s.steps), s.id).toContain('{giá}');
+    // Mọi cảnh trên bản đồ đều có; người nói trong cảnh đúng là người đứng ở điểm đó; việc ở bàn có Kiểu; không cảnh nào bị bỏ quên.
+    const placed = new Set();
+    for (const m of Object.values(MAP)) for (const s of m.spots) {
+      for (const id of [s.scene, ...(s.scenes || [])].filter(Boolean)) {
+        const sc = scenes.find(x => x.id === id);
+        expect(sc, id).toBeTruthy();
+        placed.add(id);
+        if (s.kind === 'npc') expect(sc.npc, id).toBe(s.who || s.id);
+        if (s.kind === 'desk') expect(sc.kind, id).not.toBe('');
+      }
+    }
+    for (const s of scenes) expect(s.lv === 0 ? placed.has(s.alt) : placed.has(s.id), `${s.id} chưa có chỗ trên bản đồ`).toBe(true);
+    for (const id of Object.keys(goods)) expect(MAP[id], id).toBeTruthy();
+    // Cảnh có trả tiền thì phải biết giá ({giá}, cảnh Nhập môn chưa học đọc số thì {giá-số}).
+    for (const s of scenes) if (s.steps.some(st => st.act === 'tra-tien')) expect(JSON.stringify(s.steps), s.id).toContain(s.lv === 0 ? '{giá-số}' : '{giá}');
+    // Người học Nhập môn cần đủ món tên từ mượn để có danh sách mua.
+    expect(goods['tien-loi'].filter(g => g.loan).length).toBeGreaterThanOrEqual(4);
   });
   it('mỗi khung giờ có cảnh, cảnh mở theo buổi Sơ cấp 1 có thật', () => {
     for (const slot of ['sang', 'trua', 'chieu', 'toi']) expect(scenes.some(s => s.slot === slot), slot).toBe(true);
     const days = new Set(parse(loadDir('cap-1-so-cap-1'), 'cap-1').days.map(d => d.n));
-    for (const s of scenes) expect(days.has(s.after), `${s.id}: Mở sau ${s.after}`).toBe(true);
+    const days0 = new Set(parse(loadDir('cap-0-nhap-mon'), 'cap-0').days.map(d => d.n));
+    for (const s of scenes) expect((s.lv === 0 ? days0 : days).has(s.after), `${s.id}: Mở sau ${s.after}`).toBe(true);
   });
 });
 

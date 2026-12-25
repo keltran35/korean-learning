@@ -22,7 +22,7 @@ export const MASTERY_MAX = 3;
 // ---- Đọc cảnh từ Markdown (định dạng: mục "Thế giới ảo" trong CONTRIBUTING.md)
 
 /** Hành động chèn giữa cảnh (dòng `! mã`): trả tiền mặt ở quầy. */
-export const ACTS = ['tra-tien'];
+export const ACTS = ['tra-tien', 'in'];
 
 /**
  * Chỗ điền trong câu, thay lúc chơi: tên người chơi (Hàn, Việt; kèm 이에요/예요, 이야/야 theo patchim),
@@ -39,6 +39,7 @@ const pair = s => {
  * Đọc các cảnh trong Markdown. Mỗi cảnh:
  *   ## Cảnh: ca-phe – Mua cà phê
  *   Khung: Sáng · Nơi: ca-phe · Người: nv-cafe · Mở sau: 45 · Việc: Mua cà phê mang đi · Cần thân: minji 2 · Ngày: thường
+ *   (bản rút gọn cho người học Nhập môn thêm: Cấp: Nhập môn · Thay cho: mã cảnh Sơ cấp 1 cùng chỗ; Mở sau tính theo buổi Nhập môn)
  *   > nv-cafe: 어서 오세요. = Xin mời vào.      (nhân vật nói)
  *   * Bạn đưa thẻ.                              (lời dẫn)
  *   ! tra-tien                                  (hành động: mở ví trả tiền, xem ACTS)
@@ -46,7 +47,7 @@ const pair = s => {
  *     Chấp nhận: 아메리카노 한 잔 주세요 / …       (cách nói khác cũng đúng khi tự gõ, nói)
  *   ~ 아메리카노 줘. = … | ghi chú                (hiểu được nhưng chưa hợp, vd. sai mức lịch sự)
  *   - 아메리카노예요. = … | ghi chú                (sai, người kia không hiểu, phải nói lại)
- * Trả về [{ id, name, slot, place, npc, after (buổi Sơ cấp 1), task, need: { who, n } | null, days: 'thuong'|'cuoi'|'ca',
+ * Trả về [{ id, name, slot, place, npc, after (buổi Sơ cấp 1, hoặc Nhập môn nếu lv = 0), lv (0 | 1), alt (cảnh được thay), task, need: { who, n } | null, days: 'thuong'|'cuoi'|'ca',
  *   steps: [{ type: 'say', who, ko, vi, replies: [{ kind: '+'|'~'|'-', ko, vi, note }], accept: [] } | { type: 'note', text }
  *   | { type: 'act', act }] }]. Câu có thể chứa chỗ điền {tên}, {giá}… (FILLS), thay bằng fillScene trước khi chơi.
  */
@@ -57,7 +58,7 @@ export function parseScenes(md) {
     const line = raw.trim();
     let m;
     if ((m = raw.match(/^## Cảnh:\s*([a-z0-9-]+)\s*[–-]\s*(.+)$/))) {
-      sc = { id: m[1], name: m[2].trim(), slot: '', place: '', npc: '', after: 0, task: '', need: null, days: 'thuong', steps: [] };
+      sc = { id: m[1], name: m[2].trim(), slot: '', place: '', npc: '', after: 0, lv: 1, alt: '', kind: '', task: '', need: null, days: 'thuong', steps: [] };
       scenes.push(sc);
       last = null;
     } else if (/^## /.test(raw)) {
@@ -75,6 +76,9 @@ export function parseScenes(md) {
         else if (key === 'Người') sc.npc = val;
         else if (key === 'Mở sau') sc.after = Number(val) || 0;
         else if (key === 'Việc') sc.task = val;
+        else if (key === 'Cấp') sc.lv = val === 'Nhập môn' ? 0 : -1;
+        else if (key === 'Thay cho') sc.alt = val;
+        else if (key === 'Kiểu') sc.kind = val === 'email' ? 'email' : val === 'tin nhắn' ? 'tin' : '?';
         else if (key === 'Ngày') sc.days = val === 'cuối tuần' ? 'cuoi' : val === 'cả tuần' ? 'ca' : 'thuong';
         else if (key === 'Cần thân') { const [who, n] = val.split(/\s+/); sc.need = { who, n: Number(n) || 1 }; }
       }
@@ -115,6 +119,9 @@ export function checkScenes(scenes, known) {
     if (!known.people.has(s.npc)) errs.push(`${at}: chưa có nhân vật "${s.npc}"`);
     if (s.need && !known.people.has(s.need.who)) errs.push(`${at}: Cần thân với người lạ "${s.need.who}"`);
     if (!s.task) errs.push(`${at}: thiếu Việc`);
+    if (s.lv < 0) errs.push(`${at}: Cấp chỉ ghi được "Nhập môn"`);
+    if (s.kind === '?') errs.push(`${at}: Kiểu chỉ ghi được "email" hoặc "tin nhắn"`);
+    if (s.alt && !scenes.some(x => x.id === s.alt && x.lv === 1)) errs.push(`${at}: Thay cho cảnh lạ "${s.alt}"`);
     if (!s.steps.some(st => st.replies?.length)) errs.push(`${at}: không có lượt nào để người chơi đáp`);
     const fills = JSON.stringify(s.steps).match(/\{[^{}"]+\}/g) || [];
     for (const f of new Set(fills)) if (!FILLS.includes(f.slice(1, -1))) errs.push(`${at}: chỗ điền lạ ${f}`);
@@ -148,13 +155,26 @@ export const isWeekend = date => [0, 6].includes(weekday(date));
 const DAY_NAMES = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
 export const dayName = date => DAY_NAMES[weekday(date)];
 
+/** Mùa ở Seoul theo ngày game: xuân (3–5), hạ (6–8), thu (9–11), đông (12–2). */
+export function seasonOf(date) {
+  const month = Number(String(date || '').slice(5, 7));
+  if (month >= 3 && month <= 5) return 'spring';
+  if (month >= 6 && month <= 8) return 'summer';
+  if (month >= 9 && month <= 11) return 'autumn';
+  return 'winter';
+}
+
+export const SEASON_NAMES = { spring: 'Mùa xuân', summer: 'Mùa hạ', autumn: 'Mùa thu', winter: 'Mùa đông' };
+
 /**
  * Cảnh chơi được: đã học tới buổi `after` (Sơ cấp 1; từ Sơ cấp 2 trở lên mở hết), đủ độ thân nếu cảnh cần.
  * `ctx`: { level ('cap-1'…), isDone(mã buổi), rel: { người: điểm } }.
  */
 export function sceneOpen(s, { level = 'cap-1', isDone = () => false, rel = {} } = {}) {
   const n = Number(String(level).replace('cap-', '')) || 0;
-  const learned = n >= 2 || (n === 1 && (!s.after || isDone(`cap-1:${s.after}`)));
+  // Cảnh Nhập môn: mở theo buổi Nhập môn; người đã lên cấp cao hơn thì coi như đã học.
+  const learned = s.lv === 0 ? n >= 1 || !s.after || isDone(`cap-0:${s.after}`)
+    : n >= 2 || (n === 1 && (!s.after || isDone(`cap-1:${s.after}`)));
   return learned && (!s.need || (rel[s.need.who] || 0) >= s.need.n);
 }
 
@@ -162,8 +182,25 @@ export function sceneOpen(s, { level = 'cap-1', isDone = () => false, rel = {} }
 export function sceneLock(s, ctx = {}) {
   if (sceneOpen(s, ctx)) return '';
   const n = Number(String(ctx.level || 'cap-1').replace('cap-', '')) || 0;
-  if (n < 1 || (n === 1 && s.after && !ctx.isDone?.(`cap-1:${s.after}`))) return `Mở sau buổi ${s.after} (Sơ cấp 1).`;
+  if (s.lv === 0 && n < 1 && s.after && !ctx.isDone?.(`cap-0:${s.after}`)) return `Mở sau buổi ${s.after} (Nhập môn).`;
+  if (s.lv !== 0 && n < 1) return `Mở khi bạn ${s.after ? `học Sơ cấp 1 tới buổi ${s.after}` : 'lên Sơ cấp 1'} (bạn đang học Nhập môn).`;
+  if (n === 1 && s.after && !ctx.isDone?.(`cap-1:${s.after}`)) return `Mở sau buổi ${s.after} (Sơ cấp 1).`;
   return `Cần thân hơn với ${s.need.who}.`;
+}
+
+/** Cảnh dùng cho chỗ `id` theo cấp: người học Nhập môn gặp bản rút gọn (Thay cho: id) nếu có. */
+export function pickScene(scenes, id, { level = 'cap-1' } = {}) {
+  const n = Number(String(level).replace('cap-', '')) || 0;
+  return (n < 1 && scenes.find(s => s.alt === id && s.lv === 0)) || scenes.find(s => s.id === id) || null;
+}
+
+/**
+ * Cảnh của các chỗ `ids` (theo cấp, xem pickScene) còn khoá vì chưa học tới (không tính khoá vì độ thân),
+ * cảnh Nhập môn trước rồi theo buổi mở: [{ id, lv, after, task }].
+ */
+export function upcomingScenes(scenes, ids, ctx = {}) {
+  return [...new Set(ids)].map(id => pickScene(scenes, id, ctx)).filter(s => s && !sceneOpen({ ...s, need: null }, ctx))
+    .sort((a, b) => a.lv - b.lv || a.after - b.after).map(s => ({ id: s.id, lv: s.lv, after: s.after, task: s.task }));
 }
 
 // ---- Tên nhân vật
@@ -218,9 +255,10 @@ export const newToday = (date, list = []) => ({ date, t: START, loc: 'pho', x: M
 /**
  * { day: số ngày đã sống ở Seoul, date: ngày thật của ngày game hiện tại, rel: { người: độ thân },
  *   m: { cảnh: độ thạo 0–3 }, plays: số cảnh đã chơi, name/vi: tên nhân vật (Hàn/Việt), look: 'nu' | 'nam',
- *   cash: ví { mệnh giá: số tờ }, today: buổi sáng đang chơi (newToday) hoặc null }
+ *   cash: ví { mệnh giá: số tờ }, today: buổi sáng đang chơi (newToday) hoặc null,
+ *   ended: ngày đã xong buổi sáng lần đầu (để chơi lại không bị trừ độ thân nữa) }
  */
-export const emptyWorld = () => ({ day: 0, date: null, rel: {}, m: {}, plays: 0, name: '란', vi: 'Lan', look: 'nu', cash: { ...START_CASH }, today: null });
+export const emptyWorld = () => ({ day: 0, date: null, rel: {}, m: {}, plays: 0, name: '란', vi: 'Lan', look: 'nu', cash: { ...START_CASH }, today: null, ended: null });
 
 /** Sang ngày thật mới thì mở ngày game mới: đếm ngày, nạp tiền tiêu trong ngày, buổi sáng mới với danh sách mua `list`. */
 export function startDay(w, date, list = []) {
@@ -254,17 +292,45 @@ function addRel(rel, d = {}) {
 /** Đổi độ thân ngoài cảnh (vd. đi làm muộn). */
 export const bumpRel = (w, d) => { const rel = { ...w.rel }; addRel(rel, d); return { ...w, rel }; };
 
+/** Hết buổi sáng: đi làm muộn thì trưởng nhóm bớt thân (−1), chỉ tính lần xong đầu tiên trong ngày. */
+export function endMorning(w, late) {
+  if (w.ended === w.date) return w;
+  const s = { ...w, ended: w.date };
+  return late ? bumpRel(s, { 'truong-phong': -1 }) : s;
+}
+
 /**
- * Việc buổi sáng theo những gì đang mở. `open`: { chao, mua, cafe } (cảnh tương ứng đã mở), `weekend`.
- * Ngày thường phải xuống ga trước giờ tàu; cuối tuần xong việc thì về nhà.
+ * Việc trong ngày, theo khung giờ. `open`: { bien (số biển cần tìm, Nhập môn), scenes: [{ id, task, slot, kind, errand }]
+ * các cảnh đã mở có trên bản đồ hôm nay (errand: cảnh giao việc đi lấy tài liệu ở máy in) }, `weekend`.
+ * Ngày thường phải tới công ty trước 9:00, tối về nhà đi ngủ; cuối tuần không đi làm.
+ * Trả về [{ id, vi, slot, done }] theo thứ tự khung giờ.
  */
-export function morningTasks(today, open, weekend, goodsVi = {}) {
-  const t = [];
-  if (open.chao) t.push({ id: 'chao', vi: 'Chào bà Kim hàng xóm' });
-  if (open.mua) t.push({ id: 'mua', vi: `Mua ${today.list.map(k => (goodsVi[k] || k).toLowerCase()).join(' và ')} ở cửa hàng tiện lợi` });
-  if (open.cafe) t.push({ id: 'cafe', vi: 'Mua một ly americano đá mang đi' });
-  t.push(weekend ? { id: 've', vi: 'Xong việc thì về nhà nghỉ' } : { id: 'ga', vi: 'Xuống ga trước 8:30 để đi làm' });
-  return t.map(x => ({ ...x, done: !!today.did[x.id] }));
+export function dayTasks(today, open, weekend, goodsVi = {}) {
+  const did = today.did, t = [];
+  const add = (id, vi, slot, done = !!did[id]) => t.push({ id, vi, slot, done });
+  if (open.bien) add('bien', `Nghe rồi tìm đúng ${open.bien} biển hiệu trên phố`, 'sang');
+  for (const s of open.scenes || []) {
+    if (s.id === 'tien-loi') add('mua', `Mua ${today.list.map(k => (goodsVi[k] || k).toLowerCase()).join(' và ')} ở cửa hàng tiện lợi`, 'sang');
+    else if (s.id === 'ca-phe') add('cafe', 'Mua một ly americano đá mang đi', 'sang');
+    else add(s.id, `${s.kind === 'email' ? '📧 ' : s.kind === 'tin' ? '💬 ' : ''}${s.task}`, s.slot || 'sang');
+    if (s.errand && did['in-cho']) add('in', 'Lấy tài liệu ở máy in, đưa trưởng nhóm', s.slot || 'sang');
+  }
+  if (!weekend) add('den', 'Tới công ty trước 9:00 (đi tàu từ ga 강남 tới ga 역삼)', 'sang');
+  add('ngu', weekend ? 'Về nhà nghỉ ngơi' : 'Tan làm, đi tàu về rồi về nhà đi ngủ', 'toi', !!today.end);
+  const order = id => SLOTS.findIndex(s => s.id === id);
+  return t.map((x, i) => [x, i]).sort(([a, i], [b, j]) => order(a.slot) - order(b.slot) || i - j).map(([x]) => x);
+}
+
+/**
+ * Cảnh nói chuyện tiếp theo với một người: trong các mã `ids` (theo thứ tự, chọn bản theo cấp bằng pickScene), cảnh đầu tiên
+ * đã mở, đúng khung giờ `part` (cảnh không ghi khung thì lúc nào cũng được) và hôm nay chưa nói (`did`). Không có thì null.
+ */
+export function talkScene(scenes, ids, ctx, did, part) {
+  for (const id of ids || []) {
+    const s = pickScene(scenes, id, ctx);
+    if (s && sceneOpen(s, ctx) && !did[s.alt || s.id] && (!s.slot || s.slot === part)) return s;
+  }
+  return null;
 }
 
 /**
@@ -320,6 +386,7 @@ export function cleanWorld(v) {
     look: v.look === 'nam' ? 'nam' : 'nu',
     cash,
     today: today && today.date === v.date ? today : null,
+    ended: isDate(v.ended) ? v.ended : null,
   };
 }
 
