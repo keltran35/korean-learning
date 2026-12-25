@@ -16,7 +16,11 @@ import {
   GAMES, cleanPool, choiceQuestions, matchTiles, sentenceQuestions, sameOrder, sino, fmtWon, priceQuestions, confusable,
   comboPoints, matchScore, dailyGame, recordPlay, emptyGameStore, cleanGameStore, lockReason, playableGames,
   rankOf, buyFreeze, FREEZE_PRICE, FREEZE_MAX, verbQuestions, dictationItems,
+  native, clockKo, clockQuestions, numberScope, particleGame, migrateBest,
 } from '../src/lib/games.js';
+import { TOPICS, topicLock, openTopics, quickQuestions } from '../src/lib/quick.js';
+import { particle, particleRoles, ROLES, TEMPLATES } from '../src/lib/particles.js';
+import { night, shopOf, orderKo, orderVi, totalOf, MENU } from '../src/lib/restaurant.js';
 import { syllables, dictatable, compare, dictationPoints } from '../src/lib/dictation.js';
 import { fold, plainText, terms, snippet, searchItems, searchWords, grammarList } from '../src/lib/search.js';
 import { VERBS, FORMS, typeOf, conjugate, mistakes, variants, verbScope, split, join } from '../src/lib/conjugate.js';
@@ -310,7 +314,7 @@ describe('sao lưu', () => {
     kh_done: ['cap-1:1', 'cap-1:2'], kh_ok: ['가'], kh_slow: true,
     kh_srs: { 물: { vi: 'nước', src: 'cap-1:1', due: '2026-03-02', ivl: 1, ease: 2.5, reps: 1, lapses: 0 } },
     kh_log: { '2026-03-01': { m: 30, c: 1, n: 1, d: 1 } },
-    kh_game: { best: { nghe: 120 }, plays: 2, daily: '2026-03-01', xp: 240, coins: 40, freezes: 1 },
+    kh_game: { best: { 'on-nhanh': 120 }, plays: 2, daily: '2026-03-01', xp: 240, coins: 40, freezes: 1 },
     kh_theme: 'dark',
   };
   const b = makeBackup(k => ls[k], new Date('2026-03-01T10:00:00Z'));
@@ -559,15 +563,15 @@ describe('mini-game', () => {
     // Kho chỉ có từ đơn, chưa có câu dài: Xếp câu bị khoá.
     const words = ['물', '밥', '책', '집', '차', '꽃', '눈', '산'].map((ko, i) => ({ ko, vi: `nghĩa ${i}` }));
     expect(lockReason('xep-cau', words)).not.toBe('');
-    expect(lockReason('di-cho', [])).toBe('');
+    expect(lockReason('on-nhanh', [])).toBe('');
     expect(playableGames(words)).not.toContain('xep-cau');
-    expect(playableGames([])).toEqual(['di-cho']);
+    expect(playableGames([])).toEqual(['on-nhanh']);
     // Duyệt nhiều ngày: không ngày nào đề xuất game đang khoá.
     const days = Array.from({ length: 60 }, (_, i) => `2026-03-${String((i % 28) + 1).padStart(2, '0')}-${i}`);
     for (const d of days) {
       expect(playableGames(words)).toContain(dailyGame(d, playableGames(words)));
       expect(dailyGame(d, [])).toBeNull();
-      expect(dailyGame(d, ['di-cho'])).toBe('di-cho');
+      expect(dailyGame(d, ['on-nhanh'])).toBe('on-nhanh');
     }
     // Ngày nào game rơi vào vốn chơi được thì giữ nguyên, mở khoá thêm game không làm đổi thử thách.
     for (const d of days) {
@@ -575,17 +579,17 @@ describe('mini-game', () => {
       if (playableGames(words).includes(full)) expect(dailyGame(d, playableGames(words))).toBe(full);
     }
     // recordPlay dùng đúng game thử thách được truyền vào.
-    expect(recordPlay(emptyGameStore(), 'di-cho', 10, '2026-03-01', 'di-cho').daily).toBe(true);
-    expect(recordPlay(emptyGameStore(), 'nghe', 10, '2026-03-01', 'di-cho').daily).toBe(false);
+    expect(recordPlay(emptyGameStore(), 'on-nhanh', 10, '2026-03-01', 'on-nhanh').daily).toBe(true);
+    expect(recordPlay(emptyGameStore(), 'lat-the', 10, '2026-03-01', 'on-nhanh').daily).toBe(false);
   });
 
   it('điểm tích lũy, danh hiệu, đổi điểm lấy đóng băng', () => {
     expect(rankOf(0)).toMatchObject({ i: 0, name: 'Tập sự', next: 1000 });
     expect(rankOf(1000)).toMatchObject({ i: 1, next: 3000 });
     expect(rankOf(99999).next).toBeNull();
-    let r = recordPlay({ ...emptyGameStore(), xp: 950, coins: 950 }, 'nghe', 100, '2026-03-01');
+    let r = recordPlay({ ...emptyGameStore(), xp: 950, coins: 950 }, 'on-nhanh', 100, '2026-03-01');
     expect(r.rankUp).toMatchObject({ i: 1, name: 'Khách quen' });
-    expect(recordPlay(r.store, 'nghe', 10, '2026-03-01').rankUp).toBeNull();
+    expect(recordPlay(r.store, 'on-nhanh', 10, '2026-03-01').rankUp).toBeNull();
     let b = buyFreeze(r.store);
     expect(b.ok).toBe(true);
     expect(b.store).toMatchObject({ xp: 1050, coins: 1050 - FREEZE_PRICE, freezes: 1 });
@@ -596,10 +600,17 @@ describe('mini-game', () => {
   });
 
   it('dữ liệu game lạ trong bản sao lưu bị làm sạch', () => {
-    expect(cleanGameStore({ best: { nghe: 90, abc: 5, 'xep-cau': -1 }, plays: 'x', daily: 'mai' }))
-      .toEqual({ best: { nghe: 90 }, plays: 0, daily: null, xp: 0, coins: 0, freezes: 0 });
+    expect(cleanGameStore({ best: { 'lat-the': 90, abc: 5, 'xep-cau': -1 }, plays: 'x', daily: 'mai' }))
+      .toEqual({ best: { 'lat-the': 90 }, plays: 0, daily: null, xp: 0, coins: 0, freezes: 0 });
     expect(cleanGameStore({ xp: 100, coins: 500, freezes: 9 })).toMatchObject({ xp: 100, coins: 100, freezes: FREEZE_MAX });
     expect(cleanGameStore('x')).toBeNull();
+  });
+
+  it('kỷ lục của game cũ đã gộp chuyển sang Ôn nhanh', () => {
+    expect(migrateBest({ nghe: 90, 'di-cho': 120, 'chia-dong-tu': 60, 'lat-the': 200, abc: 5 })).toEqual({ 'on-nhanh': 120, 'lat-the': 200 });
+    expect(migrateBest({ nghe: 90, 'on-nhanh': 150 })).toEqual({ 'on-nhanh': 150 });
+    expect(migrateBest(null)).toEqual({});
+    expect(cleanGameStore({ best: { 'di-cho': 70 } }).best).toEqual({ 'on-nhanh': 70 });
   });
 
   it('dueToday: thẻ đã học được kéo về hôm nay, thẻ mới giữ nguyên', () => {
@@ -705,11 +716,172 @@ describe('chia động từ', () => {
     expect(verbQuestions(null, 10)).toEqual([]);
   });
 
-  it('khoá game cho tới khi học buổi chia 아요/어요', () => {
-    expect(lockReason('chia-dong-tu', [])).not.toBe('');
-    expect(lockReason('chia-dong-tu', [], verbScope('cap-1'))).not.toBe('');
-    expect(lockReason('chia-dong-tu', [], verbScope('cap-2'))).toBe('');
-    expect(playableGames([], verbScope('cap-2'))).toEqual(['di-cho', 'chia-dong-tu']);
+  it('khoá chủ đề Chia động từ cho tới khi học buổi chia 아요/어요', () => {
+    expect(topicLock('dong-tu', [])).not.toBe('');
+    expect(topicLock('dong-tu', [], verbScope('cap-1'))).not.toBe('');
+    expect(topicLock('dong-tu', [], verbScope('cap-2'))).toBe('');
+    expect(openTopics([], verbScope('cap-2'))).toEqual(['gia', 'dong-tu']);
+  });
+});
+
+describe('chọn trợ từ', () => {
+  const seeded = (seed = 1) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+  it('chọn dạng theo patchim', () => {
+    expect([particle('obj', '책'), particle('obj', '사과'), particle('topic', '저'), particle('subj', '물')]).toEqual(['을', '를', '는', '이']);
+    expect([particle('means', '지하철'), particle('means', '손'), particle('means', '버스')]).toEqual(['로', '으로', '로']);
+    expect([particle('with', '동생'), particle('with', '친구'), particle('place', '집')]).toEqual(['이랑', '랑', '에서']);
+  });
+
+  it('mở theo buổi đã học', () => {
+    expect(particleRoles('cap-0')).toEqual([]);
+    expect(particleRoles('cap-1', id => ['cap-1:17', 'cap-1:19'].includes(id))).toEqual(['topic', 'subj']);
+    expect(particleRoles('cap-2')).toEqual(Object.keys(ROLES));
+    expect(topicLock('tro-tu', [], { roles: ['topic', 'subj'] })).not.toBe('');
+    expect(topicLock('tro-tu', [], { roles: ['topic', 'subj', 'loc', 'poss'] })).not.toBe('');
+    expect(topicLock('tro-tu', [], { roles: particleRoles('cap-1', id => ['cap-1:17', 'cap-1:19', 'cap-1:24', 'cap-1:25', 'cap-1:32'].includes(id)) })).toBe('');
+  });
+
+  it('mỗi mẫu chỉ lấy lựa chọn sai từ vai trò chắc chắn sai, không gồm chính vai trò đúng', () => {
+    for (const t of TEMPLATES) expect(t.bad).not.toContain(t.role);
+  });
+
+  it('câu hỏi: lựa chọn không trùng, một đáp án, chỉ dùng trợ từ đã học', () => {
+    const roles = ['topic', 'subj', 'loc', 'poss', 'obj'];
+    const allowed = new Set(roles.flatMap(r => ROLES[r].forms));
+    for (let seed = 1; seed < 30; seed++) {
+      const qs = particleGame(roles, 10, seeded(seed));
+      expect(qs).toHaveLength(10);
+      for (const q of qs) {
+        expect(new Set(q.options).size).toBe(q.options.length);
+        expect(q.options.length).toBeGreaterThanOrEqual(3);
+        expect(q.ko).toBe(q.show.replace(' ___', q.options[q.answer]));
+        for (const o of q.options) expect(allowed.has(o)).toBe(true);
+      }
+    }
+    const all = particleGame(Object.keys(ROLES), 40, seeded(7));
+    expect(all.some(q => q.ko.includes('로 '))).toBe(true);
+  });
+});
+
+describe('mấy giờ rồi', () => {
+  const seeded = (seed = 1) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+  it('số thuần Hàn và dạng trước đơn vị đếm', () => {
+    expect([1, 2, 3, 4, 10, 11, 20, 21, 35, 99].map(n => native(n))).toEqual(['하나', '둘', '셋', '넷', '열', '열하나', '스물', '스물하나', '서른다섯', '아흔아홉']);
+    expect([1, 2, 3, 4, 11, 20, 21, 22].map(n => native(n, true))).toEqual(['한', '두', '세', '네', '열한', '스무', '스물한', '스물두']);
+    expect(native(0)).toBe('');
+    expect(native(100)).toBe('');
+  });
+
+  it('đọc giờ: giờ thuần Hàn, phút Hán-Hàn', () => {
+    expect(clockKo(3, 30)).toBe('세 시 삼십 분');
+    expect(clockKo(12, 0)).toBe('열두 시');
+    expect(clockKo(1, 5)).toBe('한 시 오 분');
+  });
+
+  it('câu hỏi: 4 lựa chọn khác nhau, đủ 4 kiểu', () => {
+    for (let seed = 1; seed < 30; seed++) {
+      const qs = clockQuestions(10, seeded(seed));
+      expect(qs).toHaveLength(10);
+      expect(new Set(qs.map(q => q.mode)).size).toBe(4);
+      for (const q of qs) {
+        expect(new Set(q.options).size).toBe(4);
+        expect(q.options[q.answer]).toBe(q.mode === 'gio-nghe' ? q.vi : q.ko);
+      }
+    }
+  });
+
+  it('mở theo buổi đã học', () => {
+    expect(numberScope('cap-1')).toEqual({ native: false, clock: false });
+    expect(numberScope('cap-1', id => id === 'cap-1:45')).toEqual({ native: true, clock: false });
+    expect(numberScope('cap-3')).toEqual({ native: true, clock: true });
+    expect(topicLock('gio', [], { clock: false })).not.toBe('');
+    expect(topicLock('gio', [], { clock: true })).toBe('');
+    expect(topicLock('goi-mon', [], { native: false })).not.toBe('');
+    expect(topicLock('goi-mon', [], { native: true })).toBe('');
+  });
+});
+
+describe('quán ăn đêm Seoul', () => {
+  const seeded = (seed = 1) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+  it('câu gọi món và tổng tiền', () => {
+    const items = [{ dish: MENU[0], qty: 2 }, { dish: MENU[3], qty: 1 }];
+    expect(orderKo(items)).toBe('김밥 두 개하고 콜라 한 병 주세요.');
+    expect(orderVi(items)).toBe('🍙 Cơm cuộn ×2 + 🥤 Coca ×1');
+    expect(totalOf(items)).toBe(9000);
+  });
+
+  it('quán lớn dần theo hạng', () => {
+    expect(shopOf(0)).toEqual({ dishes: 6, items: 1, qty: 1 });
+    expect(shopOf(5)).toEqual({ dishes: MENU.length, items: 2, qty: 3 });
+  });
+
+  it('mỗi khách: gọi món và báo tiền đều có một đáp án đúng', () => {
+    for (const rank of [0, 2, 5]) for (let seed = 1; seed < 15; seed++) {
+      const guests = night(rank, 6, seeded(seed));
+      expect(guests).toHaveLength(6);
+      const shop = shopOf(rank), menu = MENU.slice(0, shop.dishes);
+      for (const c of guests) {
+        expect(c.items.length).toBeLessThanOrEqual(shop.items);
+        for (const it of c.items) { expect(menu).toContain(it.dish); expect(it.qty).toBeLessThanOrEqual(shop.qty); }
+        expect(c.order.options[c.order.answer]).toBe(orderVi(c.items));
+        expect(new Set(c.order.options).size).toBe(c.order.options.length);
+        expect(c.order.options.length).toBeGreaterThanOrEqual(3);
+        expect(c.total).toBe(totalOf(c.items));
+        expect(c.pay.options[c.pay.answer]).toBe(`${sino(c.total)} 원`);
+        expect(new Set(c.pay.options).size).toBe(4);
+      }
+    }
+  });
+});
+
+describe('ôn nhanh', () => {
+  const seeded = (seed = 1) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  const scope = { ...verbScope('cap-2'), roles: particleRoles('cap-2'), native: true, clock: true };
+  const pool = ['물', '밥', '책', '집', '차', '꽃', '눈', '산'].map((ko, i) => ({ ko, vi: `nghĩa ${i}` }));
+
+  it('chưa học gì: chỉ có Giá tiền, chưa trộn được', () => {
+    expect(openTopics([], null)).toEqual(['gia']);
+    expect(topicLock('tron', [], null)).not.toBe('');
+    expect(topicLock('gia', [], null)).toBe('');
+    expect(openTopics(pool, scope)).toEqual(TOPICS.map(t => t.id).filter(id => id !== 'tron'));
+  });
+
+  it('mỗi chủ đề ra 10 câu đúng loại, đáp án nằm trong lựa chọn', () => {
+    const kinds = { tu: ['tu'], gia: ['gia-nghe', 'gia-doc'], 'dong-tu': ['dong-tu'], 'tro-tu': ['tro-tu'],
+      'goi-mon': ['goi-mon', 'tinh-tien'], gio: ['gio-doc', 'gio-nghe', 'tuoi', 'dem'] };
+    for (const [id, ks] of Object.entries(kinds)) for (let seed = 1; seed < 6; seed++) {
+      const qs = quickQuestions(id, { pool, scope, n: 10, rng: seeded(seed) });
+      expect(qs.length).toBeGreaterThanOrEqual(id === 'tu' ? 4 : 10);
+      for (const q of qs) {
+        expect(ks).toContain(q.kind);
+        expect(q.answer).toBeGreaterThanOrEqual(0);
+        expect(new Set(q.options).size).toBe(q.options.length);
+      }
+    }
+  });
+
+  it('Gọi món: câu nghe gọi món luôn đi liền câu tính tiền', () => {
+    for (const id of ['goi-mon', 'tron']) for (let seed = 1; seed < 20; seed++) {
+      const qs = quickQuestions(id, { pool, scope, rank: 3, rng: seeded(seed) });
+      qs.forEach((q, i) => { if (q.kind === 'goi-mon') expect(qs[i + 1]?.kind).toBe('tinh-tien'); });
+      qs.forEach((q, i) => { if (q.kind === 'tinh-tien') expect(qs[i - 1]?.kind).toBe('goi-mon'); });
+    }
+  });
+
+  it('Trộn: chỉ lấy chủ đề đã mở, có nhiều chủ đề', () => {
+    const early = { native: false, clock: false, roles: [], forms: [], types: [] };
+    for (let seed = 1; seed < 10; seed++) {
+      const qs = quickQuestions('tron', { pool, scope: early, rng: seeded(seed) });
+      expect(qs.length).toBe(10);
+      expect(new Set(qs.map(q => q.kind.replace(/-.*/, '')))).toEqual(new Set(['tu', 'gia']));
+      const mixed = quickQuestions('tron', { pool, scope, rng: seeded(seed) });
+      expect(mixed.length).toBeGreaterThanOrEqual(10);
+      expect(mixed.length).toBeLessThanOrEqual(11);
+      expect(new Set(mixed.map(q => q.kind)).size).toBeGreaterThanOrEqual(4);
+    }
   });
 });
 

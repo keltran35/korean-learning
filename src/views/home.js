@@ -3,7 +3,7 @@ import { itemsFor, weekOf } from '../lib/course.js';
 import { planFor, planCols } from '../lib/plan.js';
 import { daySlug, levelById } from '../lib/levels.js';
 import { S, strokeLength } from '../lib/strokes.js';
-import { state, today, path, profile, reviewQueue, today0, lastBackup, todayGame } from '../state.js';
+import { state, today, path, profile, reviewQueue, today0, lastBackup, todayGame, gameHref } from '../state.js';
 import { streak, dayLog } from '../lib/stats.js';
 import { donateReady } from '../lib/support.js';
 import { daysSinceBackup } from '../lib/backup.js';
@@ -36,7 +36,7 @@ export function showHome() {
     <div>
       <p class="kick">${esc(levelById(d.level).name)} · Tuần ${wk} · ${esc(d.phase.name)}</p>
       <h1>${esc(d.label)}</h1><p class="sub">${esc(d.title)}</p>
-      <div class="acts"><a class="btn pri" href="#day-${daySlug(d)}">Vào bài hôm nay</a>${due ? `<a class="btn" href="#review">Ôn ${due} flashcard</a>` : ''}${game ? `<a class="btn" href="#game-${game.id}" title="Thử thách hôm nay: ${esc(game.name)}">${gameDone ? '✓ ' : ''}${game.icon} Chơi 2 phút</a>` : ''}</div>
+      <div class="acts"><a class="btn pri" href="#day-${daySlug(d)}">Vào bài hôm nay</a>${due ? `<a class="btn" href="#review">Ôn ${due} flashcard</a>` : ''}${game ? `<a class="btn" href="#game-${gameHref(game.id)}" title="Thử thách hôm nay: ${esc(game.name)}">${gameDone ? '✓ ' : ''}${game.icon} Chơi 2 phút</a>` : ''}</div>
       <div class="prog"><div class="bar"><i style="width:${((doneCount / total) * 100).toFixed(1)}%"></i></div>
         <span>${doneCount}/${total} buổi đã xong · hôm nay ${mins}/${profile().minutes} phút</span>
         <span>${streakText}</span>${thawed ? `<span>❄️ Đã dùng ${thawed} đóng băng cho ngày bạn quên học, chuỗi vẫn được giữ.</span>` : ''}</div>

@@ -3,7 +3,9 @@ import { migrateDone } from './lib/levels.js';
 import { buildPath, normalizeProfile } from './lib/plan.js';
 import { addCards, grade, queue, isNew, dayKey, newPerDay, dueToday } from './lib/srs.js';
 import { cardsOf } from './lib/course.js';
-import { recordPlay, emptyGameStore, buyFreeze as buy, dailyGame, lockReason, GAMES } from './lib/games.js';
+import { recordPlay, emptyGameStore, buyFreeze as buy, dailyGame, lockReason, GAMES, numberScope, migrateBest } from './lib/games.js';
+import { particleRoles } from './lib/particles.js';
+import { topicLock } from './lib/quick.js';
 import { verbScope } from './lib/conjugate.js';
 import { add, dayLog, prune, applyFreezes } from './lib/stats.js';
 import { KEYS, makeBackup } from './lib/backup.js';
@@ -41,7 +43,7 @@ export const state = {
   /** Nhật ký học: { 'YYYY-MM-DD': { m: phút, c: thẻ đã ôn, n: thẻ mới, d: buổi xong } } */
   log: store.get('kh_log', {}),
   /** Game: { best: { mã game: điểm }, plays, daily: ngày đã xong thử thách, xp, coins, freezes } */
-  game: { ...emptyGameStore(), ...store.get('kh_game', {}) },
+  game: (g => ({ ...emptyGameStore(), ...g, best: migrateBest(g?.best) }))(store.get('kh_game', {})),
   /** Các ngày nghỉ vừa được đóng băng tự động lần mở app này (để báo cho người học). */
   frozenNow: [],
 };
@@ -185,21 +187,30 @@ export function buyFreeze() {
   return { ...r, used };
 }
 
-/** Phạm vi game chia động từ theo cấp và các buổi đã xong ({ forms, types }). */
-export const conjScope = () => verbScope(profile().level, id => state.done.has(id));
+/**
+ * Phạm vi các game theo cấp và các buổi đã xong: { forms, types } (chia động từ), roles (trợ từ),
+ * native, clock (số thuần Hàn, đọc giờ).
+ */
+export const gameScope = () => {
+  const lv = profile().level, done = id => state.done.has(id);
+  return { ...verbScope(lv, done), roles: particleRoles(lv, done), ...numberScope(lv, done) };
+};
 
 /**
- * Lý do game `id` còn khoá trên máy này ('' nếu chơi được): kho từ, tiến độ chia động từ,
+ * Lý do game `id` còn khoá trên máy này ('' nếu chơi được): kho từ, tiến độ (chia động từ, trợ từ, số),
  * và Nghe chép cần trình duyệt đọc được tiếng Hàn (Web Speech).
  */
-export function gameLock(id, pool = learnedCards(), scope = conjScope()) {
+export function gameLock(id, pool = learnedCards(), scope = gameScope()) {
   if (id === 'nghe-chep' && typeof speechSynthesis === 'undefined') return 'Trình duyệt này chưa đọc được tiếng Hàn.';
   return lockReason(id, pool, scope);
 }
 
 /** Game của thử thách hôm nay, chỉ trong các game đang chơi được (null nếu chưa game nào chơi được). */
+/** Mã route để vào game `id` (#game-…): Ôn nhanh vào thẳng chủ đề Trộn nếu đã mở, không thì màn chọn chủ đề. */
+export const gameHref = id => (id === 'on-nhanh' && !topicLock('tron', learnedCards(), gameScope()) ? 'on-nhanh-tron' : id);
+
 export const todayGame = (pool = learnedCards()) => {
-  const scope = conjScope();
+  const scope = gameScope();
   return dailyGame(today0(), GAMES.map(g => g.id).filter(id => !gameLock(id, pool, scope)));
 };
 

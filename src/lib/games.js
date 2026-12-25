@@ -2,13 +2,16 @@
 // `rng` (hàm trả số trong [0, 1)) truyền vào để test được; mặc định Math.random.
 import { VERBS, FORMS, typeOf, conjugate, mistakes, variants, noteFor } from './conjugate.js';
 import { dictatable, syllables } from './dictation.js';
+import { particleQuestions } from './particles.js';
 
+/**
+ * Mỗi game một kiểu chơi khác nhau. Mọi câu trắc nghiệm chọn 1 trong 4 (nghe từ, giá tiền, chia động từ, trợ từ,
+ * gọi món, giờ) gom về "Ôn nhanh", chủ đề nằm trong src/lib/quick.js.
+ */
 export const GAMES = [
-  { id: 'nghe', icon: '🎧', name: 'Nghe chọn đúng', skill: 'Nghe', desc: 'Nghe một từ hoặc câu, chọn nghĩa đúng. Sai 3 lần là hết lượt.' },
+  { id: 'on-nhanh', icon: '⚡', name: 'Ôn nhanh', skill: 'Nghe', desc: 'Trắc nghiệm 10 câu: nghe từ, giá tiền, chia động từ, trợ từ, gọi món, giờ. Chọn một chủ đề hoặc trộn.' },
   { id: 'lat-the', icon: '🃏', name: 'Lật thẻ ghép đôi', skill: 'Từ vựng', desc: 'Lật thẻ, ghép chữ Hàn với nghĩa. Nhanh và ít lần lật sai thì nhiều điểm.' },
   { id: 'xep-cau', icon: '🧩', name: 'Xếp câu', skill: 'Ngữ pháp', desc: 'Xếp các mảnh thành câu tiếng Hàn đúng thứ tự.' },
-  { id: 'di-cho', icon: '🛒', name: 'Đi chợ, trả tiền', skill: 'Nghe', desc: 'Nghe hoặc đọc giá tiền bằng số Hán-Hàn, chọn đúng số tiền.' },
-  { id: 'chia-dong-tu', icon: '⚡', name: 'Chia động từ', skill: 'Ngữ pháp', desc: 'Chọn cách chia đúng: 아요/어요, quá khứ, 습니다, (으)세요 và bất quy tắc.' },
   { id: 'nghe-chep', icon: '📝', name: 'Nghe chép', skill: 'Nghe', desc: 'Nghe một từ hoặc câu đã học rồi gõ lại bằng chữ Hàn. App tô từng âm tiết đúng, sai.' },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);
@@ -163,6 +166,88 @@ export function priceQuestions(n = 10, rng = Math.random) {
   return out;
 }
 
+// ---- Số thuần Hàn, giờ, tuổi, đếm
+
+const UNITS = ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉'];
+const UNITS_MOD = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉'];
+const TENS = ['', '열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔'];
+
+/**
+ * Số thuần Hàn 1–99. `mod` = dạng đứng trước đơn vị đếm (한, 두, 세, 네, 스무): 3 → 셋, 3 cái → 세 개.
+ */
+export function native(n, mod = false) {
+  n = Math.floor(n);
+  if (!(n >= 1 && n <= 99)) return '';
+  const t = Math.floor(n / 10), u = n % 10;
+  if (mod && t === 2 && !u) return '스무';
+  return TENS[t] + (mod ? UNITS_MOD : UNITS)[u];
+}
+
+/** Cách đọc giờ: giờ bằng số thuần Hàn + 시, phút bằng số Hán-Hàn + 분 (3:30 → 세 시 삼십 분). */
+export const clockKo = (h, m) => `${native(h, true)} 시${m ? ` ${sino(m)} 분` : ''}`;
+const clockNum = (h, m) => `${h}:${String(m).padStart(2, '0')}`;
+
+/** Đồ vật để đếm, kèm đơn vị đếm. */
+const COUNTED = [
+  { ko: '커피', vi: 'ly cà phê', c: '잔' }, { ko: '사과', vi: 'quả táo', c: '개' }, { ko: '학생', vi: 'học sinh', c: '명' },
+  { ko: '책', vi: 'quyển sách', c: '권' }, { ko: '맥주', vi: 'chai bia', c: '병' }, { ko: '고양이', vi: 'con mèo', c: '마리' },
+];
+
+/** Phạm vi số thuần Hàn theo tiến độ: Sơ cấp 1 mở sau buổi 45 (số thuần Hàn) và 46 (giờ); từ Sơ cấp 2 đủ cả. */
+export function numberScope(level, isDone = () => false) {
+  const n = Number(String(level).replace('cap-', '')) || 0;
+  return { native: n >= 2 || (n === 1 && isDone('cap-1:45')), clock: n >= 2 || (n === 1 && isDone('cap-1:46')) };
+}
+
+/**
+ * Câu hỏi chủ đề "Giờ, tuổi, đếm" của Ôn nhanh, xoay vòng 4 kiểu:
+ * - 'gio-doc': nhìn giờ (3:30), chọn cách đọc; 'gio-nghe': nghe giờ, chọn giờ đúng;
+ * - 'tuoi': nhìn tuổi, chọn cách đọc (스물다섯 살); 'dem': nhìn số lượng, chọn cách đếm (커피 세 잔).
+ * Lựa chọn sai là lỗi hay gặp: dùng số Hán-Hàn (삼 시), quên đổi sang dạng trước đơn vị (셋 시, 스물 살), lệch một số.
+ */
+export function clockQuestions(n = 10, rng = Math.random) {
+  const pick = (a, b) => a + Math.floor(rng() * (b - a + 1));
+  const kinds = shuffle(['gio-doc', 'gio-nghe', 'tuoi', 'dem'], rng);
+  const out = [], used = new Set();
+  for (let k = 0; out.length < n && k < n * 20; k++) {
+    const mode = kinds[out.length % kinds.length];
+    let q;
+    if (mode === 'gio-doc' || mode === 'gio-nghe') {
+      const h = pick(1, 12), m = pick(0, 11) * 5, up = h % 12 + 1, down = (h + 10) % 12 + 1;
+      if (mode === 'gio-doc') {
+        const wrong = [`${sino(h)} 시${m ? ` ${sino(m)} 분` : ''}`, `${native(h)} 시${m ? ` ${sino(m)} 분` : ''}`,
+          m ? `${native(h, true)} 시 ${native(m)} 분` : '', clockKo(up, m), clockKo(down, m)];
+        q = { mode, ko: clockKo(h, m), vi: clockNum(h, m), wrong, koOptions: true, show: clockNum(h, m), note: m === 30 ? `Cũng nói: ${native(h, true)} 시 반` : '' };
+      } else {
+        const wrong = [clockNum(up, m), clockNum(down, m), clockNum(h, (m + 30) % 60), clockNum(h, m === 10 ? 20 : 10)];
+        q = { mode, ko: clockKo(h, m), vi: clockNum(h, m), wrong, koOptions: false, answerText: clockNum(h, m), note: m === 30 ? `Cũng nói: ${native(h, true)} 시 반` : '' };
+      }
+    } else if (mode === 'tuoi') {
+      const a = pick(2, 60), ten = a + (a > 50 ? -10 : 10);
+      const wrong = [`${sino(a)} 살`, `${native(a)} 살`, `${native(ten, true)} 살`, `${native(a + 1, true)} 살`];
+      q = { mode, ko: `${native(a, true)} 살`, vi: `${a} tuổi`, wrong, koOptions: true, show: `${a} tuổi` };
+    } else {
+      const it = COUNTED[pick(0, COUNTED.length - 1)], c = pick(1, 12);
+      const say = x => `${it.ko} ${native(x, true)} ${it.c}`;
+      const wrong = [`${it.ko} ${sino(c)} ${it.c}`, `${it.ko} ${native(c)} ${it.c}`, say(c + 1), say(c > 1 ? c - 1 : c + 2)];
+      q = { mode, ko: say(c), vi: `${c} ${it.vi}`, wrong, koOptions: true, show: `${c} ${it.vi}` };
+    }
+    if (used.has(q.ko)) continue;
+    used.add(q.ko);
+    const right = q.answerText || q.ko;
+    const wrong = shuffle([...new Set(q.wrong)].filter(x => x && x !== right), rng).slice(0, 3);
+    const options = shuffle([right, ...wrong], rng);
+    const { wrong: _w, answerText: _a, ...rest } = q;
+    out.push({ ...rest, options, answer: options.indexOf(right) });
+  }
+  return out;
+}
+
+// ---- Trợ từ (chủ đề của Ôn nhanh)
+
+/** Câu hỏi chọn trợ từ trong các vai trò `roles` đã học (xem particles.js). */
+export const particleGame = (roles, n = 10, rng = Math.random) => particleQuestions(roles, n, rng, shuffle);
+
 // ---- Nghe chép
 
 /**
@@ -248,15 +333,13 @@ export function buyFreeze(store) {
 // ---- Kỷ lục, thử thách hôm nay
 
 /**
- * Lý do game còn khoá (kho từ đã học chưa đủ), hoặc '' nếu chơi được. "Đi chợ" không cần từ đã học;
- * "Chia động từ" mở theo tiến độ (`scope` từ `verbScope`, không có thì coi như khoá).
+ * Lý do game còn khoá (kho từ đã học chưa đủ), hoặc '' nếu chơi được. "Ôn nhanh" luôn mở (chủ đề Giá tiền
+ * không cần từ đã học); từng chủ đề của nó khoá riêng qua `topicLock` (quick.js).
  */
 export function lockReason(id, pool, scope = null) {
-  if (id === 'nghe' && !choiceQuestions(pool, 4).length) return 'Cần học thêm vài buổi để có đủ từ.';
   if (id === 'lat-the' && !matchTiles(pool).tiles.length) return 'Cần học thêm vài buổi để có đủ từ.';
   if (id === 'xep-cau' && cleanPool(pool).filter(isSentence).length < 3) return 'Cần học thêm vài buổi có câu ví dụ dài.';
   if (id === 'nghe-chep' && dictationItems(pool, 5).length < 5) return 'Cần học thêm vài buổi để có đủ từ.';
-  if (id === 'chia-dong-tu' && !verbQuestions(scope, 1).length) return 'Mở sau buổi chia 아요/어요 (Sơ cấp 1, ngày 29).';
   return '';
 }
 
@@ -304,13 +387,22 @@ export function recordPlay(store, id, score, today, dailyId = dailyGame(today)) 
 }
 
 /** Làm sạch dữ liệu game đọc từ bản sao lưu. */
+/** Game cũ đã gộp vào game khác: kỷ lục của chúng chuyển sang game mới (lấy điểm cao nhất). */
+const MERGED = { nghe: 'on-nhanh', 'di-cho': 'on-nhanh', 'chia-dong-tu': 'on-nhanh' };
+
+/** Kỷ lục theo mã game hiện có: chuyển kỷ lục game cũ (MERGED), bỏ mã lạ và điểm không hợp lệ. */
+export function migrateBest(raw) {
+  const best = {};
+  for (const [id, x] of Object.entries(raw && typeof raw === 'object' ? raw : {})) {
+    const to = MERGED[id] || id;
+    if (gameById(to) && Number.isFinite(x) && x > 0) best[to] = Math.max(best[to] || 0, Math.round(x));
+  }
+  return best;
+}
+
 export function cleanGameStore(v) {
   if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
-  const best = {};
-  for (const g of GAMES) {
-    const x = v.best?.[g.id];
-    if (Number.isFinite(x) && x > 0) best[g.id] = Math.round(x);
-  }
+  const best = migrateBest(v.best);
   const num = x => (Number.isFinite(x) && x > 0 ? Math.round(x) : 0);
   const xp = num(v.xp);
   return {

@@ -1,34 +1,44 @@
-// Màn chơi mini-game (#game-nghe, #game-lat-the, #game-xep-cau, #game-di-cho, #game-chia-dong-tu, #game-nghe-chep).
+// Màn chơi mini-game (#game-<mã>, mã trong GAMES của src/lib/games.js).
 import { esc } from '../lib/util.js';
 import {
-  gameById, LIVES, choiceQuestions, matchTiles, sentenceQuestions, priceQuestions, verbQuestions, dictationItems,
+  gameById, LIVES, matchTiles, sentenceQuestions, dictationItems, rankOf,
   comboPoints, matchScore, sentencePoints, sameOrder,
 } from '../lib/games.js';
 import { FORMS } from '../lib/conjugate.js';
 import { compare, dictationPoints } from '../lib/dictation.js';
+import { TOPICS, topicById, topicLock, quickQuestions, OLD_GAMES } from '../lib/quick.js';
 import { daySlug } from '../lib/levels.js';
-import { state, today, learnedCards, reviewSoon, savePlay, logPlay, conjScope, gameLock } from '../state.js';
+import { state, today, learnedCards, reviewSoon, savePlay, logPlay, gameScope, gameLock } from '../state.js';
 import { enter, onLeave, view } from '../ui/shell.js';
 import { say } from '../ui/speech.js';
 import { showPractice } from './practice.js';
 
 const canSpeak = () => typeof speechSynthesis !== 'undefined';
 
-export function showGame(id) {
-  const g = gameById(id);
-  if (!g) return showPractice();
+/** `slug`: mã game, hoặc 'on-nhanh-<chủ đề>' (vd. on-nhanh-gio) để vào thẳng một chủ đề Ôn nhanh. */
+export function showGame(slug) {
+  if (OLD_GAMES[slug]) slug = `on-nhanh-${OLD_GAMES[slug]}`;
+  const topic = slug.startsWith('on-nhanh-') ? slug.slice('on-nhanh-'.length) : '';
+  const id = topic ? 'on-nhanh' : slug, g = gameById(id);
+  if (!g || (topic && !topicById(topic))) return showPractice();
   enter('practice');
-  const pool = learnedCards(), scope = conjScope(), why = gameLock(id, pool, scope);
+  const pool = learnedCards(), scope = gameScope(), why = gameLock(id, pool, scope);
 
   view().innerHTML = `<section class="band"><div class="wrap narrow">
-    <a class="back" href="#practice">‹ Luyện tập</a>
-    <h1>${g.icon} ${esc(g.name)}</h1>
+    <a class="back" href="${topic ? '#game-on-nhanh' : '#practice'}">‹ ${topic ? 'Chủ đề' : 'Luyện tập'}</a>
+    <h1>${g.icon} ${esc(g.name)}${topic ? ` · ${esc(topicById(topic).name)}` : ''}</h1>
     <div id="gm"></div>
   </div></section>`;
   const box = view().querySelector('#gm');
 
   if (why) {
     box.innerHTML = `<p>${esc(why)}</p><div class="acts"><a class="btn pri" href="#day-${daySlug(today())}">Vào bài hôm nay</a><a class="btn" href="#practice">Game khác</a></div>`;
+    return;
+  }
+  if (id === 'on-nhanh' && !topic) return topicPicker(box, pool, scope);
+  const topicWhy = topic && topicLock(topic, pool, scope);
+  if (topicWhy) {
+    box.innerHTML = `<p>${esc(topicWhy)}</p><div class="acts"><a class="btn pri" href="#game-on-nhanh">Chọn chủ đề khác</a></div>`;
     return;
   }
 
@@ -40,36 +50,84 @@ export function showGame(id) {
   const stopAll = () => { for (const t of timers) { clearTimeout(t); clearInterval(t); } timers.clear(); };
   onLeave(() => { stopAll(); if (!over) logPlay((Date.now() - t0) / 1000); });
 
-  const end = (score, missed = []) => {
+  // `extra`: HTML (đã escape) hiện thêm dưới điểm, vd. doanh thu của quán.
+  const end = (score, missed = [], extra = '') => {
     over = true; stopAll();
     logPlay((Date.now() - t0) / 1000);
     reviewSoon(missed.map(m => m.ko));
     const r = savePlay(id, score);
     box.innerHTML = `<div class="gm-res">
       <p class="rv-big">${score} điểm</p>
+      ${extra}
       <p>${r.best ? '🏆 Kỷ lục mới!' : `Kỷ lục: ${state.game.best[id] || score} điểm`}${r.daily ? ' · ✓ Xong thử thách hôm nay' : ''}</p>
       <p class="hint">Điểm tích lũy: ${state.game.xp} · còn lại để đổi: ${state.game.coins}</p>
       ${r.rankUp ? `<p class="gm-up">🎉 Lên hạng: ${r.rankUp.icon} <b>${esc(r.rankUp.name)}</b></p>` : ''}
       ${missed.length ? `<h2>Cần ôn lại</h2><ul class="gm-miss">${missed.map(m =>
         `<li><button class="ko" type="button">${esc(m.ko)}</button> <span>${esc(m.vi)}</span></li>`).join('')}</ul>
         <p class="hint">Các từ này đã có trong Flashcard sẽ được hẹn ôn lại hôm nay.</p>` : ''}
-      <div class="acts gap-top"><button class="btn pri" type="button" id="gmAgain">Chơi lại</button><a class="btn" href="#practice">Game khác</a></div>
+      <div class="acts gap-top"><button class="btn pri" type="button" id="gmAgain">Chơi lại</button>${topic ? '<a class="btn" href="#game-on-nhanh">Chủ đề khác</a>' : ''}<a class="btn" href="#practice">Game khác</a></div>
     </div>`;
-    box.querySelector('#gmAgain').onclick = () => showGame(id);
+    box.querySelector('#gmAgain').onclick = () => showGame(slug);
   };
 
   const ctx = { box, later, every, end };
-  ({ nghe: runListen, 'lat-the': runMatch, 'xep-cau': runSentence, 'di-cho': runPrice, 'chia-dong-tu': runVerbs, 'nghe-chep': runDictation })[id](ctx, pool, scope);
+  if (id === 'on-nhanh') return runQuick(ctx, pool, scope, topic);
+  ({ 'lat-the': runMatch, 'xep-cau': runSentence, 'nghe-chep': runDictation })[id](ctx, pool, scope);
 }
 
-// ---- Trắc nghiệm có mạng và combo (dùng cho "Nghe chọn đúng", "Đi chợ" và "Chia động từ")
+// ---- Ôn nhanh: chọn chủ đề
+
+function topicPicker(box, pool, scope) {
+  box.innerHTML = `<p class="lead">10 câu chọn 1 trong 4, sai 3 lần là hết lượt. Đúng liên tiếp thì điểm tăng dần.</p>
+    <div class="gm-list">${TOPICS.map(t => {
+      const why = topicLock(t.id, pool, scope);
+      const body = `<span class="gm-ic">${t.icon}</span><span><b>${esc(t.name)}</b><small>${esc(t.desc)}</small>${why ? `<em>${esc(why)}</em>` : ''}</span>`;
+      return why ? `<div class="gm-card off" aria-disabled="true">${body}</div>` : `<a class="gm-card" href="#game-on-nhanh-${t.id}">${body}</a>`;
+    }).join('')}</div>`;
+}
+
+// ---- Ôn nhanh: lời hỏi và cách trình bày theo loại câu (kind trong src/lib/quick.js)
+
+const KIND_TOPIC = { 'gia-nghe': 'gia', 'gia-doc': 'gia', 'gio-doc': 'gio', 'gio-nghe': 'gio', tuoi: 'gio', dem: 'gio', 'tinh-tien': 'goi-mon' };
+
+/** Thêm audio/show/ask cho một câu; máy không có giọng đọc thì câu nghe hiện thành chữ. */
+function present(q, speak) {
+  const listen = (ask, askRead) => (speak ? { ...q, audio: q.ko, ask } : { ...q, show: q.ko, ask: askRead });
+  switch (q.kind) {
+    case 'tu': return listen('Nghe rồi chọn nghĩa đúng:', 'Đọc rồi chọn nghĩa đúng:');
+    case 'gia-nghe': return listen('Người bán nói giá. Bạn trả bao nhiêu?', 'Giá này là bao nhiêu?');
+    case 'gia-doc': return { ...q, show: q.vi, koOptions: true, ask: 'Đọc giá này thế nào?' };
+    case 'dong-tu': return { ...q, ask: `Chia từ này (${q.verb.vi}) ở dạng ${FORMS[q.form]}:` };
+    case 'tro-tu': return { ...q, ask: `Chọn trợ từ cho chỗ trống (${q.vi})` };
+    case 'gio-doc': return { ...q, ask: 'Đọc giờ này thế nào?' };
+    case 'gio-nghe': return listen('Nghe rồi chọn giờ đúng:', 'Đây là mấy giờ?');
+    case 'tuoi': return { ...q, ask: 'Đọc tuổi này thế nào?' };
+    case 'dem': return { ...q, ask: 'Đếm thế nào cho đúng?' };
+    case 'goi-mon': return listen('Khách gọi món. Khách gọi gì?', 'Khách gọi món. Khách gọi gì?');
+    case 'tinh-tien': return { ...q, ask: 'Khách hỏi 얼마예요? Cộng hoá đơn rồi chọn cách báo giá:' };
+    default: return { ...q, ask: '' };
+  }
+}
+
+function runQuick(ctx, pool, scope, topic) {
+  const speak = canSpeak();
+  const qs = quickQuestions(topic, { pool, scope, rank: rankOf(state.game.xp).i, n: 10 }).map(q => {
+    const p = present(q, speak);
+    // Trộn: ghi biểu tượng chủ đề trước lời hỏi để người chơi biết đang ở chủ đề nào.
+    return topic === 'tron' ? { ...p, ask: `${topicById(KIND_TOPIC[q.kind] || q.kind)?.icon || ''} ${p.ask}`.trim() } : p;
+  });
+  choiceGame(ctx, qs);
+}
+
+// ---- Trắc nghiệm có mạng và combo
 
 /**
- * `qs`: [{ ko, vi, options, answer, audio?, show?, koOptions? }]
- * - audio: câu app đọc khi hiện câu hỏi; show: chữ hiện to (khi không nghe); koOptions: lựa chọn là chữ Hàn;
- *   miss: mục ghi vào "Cần ôn lại" khi sai (mặc định { ko, vi }).
+ * `qs`: [{ ko, vi, options, answer, ask, audio?, show?, bill?, koOptions?, miss?, note? }]
+ * - ask: lời hỏi; audio: câu app đọc khi hiện câu hỏi; show: chữ hiện to (khi không nghe);
+ *   bill: các dòng hoá đơn { icon, ko, vi, qty, price }; koOptions: lựa chọn là chữ Hàn;
+ *   miss: mục (hoặc mảng mục) ghi vào "Cần ôn lại" khi sai (mặc định { ko, vi }); note: dòng giải thích sau khi trả lời.
  */
-function choiceGame({ box, later, end }, qs, ask) {
+function choiceGame({ box, later, end }, qs) {
   let i = 0, lives = LIVES, streak = 0, score = 0, lock = false;
   const missed = [];
 
@@ -78,8 +136,9 @@ function choiceGame({ box, later, end }, qs, ask) {
     lock = false;
     box.innerHTML = `<div class="quiz">
       <div class="gm-top"><span>Câu ${i + 1}/${qs.length}</span><span aria-label="Còn ${lives} mạng">${'❤️'.repeat(lives)}${'🤍'.repeat(LIVES - lives)}</span><span>${score} điểm${streak > 1 ? ` · x${Math.min(5, streak)}` : ''}</span></div>
-      <p class="quiz-q">${esc(ask(q))}</p>
+      <p class="quiz-q">${esc(q.ask)}</p>
       ${q.show ? `<p class="gm-show">${esc(q.show)}</p>` : ''}
+      ${q.bill ? `<ul class="qa-bill">${q.bill.map(b => `<li>${b.icon} ${esc(b.vi)} <span class="gm-ko">${esc(b.ko)}</span> ×${b.qty}<span>${esc(b.price)}</span></li>`).join('')}</ul>` : ''}
       ${q.audio ? '<p><button class="btn gm-say" type="button" id="gmSay">🔊 Nghe lại</button></p>' : ''}
       <div class="quiz-opts">${q.options.map((o, k) => `<button class="choice" type="button" data-k="${k}"><b>${k + 1}</b><span${q.koOptions ? ' class="gm-ko"' : ''}>${esc(o)}</span></button>`).join('')}</div>
       <p class="gm-fb" id="gmFb" aria-live="polite"></p></div>`;
@@ -94,32 +153,12 @@ function choiceGame({ box, later, end }, qs, ask) {
     const btns = box.querySelectorAll('[data-k]');
     btns.forEach(b => (b.disabled = true));
     btns[q.answer].classList.add('ok');
-    if (ok) { streak++; score += comboPoints(streak); } else { btns[k].classList.add('bad'); streak = 0; lives--; missed.push(q.miss || { ko: q.ko, vi: q.vi }); }
-    box.querySelector('#gmFb').innerHTML = `${ok ? '✓ Đúng' : '✗ Chưa đúng'}: <b class="gm-ko">${esc(q.ko)}</b> = ${esc(q.vi)}`;
+    if (ok) { streak++; score += comboPoints(streak); } else { btns[k].classList.add('bad'); streak = 0; lives--; missed.push(...[].concat(q.miss || { ko: q.ko, vi: q.vi })); }
+    box.querySelector('#gmFb').innerHTML = `${ok ? '✓ Đúng' : '✗ Chưa đúng'}: <b class="gm-ko">${esc(q.ko)}</b> = ${esc(q.vi)}${q.note ? `<br><small>${esc(q.note)}</small>` : ''}`;
     if (!q.audio || !ok) say(q.ko);
     later(() => (++i < qs.length && lives > 0 ? render() : end(score, missed)), ok ? 1100 : 2200);
   };
   render();
-}
-
-function runListen(ctx, pool) {
-  const speak = canSpeak();
-  const qs = choiceQuestions(pool, 10).map(q => ({ ...q, audio: speak ? q.ko : '', show: speak ? '' : q.ko }));
-  choiceGame(ctx, qs, () => (speak ? 'Nghe rồi chọn nghĩa đúng:' : 'Máy chưa có giọng đọc. Đọc rồi chọn nghĩa đúng:'));
-}
-
-function runPrice(ctx) {
-  const speak = canSpeak();
-  const qs = priceQuestions(10).map(q => {
-    const listen = q.mode === 'nghe' && speak;
-    if (q.mode === 'nghe' && !speak) return { ...q, show: q.ko, koOptions: false };
-    return listen ? { ...q, audio: q.ko } : { ...q, show: q.vi, koOptions: true };
-  });
-  choiceGame(ctx, qs, q => (q.audio ? 'Người bán nói giá. Bạn trả bao nhiêu?' : q.koOptions ? 'Đọc giá này thế nào?' : 'Giá này là bao nhiêu?'));
-}
-
-function runVerbs(ctx, pool, scope) {
-  choiceGame(ctx, verbQuestions(scope, 10), q => `Chia từ này (${q.verb.vi}) ở dạng ${FORMS[q.form]}:`);
 }
 
 // ---- Nghe chép

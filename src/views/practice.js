@@ -2,13 +2,13 @@
 import { esc } from '../lib/util.js';
 import { GAMES, rankOf, FREEZE_PRICE, FREEZE_MAX } from '../lib/games.js';
 import { daySlug } from '../lib/levels.js';
-import { state, today, today0, learnedCards, buyFreeze, todayGame, conjScope, gameLock } from '../state.js';
+import { state, today, today0, learnedCards, buyFreeze, todayGame, gameScope, gameLock, gameHref } from '../state.js';
 import { toast } from '../ui/dom.js';
 import { enter, view } from '../ui/shell.js';
 
 export function showPractice() {
   enter('practice');
-  const pool = learnedCards(), scope = conjScope(), daily = todayGame(pool), dailyDone = state.game.daily === today0();
+  const pool = learnedCards(), scope = gameScope(), daily = todayGame(pool), dailyDone = state.game.daily === today0();
   const g = GAMES.find(x => x.id === daily);
 
   view().innerHTML = `<section class="band"><div class="wrap narrow">
@@ -18,7 +18,7 @@ export function showPractice() {
       <span><b>Luyện viết</b><small>Tô chữ theo mẫu, xem thứ tự nét, viết nhớ và chấm điểm.</small></span></a>
     <h2>Game</h2>
     ${pointsHTML()}
-    ${g ? `<p class="note">${dailyDone ? '✓ Đã xong thử thách hôm nay' : 'Thử thách hôm nay'}: <a href="#game-${g.id}">${g.icon} ${esc(g.name)}</a>${dailyDone ? '. Mai có game khác.' : '. Chơi một lượt để hoàn thành.'}</p>` : ''}
+    ${g ? `<p class="note">${dailyDone ? '✓ Đã xong thử thách hôm nay' : 'Thử thách hôm nay'}: <a href="#game-${gameHref(g.id)}">${g.icon} ${esc(g.name)}</a>${dailyDone ? '. Mai có game khác.' : '. Chơi một lượt để hoàn thành.'}</p>` : ''}
     <div class="gm-list">${GAMES.map(x => {
       const why = gameLock(x.id, pool, scope), best = state.game.best[x.id];
       const meta = why || (best ? `Kỷ lục: ${best} điểm` : 'Chưa chơi lần nào');

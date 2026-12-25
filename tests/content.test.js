@@ -203,6 +203,12 @@ describe('game chia động từ mở đúng buổi', () => {
     expect(days.find(d => d.n === 33)?.md).toMatch(/Bất quy tắc ㅂ/);
     expect(title(51)).toMatch(/Quá khứ/);
   });
+
+  // ROLES (src/lib/particles.js) và numberScope (src/lib/games.js) cũng gắn với số buổi Sơ cấp 1.
+  it('buổi trợ từ, số thuần Hàn và giờ giấc đúng số buổi', () => {
+    const want = { 17: /은 \/ 는/, 19: /이 \/ 가/, 24: /에 있어요/, 25: /의/, 32: /을 \/ 를/, 39: /랑/, 45: /Số thuần Hàn/, 46: /Giờ/, 48: /에/, 50: /에서/ };
+    for (const [n, re] of Object.entries(want)) expect(title(+n)).toMatch(re);
+  });
 });
 
 describe('hướng dẫn sử dụng', () => {
@@ -214,6 +220,8 @@ describe('hướng dẫn sử dụng', () => {
     expect(tabs.length).toBe(5);
     for (const t of tabs) expect(guide, `thiếu tab ${t}`).toContain(`Tab ${t}`);
     for (const g of GAMES) expect(guide, `thiếu game ${g.name}`).toContain(g.name);
+    const { TOPICS } = await import('../src/lib/quick.js');
+    for (const t of TOPICS) expect(guide, `thiếu chủ đề Ôn nhanh ${t.name}`).toContain(t.name);
     for (const [name] of PLAN) expect(guide, `thiếu phần ${name}`).toContain(name);
   });
 

@@ -88,6 +88,9 @@ a.sr{font-weight:600}
 .gl{margin:8px 0}
 .gl>summary{cursor:pointer;padding:10px 0;font-size:17px}
 .gl>summary small{color:var(--mut);font-size:13px}
+.qa-bill{list-style:none;padding:0;margin:8px 0 12px}
+.qa-bill li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+.qa-bill li>span:last-child{margin-left:auto;font-weight:600}
 .credit{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--mut)}
 .credit p{margin:4px 0}
 .md{font-size:16.5px}

@@ -116,19 +116,30 @@ Mỗi ngày app chỉ đưa thêm một ít thẻ mới (5 thẻ với 15 phút,
 - Thứ tự chung: trên → dưới, trái → phải.
 - Trong một âm tiết: phụ âm đầu → nguyên âm → patchim.
 
-**6 mini-game** (mỗi lượt khoảng 2 phút, chỉ dùng từ và ngữ pháp trong các buổi bạn đã học):
+**4 mini-game**, mỗi game một kiểu chơi khác nhau (mỗi lượt khoảng 2 phút, chỉ dùng từ và ngữ pháp trong các buổi bạn đã học):
 
 | Game | Cách chơi | Điểm |
 | --- | --- | --- |
-| 🎧 Nghe chọn đúng | Nghe từ hoặc câu, chọn nghĩa đúng trong 4 đáp án. 10 câu, 3 mạng ❤️ | Đúng liên tiếp thì điểm tăng dần, tối đa x5 |
+| ⚡ Ôn nhanh | Trắc nghiệm chọn 1 trong 4 theo chủ đề (xem bảng dưới). 10 câu, 3 mạng ❤️. Sau mỗi câu app cho biết đáp án và giải thích | Đúng liên tiếp thì điểm tăng dần, tối đa x5 |
 | 🃏 Lật thẻ ghép đôi | 12 thẻ úp: ghép chữ Hàn với nghĩa. Lật thẻ chữ Hàn thì app đọc to | Nhanh và ít lần lật sai thì nhiều điểm |
 | 🧩 Xếp câu | Chạm các mảnh theo đúng thứ tự để thành câu. 5 câu | 20 điểm mỗi câu; dùng **🔊 Gợi ý** (nghe cả câu) thì 10 điểm |
-| 🛒 Đi chợ, trả tiền | Nghe giá tiền rồi chọn số đúng, hoặc nhìn số rồi chọn cách đọc bằng số Hán-Hàn. 10 câu, 3 mạng | Như Nghe chọn đúng |
-| ⚡ Chia động từ | Cho một động từ hoặc tính từ (vd. 듣다), chọn cách chia đúng: hiện tại 아요/어요, quá khứ 았/었어요, trang trọng 습니다/ㅂ니다, kính ngữ (으)세요. Đáp án sai là lỗi người học hay mắc, như 듣어요. 10 câu, 3 mạng | Như Nghe chọn đúng |
 | 📝 Nghe chép | App đọc một từ hoặc câu đã học, bạn gõ lại bằng chữ Hàn (bấm **🐢 Nghe chậm** nếu cần). App tô xanh âm tiết đúng, gạch đỏ chỗ thiếu hoặc sai. Không cần gõ dấu câu. 8 câu | Chép đúng hết 20 điểm; sai một phần thì theo số âm tiết đúng, tối đa 10 |
 
+Chủ đề của **Ôn nhanh** (mở dần theo bài đã học):
+
+| Chủ đề | Nội dung | Mở khi |
+| --- | --- | --- |
+| 🎲 Trộn | Mỗi câu một chủ đề, trong các chủ đề bạn đã mở | Có từ 2 chủ đề |
+| 🎧 Nghe từ | Nghe từ hoặc câu đã học, chọn nghĩa đúng | Có đủ từ đã học |
+| 🛒 Giá tiền | Nghe giá rồi chọn số đúng, hoặc nhìn số rồi chọn cách đọc bằng số Hán-Hàn | Luôn mở |
+| 🔤 Chia động từ | Chọn cách chia đúng: hiện tại 아요/어요, quá khứ 았/었어요, trang trọng 습니다/ㅂ니다, kính ngữ (으)세요. Đáp án sai là lỗi hay mắc, như 듣어요; sau mỗi câu app cho biết từ thuộc loại bất quy tắc nào | Sơ cấp 1 buổi 29 (hiện tại); buổi 33 thêm bất quy tắc ㅂ, buổi 51 thêm quá khứ. Từ Sơ cấp 2 đủ 4 dạng và mọi bất quy tắc (ㅂ ㄷ 르 ㄹ ㅡ ㅎ ㅅ) |
+| 🔗 Trợ từ | Điền trợ từ vào chỗ trống (vd. 밥___ 먹어요 → 을). Chỉ hỏi trợ từ đã học, có giải thích quy tắc patchim | Sơ cấp 1 buổi 32 (을/를); các buổi trợ từ sau đó (이랑/랑, 에, 에서) thêm vào câu hỏi |
+| 🏮 Gọi món | Nghe khách gọi món (김밥 두 개하고 콜라 한 병 주세요), chọn đúng món và số lượng; câu tiếp theo cộng hoá đơn và chọn cách báo giá. Thực đơn dài dần theo danh hiệu (6 món, mỗi danh hiệu thêm 2, tối đa 14); từ 🍜 Thực khách sành ăn khách gọi 2 món một lúc | Sơ cấp 1 buổi 45 (số thuần Hàn) |
+| ⏰ Giờ, tuổi, đếm | Đọc giờ (giờ thuần Hàn 한 시, phút Hán-Hàn 삼십 분), nghe giờ chọn đồng hồ đúng, đọc tuổi (스무 살), đếm đồ vật (사과 세 개) | Sơ cấp 1 buổi 46 (giờ giấc) |
+
+- Từ Sơ cấp 2 trở lên, mọi chủ đề đều mở (Nghe từ vẫn cần có từ đã học).
+- Máy không có giọng đọc tiếng Hàn thì câu nghe hiện thành chữ để đọc.
 - Game bị khoá khi bạn chưa học đủ từ. Xếp câu cần câu ví dụ dài, nên ở Sơ cấp 1 mở từ khoảng buổi 22.
-- Chia động từ mở theo bài đã học. Ở Sơ cấp 1: xong buổi 29 (chia 아요/어요) thì mở dạng hiện tại, xong buổi 33 thêm bất quy tắc ㅂ, xong buổi 51 thêm quá khứ. Từ Sơ cấp 2 trở lên có đủ 4 dạng và mọi loại bất quy tắc (ㅂ ㄷ 르 ㄹ ㅡ ㅎ ㅅ). Sau mỗi câu, app cho biết từ đó thuộc loại nào.
 - Nghe chép cần giọng đọc tiếng Hàn trên máy và bàn phím tiếng Hàn (xem mục **Gõ chữ Hàn** bên dưới).
 - Từ trả lời sai hiện trong mục **Cần ôn lại** ở màn kết quả, và (nếu đã có trong bộ Flashcard) được hẹn ôn lại ngay hôm nay.
 - Thời gian chơi được cộng vào số phút học hôm nay.
