@@ -7,7 +7,7 @@ import { LEVELS, SKILLS, levelByDir } from '../src/lib/levels.js';
 import { parseQuiz } from '../src/lib/quiz.js';
 import { splitMcq, mcqKeys } from '../src/lib/mcq.js';
 import { contentFiles, contentDir, levelDirs, loadDir } from './helpers.js';
-import { parseScenes, checkScenes } from '../src/lib/world.js';
+import { parseScenes, checkScenes, parseGreets, checkGreets } from '../src/lib/world.js';
 import { parseGoods, checkGoods, MAP } from '../src/lib/town.js';
 import { PEOPLE, PLACES } from '../src/ui/seoul-art.js';
 
@@ -238,6 +238,10 @@ describe('một năm ở Seoul', () => {
     }
     for (const s of scenes) expect(s.lv === 0 ? placed.has(s.alt) : placed.has(s.id), `${s.id} chưa có chỗ trên bản đồ`).toBe(true);
     for (const id of Object.keys(goods)) expect(MAP[id], id).toBeTruthy();
+    // Lời chào: người có thật, cờ là mã cảnh hoặc sự kiện của code; ai có cảnh trên bản đồ cũng nên có câu chào.
+    const greets = parseGreets(loadDir('the-gioi'));
+    expect(checkGreets(greets, scenes, new Set(Object.keys(PEOPLE)))).toEqual([]);
+    for (const who of ['ba-kim', 'minji', 'truong-phong']) expect(greets[who]?.length, who).toBeGreaterThan(2);
     // Cửa hàng tiện lợi, quán cà phê mở cả cuối tuần: cảnh của cửa phải ghi `Ngày: cả tuần`, không thì cuối tuần cửa đóng.
     for (const s of scenes.filter(x => ['tien-loi', 'ca-phe'].includes(x.place))) expect(s.days, s.id).toBe('ca');
     // Cảnh có trả tiền thì phải biết giá ({giá}, cảnh Nhập môn chưa học đọc số thì {giá-số}).

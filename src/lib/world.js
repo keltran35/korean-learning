@@ -39,6 +39,7 @@ const pair = s => {
  * Đọc các cảnh trong Markdown. Mỗi cảnh:
  *   ## Cảnh: ca-phe – Mua cà phê
  *   Khung: Sáng · Nơi: ca-phe · Người: nv-cafe · Mở sau: 45 · Việc: Mua cà phê mang đi · Cần thân: minji 2 · Ngày: thường
+ *   (tuỳ chọn: Cần cờ: mã cảnh đã từng chơi hoặc sự kiện trong CODE_FLAGS · Một lần: có (chơi xong một lần là thôi) · Tùy chọn: có (việc không bắt buộc))
  *   (bản rút gọn cho người học Nhập môn thêm: Cấp: Nhập môn · Thay cho: mã cảnh Sơ cấp 1 cùng chỗ; Mở sau tính theo buổi Nhập môn)
  *   > nv-cafe: 어서 오세요. = Xin mời vào.      (nhân vật nói)
  *   * Bạn đưa thẻ.                              (lời dẫn)
@@ -58,7 +59,7 @@ export function parseScenes(md) {
     const line = raw.trim();
     let m;
     if ((m = raw.match(/^## Cảnh:\s*([a-z0-9-]+)\s*[–-]\s*(.+)$/))) {
-      sc = { id: m[1], name: m[2].trim(), slot: '', place: '', npc: '', after: 0, lv: 1, alt: '', kind: '', task: '', need: null, days: 'thuong', steps: [] };
+      sc = { id: m[1], name: m[2].trim(), slot: '', place: '', npc: '', after: 0, lv: 1, alt: '', kind: '', task: '', need: null, days: 'thuong', req: '', once: false, opt: false, steps: [] };
       scenes.push(sc);
       last = null;
     } else if (/^## /.test(raw)) {
@@ -81,6 +82,9 @@ export function parseScenes(md) {
         else if (key === 'Kiểu') sc.kind = val === 'email' ? 'email' : val === 'tin nhắn' ? 'tin' : '?';
         else if (key === 'Ngày') sc.days = val === 'cuối tuần' ? 'cuoi' : val === 'cả tuần' ? 'ca' : 'thuong';
         else if (key === 'Cần thân') { const [who, n] = val.split(/\s+/); sc.need = { who, n: Number(n) || 1 }; }
+        else if (key === 'Cần cờ') sc.req = val;
+        else if (key === 'Một lần') sc.once = val === 'có' || '?';
+        else if (key === 'Tùy chọn') sc.opt = val === 'có' || '?';
       }
     } else if ((m = line.match(/^>\s*([a-z0-9-]+):\s*(.+)$/))) {
       last = { type: 'say', who: m[1], ...pair(m[2]), replies: [], accept: [] };
@@ -122,6 +126,10 @@ export function checkScenes(scenes, known) {
     if (s.lv < 0) errs.push(`${at}: Cấp chỉ ghi được "Nhập môn"`);
     if (s.kind === '?') errs.push(`${at}: Kiểu chỉ ghi được "email" hoặc "tin nhắn"`);
     if (s.alt && !scenes.some(x => x.id === s.alt && x.lv === 1)) errs.push(`${at}: Thay cho cảnh lạ "${s.alt}"`);
+    if (s.req && !CODE_FLAGS.includes(s.req) && !scenes.some(x => x.id === s.req)) errs.push(`${at}: Cần cờ lạ "${s.req}" (phải là mã cảnh hoặc ${CODE_FLAGS.join(', ')})`);
+    if (s.req === s.id) errs.push(`${at}: Cần cờ chính cảnh này thì không bao giờ mở`);
+    if (s.once === '?') errs.push(`${at}: Một lần chỉ ghi được "có"`);
+    if (s.opt === '?') errs.push(`${at}: Tùy chọn chỉ ghi được "có"`);
     if (!s.steps.some(st => st.replies?.length)) errs.push(`${at}: không có lượt nào để người chơi đáp`);
     const fills = JSON.stringify(s.steps).match(/\{[^{}"]+\}/g) || [];
     for (const f of new Set(fills)) if (!FILLS.includes(f.slice(1, -1))) errs.push(`${at}: chỗ điền lạ ${f}`);
@@ -168,15 +176,25 @@ export const SEASON_NAMES = { spring: 'Mùa xuân', summer: 'Mùa hạ', autumn:
 
 /**
  * Cảnh chơi được: đã học tới buổi `after` (Sơ cấp 1; từ Sơ cấp 2 trở lên mở hết), đủ độ thân nếu cảnh cần.
- * `ctx`: { level ('cap-1'…), isDone(mã buổi), rel: { người: điểm } }.
+ * Cảnh `Cần cờ` chỉ mở khi sự kiện đó đã xảy ra, cảnh `Một lần` đóng hẳn sau lần chơi đầu.
+ * `ctx`: { level ('cap-1'…), isDone(mã buổi), rel: { người: điểm }, seen: sự kiện đã xảy ra (flagsOf) }.
  */
-export function sceneOpen(s, { level = 'cap-1', isDone = () => false, rel = {} } = {}) {
+export function sceneOpen(s, { level = 'cap-1', isDone = () => false, rel = {}, seen = {} } = {}) {
   const n = Number(String(level).replace('cap-', '')) || 0;
   // Cảnh Nhập môn: mở theo buổi Nhập môn; người đã lên cấp cao hơn thì coi như đã học.
   const learned = s.lv === 0 ? n >= 1 || !s.after || isDone(`cap-0:${s.after}`)
     : n >= 2 || (n === 1 && (!s.after || isDone(`cap-1:${s.after}`)));
-  return learned && (!s.need || (rel[s.need.who] || 0) >= s.need.n);
+  return learned && (!s.need || (rel[s.need.who] || 0) >= s.need.n) && (!s.req || !!seen[s.req]) && (!s.once || !seen[s.id]);
 }
+
+/**
+ * Sự kiện do code ghi (không phải cảnh), dùng trong `Cần cờ`: giup-nhom (ở lại làm thêm giúp nhóm, dùng được cả trong
+ * lời chào), dung-gio-3 (đi làm đúng giờ 3 ngày liền, tính từ `ontime`).
+ */
+export const CODE_FLAGS = ['giup-nhom', 'dung-gio-3'];
+
+/** Sự kiện đã xảy ra: { mã cảnh hoặc CODE_FLAGS: ngày gần nhất } (`seen` của kh_world, thêm dung-gio-3 theo `ontime`). */
+export const flagsOf = w => ({ ...(w?.seen || {}), ...((w?.ontime || 0) >= 3 && { 'dung-gio-3': w.date || '' }) });
 
 /** Cảnh có diễn ra hôm nay không: `Ngày` mặc định ngày thường, `cuối tuần` chỉ thứ 7, CN, `cả tuần` ngày nào cũng được. */
 export const onDay = (s, weekend) => s.days === 'ca' || (s.days === 'cuoi') === !!weekend;
@@ -188,7 +206,8 @@ export function sceneLock(s, ctx = {}) {
   if (s.lv === 0 && n < 1 && s.after && !ctx.isDone?.(`cap-0:${s.after}`)) return `Mở sau buổi ${s.after} (Nhập môn).`;
   if (s.lv !== 0 && n < 1) return `Mở khi bạn ${s.after ? `học Sơ cấp 1 tới buổi ${s.after}` : 'lên Sơ cấp 1'} (bạn đang học Nhập môn).`;
   if (n === 1 && s.after && !ctx.isDone?.(`cap-1:${s.after}`)) return `Mở sau buổi ${s.after} (Sơ cấp 1).`;
-  return `Cần thân hơn với ${s.need.who}.`;
+  if (s.need && (ctx.rel?.[s.need.who] || 0) < s.need.n) return `Cần thân hơn với ${s.need.who}.`;
+  return 'Chưa tới lúc.';
 }
 
 /** Cảnh dùng cho chỗ `id` theo cấp: người học Nhập môn gặp bản rút gọn (Thay cho: id) nếu có. */
@@ -198,11 +217,12 @@ export function pickScene(scenes, id, { level = 'cap-1' } = {}) {
 }
 
 /**
- * Cảnh của các chỗ `ids` (theo cấp, xem pickScene) còn khoá vì chưa học tới (không tính khoá vì độ thân),
+ * Cảnh của các chỗ `ids` (theo cấp, xem pickScene) còn khoá vì chưa học tới (không tính khoá vì độ thân; bỏ cảnh sự kiện
+ * `Cần cờ`/`Một lần` để giữ bất ngờ),
  * cảnh Nhập môn trước rồi theo buổi mở: [{ id, lv, after, task }].
  */
 export function upcomingScenes(scenes, ids, ctx = {}) {
-  return [...new Set(ids)].map(id => pickScene(scenes, id, ctx)).filter(s => s && !sceneOpen({ ...s, need: null }, ctx))
+  return [...new Set(ids)].map(id => pickScene(scenes, id, ctx)).filter(s => s && !s.req && !s.once && !sceneOpen({ ...s, need: null }, ctx))
     .sort((a, b) => a.lv - b.lv || a.after - b.after).map(s => ({ id: s.id, lv: s.lv, after: s.after, task: s.task }));
 }
 
@@ -259,9 +279,10 @@ export const newToday = (date, list = []) => ({ date, t: START, loc: 'pho', x: M
  * { day: số ngày đã sống ở Seoul, date: ngày thật của ngày game hiện tại, rel: { người: độ thân },
  *   m: { cảnh: độ thạo 0–3 }, plays: số cảnh đã chơi, name/vi: tên nhân vật (Hàn/Việt), look: 'nu' | 'nam',
  *   cash: ví { mệnh giá: số tờ }, today: buổi sáng đang chơi (newToday) hoặc null,
- *   ended: ngày đã xong buổi sáng lần đầu (để chơi lại không bị trừ độ thân nữa) }
+ *   ended: ngày đã tới công ty/hết ngày lần đầu (để chơi lại không bị trừ độ thân nữa),
+ *   seen: { mã cảnh hoặc sự kiện CODE_FLAGS: ngày gần nhất xảy ra }, ontime: số ngày làm liền đi đúng giờ }
  */
-export const emptyWorld = () => ({ day: 0, date: null, rel: {}, m: {}, plays: 0, name: '란', vi: 'Lan', look: 'nu', cash: { ...START_CASH }, today: null, ended: null });
+export const emptyWorld = () => ({ day: 0, date: null, rel: {}, m: {}, plays: 0, name: '란', vi: 'Lan', look: 'nu', cash: { ...START_CASH }, today: null, ended: null, seen: {}, ontime: 0 });
 
 /** Sang ngày thật mới thì mở ngày game mới: đếm ngày, nạp tiền tiêu trong ngày, buổi sáng mới với danh sách mua `list`. */
 export function startDay(w, date, list = []) {
@@ -275,7 +296,7 @@ export const replayDay = (w, list = []) => ({ ...w, today: newToday(w.date, list
 
 /**
  * Ghi kết quả một cảnh. `res`: { first (số lượt đáp đúng ngay lần đầu), total (số lượt cần đáp), rel: { người: ±n },
- * easy (đã bấm "Dễ hơn") }. Độ thạo +1 khi đúng ngay ≥ 80% số lượt và không bấm Dễ hơn (tối đa 3), −1 khi dưới 50%.
+ * easy (đã bấm "Dễ hơn"), date (ghi vào `seen`) }. Độ thạo +1 khi đúng ngay ≥ 80% số lượt và không bấm Dễ hơn (tối đa 3), −1 khi dưới 50%.
  */
 export function finishScene(w, scene, res) {
   const s = { ...emptyWorld(), ...w, rel: { ...(w?.rel || {}) }, m: { ...(w?.m || {}) } };
@@ -283,6 +304,7 @@ export function finishScene(w, scene, res) {
   const cur = s.m[scene.id] || 0;
   s.m[scene.id] = ratio >= 0.8 && !res.easy ? Math.min(MASTERY_MAX, cur + 1) : ratio < 0.5 ? Math.max(0, cur - 1) : cur;
   addRel(s.rel, res.rel);
+  if (res.date) s.seen = { ...s.seen, [scene.id]: res.date };
   s.plays += 1;
   return s;
 }
@@ -292,30 +314,33 @@ function addRel(rel, d = {}) {
   for (const [who, n] of Object.entries(d)) rel[who] = Math.max(0, Math.min(10, (rel[who] || 0) + n));
 }
 
+/** Ghi một sự kiện do code xảy ra hôm `date` (xem CODE_FLAGS). */
+export const markSeen = (w, flag, date) => ({ ...w, seen: { ...(w.seen || {}), [flag]: date } });
+
 /** Đổi độ thân ngoài cảnh (vd. đi làm muộn). */
 export const bumpRel = (w, d) => { const rel = { ...w.rel }; addRel(rel, d); return { ...w, rel }; };
 
-/** Hết buổi sáng: đi làm muộn thì trưởng nhóm bớt thân (−1), chỉ tính lần xong đầu tiên trong ngày. */
+/** Tới công ty (hoặc hết ngày mà không đi làm): đi muộn thì trưởng nhóm bớt thân (−1) và chuỗi đúng giờ `ontime` về 0; chỉ tính lần đầu trong ngày. */
 export function endMorning(w, late) {
   if (w.ended === w.date) return w;
-  const s = { ...w, ended: w.date };
+  const s = { ...w, ended: w.date, ontime: late ? 0 : (w.ontime || 0) + 1 };
   return late ? bumpRel(s, { 'truong-phong': -1 }) : s;
 }
 
 /**
- * Việc trong ngày, theo khung giờ. `open`: { bien (số biển cần tìm, Nhập môn), scenes: [{ id, task, slot, kind, errand }]
+ * Việc trong ngày, theo khung giờ. `open`: { bien (số biển cần tìm, Nhập môn), scenes: [{ id, task, slot, kind, errand, opt }]
  * các cảnh đã mở có trên bản đồ hôm nay (errand: cảnh giao việc đi lấy tài liệu ở máy in) }, `weekend`.
  * Ngày thường phải tới công ty trước 9:00, tối về nhà đi ngủ; cuối tuần không đi làm.
- * Trả về [{ id, vi, slot, done }] theo thứ tự khung giờ.
+ * Cảnh `opt` và việc mua cà phê là việc tùy chọn (không làm cũng không sao). Trả về [{ id, vi, slot, done, opt }] theo thứ tự khung giờ.
  */
 export function dayTasks(today, open, weekend, goodsVi = {}) {
   const did = today.did, t = [];
-  const add = (id, vi, slot, done = !!did[id]) => t.push({ id, vi, slot, done });
+  const add = (id, vi, slot, done = !!did[id], opt = false) => t.push({ id, vi, slot, done, opt });
   if (open.bien) add('bien', `Nghe rồi tìm đúng ${open.bien} biển hiệu trên phố`, 'sang');
   for (const s of open.scenes || []) {
     if (s.id === 'tien-loi') add('mua', `Mua ${today.list.map(k => (goodsVi[k] || k).toLowerCase()).join(' và ')} ở cửa hàng tiện lợi`, 'sang');
-    else if (s.id === 'ca-phe') add('cafe', 'Mua một ly americano đá mang đi', 'sang');
-    else add(s.id, `${s.kind === 'email' ? '📧 ' : s.kind === 'tin' ? '💬 ' : ''}${s.task}`, s.slot || 'sang');
+    else if (s.id === 'ca-phe') add('cafe', 'Mua một ly americano đá mang đi', 'sang', !!did.cafe, true);
+    else add(s.id, `${s.kind === 'email' ? '📧 ' : s.kind === 'tin' ? '💬 ' : ''}${s.task}`, s.slot || 'sang', !!did[s.id], !!s.opt);
     if (s.errand && did['in-cho']) add('in', 'Lấy tài liệu ở máy in, đưa trưởng nhóm', s.slot || 'sang');
   }
   if (!weekend) add('den', 'Tới công ty trước 9:00 (đi tàu từ ga 강남 tới ga 역삼)', 'sang');
@@ -390,6 +415,9 @@ export function cleanWorld(v) {
     cash,
     today: today && today.date === v.date ? today : null,
     ended: isDate(v.ended) ? v.ended : null,
+    seen: Object.fromEntries(Object.entries(v.seen && typeof v.seen === 'object' && !Array.isArray(v.seen) ? v.seen : {})
+      .filter(([k, d]) => key(k) && isDate(d)).slice(0, 500)),
+    ontime: int(v.ontime, 1000),
   };
 }
 
@@ -443,4 +471,59 @@ export function judge(step, input, loose = false) {
 /** Một câu đáp '~' hoặc '-' có trùng với câu người chơi gõ không (để hiện đúng ghi chú, vd. nói trống không). */
 export function matchReply(step, input) {
   return step.replies.find(r => r.kind !== '+' && compare(r.ko, input).exact) || null;
+}
+
+// ---- Lời chào thường ngày (mục `## Lời chào: người`), nhớ chuyện cũ theo sự kiện
+
+/**
+ * Đọc lời chào: dòng `- 한국어 = nghĩa` (chào thường) hoặc `- cờ: 한국어 = nghĩa` (chỉ nói 1–3 ngày sau sự kiện `cờ`,
+ * là mã cảnh hoặc CODE_FLAGS). Trả về { người: [{ flag, ko, vi }] }.
+ */
+export function parseGreets(md) {
+  const out = {};
+  let who = null;
+  for (const raw of String(md).replace(/\r/g, '').split('\n')) {
+    let m;
+    if ((m = raw.match(/^## Lời chào:\s*([a-z0-9-]+)\s*$/))) { who = m[1]; out[who] ??= []; }
+    else if (/^## /.test(raw)) who = null;
+    else if (who && (m = raw.trim().match(/^-\s+(?:([a-z0-9-]+):\s+)?(.+)$/))) out[who].push({ flag: m[1] || '', ...pair(m[2]) });
+  }
+  return out;
+}
+
+/** Số ngày từ `a` tới `b` ('YYYY-MM-DD'). */
+export const daysBetween = (a, b) => {
+  const t = d => { const [y, m, n] = d.split('-').map(Number); return Date.UTC(y, m - 1, n); };
+  return Math.round((t(b) - t(a)) / 864e5);
+};
+
+/**
+ * Chọn lời chào hôm `date`: có sự kiện xảy ra trong 1–3 ngày trước (`seen`) thì nói câu nhớ chuyện đó (sự kiện mới nhất),
+ * không thì một câu chào thường, đổi theo ngày. Không có câu nào thì null.
+ */
+export function greetFor(lines = [], seen = {}, date = '', salt = '') {
+  const recent = lines.filter(l => l.flag && seen[l.flag] && date && daysBetween(seen[l.flag], date) >= 1 && daysBetween(seen[l.flag], date) <= 3)
+    .sort((a, b) => (seen[b.flag] > seen[a.flag] ? 1 : seen[b.flag] < seen[a.flag] ? -1 : 0));
+  if (recent.length) return recent[0];
+  const plain = lines.filter(l => !l.flag);
+  if (!plain.length) return null;
+  const h = [...`${date}${salt}`].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
+  return plain[h % plain.length];
+}
+
+/** Kiểm tra lời chào: người có thật, cờ là mã cảnh hoặc CODE_FLAGS, câu có nghĩa. */
+export function checkGreets(greets, scenes, people) {
+  const errs = [];
+  for (const [who, lines] of Object.entries(greets)) {
+    if (!people.has(who)) errs.push(`Lời chào: người lạ "${who}"`);
+    if (!lines.some(l => !l.flag)) errs.push(`Lời chào ${who}: cần ít nhất một câu chào thường (không có cờ)`);
+    for (const l of lines) {
+      if (!l.vi) errs.push(`Lời chào ${who}: "${l.ko}" thiếu nghĩa`);
+      // dung-gio-3 tính theo hôm nay nên không bao giờ rơi vào "1–3 ngày trước".
+      if (l.flag === 'dung-gio-3') errs.push(`Lời chào ${who}: cờ dung-gio-3 chỉ dùng cho Cần cờ`);
+      if (l.flag && !CODE_FLAGS.includes(l.flag) && !scenes.some(s => s.id === l.flag)) errs.push(`Lời chào ${who}: cờ lạ "${l.flag}"`);
+      for (const f of l.ko.match(/\{[^{}]+\}/g) || []) if (!FILLS.includes(f.slice(1, -1))) errs.push(`Lời chào ${who}: chỗ điền lạ ${f}`);
+    }
+  }
+  return errs;
 }

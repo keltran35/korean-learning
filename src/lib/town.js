@@ -33,7 +33,7 @@ export const MAP = {
     ],
     spots: [
       { id: 'nha', kind: 'door', at: [125, 216], hit: [95, 120, 60, 80], to: 'nha', vi: 'Nhà bạn' },
-      { id: 'ba-kim', kind: 'npc', pos: [186, 236], at: [186, 262], scenes: ['thang-may', 've-nha'], hours: [[0, 9 * 60], [18 * 60, 24 * 60]] },
+      { id: 'ba-kim', kind: 'npc', pos: [186, 236], at: [186, 262], scenes: ['thang-may', 'ba-kim-chuyen-pho', 'nho-ba-kim', 've-nha'], hours: [[0, 9 * 60], [18 * 60, 18 * 60 + 30]] }, // tối 18:30 bà vào nhà: ở lại làm thêm thì lỡ gặp
       { id: 'tien-loi', kind: 'door', at: [360, 216], hit: [330, 120, 60, 80], to: 'tien-loi', scene: 'tien-loi', vi: 'Cửa hàng tiện lợi' },
       { id: 'ca-phe', kind: 'door', at: [595, 216], hit: [565, 120, 60, 80], to: 'ca-phe', scene: 'ca-phe', vi: 'Quán cà phê' },
       { id: 'ga', kind: 'door', at: [600, 462], hit: [520, 400, 160, 120], to: 'ga', vi: 'Ga 강남' },
@@ -152,8 +152,8 @@ export const MAP = {
     ],
     spots: [
       { id: 'ra', kind: 'door', at: [180, 446], hit: [150, 440, 60, 40], to: 'pho-cty', vi: 'Thang máy xuống' },
-      { id: 'truong-phong', kind: 'npc', pos: [196, 98], at: [196, 160], hit: [156, 16, 80, 118], scenes: ['lich-hop'] },
-      { id: 'minji', kind: 'npc', pos: [275, 198], at: [275, 262], hit: [235, 116, 80, 118], scenes: ['gioi-thieu', 'tim-do'], hours: [[0, 12 * 60], [13 * 60, 24 * 60]] },
+      { id: 'truong-phong', kind: 'npc', pos: [196, 98], at: [196, 160], hit: [156, 16, 80, 118], scenes: ['park-khen', 'park-cam-on', 'lich-hop'] },
+      { id: 'minji', kind: 'npc', pos: [275, 198], at: [275, 262], hit: [235, 116, 80, 118], scenes: ['gioi-thieu', 'minji-viet-nam', 'tim-do'], hours: [[0, 12 * 60], [13 * 60, 24 * 60]] },
       { id: 'ban', kind: 'desk', at: [85, 262], hit: [40, 150, 90, 84], scenes: ['tn-chao', 'email-in', 'tn-an-trua', 'email-hop-mai', 'tn-ve'], vi: 'Bàn của bạn' },
       { id: 'may-in', kind: 'printer', at: [318, 384], hit: [292, 290, 52, 70], vi: 'Máy in' },
     ],
@@ -173,7 +173,7 @@ export const MAP = {
       { id: 'ra', kind: 'door', at: [90, 386], hit: [60, 380, 60, 40], to: 'pho-cty', vi: 'Ra phố' },
       { id: 'menu', kind: 'look', at: [100, 110], hit: [30, 8, 150, 60], vi: 'Bảng menu' },
       { id: 'nv-quan-an', kind: 'npc', staff: true, pos: [285, 94], at: [285, 150], hit: [245, 16, 80, 110], scenes: ['an-trua'], vi: 'Quầy' },
-      { id: 'minji-trua', kind: 'npc', who: 'minji', pos: [150, 222], at: [150, 280], hit: [128, 142, 44, 84], scenes: ['chuyen-cuoi-tuan'], hours: [[12 * 60, 13 * 60]] },
+      { id: 'minji-trua', kind: 'npc', who: 'minji', pos: [150, 222], at: [150, 280], hit: [128, 142, 44, 84], scenes: ['minji-ap-luc', 'chuyen-cuoi-tuan'], hours: [[12 * 60, 13 * 60]] },
     ],
   },
 };

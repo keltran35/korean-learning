@@ -4,7 +4,7 @@
 import { esc } from '../lib/util.js';
 import {
   parseScenes, sceneOpen, sceneLock, finishScene, modeFor, relChange, scenePoints, fillScene, fillText, nameFills,
-  startDay, replayDay, endMorning, bumpRel, upcomingScenes, pickScene, dayTasks, talkScene, onDay, SLOTS, isWeekend, dayName, seasonOf, SEASON_NAMES, cleanName, cleanViName, NAMES,
+  startDay, replayDay, endMorning, bumpRel, upcomingScenes, pickScene, dayTasks, talkScene, onDay, markSeen, parseGreets, greetFor, weekday, SLOTS, isWeekend, dayName, seasonOf, SEASON_NAMES, cleanName, cleanViName, NAMES,
 } from '../lib/world.js';
 import {
   MAP, blocked, findPath, slide, stepTo, spotNear, spotAt, cameraAt, dirOf, clockText, START, WORK, LUNCH, OFF, MIDNIGHT, COST, WALK, slotAt, present, workUntil,
@@ -20,12 +20,13 @@ import { say } from '../ui/speech.js';
 import { enter, onLeave, view } from '../ui/shell.js';
 import { toast } from '../ui/dom.js';
 
-let scenes = null, goods = null;
+let scenes = null, goods = null, greets = {};
 async function load() {
   if (scenes) return;
   const md = await worldMarkdown();
   scenes = parseScenes(md);
   goods = parseGoods(md);
+  greets = parseGreets(md);
 }
 let gen = 0;
 
@@ -123,8 +124,9 @@ function town() {
   const placedIds = [...new Set(dayMaps.flatMap(id => idsOf(MAP[id])))];
   const tasks = () => dayTasks(T, {
     bien: signOn ? signList.length : 0,
-    scenes: placedIds.map(sceneOf).filter(s => s && sceneToday(s) && sceneOpen(s, ctx))
-      .map(s => ({ id: s.alt || s.id, task: s.task, slot: s.slot, kind: s.kind, errand: s.steps.some(st => st.act === 'in') })),
+    // Cảnh một lần vừa chơi hôm nay vẫn hiện (đã xong) dù từ giờ đã đóng.
+    scenes: placedIds.map(sceneOf).filter(s => s && sceneToday(s) && (sceneOpen(s, ctx) || T.did[s.alt || s.id]))
+      .map(s => ({ id: s.alt || s.id, task: s.task, slot: s.slot, kind: s.kind, opt: s.opt, errand: s.steps.some(st => st.act === 'in') })),
   }, weekend, goodVi);
 
   view().innerHTML = `<div class="sw-game" id="swGame">
@@ -171,9 +173,10 @@ function town() {
   const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); };
 
   const map = () => MAP[T.loc];
-  // Người chỉ có mặt theo giờ (`hours`); người trên phố, ở ga chỉ xuất hiện khi có cảnh đã mở. Vùng chạm = quanh hình người.
+  // Người chỉ có mặt theo giờ (`hours`); người trên phố, ở ga chỉ xuất hiện khi có cảnh đã mở hoặc đã từng nói chuyện (met). Vùng chạm = quanh hình người.
+  const met = id => { const sc = sceneOf(id); return !!sc && !!ctx.seen[sc.id]; };
   const indoorsWork = () => T.loc === 'cong-ty' || T.loc === 'quan-an';
-  const spots = () => map().spots.filter(s => s.kind !== 'npc' || (present(s, T.t) && (s.staff || indoorsWork() || (s.scenes || []).some(open))))
+  const spots = () => map().spots.filter(s => s.kind !== 'npc' || (present(s, T.t) && (s.staff || indoorsWork() || (s.scenes || []).some(id => open(id) || met(id)))))
     .map(s => (s.hit || !s.pos ? s : { ...s, hit: [s.pos[0] - 22, s.pos[1] - 80, 44, 84] }));
   const whoOf = s => s.who || s.id;
   const closed = () => new Set(['tien-loi', 'ca-phe'].filter(id => !open(id)));
@@ -219,7 +222,7 @@ function town() {
     $('#swSeason').textContent = `${{ spring: '🌸', summer: '☀️', autumn: '🍂', winter: '❄️' }[season] || '🌿'} ${seasonName}`;
     game.dataset.season = season;
     const part = slotAt(T.t);
-    const left = tasks().filter(t => !t.done && t.slot === part).length;
+    const left = tasks().filter(t => !t.done && !t.opt && t.slot === part).length;
     $('#swBadge').textContent = left || '';
     // Ánh sáng môi trường đổi theo giờ ở các cảnh ngoài trời.
     const outdoors = ['pho', 'pho-cty', 'cong-vien'].includes(T.loc);
@@ -313,9 +316,9 @@ function town() {
     later(() => { if (bubbles.delete(b)) el.remove(); }, ms);
   };
   const clearBubbles = () => { for (const b of bubbles) b.el.remove(); bubbles.clear(); };
-  const npcSay = (who, ko) => {
+  const npcSay = (who, ko, vi = '') => {
     const s = spots().find(p => whoOf(p) === who);
-    if (s?.pos) bubble(who, s.pos[0], s.pos[1] - 76, `<span class="gm-ko">${esc(ko)}</span>`, { ms: 3200 });
+    if (s?.pos) bubble(who, s.pos[0], s.pos[1] - 76, `<span class="gm-ko">${esc(ko)}</span>${vi ? `<small class="sw-bvi">${esc(vi)}</small>` : ''}`, { ms: vi ? 4200 : 3200 });
     say(ko);
   };
   const meSay = (ko, bad) => bubble('me', x, y - 76, `<span class="gm-ko">${esc(ko)}</span>`, { cls: bad ? 'me bad' : 'me', ms: bad ? 2000 : 1600 });
@@ -476,14 +479,14 @@ function town() {
     return `${intro}<h3 class="sw-dh">🔒 Sắp mở</h3><ul class="sw-tasks sw-soon">${soon.slice(0, 3).map(s => `<li>${when(s)}: ${esc(s.task)}</li>`).join('')}</ul>`;
   };
 
-  // Danh sách việc chia theo khung giờ; việc của khung đã qua mà chưa làm thì đánh dấu lỡ.
+  // Danh sách việc chia theo khung giờ; việc chính của khung đã qua mà chưa làm thì đánh dấu lỡ, việc tùy chọn (☆) bỏ qua cũng không sao.
   const tasksHtml = () => {
     const all = tasks(), now = SLOTS.findIndex(s => s.id === slotAt(T.t));
     return SLOTS.map((sl, i) => {
       const list = all.filter(t => t.slot === sl.id);
       if (!list.length) return '';
       return `<h3 class="sw-dh${i === now ? ' now' : ''}">${sl.icon} ${sl.name}${i === now ? ' · bây giờ' : ''}</h3>
-        <ul class="sw-tasks">${list.map(t => `<li class="${t.done ? 'done' : i < now && !T.end ? 'miss' : ''}">${t.done ? '✅' : i < now ? '⏭️' : '⬜'} ${esc(t.vi)}</li>`).join('')}</ul>`;
+        <ul class="sw-tasks">${list.map(t => `<li class="${[t.done ? 'done' : !t.opt && i < now && !T.end ? 'miss' : '', t.opt ? 'opt' : ''].join(' ').trim()}">${t.done ? '✅' : t.opt ? '☆' : i < now ? '⏭️' : '⬜'} ${esc(t.vi)}${t.opt ? ' <small>(tùy chọn)</small>' : ''}</li>`).join('')}</ul>`;
     }).join('');
   };
   function drawDrawer() {
@@ -550,10 +553,41 @@ function town() {
     if (part !== 'trua' && !T.did[key] && T.did.vao) { T.did[key] = true; points(10); }
     addTime(until - T.t);
     closeSheet();
-    toast(until === LUNCH ? '🍚 12:00 rồi! Giờ nghỉ trưa: ra quán 엄마손 식당 ăn với Minji.' : until === OFF ? '🌆 18:00, tan làm! Đi tàu về nhà thôi.' : '⏰ 13:00, vào làm buổi chiều.');
     save();
     drawNpcs();
     refresh();
+    if (until === OFF && overtimeDay && T.did.vao && !T.did['tang-ca-hoi']) return askOvertime();
+    toast(until === LUNCH ? '🍚 12:00 rồi! Giờ nghỉ trưa: ra quán 엄마손 식당 ăn với Minji.' : until === OFF ? '🌆 18:00, tan làm! Đi tàu về nhà thôi.' : '⏰ 13:00, vào làm buổi chiều.');
+  }
+  // Thứ 3, thứ 5: lúc tan làm trưởng nhóm nhờ ở lại 30 phút. Ở lại thì thân hơn với trưởng nhóm, về đúng giờ thì kịp gặp bà Kim.
+  const overtimeDay = !weekend && [2, 4].includes(weekday(date));
+  const OVERTIME = 30;
+  const KIM_IN = MAP.pho.spots.find(s => s.id === 'ba-kim').hours.at(-1)[1];
+  function askOvertime() {
+    T.did['tang-ca-hoi'] = true;
+    save();
+    const ko = '오늘 일이 좀 많아요. 30분만 도와줄 수 있어요?';
+    npcSay('truong-phong', ko);
+    openSheet('confirm', `<p><b>박 팀장님:</b> <button class="ko" type="button" data-say="${esc(ko)}">${esc(ko)}</button><br><small>Hôm nay việc hơi nhiều. Bạn giúp thêm 30 phút được không?</small></p>
+      <p class="hint">Ở lại: trưởng nhóm thân hơn (❤️ +1), +10 điểm, về nhà muộn hơn. Về đúng giờ: không bị trừ gì, kịp gặp bà Kim trước cửa nhà (bà vào nhà lúc ${clockText(KIM_IN)}).</p>
+      <div class="acts"><button class="btn pri" type="button" id="swStay">💪 Ở lại giúp (tới ${clockText(OFF + OVERTIME)})</button><button class="btn" type="button" id="swLeave">🏠 Về đúng giờ</button></div>`);
+    $('#swStay').onclick = () => {
+      T.did['tang-ca'] = true;
+      closeSheet();
+      addTime(OVERTIME);
+      points(10);
+      // Chơi lại cùng ngày thì không cộng độ thân lần nữa.
+      const again = state.world.seen?.['giup-nhom'] === date;
+      save(markSeen(again ? state.world : bumpRel(state.world, { 'truong-phong': 1 }), 'giup-nhom', date));
+      drawNpcs({ 'truong-phong': 'vui' });
+      refresh();
+      npcSay('truong-phong', fillText('{tên} 씨, 정말 고마워요!', fills()), 'Cảm ơn bạn nhiều nhé!');
+    };
+    $('#swLeave').onclick = () => {
+      closeSheet();
+      npcSay('truong-phong', '괜찮아요. 내일 봐요!', 'Không sao. Mai gặp nhé!');
+      toast('🌆 Tan làm đúng giờ! Đi tàu về nhà thôi.');
+    };
   }
   function printer() {
     if (!T.did['in-cho'] || T.did['in-cam']) return toast('Máy in 프린터 không có tài liệu nào.');
@@ -690,8 +724,12 @@ function town() {
     refresh();
   }
 
-  // Câu chào khi không còn chuyện gì để nói.
+  // Câu chào khi không còn chuyện gì để nói: lấy từ `## Lời chào:` (nhắc lại chuyện vừa xảy ra trong 3 ngày), dự phòng IDLE.
   const IDLE = { 'ba-kim': '좋은 하루 보내요!', minji: '화이팅!', 'truong-phong': '수고해요.', 'nv-quan-an': '어서 오세요!', 'nguoi-ga': '좋은 하루 보내세요!' };
+  const greet = who => {
+    const g = greetFor(greets[who], ctx.seen, date, who + slotAt(T.t));
+    return g ? npcSay(who, fillText(g.ko, fills()), fillText(g.vi, fills())) : npcSay(who, IDLE[who] || '안녕하세요!');
+  };
   function npc(s) {
     const who = whoOf(s);
     if (T.loc === 'tien-loi') {
@@ -726,9 +764,10 @@ function town() {
       return startTalk(sc, {}, 0, null);
     }
     // Chưa học tới cảnh của khung giờ này thì nói rõ; không thì chỉ chào lại.
-    const lockedSc = (s.scenes || []).map(sceneOf).find(x => x && !sceneOpen(x, ctx) && x.slot === part && !T.did[x.alt || x.id]);
+    // Cảnh sự kiện (Cần cờ, Một lần) khoá thì không báo, để giữ bất ngờ.
+    const lockedSc = (s.scenes || []).map(sceneOf).find(x => x && !x.req && !x.once && onDay(x, weekend) && !sceneOpen(x, ctx) && x.slot === part && !T.did[x.alt || x.id]);
     if (lockedSc) toast(sceneLock(lockedSc, ctx));
-    npcSay(who, IDLE[who] || '안녕하세요!');
+    greet(who);
   }
 
   function pickup() {
@@ -790,7 +829,7 @@ function town() {
     const before = state.world.m[sc.id] || 0;
     T.did[sc.alt || sc.id] = true;
     after();
-    save(finishScene(state.world, sc, { first: res.first, total: res.total, rel: { [sc.npc]: d }, easy: res.easy }));
+    save(finishScene(state.world, sc, { first: res.first, total: res.total, rel: { [sc.npc]: d }, easy: res.easy, date }));
     const after2 = state.world.m[sc.id] || 0;
     const pts = scenePoints(res, res.easy ? 'chon' : res.mode);
     points(pts);
@@ -890,12 +929,13 @@ function town() {
     closeDrawer();
     drawAct();
     drawHud();
-    const all = tasks(), done = all.filter(t => t.done).length;
+    const all = tasks(), main = all.filter(t => !t.opt), extra = all.filter(t => t.opt && t.done).length;
+    const done = main.filter(t => t.done).length;
     const work = weekend ? '' : !T.did.vao ? '❌ Hôm nay bạn không tới công ty: trưởng nhóm Park không vui.' : T.did.den ? '✅ Đi làm đúng giờ.' : '⏰ Hôm nay đi làm muộn.';
     openSheet('end', `<div class="sw-end">
       <h2 class="sw-h">🌙 Hết ngày ${state.world.day} ở Seoul</h2>
       ${note ? `<p class="sw-tip warn">${esc(note)}</p>` : ''}
-      <p>${done}/${all.length} việc · ngủ lúc ${clockText(T.t)} · +${T.pts} điểm hôm nay · ví còn ${won(cashTotal(state.world.cash))}</p>
+      <p>${done}/${main.length} việc chính${extra ? ` · ${extra} việc thêm` : ''} · ngủ lúc ${clockText(T.t)} · +${T.pts} điểm hôm nay · ví còn ${won(cashTotal(state.world.cash))}</p>
       ${work ? `<p>${work}</p>` : ''}
       ${tasksHtml()}
       <p class="hint">Mai (ngày thật) quay lại để sống tiếp ngày ${state.world.day + 1} ở Seoul.</p>

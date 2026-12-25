@@ -319,7 +319,7 @@ describe('sao lưu', () => {
     kh_log: { '2026-03-01': { m: 30, c: 1, n: 1, d: 1 } },
     kh_game: { best: { 'on-nhanh': 120 }, plays: 2, daily: '2026-03-01', xp: 240, coins: 40, freezes: 1 },
     kh_world: {
-      day: 3, date: '2026-03-01', ended: '2026-03-01', rel: { minji: 2 }, m: { 'ca-phe': 1 }, plays: 7, name: '마이', vi: 'Mai', look: 'nu', cash: { 10000: 2, 500: 1 },
+      day: 3, date: '2026-03-01', ended: '2026-03-01', seen: { 'di-dao-minji': '2026-02-28' }, ontime: 2, rel: { minji: 2 }, m: { 'ca-phe': 1 }, plays: 7, name: '마이', vi: 'Mai', look: 'nu', cash: { 10000: 2, 500: 1 },
       today: { date: '2026-03-01', t: 480, loc: 'tien-loi', x: 200, y: 300, list: ['우유', '빵'], bag: ['우유'], did: { chao: true }, cup: 1, end: false, pts: 30 },
     },
     kh_theme: 'dark',
@@ -1471,5 +1471,86 @@ describe('onDay: cảnh theo ngày trong tuần', () => {
     const ctx = { level: 'cap-2', isDone: () => true, rel: {} };
     expect(talkScene([sc], ['a'], { ...ctx, weekend: true }, {}, 'sang')).toBe(null);
     expect(talkScene([sc], ['a'], { ...ctx, weekend: false }, {}, 'sang')).toBe(sc);
+  });
+});
+
+describe('Seoul Đợt 2: cờ sự kiện, cảnh một lần, việc tùy chọn, lời chào nhớ chuyện cũ', async () => {
+  const W = await import('../src/lib/world.js');
+  const md = `## Cảnh: di-dao – Đi dạo
+Khung: Sáng · Nơi: cong-vien · Người: minji · Mở sau: 0 · Ngày: cuối tuần · Tùy chọn: có · Việc: Đi dạo
+> minji: 안녕하세요. = Chào.
++ 안녕하세요. = Chào.
+- 안녕. = Chào. | 반말
+
+## Cảnh: nhac-lai – Nhắc lại
+Khung: Trưa · Nơi: cong-ty · Người: minji · Mở sau: 0 · Cần cờ: di-dao · Một lần: có · Việc: Nhắc lại
+> minji: 좋았어요. = Vui thật.
++ 저도요. = Tôi cũng vậy.
+- 싫어요. = Không thích. | lạnh lùng
+
+## Lời chào: minji
+- 화이팅! = Cố lên!
+- 좋은 아침이에요. = Chào buổi sáng.
+- di-dao: 주말 재미있었어요! = Cuối tuần vui ghê!
+- giup-nhom: 어제 고마웠어요. = Hôm qua cảm ơn nhé.
+`;
+  const sc = W.parseScenes(md);
+  const ctx = { level: 'cap-2', isDone: () => true, rel: {} };
+  it('đọc Cần cờ, Một lần, Tùy chọn; kiểm tra cờ lạ', () => {
+    expect(sc[0]).toMatchObject({ opt: true, once: false, req: '' });
+    expect(sc[1]).toMatchObject({ req: 'di-dao', once: true, opt: false });
+    const known = { places: new Set(['cong-vien', 'cong-ty']), people: new Set(['minji']) };
+    expect(W.checkScenes(sc, known)).toEqual([]);
+    expect(W.checkScenes([{ ...sc[1], req: 'khong-co' }], known).join()).toMatch(/Cần cờ lạ/);
+    expect(W.checkScenes([{ ...sc[1], once: '?' }, sc[0]], known).join()).toMatch(/Một lần/);
+  });
+  it('Cần cờ mở sau sự kiện, Một lần đóng sau khi chơi', () => {
+    expect(W.sceneOpen(sc[1], { ...ctx, seen: {} })).toBe(false);
+    expect(W.sceneLock(sc[1], { ...ctx, seen: {} })).toBe('Chưa tới lúc.');
+    expect(W.sceneOpen(sc[1], { ...ctx, seen: { 'di-dao': '2026-03-07' } })).toBe(true);
+    expect(W.sceneOpen(sc[1], { ...ctx, seen: { 'di-dao': '2026-03-07', 'nhac-lai': '2026-03-09' } })).toBe(false);
+    expect(W.upcomingScenes(sc, ['di-dao', 'nhac-lai'], { level: 'cap-1', isDone: () => false })).toEqual([]);
+  });
+  it('finishScene ghi ngày vào seen; markSeen; flagsOf thêm dung-gio-3 khi đúng giờ 3 ngày liền', () => {
+    const w = W.finishScene(W.emptyWorld(), sc[0], { first: 1, total: 1, rel: {}, date: '2026-03-07' });
+    expect(w.seen).toEqual({ 'di-dao': '2026-03-07' });
+    expect(W.markSeen(w, 'giup-nhom', '2026-03-10').seen).toEqual({ 'di-dao': '2026-03-07', 'giup-nhom': '2026-03-10' });
+    expect(W.flagsOf({ ...w, ontime: 2 })['dung-gio-3']).toBeUndefined();
+    expect(W.flagsOf({ ...w, ontime: 3, date: '2026-03-10' })['dung-gio-3']).toBe('2026-03-10');
+  });
+  it('endMorning đếm chuỗi đúng giờ, đi muộn về 0, chỉ tính lần đầu trong ngày', () => {
+    let w = { ...W.emptyWorld(), date: '2026-03-02' };
+    w = W.endMorning(w, false);
+    expect(w.ontime).toBe(1);
+    expect(W.endMorning(w, true).ontime).toBe(1);
+    w = W.endMorning({ ...w, date: '2026-03-03' }, false);
+    expect(w.ontime).toBe(2);
+    expect(W.endMorning({ ...w, date: '2026-03-04' }, true).ontime).toBe(0);
+  });
+  it('dayTasks đánh dấu việc tùy chọn (cảnh opt, cà phê)', () => {
+    const today = { list: [], did: { cafe: true }, end: false };
+    const t = W.dayTasks(today, { scenes: [{ id: 'ca-phe' }, { id: 'di-dao', task: 'Đi dạo', slot: 'sang', opt: true }, { id: 'x', task: 'Việc chính', slot: 'sang' }] }, true);
+    expect(t.find(x => x.id === 'cafe')).toMatchObject({ opt: true, done: true });
+    expect(t.find(x => x.id === 'di-dao').opt).toBe(true);
+    expect(t.find(x => x.id === 'x').opt).toBe(false);
+  });
+  it('lời chào: nhớ sự kiện trong 3 ngày, sự kiện mới nhất trước, không thì chào thường theo ngày', () => {
+    const g = W.parseGreets(md);
+    expect(g.minji).toHaveLength(4);
+    expect(W.checkGreets(g, sc, new Set(['minji']))).toEqual([]);
+    expect(W.checkGreets({ minji: [{ flag: 'la', ko: '네', vi: 'Vâng' }] }, sc, new Set(['minji'])).length).toBe(2);
+    const seen = { 'di-dao': '2026-03-07', 'giup-nhom': '2026-03-08' };
+    expect(W.greetFor(g.minji, seen, '2026-03-09').ko).toBe('어제 고마웠어요.');
+    expect(W.greetFor(g.minji, { 'di-dao': '2026-03-07' }, '2026-03-09').ko).toBe('주말 재미있었어요!');
+    const later = W.greetFor(g.minji, seen, '2026-03-20');
+    expect(later.flag).toBe('');
+    expect(W.greetFor(g.minji, {}, '2026-03-20')).toEqual(later);
+    expect(W.greetFor([], {}, '2026-03-20')).toBeNull();
+  });
+  it('cleanWorld giữ seen (ngày hợp lệ) và ontime', () => {
+    const c = W.cleanWorld({ seen: { 'di-dao': '2026-03-07', 'X!': '2026-03-07', b: 5 }, ontime: 4 });
+    expect(c.seen).toEqual({ 'di-dao': '2026-03-07' });
+    expect(c.ontime).toBe(4);
+    expect(W.cleanWorld({}).ontime).toBe(0);
   });
 });

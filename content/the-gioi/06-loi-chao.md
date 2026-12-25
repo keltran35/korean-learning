@@ -1,0 +1,28 @@
+## Lời chào: ba-kim
+- 좋은 하루 보내요! = Chúc cháu một ngày tốt lành!
+- 밥 먹었어요? = Cháu ăn cơm chưa?
+- 오늘 날씨가 좋네요. = Hôm nay trời đẹp nhỉ.
+- nho-ba-kim: {tên} 씨, 지난번에 정말 고마웠어요! = {tên-vi}, lần trước cảm ơn cháu nhiều nhé!
+- ba-kim-chuyen-pho: 옛날 이야기 또 해 줄게요. = Lần sau bà kể chuyện ngày xưa tiếp cho nghe nhé.
+
+## Lời chào: minji
+- 화이팅! = Cố lên!
+- 오늘도 힘내요! = Hôm nay cũng cố lên nhé!
+- 커피 마셨어요? = Bạn uống cà phê chưa?
+- di-dao-minji: 주말에 공원에서 재미있었어요! = Cuối tuần ở công viên vui ghê!
+- minji-ap-luc: 지난번에 이야기 들어 줘서 고마워요. = Cảm ơn hôm trước đã nghe mình kể chuyện.
+- minji-viet-nam: 아, 쌀국수 먹고 싶어요! = A, thèm phở quá đi!
+- giup-nhom: 야근했어요? 정말 수고했어요! = Bạn ở lại làm thêm à? Vất vả quá!
+
+## Lời chào: truong-phong
+- 수고해요. = Cố gắng nhé.
+- 오늘도 잘 부탁해요. = Hôm nay cũng nhờ cả vào bạn nhé.
+- park-khen: 오늘도 일찍 왔네요! = Hôm nay cũng đến sớm nhỉ!
+- giup-nhom: 지난번에 정말 고마웠어요. = Lần trước cảm ơn bạn thật đấy.
+
+## Lời chào: nguoi-ga
+- 좋은 하루 보내세요! = Chúc một ngày tốt lành!
+
+## Lời chào: nv-quan-an
+- 어서 오세요! = Mời vào!
+- 맛있게 드세요! = Chúc ngon miệng!

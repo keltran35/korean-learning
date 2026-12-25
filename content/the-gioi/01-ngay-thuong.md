@@ -55,7 +55,7 @@ Khung: Sáng · Nơi: ca-phe · Người: nv-cafe · Mở sau: 45 · Ngày: cả
 - 죄송합니다. = Xin lỗi. | 죄송합니다 là "xin lỗi". Ở đây chỉ cần cảm ơn.
 
 ## Cảnh: ga-tau – Hỏi đường ở ga tàu điện
-Khung: Sáng · Nơi: ga · Người: nguoi-ga · Mở sau: 48 · Việc: Đi tàu tới công ty ở ga Yeoksam (역삼)
+Khung: Sáng · Nơi: ga · Người: nguoi-ga · Mở sau: 48 · Tùy chọn: có · Việc: Hỏi đường tới ga Yeoksam (역삼)
 
 * Bạn không chắc tàu này có tới ga Yeoksam (역삼역) không. Bạn gọi người bên cạnh: "저기요."
 > nguoi-ga: 네? = Dạ?
@@ -83,7 +83,7 @@ Khung: Sáng · Nơi: ga · Người: nguoi-ga · Mở sau: 48 · Việc: Đi t�
 - 잘 먹겠습니다! = Tôi xin phép ăn! | Câu này nói trước bữa ăn.
 
 ## Cảnh: an-trua – Ăn trưa gần công ty
-Khung: Trưa · Nơi: quan-an · Người: nv-quan-an · Mở sau: 45 · Việc: Ăn trưa với Minji ở quán gần công ty
+Khung: Trưa · Nơi: quan-an · Người: nv-quan-an · Mở sau: 45 · Tùy chọn: có · Việc: Ăn trưa với Minji ở quán gần công ty
 
 * Minji rủ bạn đi ăn trưa ở quán gần công ty. Bạn vào trước.
 > nv-quan-an: 어서 오세요! 몇 분이세요? = Xin mời! Mấy người ạ?
@@ -116,7 +116,7 @@ Khung: Trưa · Nơi: quan-an · Người: nv-quan-an · Mở sau: 45 · Việc:
 > nv-quan-an: 감사합니다. 또 오세요! = Cảm ơn. Lần sau lại ghé nhé!
 
 ## Cảnh: di-dao-minji – Gặp Minji ở công viên cuối tuần
-Khung: Sáng · Nơi: cong-vien · Người: minji · Mở sau: 52 · Cần thân: minji 2 · Ngày: cuối tuần · Việc: Đi dạo và trò chuyện với Minji ở công viên
+Khung: Sáng · Nơi: cong-vien · Người: minji · Mở sau: 52 · Cần thân: minji 2 · Ngày: cuối tuần · Tùy chọn: có · Việc: Đi dạo và trò chuyện với Minji ở công viên
 
 > minji: {tên} 씨! 여기서 만났어요. 주말에 공원에 자주 와요? = {tên-vi}! Gặp bạn ở đây rồi. Cuối tuần bạn thường tới công viên à?
 + 네, 공원에 왔어요. 산책했어요. = Vâng, tôi tới công viên. Tôi đã đi dạo.
@@ -137,7 +137,7 @@ Khung: Sáng · Nơi: cong-vien · Người: minji · Mở sau: 52 · Cần thâ
 - 네, 책을 읽었어요. = Vâng, tôi đã đọc sách. | Minji đang rủ đi dạo lần sau; hãy trả lời lời rủ.
 
 ## Cảnh: chuyen-cuoi-tuan – Nhắc lại buổi đi dạo cuối tuần
-Khung: Trưa · Nơi: cong-ty · Người: minji · Mở sau: 52 · Cần thân: minji 3 · Việc: Nhắc lại buổi đi dạo với Minji và hẹn lần sau
+Khung: Trưa · Nơi: cong-ty · Người: minji · Mở sau: 52 · Cần thân: minji 3 · Cần cờ: di-dao-minji · Một lần: có · Tùy chọn: có · Việc: Nhắc lại buổi đi dạo với Minji và hẹn lần sau
 
 > minji: {tên} 씨, 주말에 공원에서 만나서 좋았어요. = {tên-vi}, cuối tuần gặp bạn ở công viên vui thật.
 + 저도 정말 좋았어요. = Tôi cũng vui lắm.
@@ -179,7 +179,7 @@ Khung: Sáng · Nơi: cong-ty · Người: minji · Mở sau: 20 · Việc: Làm
 - 네, 몰라요! = Vâng, tôi không biết! | 몰라요 là "không biết", lạc đề.
 
 ## Cảnh: tim-do – Mượn bút ở văn phòng
-Khung: Chiều · Nơi: cong-ty · Người: minji · Mở sau: 24 · Việc: Tìm bút và giấy để ghi chép
+Khung: Chiều · Nơi: cong-ty · Người: minji · Mở sau: 24 · Tùy chọn: có · Việc: Tìm bút và giấy để ghi chép
 
 > minji: {tên} 씨, 뭐 찾아요? = {tên-vi}, bạn tìm gì vậy?
 + 볼펜이 없어요. 볼펜 있어요? = Tôi không có bút bi. Chị có bút không?
@@ -244,7 +244,7 @@ Khung: Sáng · Nơi: tien-loi · Người: nv-tien-loi · Mở sau: 44 · Ngày
 - 네, 어서 오세요! = Vâng, xin mời vào! | 어서 오세요 là câu nhân viên chào khách, khách không nói câu này.
 
 ## Cảnh: ve-nha – Về nhà gặp lại bà Kim
-Khung: Tối · Nơi: nha · Người: ba-kim · Mở sau: 51 · Cần thân: ba-kim 1 · Việc: Về nhà, chào bà Kim
+Khung: Tối · Nơi: nha · Người: ba-kim · Mở sau: 51 · Cần thân: ba-kim 1 · Tùy chọn: có · Việc: Về nhà, chào bà Kim
 
 > ba-kim: {tên} 씨, 이제 와요? 저녁 먹었어요? = {tên-vi} về rồi à? Cháu ăn tối chưa?
 + 네, 먹었어요. 할머니는요? = Rồi ạ, cháu ăn rồi. Còn bà ạ?

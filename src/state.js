@@ -4,7 +4,7 @@ import { buildPath, normalizeProfile } from './lib/plan.js';
 import { addCards, grade, queue, isNew, dayKey, newPerDay, dueToday } from './lib/srs.js';
 import { cardsOf } from './lib/course.js';
 import { recordPlay, emptyGameStore, buyFreeze as buy, dailyGame, lockReason, GAMES, numberScope, migrateBest, addPoints } from './lib/games.js';
-import { emptyWorld, cleanWorld } from './lib/world.js';
+import { emptyWorld, cleanWorld, flagsOf } from './lib/world.js';
 import { particleRoles } from './lib/particles.js';
 import { topicLock } from './lib/quick.js';
 import { verbScope } from './lib/conjugate.js';
@@ -57,8 +57,13 @@ export function saveWorld(w) {
   store.set('kh_world', w);
 }
 
-/** Bối cảnh mở cảnh Seoul: cấp, buổi đã xong, độ thân. */
-export const worldCtx = () => ({ level: profile().level, isDone: id => state.done.has(id), rel: state.world.rel });
+/** Bối cảnh mở cảnh Seoul: cấp, buổi đã xong, độ thân, sự kiện đã xảy ra (đọc lại mỗi lần dùng, vì kh_world đổi trong lúc chơi). */
+export const worldCtx = () => ({
+  level: profile().level,
+  isDone: id => state.done.has(id),
+  get rel() { return state.world.rel || {}; },
+  get seen() { return flagsOf(state.world); },
+});
 
 /** Cộng điểm (không thuộc game nào, vd. cảnh Seoul) vào điểm tích lũy. Trả về hạng mới nếu vừa lên hạng. */
 export function gainPoints(n) {
