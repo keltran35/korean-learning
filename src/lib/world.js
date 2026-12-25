@@ -178,6 +178,9 @@ export function sceneOpen(s, { level = 'cap-1', isDone = () => false, rel = {} }
   return learned && (!s.need || (rel[s.need.who] || 0) >= s.need.n);
 }
 
+/** Cảnh có diễn ra hôm nay không: `Ngày` mặc định ngày thường, `cuối tuần` chỉ thứ 7, CN, `cả tuần` ngày nào cũng được. */
+export const onDay = (s, weekend) => s.days === 'ca' || (s.days === 'cuoi') === !!weekend;
+
 /** Lý do một cảnh còn khoá (để hiện cho người chơi), '' nếu mở. */
 export function sceneLock(s, ctx = {}) {
   if (sceneOpen(s, ctx)) return '';
@@ -323,12 +326,12 @@ export function dayTasks(today, open, weekend, goodsVi = {}) {
 
 /**
  * Cảnh nói chuyện tiếp theo với một người: trong các mã `ids` (theo thứ tự, chọn bản theo cấp bằng pickScene), cảnh đầu tiên
- * đã mở, đúng khung giờ `part` (cảnh không ghi khung thì lúc nào cũng được) và hôm nay chưa nói (`did`). Không có thì null.
+ * đã mở, diễn ra hôm nay (nếu `ctx.weekend` có giá trị, xem onDay), đúng khung giờ `part` (cảnh không ghi khung thì lúc nào cũng được) và hôm nay chưa nói (`did`). Không có thì null.
  */
 export function talkScene(scenes, ids, ctx, did, part) {
   for (const id of ids || []) {
     const s = pickScene(scenes, id, ctx);
-    if (s && sceneOpen(s, ctx) && !did[s.alt || s.id] && (!s.slot || s.slot === part)) return s;
+    if (s && (ctx.weekend === undefined || onDay(s, ctx.weekend)) && sceneOpen(s, ctx) && !did[s.alt || s.id] && (!s.slot || s.slot === part)) return s;
   }
   return null;
 }
