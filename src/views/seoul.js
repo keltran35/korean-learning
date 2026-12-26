@@ -4,14 +4,14 @@
 import { esc } from '../lib/util.js';
 import {
   parseScenes, sceneOpen, sceneLock, finishScene, modeFor, relChange, scenePoints, fillScene, fillText, nameFills,
-  startDay, replayDay, endMorning, bumpRel, upcomingScenes, pickScene, dayTasks, talkScene, onDay, markSeen, parseGreets, greetFor, weekday, SLOTS, isWeekend, dayName, seasonOf, SEASON_NAMES, weatherOf, WEATHER, weekPayDue, cleanName, cleanViName, NAMES,
+  startDay, replayDay, endMorning, bumpRel, isEvent, upcomingScenes, pickScene, dayTasks, talkScene, onDay, markSeen, parseGreets, greetFor, weekday, SLOTS, isWeekend, dayName, seasonOf, SEASON_NAMES, weatherOf, WEATHER, weekPayDue, cleanName, cleanViName, NAMES,
 } from '../lib/world.js';
 import {
   MAP, WEEKEND_PLACES, PHONE, blocked, findPath, slide, stepTo, spotNear, spotAt, thingAt, cameraAt, dirOf, clockText, START, WORK, LUNCH, BACK, OFF, MIDNIGHT, COST, WALK, slotAt, present, workUntil,
   DENOMS, BILL, DAILY_CASH, WEEK_PAY, cashTotal, pay, parseGoods, shoppingList, listKo, checkBag,
 } from '../lib/town.js';
 import {
-  QTY_MAX, marketList, cartTotal, cartKo, cartVi, haggle, addCart, cartMissing, FILM_LEN, SEAT_ROWS, SEAT_COLS, showTimes, nextShow, seatOf, timeKo, wishFilm, LATE, EARLY, meetTimes,
+  QTY_MAX, marketList, cartTotal, cartKo, cartVi, haggle, addCart, cartMissing, FILM_LEN, SEAT_ROWS, SEAT_COLS, showTimes, nextShow, seatOf, timeKo, wishFilm, LATE, EARLY, meetTimes, RAMEN, ramenOrder, weekendStory,
 } from '../lib/weekend.js';
 import { sino } from '../lib/games.js';
 import { worldMarkdown } from '../content.js';
@@ -101,8 +101,8 @@ const LATE_LINES = {
 const blockedAt = (loc, x, y) => !Number.isFinite(x) || !Number.isFinite(y) || blocked(MAP[loc], x, y);
 
 function town() {
-  const date = today0(), weekend = isWeekend(date), ctx = worldCtx();
-  const season = seasonOf(date), seasonName = SEASON_NAMES[season], weather = weatherOf(date), sky = WEATHER[weather];
+  const date = today0(), weekend = isWeekend(date), ctx = Object.assign(worldCtx(), { date, weather: weatherOf(date) });
+  const season = seasonOf(date), seasonName = SEASON_NAMES[season], weather = ctx.weather, sky = WEATHER[weather];
   // Người học Nhập môn gặp bản rút gọn của cảnh (nếu có), mua món tên từ mượn và có thêm việc tìm biển hiệu.
   const level = Number(String(ctx.level).replace('cap-', '')) || 0;
   const sceneOf = id => pickScene(scenes, id, ctx);
@@ -115,7 +115,7 @@ function town() {
   const signOn = level < 1 && ctx.isDone(`cap-0:${SIGN_AFTER}`);
   const signList = shoppingList(signs, `${date}-bien`, SIGN_N);
   const signNext = () => signList.findIndex((_, i) => !T.did[`bien-${i}`]);
-  const stall = (goods.cho || []).filter(g => g.shelf !== 'an-vat'), snacks = (goods.cho || []).filter(g => g.shelf === 'an-vat');
+  const stall = (goods.cho || []).filter(g => g.shelf !== 'an-vat'), snacks = (goods.cho || []).filter(g => g.shelf === 'an-vat' && (!g.snow || weather === 'tuyet'));
   const films = showTimes((goods['rap-phim'] || []).filter(g => g.shelf === 've'), date), popcorn = (goods['rap-phim'] || []).filter(g => g.shelf === 'bap');
   const errand = marketList(level < 1 ? stall.filter(g => g.loan) : stall, date);
   const goodVi = Object.fromEntries([...shop, ...menu, ...stall, ...snacks].map(g => [g.ko, g.vi]));
@@ -127,6 +127,7 @@ function town() {
     paid = fresh && weekPayDue(state.world, date);
     saveWorld(startDay(state.world, date, shoppingList(listFrom, date)));
   }
+  if (weekend && state.world.seen?.['cuoi-tuan'] !== date) saveWorld(markSeen(state.world, 'cuoi-tuan', date));
   // Buổi sáng đang chơi: sửa tại chỗ rồi ghi bằng save().
   const T = { cho: {}, da: {}, hen: 0, ve: null, ...state.world.today, did: { ...state.world.today.did } };
   if (!MAP[T.loc]) T.loc = 'pho';
@@ -179,7 +180,7 @@ function town() {
   let stage = null;
   try { stage = art3d?.openStage($('#sw3d'), () => { stage = null; drawPlace(); drawMe(); }) || null; } catch { /* máy không vẽ được 3D */ }
   const in3d = () => !!stage && art3d.has3d(T.loc);
-  const outdoors = () => ['pho', 'pho-cty', 'cong-vien', 'cho'].includes(T.loc);
+  const outdoors = () => ['pho', 'pho-cty', 'cong-vien', 'cho', 'song-han'].includes(T.loc);
   // Khoảng từ chân lên dấu 💬 trên đầu (người trong cảnh 3D nhỏ hơn bản SVG). Trời mưa ai ở ngoài cũng che ô, dấu và bong bóng nằm trên ô.
   const headY = () => (in3d() ? (weather === 'mua' && outdoors() ? 78 : 62) : 82);
   // Mưa, tuyết rơi trước khung cảnh ngoài trời (máy đặt giảm chuyển động thì không vẽ).
@@ -202,7 +203,7 @@ function town() {
   const indoorsWork = () => T.loc === 'cong-ty' || T.loc === 'quan-an';
   // Minji ở rạp: chỉ khi có hẹn, tới trước giờ hẹn một chút và đợi bạn; xem phim xong, bạn ra khỏi rạp thì cô ấy cũng về.
   const minjiHere = () => T.hen > 0 && T.t >= T.hen - EARLY && !T.did['minji-ve'];
-  const spots = () => map().spots.filter(s => s.kind !== 'npc' || (s.hen ? minjiHere() : present(s, T.t, weekend) && (s.staff || indoorsWork() || (s.scenes || []).some(id => open(id) || met(id)))))
+  const spots = () => map().spots.filter(s => s.kind !== 'npc' || (s.hen ? minjiHere() : (!s.moi || T.did[s.moi]) && present(s, T.t, weekend) && (s.staff || indoorsWork() || (s.scenes || []).some(id => open(id) || met(id)))))
     .map(s => (s.hit || !s.pos ? s : { ...s, hit: [s.pos[0] - 22, s.pos[1] - 80, 44, 84] }));
   const whoOf = s => s.who || s.id;
   const closed = () => new Set(['tien-loi', 'ca-phe'].filter(id => !open(id)));
@@ -268,8 +269,12 @@ function town() {
     if (msg) ph.textContent = `📱 ${PEOPLE[msg.npc].name}: 1 tin nhắn`;
     if (i >= 0) { q.dataset.ko = signList[i]; q.textContent = `🔍 Tìm biển ${i + 1}/${signList.length} · 🔊 Nghe`; }
   };
-  // Tin nhắn cuối tuần: Minji rủ đi xem phim, trả lời được tới 14:00.
-  const phoneScene = () => (weekend && !T.end && T.t < 14 * 60 ? talkScene(scenes, PHONE.scenes, { ...ctx, weekend }, T.did, 'sang') : null);
+  // Tin nhắn cuối tuần của Minji: rủ xem phim (trả lời được tới 14:00), rủ ra sông Hàn (17:00–21:00, khi không còn hẹn ở rạp).
+  const phoneScene = () => {
+    if (!weekend || T.end) return null;
+    const part = T.t < 14 * 60 ? 'sang' : T.t >= 17 * 60 && T.t < 21 * 60 && (!T.hen || T.did['minji-ve']) ? 'toi' : '';
+    return part && talkScene(scenes, PHONE.scenes, { ...ctx, weekend }, T.did, part);
+  };
   // Người đến/đi theo giờ: vẽ lại khi danh sách người có mặt đổi. Quá nửa đêm thì tự về ngủ.
   let npcKey = '';
   const addTime = (n, walking = false) => {
@@ -509,7 +514,7 @@ function town() {
   const soonHtml = () => {
     const intro = level < 1
       ? '<p class="sw-tip warn">🔤 Bạn đang học <b>Nhập môn</b>: khu phố dùng bản dễ, chỉ cần đọc chữ Hàn và vài câu chào đã học. Chạm vào biển hiệu để nghe đọc. Lên Sơ cấp 1 bạn sẽ nói chuyện đầy đủ hơn.</p>'
-      : soon.length === mapScenes.length ? '<p class="sw-tip warn">Khu phố chưa có ai để nói chuyện: học thêm vài buổi Sơ cấp 1 để mở người và nơi đầu tiên.</p>' : '';
+      : !mapScenes.some(id => { const s = sceneOf(id); return s && sceneOpen(s, ctx); }) ? '<p class="sw-tip warn">Khu phố chưa có ai để nói chuyện: học thêm vài buổi Sơ cấp 1 để mở người và nơi đầu tiên.</p>' : '';
     if (!soon.length) return intro;
     return `${intro}<h3 class="sw-dh">🔒 Sắp mở</h3><ul class="sw-tasks sw-soon">${soon.slice(0, 3).map(s => `<li>${when(s)}: ${esc(s.task)}</li>`).join('')}</ul>`;
   };
@@ -528,11 +533,12 @@ function town() {
     drawer.innerHTML = `<div class="sw-dhead"><h2>📋 Việc hôm nay</h2><button class="sw-x" type="button" id="swDClose" aria-label="Đóng">✕</button></div>
       <p class="sw-dsub">${esc(dayName(date))} · ngày ${state.world.day} ở Seoul · ${seasonName} · ${sky.icon} ${sky.vi.toLowerCase()}</p>
       ${fresh && T.t === START ? `<p class="sw-tip ok">💰 Ngày mới ở Seoul: ví được nạp ${won(cashTotal(DAILY_CASH))}${paid ? `, thêm ${won(cashTotal(WEEK_PAY))} lương tuần vì tuần này bạn có đi làm` : ''}.</p>` : ''}
-      ${T.t === START && !T.end ? `<p class="sw-tip ok">${weekend ? `Cuối tuần rồi, muốn đi đâu tùy bạn! Xuống ga 강남, lên tàu 주말 노선 để tới công viên, chợ hoặc rạp phim. Muốn thời gian trôi nhanh thì về nhà nghỉ hoặc ngồi ghế.${open('di-dao-minji') ? ' Buổi sáng Minji thường đi dạo ở công viên.' : ''}` : `Chào buổi sáng, ${esc(state.world.vi)}! 9:00 phải có mặt ở công ty: xuống ga 강남 bên kia đường, đi tàu 1 ga tới 역삼.`}</p>` : ''}
+      ${T.t === START && !T.end ? `<p class="sw-tip ok">${weekend ? `Cuối tuần rồi, muốn đi đâu tùy bạn! Xuống ga 강남, lên tàu 주말 노선 để tới công viên, chợ, rạp phim hoặc sông Hàn (đẹp nhất buổi tối). Muốn thời gian trôi nhanh thì về nhà nghỉ hoặc ngồi ghế.${open('di-dao-minji') ? ' Buổi sáng Minji thường đi dạo ở công viên.' : ''}` : `Chào buổi sáng, ${esc(state.world.vi)}! 9:00 phải có mặt ở công ty: xuống ga 강남 bên kia đường, đi tàu 1 ga tới 역삼.`}</p>` : ''}
       ${tasksHtml()}
       ${bagHtml()}
       ${soonHtml()}
-      <p class="hint">Chạm vào cửa, người hay kệ hàng để tự đi tới đó rồi làm việc ở đó (máy tính: dùng thêm được phím mũi tên, Enter khi đứng gần). Chạm vào đồ vật (cây, đèn, xe, bàn…) để biết tên tiếng Hàn. Mỗi việc tốn vài phút trong game.</p>`;
+      <p class="hint">Chạm vào cửa, người hay kệ hàng để tự đi tới đó rồi làm việc ở đó (máy tính: dùng thêm được phím mũi tên, Enter khi đứng gần). Chạm vào đồ vật (cây, đèn, xe, bàn…) để biết tên tiếng Hàn. Mỗi việc tốn vài phút trong game.</p>
+      <p><a class="btn" href="#huong-dan-seoul">📖 Cách chơi</a></p>`;
     $('#swDClose').onclick = closeDrawer;
   }
   function openDrawer() { drawDrawer(); drawer.hidden = false; $('#swShade').hidden = false; }
@@ -627,7 +633,7 @@ function town() {
   }
   function snackBar() {
     if (!open('an-vat')) return toast(sceneLock(sceneOf('an-vat'), ctx));
-    pickPanel('분식 · Đồ ăn vặt', snacks, 'Chọn món muốn ăn rồi gọi với cô bán hàng.', g => startTalk(sceneOf('an-vat'), { 'món': g.ko, 'món-vi': g.vi.toLowerCase(), ...wonFills(g.price) }, g.price, null));
+    pickPanel('분식 · Đồ ăn vặt', snacks, `${snacks.some(g => g.snow) ? '🌨️ Hôm nay tuyết rơi nên có thêm 붕어빵 nóng. ' : ''}Chọn món muốn ăn rồi gọi với cô bán hàng.`, g => startTalk(sceneOf('an-vat'), { 'món': g.ko, 'món-vi': g.vi.toLowerCase(), ...wonFills(g.price) }, g.price, null));
   }
 
   // ---- Rạp phim: bảng giờ chiếu, mua vé, tìm đúng phòng và ghế.
@@ -654,6 +660,49 @@ function town() {
     if (T.did['mua-bap']) return greet('nv-rap-bap');
     const total = popcorn.reduce((n, g) => n + g.price, 0);
     startTalk(sceneOf('mua-bap'), wonFills(total), total, null);
+  }
+  // ---- Sông Hàn: mua mì ở quầy, tự nấu ở máy (bấm các bước đúng thứ tự).
+  function ramenStall() {
+    if (!open('mi-song-han')) return toast(sceneLock(sceneOf('mi-song-han'), ctx));
+    if (T.did['mi-song-han']) { greet('nv-song-han'); return T.did['an-mi'] ? undefined : toast('🍜 Mang mì ra máy nấu 라면 기계 bên cạnh quầy.'); }
+    const total = (goods['song-han'] || []).reduce((n, g) => n + g.price, 0);
+    startTalk(sceneOf('mi-song-han'), wonFills(total), total, null);
+  }
+  function cookPanel() {
+    if (!T.did['mi-song-han']) return toast('Chưa có mì. Mua ở quầy 편의점 bên trái trước.');
+    if (T.did['an-mi']) return toast('Bạn đã ăn mì rồi. Ngồi ghế ngắm sông một lát nhé!');
+    let at = 0, wrong = 0;
+    openSheet('confirm', `<div class="sw-shead"><h2 class="sw-h">🍜 라면 기계 · Nấu mì</h2>${closeBtn}</div>
+      <p class="hint">Bấm các bước theo đúng thứ tự nấu mì.</p>
+      <div class="sw-inbox">${ramenOrder(date).map(i => `<button class="sw-mail sw-choose" type="button" data-step="${i}"><b class="gm-ko">${esc(RAMEN[i][0])}</b><span></span><small${level < 1 ? '' : ' hidden'}>${esc(RAMEN[i][1])}</small></button>`).join('')}</div>
+      <p class="sw-tip bad" id="swCook" role="status" hidden></p>`);
+    sheet.querySelectorAll('[data-step]').forEach(b => (b.onclick = () => {
+      const i = +b.dataset.step, msg = $('#swCook');
+      say(RAMEN[i][0]);
+      b.querySelector('small').hidden = false;
+      if (i !== at) {
+        wrong++;
+        msg.hidden = false;
+        msg.textContent = `Chưa tới bước này. ${at ? `Vừa xong: ${RAMEN[at - 1][1]}` : 'Bước đầu tiên là gì nhỉ?'}`;
+        return;
+      }
+      msg.hidden = true;
+      b.disabled = true;
+      b.querySelector('span').textContent = `✓ ${++at}`;
+      if (at === RAMEN.length) later(() => eatRamen(wrong), 900);
+    }));
+  }
+  function eatRamen(wrong) {
+    // Đã đóng bảng hoặc đang làm việc khác thì thôi, lát nữa nấu lại.
+    if (T.did['an-mi'] || T.end || !$('#swCook')) return;
+    T.did['an-mi'] = true;
+    closeSheet();
+    const n = wrong ? 5 : 10;
+    points(n);
+    addTime(20);
+    save(markSeen(state.world, 'an-mi', date));
+    refresh();
+    toast(`🍜 Ăn mì bên sông Hàn, ngon tuyệt! +${n} điểm`);
   }
   // Tới chỗ hẹn: muộn quá LATE phút thì Minji phật ý (−1, một lần mỗi ngày) nhưng vẫn đi xem cùng.
   function meetMinji() {
@@ -726,6 +775,7 @@ function town() {
     if (withMinji) T.did['xem-cung'] = true;
     if (!again) points(first ? 15 : 8);
     closeSheet();
+    saveWorld(markSeen(state.world, 'xem-phim', date));
     const wish = withMinji && wishFilm(films, date).ko === v.p;
     if (wish) points(5);
     addTime(Math.max(20, v.t + FILM_LEN - T.t));
@@ -839,6 +889,7 @@ function town() {
     if (s.kind === 'shelf') return shelfPanel(s);
     if (s.kind === 'look') return menuPanel(s);
     if (s.kind === 'hall') return hall(s);
+    if (s.kind === 'cook') return cookPanel();
     if (s.kind === 'rest') return restPanel('🪑 Ngồi nghỉ một lát');
     if (s.kind === 'sign') return readSign(s);
     if (s.kind === 'pickup') return pickup();
@@ -871,13 +922,14 @@ function town() {
     'cong-vien': ['공원', 'Tới công viên. Đi dạo một vòng nhé!'],
     cho: ['시장', 'Tới chợ. Chạm vào sạp để chọn đồ, rồi nói với cô bán hàng.'],
     'rap-phim': ['영화관', 'Tới rạp phim. Bảng giờ chiếu ở phía trên quầy vé 매표소.'],
+    'song-han': ['한강', weather === 'mua' ? 'Tới sông Hàn. Trời mưa nên hôm nay vắng người, nhưng quầy mì vẫn mở.' : 'Tới sông Hàn. Mua mì ở quầy rồi tự nấu ở máy nhé!'],
   };
   // Ngày thường tàu đưa tới khu công ty; cuối tuần mở thêm chuyến đi dạo ở công viên.
   function train(s) {
     if (s.lines) {
       if (!weekend) return toast('🚇 Tàu 주말 노선 (tuyến cuối tuần) chỉ chạy thứ 7, Chủ nhật.');
       openSheet('confirm', `<div class="sw-shead"><h2 class="sw-h">🚇 주말 노선</h2>${closeBtn}</div>
-        <p class="hint">Tuyến cuối tuần có ba ga. Đọc tên ga rồi chọn nơi muốn đến.</p>
+        <p class="hint">Tuyến cuối tuần có bốn ga. Đọc tên ga rồi chọn nơi muốn đến.</p>
         <div class="acts">${s.lines.map(id => `<button class="btn sw-stop" type="button" data-to="${id}"><span class="gm-ko">${STOPS[id][0]}</span></button>`).join('')}</div>`);
       sheet.querySelectorAll('[data-to]').forEach(b => (b.onclick = () => {
         const [ko, note] = STOPS[b.dataset.to];
@@ -974,7 +1026,7 @@ function town() {
   }
 
   // Câu chào khi không còn chuyện gì để nói: lấy từ `## Lời chào:` (nhắc lại chuyện vừa xảy ra trong 3 ngày), dự phòng IDLE.
-  const IDLE = { 'ba-kim': '좋은 하루 보내요!', minji: '화이팅!', 'truong-phong': '수고해요.', 'nv-quan-an': '어서 오세요!', 'nguoi-ga': '좋은 하루 보내세요!', 'ban-trai-cay': '천천히 보세요.', 'nv-rap-bap': '영화 재미있게 보세요!' };
+  const IDLE = { 'ba-kim': '좋은 하루 보내요!', minji: '화이팅!', 'truong-phong': '수고해요.', 'nv-quan-an': '어서 오세요!', 'nguoi-ga': '좋은 하루 보내세요!', 'ban-trai-cay': '천천히 보세요.', 'nv-rap-bap': '영화 재미있게 보세요!', 'nv-song-han': '맛있게 드세요!' };
   const greet = who => {
     const g = greetFor(greets[who], ctx.seen, date, who + slotAt(T.t), weather);
     return g ? npcSay(who, fillText(g.ko, fills()), fillText(g.vi, fills())) : npcSay(who, IDLE[who] || '안녕하세요!');
@@ -995,6 +1047,7 @@ function town() {
     }
     if (s.id === 'ban-trai-cay') return buyAtStall();
     if (s.id === 'ban-an-vat') return snackBar();
+    if (s.id === 'nv-song-han') return ramenStall();
     if (s.id === 'nv-rap') return ticketDesk();
     if (s.id === 'nv-rap-bap') return snackDesk();
     if (s.hen) return minjiAtCinema();
@@ -1016,11 +1069,11 @@ function town() {
         const total = (goods[T.loc] || [])[0]?.price || 9000;
         return startTalk(sc, { 'giá': sino(total), 'giá-số': total.toLocaleString('de-DE') }, total, null);
       }
-      return startTalk(sc, sc.id === 'ba-kim-nho-cho' ? cartFills(errand) : {}, 0, null);
+      return startTalk(sc, sc.id === 'ba-kim-nho-cho' ? cartFills(errand) : weekendStory(ctx.seen, date), 0, null);
     }
     // Chưa học tới cảnh của khung giờ này thì nói rõ; không thì chỉ chào lại.
-    // Cảnh sự kiện (Cần cờ, Một lần) khoá thì không báo, để giữ bất ngờ.
-    const lockedSc = (s.scenes || []).map(sceneOf).find(x => x && !x.req && !x.once && onDay(x, weekend) && !sceneOpen(x, ctx) && x.slot === part && !T.did[x.alt || x.id]);
+    // Cảnh sự kiện (Cần cờ, Một lần, Mới đây) khoá thì không báo, để giữ bất ngờ.
+    const lockedSc = (s.scenes || []).map(sceneOf).find(x => x && !isEvent(x) && onDay(x, weekend) && !sceneOpen(x, ctx) && x.slot === part && !T.did[x.alt || x.id]);
     if (lockedSc) toast(sceneLock(lockedSc, ctx));
     greet(who);
   }

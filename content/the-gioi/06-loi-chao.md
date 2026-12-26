@@ -15,6 +15,7 @@
 - mua: 오늘 비가 많이 와요. = Hôm nay mưa nhiều quá.
 - tuyet: 와, 눈이 와요! 정말 예뻐요. = Oa, tuyết rơi kìa! Đẹp thật.
 - sau-phim: 지난번 영화 정말 재미있었어요! = Phim lần trước hay thật đấy!
+- minji-song-han: 한강에서 정말 재미있었어요! = Hôm ở sông Hàn vui thật đấy!
 - di-dao-minji: 주말에 공원에서 재미있었어요! = Cuối tuần ở công viên vui ghê!
 - minji-ap-luc: 지난번에 이야기 들어 줘서 고마워요. = Cảm ơn hôm trước đã nghe mình kể chuyện.
 - minji-viet-nam: 아, 쌀국수 먹고 싶어요! = A, thèm phở quá đi!

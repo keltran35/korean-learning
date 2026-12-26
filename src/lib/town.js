@@ -13,9 +13,9 @@ export const VIEW_H = 300;
  * Các nơi đi lại được: { vi, w, h, start: [x, y], walls: [[x, y, w, d]], props: [{ id, kind, box, h }],
  *   spots: [{ id, kind, at: [x, y] (chỗ đứng để làm việc), hit: [x, y, w, d] (vùng chạm trên màn hình), … }] }.
  * Điểm chạm: door (sang nơi `to`; `scene` = cảnh phải mở thì cửa mới mở), npc (người ở `pos`, các cảnh `scenes` theo thứ tự;
- * `staff` = đứng sau quầy; `weekend` = giờ có mặt riêng cho cuối tuần; `hen` = chỉ tới khi có hẹn; `hours` = [[từ, tới]] phút trong ngày người đó có mặt), shelf (kệ hàng `shelf`), look (đọc bảng),
+ * `staff` = đứng sau quầy; `weekend` = giờ có mặt riêng cho cuối tuần; `hen` = chỉ tới khi có hẹn; `moi` = chỉ tới sau khi hôm nay đã chơi cảnh đó (vd. tin nhắn rủ đi); `hours` = [[từ, tới]] phút trong ngày người đó có mặt), shelf (kệ hàng `shelf`), look (đọc bảng),
  * pickup (quầy lấy đồ), sign (biển hiệu: `ko` là từ để đọc/tìm, `text` là chữ trên biển), train (lên tàu ở sân ga, `ok` = đúng
- * chiều tới công ty; `lines` = tàu cuối tuần, chọn một trong các nơi đó), hall (cửa phòng chiếu số `n`), rest (chỗ ngồi nghỉ cho qua giờ), desk (bàn làm việc, các việc ở bàn `scenes`), printer (máy in).
+ * chiều tới công ty; `lines` = tàu cuối tuần, chọn một trong các nơi đó), hall (cửa phòng chiếu số `n`), rest (chỗ ngồi nghỉ cho qua giờ), cook (máy nấu mì), desk (bàn làm việc, các việc ở bàn `scenes`), printer (máy in).
  */
 export const MAP = {
   pho: {
@@ -33,7 +33,7 @@ export const MAP = {
     ],
     spots: [
       { id: 'nha', kind: 'door', at: [125, 216], hit: [95, 120, 60, 80], to: 'nha', vi: 'Nhà bạn' },
-      { id: 'ba-kim', kind: 'npc', pos: [186, 236], at: [186, 262], scenes: ['thang-may', 'ba-kim-chuyen-pho', 'ba-kim-nho-cho', 'nho-ba-kim', 've-nha'], hours: [[0, 9 * 60], [18 * 60, 18 * 60 + 30]], weekend: [[0, 21 * 60]] }, // ngày thường, tối 18:30 bà vào nhà: ở lại làm thêm thì lỡ gặp
+      { id: 'ba-kim', kind: 'npc', pos: [186, 236], at: [186, 262], scenes: ['thu-hai-ba-kim', 'thang-may', 'ba-kim-chuyen-pho', 'ba-kim-nho-cho', 'nho-ba-kim', 've-nha'], hours: [[0, 9 * 60], [18 * 60, 18 * 60 + 30]], weekend: [[0, 21 * 60]] }, // ngày thường, tối 18:30 bà vào nhà: ở lại làm thêm thì lỡ gặp
       { id: 'tien-loi', kind: 'door', at: [360, 216], hit: [330, 120, 60, 80], to: 'tien-loi', scene: 'tien-loi', vi: 'Cửa hàng tiện lợi' },
       { id: 'ca-phe', kind: 'door', at: [595, 216], hit: [565, 120, 60, 80], to: 'ca-phe', scene: 'ca-phe', vi: 'Quán cà phê' },
       { id: 'ga', kind: 'door', at: [600, 462], hit: [520, 400, 160, 120], to: 'ga', vi: 'Ga 강남' },
@@ -95,7 +95,7 @@ export const MAP = {
       { id: 'nguoi-ga', kind: 'npc', pos: [180, 360], at: [180, 388], scenes: ['ga-tau'], hours: [[0, 9 * 60]] },
       { id: 'tau-trai', kind: 'train', at: [76, 440], hit: [0, 260, 60, 250], ok: false, text: '교대·서초 방면', vi: 'Tàu bên trái' },
       { id: 'tau-phai', kind: 'train', at: [284, 440], hit: [300, 260, 60, 250], ok: true, text: '역삼·선릉 방면', vi: 'Tàu bên phải' },
-      { id: 'tau-cuoi-tuan', kind: 'train', at: [180, 440], hit: [132, 390, 96, 100], lines: ['cong-vien', 'cho', 'rap-phim'], text: '주말 노선', vi: 'Tàu cuối tuần' },
+      { id: 'tau-cuoi-tuan', kind: 'train', at: [180, 440], hit: [132, 390, 96, 100], lines: ['cong-vien', 'cho', 'rap-phim', 'song-han'], text: '주말 노선', vi: 'Tàu cuối tuần' },
       { id: 'bien-tau-trai', kind: 'sign', at: [100, 262], hit: [62, 244, 96, 18], ko: '교대', text: '교대·서초 방면' },
       { id: 'bien-tau-phai', kind: 'sign', at: [260, 262], hit: [202, 244, 96, 18], ko: '역삼', text: '역삼·선릉 방면' },
     ],
@@ -103,37 +103,39 @@ export const MAP = {
   // Công viên cuối tuần: điểm đến nhẹ nhàng để gặp Minji ngoài môi trường công sở.
   'cong-vien': {
     vi: 'Công viên', w: 560, h: 420, start: [280, 350],
+    lanes: [[0, 300, 560, 32], [250, 330, 60, 90], [176, 90, 26, 210], [386, 212, 28, 88]],
     walls: [[0, 0, 560, 8], [0, 0, 8, 420], [552, 0, 8, 420], [0, 412, 560, 8]],
     props: [
       { id: 'ho', kind: 'pond', box: [330, 116, 150, 94], h: 8 },
       { id: 'cay-1', kind: 'tree', box: [42, 82, 26, 20], h: 0 },
-      { id: 'cay-2', kind: 'tree', box: [460, 276, 26, 20], h: 0 },
-      { id: 'cay-3', kind: 'tree', box: [72, 300, 26, 20], h: 0 },
-      { id: 'ghe-cong-vien', kind: 'park-bench', box: [170, 286, 92, 20], h: 18 },
+      { id: 'cay-2', kind: 'tree', box: [500, 232, 26, 20], h: 0 },
+      { id: 'cay-3', kind: 'tree', box: [16, 156, 26, 20], h: 0 },
+      { id: 'ghe-cong-vien', kind: 'park-bench', box: [240, 262, 92, 20], h: 18 },
       { id: 'dinh', kind: 'pavilion', box: [118, 26, 116, 58], h: 84 },
       { id: 'den-1', kind: 'lamp', box: [134, 262, 8, 6], h: 88 },
-      { id: 'den-2', kind: 'lamp', box: [404, 262, 8, 6], h: 88 },
+      { id: 'den-2', kind: 'lamp', box: [440, 262, 8, 6], h: 88 },
       { id: 'hoa-1', kind: 'flowerbed', box: [286, 40, 96, 22], h: 8 },
       { id: 'hoa-2', kind: 'flowerbed', box: [44, 206, 72, 20], h: 8 },
     ],
     spots: [
       { id: 'ra-ga', kind: 'door', at: [280, 376], hit: [236, 350, 88, 58], to: 'ga', vi: 'Ga 강남' },
-      { id: 'ghe', kind: 'rest', at: [216, 322], hit: [170, 268, 92, 38], vi: 'Ghế công viên' },
+      { id: 'ghe', kind: 'rest', at: [286, 304], hit: [240, 244, 92, 38], vi: 'Ghế công viên' },
       { id: 'minji-cong-vien', kind: 'npc', who: 'minji', pos: [220, 222], at: [220, 266], hit: [190, 154, 60, 94], scenes: ['di-dao-minji'], hours: [[7 * 60, 12 * 60]] },
     ],
   },
   // Chợ truyền thống (cuối tuần): sạp trái cây và rau cùng một chủ, sạp đồ ăn vặt.
   cho: {
     vi: 'Chợ', w: 640, h: 440, start: [320, 380],
+    lanes: [[24, 236, 592, 118], [282, 354, 76, 78]],
     walls: [[0, 0, 640, 150], [0, 0, 8, 440], [632, 0, 8, 440], [0, 432, 640, 8]],
     props: [
       { id: 'sap-trai-cay', kind: 'stall-fruit', box: [30, 150, 190, 36], h: 26 },
       { id: 'sap-rau', kind: 'stall-veg', box: [226, 150, 160, 36], h: 26 },
       { id: 'sap-an-vat', kind: 'stall-food', box: [424, 150, 186, 36], h: 28 },
-      { id: 'thung-1', kind: 'crate', box: [24, 262, 46, 28], h: 24 },
-      { id: 'thung-2', kind: 'crate', box: [570, 300, 46, 28], h: 24 },
-      { id: 'xe-day', kind: 'handcart', box: [96, 330, 84, 30], h: 20 },
-      { id: 'ghe', kind: 'park-bench', box: [440, 318, 92, 20], h: 18 },
+      { id: 'thung-1', kind: 'crate', box: [28, 372, 46, 28], h: 24 },
+      { id: 'thung-2', kind: 'crate', box: [566, 372, 46, 28], h: 24 },
+      { id: 'xe-day', kind: 'handcart', box: [98, 372, 84, 30], h: 20 },
+      { id: 'ghe', kind: 'park-bench', box: [430, 372, 92, 20], h: 18 },
       { id: 'den-1', kind: 'lamp', box: [14, 320, 8, 6], h: 88 },
       { id: 'den-2', kind: 'lamp', box: [618, 250, 8, 6], h: 88 },
       { id: 'bien-cho', kind: 'market-sign', box: [206, 364, 70, 8], h: 58 },
@@ -144,7 +146,7 @@ export const MAP = {
       { id: 'rau', kind: 'shelf', at: [320, 214], hit: [250, 118, 136, 70], shelf: 'rau', vi: 'Rau củ' },
       { id: 'ban-trai-cay', kind: 'npc', staff: true, pos: [204, 146], at: [204, 214], hit: [168, 66, 74, 122], scenes: ['cho-mua'], vi: 'Cô bán hàng' },
       { id: 'ban-an-vat', kind: 'npc', staff: true, pos: [520, 146], at: [520, 216], hit: [424, 66, 186, 122], shelf: 'an-vat', scenes: ['an-vat'], vi: 'Sạp đồ ăn vặt' },
-      { id: 'ghe', kind: 'rest', at: [486, 356], hit: [440, 300, 92, 40], vi: 'Ghế nghỉ' },
+      { id: 'ghe', kind: 'rest', at: [476, 410], hit: [430, 354, 92, 40], vi: 'Ghế nghỉ' },
       { id: 'bien-trai-cay', kind: 'sign', at: [100, 214], hit: [60, 8, 130, 24], ko: '과일', text: '과일 가게' },
       { id: 'bien-rau', kind: 'sign', at: [310, 214], hit: [246, 8, 120, 24], ko: '채소', text: '채소 가게' },
       { id: 'bien-an-vat', kind: 'sign', at: [470, 216], hit: [452, 8, 130, 24], ko: '분식', text: '이모네 분식' },
@@ -171,6 +173,34 @@ export const MAP = {
       ...[1, 2, 3].map(n => ({ id: `phong-${n}`, kind: 'hall', n, at: [136 + n * 72, 112], hit: [110 + n * 72, 6, 52, 84], vi: `Phòng chiếu ${n}` })),
       { id: 'minji-rap', kind: 'npc', who: 'minji', hen: true, pos: [232, 290], at: [232, 336], hit: [210, 210, 44, 84], scenes: ['sau-phim'] },
       { id: 'ghe', kind: 'rest', at: [88, 352], hit: [36, 270, 104, 58], vi: 'Ghế chờ' },
+    ],
+  },
+  // Sông Hàn (cuối tuần, đẹp nhất buổi tối): bờ sông có cầu, quầy mì, máy nấu mì, bàn ngồi.
+  'song-han': {
+    vi: 'Sông Hàn', w: 640, h: 440, start: [320, 380],
+    lanes: [[0, 236, 640, 24], [296, 258, 48, 182]],
+    walls: [[0, 0, 640, 124], [0, 0, 8, 440], [632, 0, 8, 440], [0, 432, 640, 8], [40, 146, 150, 32]],
+    props: [
+      { id: 'lan-can', kind: 'railing', box: [0, 116, 640, 8], h: 16 },
+      { id: 'quay-mi', kind: 'stall-ramen', box: [40, 178, 150, 36], h: 28 },
+      { id: 'may-mi', kind: 'ramen-machine', box: [210, 184, 66, 28], h: 42 },
+      { id: 'ban-1', kind: 'picnic-table', box: [366, 290, 88, 36], h: 20 },
+      { id: 'ban-2', kind: 'picnic-table', box: [98, 290, 88, 36], h: 20 },
+      { id: 'ghe', kind: 'park-bench', box: [490, 176, 92, 20], h: 18 },
+      { id: 'xe-dap', kind: 'bike', box: [470, 340, 122, 18], h: 28 },
+      { id: 'cay-1', kind: 'tree', box: [598, 284, 26, 20], h: 0 },
+      { id: 'cay-2', kind: 'tree', box: [26, 330, 26, 20], h: 0 },
+      { id: 'den-1', kind: 'lamp', box: [276, 134, 8, 6], h: 88 },
+      { id: 'den-2', kind: 'lamp', box: [610, 134, 8, 6], h: 88 },
+      { id: 'bien', kind: 'market-sign', box: [206, 364, 70, 8], h: 58, text: '한강공원', color: '#2c6e9b' },
+    ],
+    spots: [
+      { id: 'ra-ga', kind: 'door', at: [320, 398], hit: [282, 372, 76, 58], to: 'ga', vi: 'Ga 강남' },
+      { id: 'nv-song-han', kind: 'npc', staff: true, pos: [92, 174], at: [92, 240], hit: [40, 94, 150, 122], shelf: 'mi', scenes: ['mi-song-han'], vi: 'Quầy mì' },
+      { id: 'may-mi', kind: 'cook', at: [243, 238], hit: [210, 142, 66, 70], vi: 'Máy nấu mì' },
+      { id: 'ghe', kind: 'rest', at: [536, 216], hit: [490, 158, 92, 40], vi: 'Ghế ngắm sông' },
+      { id: 'minji-song-han', kind: 'npc', who: 'minji', moi: 'minji-ru-song-han', pos: [420, 186], at: [420, 234], hit: [398, 104, 44, 86], scenes: ['minji-song-han'], hours: [[18 * 60, 24 * 60]] },
+      { id: 'bien-song-han', kind: 'sign', at: [241, 392], hit: [206, 312, 70, 30], ko: '한강', text: '한강공원' },
     ],
   },
   // Khu văn phòng quanh ga 역삼: công ty, quán ăn trưa, ngân hàng (chưa mở), lối xuống ga.
@@ -204,13 +234,14 @@ export const MAP = {
       { id: 'ban-minji', kind: 'desk', box: [230, 200, 90, 34], h: 30 },
       { id: 'tu', kind: 'cabinet', box: [20, 330, 60, 26], h: 60 },
       { id: 'may-in', kind: 'printer', box: [296, 330, 44, 30], h: 34 },
+      { id: 'may-nuoc', kind: 'water', box: [262, 336, 22, 20], h: 46 },
       { id: 'cay', kind: 'plant', box: [300, 96, 26, 20], h: 40 },
       { id: 'tuong-duoi', kind: 'wall-lift', box: [0, 464, 360, 16], h: 16 },
     ],
     spots: [
       { id: 'ra', kind: 'door', at: [180, 446], hit: [150, 440, 60, 40], to: 'pho-cty', vi: 'Thang máy xuống' },
-      { id: 'truong-phong', kind: 'npc', pos: [196, 98], at: [196, 160], hit: [156, 16, 80, 118], scenes: ['park-khen', 'park-cam-on', 'lich-hop'] },
-      { id: 'minji', kind: 'npc', pos: [275, 198], at: [275, 262], hit: [235, 116, 80, 118], scenes: ['gioi-thieu', 'minji-viet-nam', 'tim-do'], hours: [[0, 12 * 60], [13 * 60, 24 * 60]] },
+      { id: 'truong-phong', kind: 'npc', pos: [196, 98], at: [196, 160], hit: [156, 16, 80, 118], scenes: ['thu-hai-park', 'park-khen', 'park-cam-on', 'lich-hop'] },
+      { id: 'minji', kind: 'npc', pos: [275, 198], at: [275, 262], hit: [235, 116, 80, 118], scenes: ['thu-hai-phim', 'thu-hai-song-han', 'gioi-thieu', 'minji-viet-nam', 'tim-do'], hours: [[0, 12 * 60], [13 * 60, 24 * 60]] },
       { id: 'ban', kind: 'desk', at: [85, 262], hit: [40, 150, 90, 84], scenes: ['tn-chao', 'email-in', 'tn-an-trua', 'email-hop-mai', 'tn-ve'], vi: 'Bàn của bạn' },
       { id: 'may-in', kind: 'printer', at: [318, 384], hit: [292, 290, 52, 70], vi: 'Máy in' },
     ],
@@ -236,9 +267,9 @@ export const MAP = {
 };
 
 /** Những nơi chỉ tới được cuối tuần (tàu cuối tuần ở ga 강남). */
-export const WEEKEND_PLACES = ['cong-vien', 'cho', 'rap-phim'];
+export const WEEKEND_PLACES = ['cong-vien', 'cho', 'rap-phim', 'song-han'];
 /** Cảnh nhắn tin trên điện thoại (cuối tuần, không cần ngồi bàn làm việc). */
-export const PHONE = { id: 'dien-thoai', kind: 'phone', scenes: ['minji-ru-phim'] };
+export const PHONE = { id: 'dien-thoai', kind: 'phone', scenes: ['minji-ru-phim', 'minji-ru-phim-mua', 'minji-ru-song-han'] };
 
 /** Đứng cách chỗ làm việc bao xa thì làm được (đơn vị bản đồ). */
 export const REACH = 30;
@@ -382,6 +413,8 @@ export const THINGS = {
   cake: ['케이크', 'bánh ngọt'], pot: ['냄비', 'cái nồi'],
   'stall-fruit': ['과일 가게', 'sạp trái cây'], 'stall-veg': ['채소 가게', 'sạp rau củ'], 'stall-food': ['분식집', 'sạp đồ ăn vặt'], crate: ['상자', 'cái thùng'], handcart: ['손수레', 'xe đẩy hàng'],
   'market-sign': ['간판', 'biển hiệu'], scale: ['저울', 'cái cân'], griddle: ['철판', 'chảo gang phẳng'], 'ticket-counter': ['매표소', 'quầy bán vé'], 'snack-counter': ['매점', 'quầy bắp nước'],
+  river: ['강', 'dòng sông'], bridge: ['다리', 'cây cầu'], railing: ['난간', 'lan can'], 'stall-ramen': ['편의점', 'cửa hàng tiện lợi'], 'ramen-machine': ['라면 기계', 'máy nấu mì'],
+  'picnic-table': ['테이블', 'cái bàn'], bike: ['자전거', 'xe đạp'],
   sofa: ['소파', 'ghế sô-pha'], poster: ['포스터', 'áp phích phim'], popcorn: ['팝콘 기계', 'máy làm bỏng ngô'], hall: ['상영관', 'phòng chiếu phim'], showtimes: ['상영 시간표', 'bảng giờ chiếu phim'], banner: ['현수막', 'băng rôn'],
   vending: ['자판기', 'máy bán hàng tự động'],
 };
@@ -416,7 +449,7 @@ export const DECOR = {
     ...flat('bush', [[-60, 588, 840, 40]]),
   ],
   'pho-cty': [
-    lampAt(20, 334), lampAt(290, 334), lampAt(500, 334, -1), lampAt(706, 334, -1),
+    lampAt(20, 334), lampAt(236, 334), lampAt(500, 334, -1), lampAt(706, 334, -1),
     carAt(80, 338, 74, '#f4f5f6', { right: false }), carAt(330, 338, 74, '#f0a43c', { taxi: true, right: false }),
     carAt(190, 384, 78, '#5b6b8c', { right: true }), carAt(560, 384, 72, '#58a36b', { right: true }),
     ...flat('road', [[0, 330, 720, 90]], {}),
@@ -428,7 +461,7 @@ export const DECOR = {
   'quan-an': [...flat('door', [[60, 380, 60, 40]], {}), ...flat('menu', [[30, 8, 150, 60]], {}), ...flat('pot', [[234, 38, 24, 24], [80, 210, 20, 18], [240, 250, 20, 18], [100, 310, 20, 18]]), ...CHAIRS['quan-an']],
   'cong-ty': [
     ...flat('lift', [[150, 440, 60, 40]], {}), ...flat('window', [[18, 12, 64, 50], [98, 12, 64, 50]], {}),
-    ...flat('board', [[176, 14, 74, 44]]), ...flat('room', [[262, 10, 80, 66]], {}), ...flat('water', [[252, 286, 26, 66]]),
+    ...flat('board', [[176, 14, 74, 44]]), ...flat('room', [[262, 10, 80, 66]], {}),
     ...flat('computer', [[137, 70, 32, 32], [47, 170, 32, 32], [237, 170, 32, 32]]), ...flat('chair', [[106, 158, 22, 34]]),
   ],
   // Vịt ra hồ vào mùa ấm (`warm`); vị trí dùng chung với src/ui/seoul-3d-places.js.
@@ -439,6 +472,7 @@ export const DECOR = {
   cho: [
     ...flat('scale', [[212, 108, 24, 30]]), ...flat('griddle', [[436, 116, 56, 24]]), ...flat('bush', [[-60, 446, 330, 40], [370, 446, 330, 40]]),
   ],
+  'song-han': [...flat('bridge', [[0, 38, 640, 36]], {}), ...flat('river', [[0, 74, 640, 40]], {}), ...flat('bush', [[-60, 446, 330, 40], [370, 446, 330, 40]])],
   'rap-phim': [...flat('door', [[180, 418, 60, 42]], {}), ...flat('showtimes', [[18, 4, 128, 48]], {}), ...flat('hall', [1, 2, 3].map(n => [110 + n * 72, 6, 52, 84]), {}), ...flat('popcorn', [[292, 184, 34, 46]])],
   ga: [...flat('stairs', [[140, 10, 80, 66]], {}), ...flat('train', [[0, 260, 60, 250], [300, 260, 60, 250]], {}), ...flat('vending', [[296, 36, 46, 78]])],
 };
@@ -558,7 +592,7 @@ export function pay(cash, given, total) {
 
 /**
  * Đọc hàng: `## Hàng: tien-loi` rồi mỗi dòng `- 우유 = Sữa · 1500 · tu-lanh` (chữ Hàn = nghĩa · giá won · kệ),
- * thêm `· mượn` nếu tên là từ mượn. Trả về { nơi: [{ ko, vi, price, shelf, loan }] }.
+ * thêm `· mượn` nếu tên là từ mượn, `· tuyết` nếu chỉ bán ngày tuyết rơi (`snow`). Trả về { nơi: [{ ko, vi, price, shelf, loan }] }.
  */
 export function parseGoods(md) {
   const out = {};
@@ -567,9 +601,9 @@ export function parseGoods(md) {
     let m;
     if ((m = raw.match(/^## Hàng:\s*([a-z0-9-]+)\s*$/))) { cur = out[m[1]] = []; continue; }
     if (/^## /.test(raw)) { cur = null; continue; }
-    if (!cur || !(m = raw.match(/^-\s+(.+?)\s=\s(.+?)\s·\s([\d.]+)\s·\s([a-z0-9-]+)(?:\s·\s(mượn))?\s*$/))) continue;
+    if (!cur || !(m = raw.match(/^-\s+(.+?)\s=\s(.+?)\s·\s([\d.]+)\s·\s([a-z0-9-]+)(?:\s·\s(mượn))?(?:\s·\s(tuyết))?\s*$/))) continue;
     // `· mượn`: tên là từ mượn (커피, 바나나…), người học Nhập môn đọc ra là đoán được nghĩa.
-    cur.push({ ko: m[1].trim(), vi: m[2].trim(), price: Number(m[3].replace(/\./g, '')), shelf: m[4], loan: !!m[5] });
+    cur.push({ ko: m[1].trim(), vi: m[2].trim(), price: Number(m[3].replace(/\./g, '')), shelf: m[4], loan: !!m[5], ...(m[6] && { snow: true }) });
   }
   return out;
 }

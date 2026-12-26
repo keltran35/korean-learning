@@ -44,5 +44,5 @@ Mục tiêu: tìm lỗi thật trước khi người học gặp, không phải 
 - Bài tập đánh số có đáp án trong mục Đáp án của cấp.
 
 **Tài liệu**
-- Tính năng mới hoặc đổi hành vi: README.md (phần người học và cấu trúc), hướng dẫn sử dụng `content/huong-dan/huong-dan.md` (số liệu phải khớp code) và CLAUDE.md (kiến trúc, khoá lưu trữ) đã cập nhật chưa.
+- Tính năng mới hoặc đổi hành vi: README.md (phần người học và cấu trúc), hướng dẫn sử dụng `content/huong-dan/huong-dan.md`, riêng Một năm ở Seoul là `content/huong-dan/seoul.md` (số liệu phải khớp code) và CLAUDE.md (kiến trúc, khoá lưu trữ) đã cập nhật chưa.
 - Test và build: `npm test`, `npm run build` đều qua.

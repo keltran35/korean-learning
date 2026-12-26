@@ -19,6 +19,7 @@ export const PEOPLE = {
   'ban-an-vat': { name: '분식집 이모', vi: 'Cô bán đồ ăn vặt', skin: 0, hair: 'bui', hairColor: '#5b3a2a', top: '#f6efe3', extra: ['tap-de', 'khan'], apron: '#e07b2a' },
   'nv-rap': { name: '매표소 직원', vi: 'Nhân viên bán vé', skin: 0, hair: 'ngan', hairColor: '#231d1b', top: '#4a2f6b', extra: ['the'], accent: '#ffcf33' },
   'nv-rap-bap': { name: '매점 직원', vi: 'Nhân viên quầy bắp nước', skin: 1, hair: 'dai', hairColor: '#5b3a22', top: '#fdf6ea', extra: ['tap-de', 'mu'], apron: '#c0392b' },
+  'nv-song-han': { name: '편의점 직원', vi: 'Nhân viên quầy mì sông Hàn', skin: 1, hair: 'ngan', hairColor: '#2b2320', top: '#2c6e9b', extra: ['mu', 'tap-de'], apron: '#ffcf33' },
   'nv-quan-an': { name: '사장님', vi: 'Cô chủ quán ăn', skin: 2, hair: 'ngan', hairColor: '#3b2a22', top: '#f0e6d8', extra: ['khan', 'tap-de'], apron: '#c0392b' },
   'nv-tien-loi': { name: '직원', vi: 'Nhân viên cửa hàng tiện lợi', skin: 0, hair: 'xoan', hairColor: '#7a4b2a', top: '#2a8fbd', extra: ['the'], accent: '#ffd23f' },
 };
@@ -286,6 +287,7 @@ function propArt(p, { closed, cup, season }) {
       ${p.boss ? label(x + w / 2, y + d - h + 20, '팀장', 10, '#5a3a20') : ''}`;
     case 'cabinet': return `${block(p.box, h, '#b5bec7', '#cfd6dd')}<path d="M${x} ${y + d - h + h / 2} H${x + w}" stroke="#9aa4ae" stroke-width="2"/><rect x="${x + w / 2 - 6}" y="${y + d - h + 12}" width="12" height="3" fill="#596270"/><rect x="${x + w / 2 - 6}" y="${y + d - h + h / 2 + 12}" width="12" height="3" fill="#596270"/>`;
     case 'printer': return `${block(p.box, h, '#e4e8ec', '#c2c9d0')}<rect x="${x + 8}" y="${y - h - 2}" width="${w - 16}" height="6" fill="#fff" stroke="#9aa4ae"/>${label(x + w / 2, y + d - h + 22, '프린터', 9, '#3d4652')}`;
+    case 'water': return `${block([x, y, w, d], 32, '#f3f6f8', '#dfe5ea')}<rect x="${x + 4}" y="${y + d - 52}" width="${w - 8}" height="26" rx="6" fill="#8cc8ea"/><rect x="${x + 4}" y="${y + d - 25}" width="${w - 8}" height="11" rx="1" fill="#3a4048"/>`;
     case 'food-counter': return `${block(p.box, h, '#d8b48a', '#a0522d')}<rect x="${x + 14}" y="${y - h + 4}" width="28" height="18" rx="3" fill="#2b2f36"/><rect x="${x + 17}" y="${y - h + 7}" width="22" height="8" fill="#9fe2bf"/>${label(x + w / 2, y + d - h + 26, '계산', 12, '#fff')}`;
     case 'wall-lift': return `<rect x="${x}" y="${y}" width="150" height="${d}" fill="#596270"/><rect x="210" y="${y}" width="${w - 210}" height="${d}" fill="#596270"/><rect x="152" y="${y + 2}" width="56" height="${d - 2}" fill="#9aa4ae"/>`;
     case 'fridge': return `${block(p.box, h, '#c9d6e0', '#e3edf4')}<rect x="${x}" y="${y + d - h}" width="${w}" height="${h}" fill="none" stroke="#9fb3c3" stroke-width="3"/>
@@ -315,10 +317,15 @@ function propArt(p, { closed, cup, season }) {
     case 'stall-food': return stall(p, '이모네 분식', '#e07b2a', ['#c93a22', '#c93a22', '#d99a4e', '#e2b877']);
     case 'crate': return `${block(p.box, h, '#8cc46a', '#b98a55')}<path d="M${x} ${y + d - h / 2} H${x + w}" stroke="#8d6438" stroke-width="2"/>`;
     case 'handcart': return `${block([x + 6, y, w - 12, d], h, '#e0bd88', '#c99a62')}<rect x="${x}" y="${y + d - 8}" width="${w}" height="4" fill="#4f7cac"/>${[16, w - 18].map(a => `<circle cx="${x + a}" cy="${y + d}" r="6" fill="#2b3037"/>`).join('')}`;
-    case 'market-sign': return `<rect x="${x + 5}" y="${y + d - h}" width="4" height="${h}" fill="#7a4e2d"/><rect x="${x + w - 9}" y="${y + d - h}" width="4" height="${h}" fill="#7a4e2d"/><rect x="${x}" y="${y + d - h}" width="${w}" height="28" rx="3" fill="#c0392b"/><rect x="${x + 3}" y="${y + d - h + 3}" width="${w - 6}" height="22" rx="2" fill="#fff3d6"/>${label(x + w / 2, y + d - h + 19, '행복시장', 13, '#b23222')}`;
+    case 'market-sign': return `<rect x="${x + 5}" y="${y + d - h}" width="4" height="${h}" fill="#7a4e2d"/><rect x="${x + w - 9}" y="${y + d - h}" width="4" height="${h}" fill="#7a4e2d"/><rect x="${x}" y="${y + d - h}" width="${w}" height="28" rx="3" fill="${p.color || '#c0392b'}"/><rect x="${x + 3}" y="${y + d - h + 3}" width="${w - 6}" height="22" rx="2" fill="#fff3d6"/>${label(x + w / 2, y + d - h + 19, p.text || '행복시장', 13, '#b23222')}`;
     case 'ticket-counter': return `${block(p.box, h, '#efe6f7', '#4a2f6b')}<rect x="${x + 40}" y="${y + d - h + 12}" width="64" height="18" rx="3" fill="#ffcf33"/>${label(x + w / 2, y + d - h + 25, '매표소', 11, '#3a2457')}<rect x="${x + 12}" y="${y - h + 4}" width="26" height="18" rx="2" fill="#2b2f36"/>`;
     case 'snack-counter': return `${block(p.box, h, '#fbeedd', '#b8332b')}<rect x="${x + 34}" y="${y + d - h + 12}" width="56" height="18" rx="3" fill="#ffcf33"/>${label(x + w / 2, y + d - h + 25, '매점', 11, '#7a1f18')}
       <rect x="${x + 6}" y="${y - h - 14}" width="32" height="38" rx="3" fill="#d8362f"/><rect x="${x + 9}" y="${y - h - 6}" width="26" height="22" fill="#fff1c4"/>`;
+    case 'stall-ramen': return stall(p, '한강 편의점', '#2c6e9b', ['#e2483d', '#f39a3d', '#f7cf4d', '#3fae7a', '#e2483d']);
+    case 'railing': return `<rect x="${x}" y="${y + d - h}" width="${w}" height="3" fill="#e9eef2"/><rect x="${x}" y="${y + d - 7}" width="${w}" height="2" fill="#c3ccd4"/>${Array.from({ length: Math.floor(w / 20) + 1 }, (_, i) => `<rect x="${x + i * 20}" y="${y + d - h}" width="3" height="${h}" fill="#aeb9c3"/>`).join('')}`;
+    case 'ramen-machine': return `${block(p.box, h, '#dfe5ea', '#aeb7bf')}${[0, 1].map(i => `<rect x="${x + 5 + i * 31}" y="${y + d - h + 5}" width="25" height="14" rx="2" fill="#2b3037"/><circle cx="${x + 11 + i * 31}" cy="${y + d - h + 12}" r="2.4" fill="#e2483d"/><rect x="${x + 16 + i * 31}" y="${y + d - h + 9}" width="11" height="6" fill="#9fe2bf"/>`).join('')}${label(x + w / 2, y + d - 6, '라면', 11, '#c0392b')}`;
+    case 'picnic-table': return `${block([x, y + 8, w, d - 16], h, '#d8a46c', '#a9774a')}<rect x="${x + 4}" y="${y + d - 8}" width="${w - 8}" height="6" rx="2" fill="#b98a55"/>`;
+    case 'bike': return [0, 62].map(o => `<g transform="translate(${o} 0)"><g fill="none" stroke="#2b3037" stroke-width="2.4"><circle cx="${x + 16}" cy="${y + d - 10}" r="10"/><circle cx="${x + 56}" cy="${y + d - 10}" r="10"/></g><path d="M${x + 16} ${y + d - 10} L${x + 28} ${y + d - 26} H${x + 48} L${x + 36} ${y + d - 10} Z M${x + 48} ${y + d - 26} L${x + 56} ${y + d - 10} M${x + 46} ${y + d - 32} h8" fill="none" stroke="${o ? '#e2704a' : '#2f9e77'}" stroke-width="3"/></g>`).join('');
     case 'sofa': return `<rect x="${x}" y="${y - h}" width="${w}" height="${h + 6}" rx="6" fill="#b0483f"/><rect x="${x + 8}" y="${y - 4}" width="${w - 16}" height="${d - 6}" rx="4" fill="#c65b50"/><rect x="${x}" y="${y - 10}" width="9" height="${d + 10}" rx="4" fill="#9c3d35"/><rect x="${x + w - 9}" y="${y - 10}" width="9" height="${d + 10}" rx="4" fill="#9c3d35"/>`;
     case 'poster': return `<rect x="${x}" y="${y + d - h}" width="${w}" height="${h}" rx="3" fill="#2b2438"/><rect x="${x + 3}" y="${y + d - h + 4}" width="${w - 6}" height="${h - 12}" fill="#26315e"/><circle cx="${x + w * 0.68}" cy="${y + d - h + 26}" r="8" fill="#ffe9a8"/><path d="M${x + 12} ${y + d - 9} Q${x + 22} ${y + d - 42} ${x + 32} ${y + d - 9} Z" fill="#141a33"/>${label(x + w / 2, y + d - h + 14, '고양이 탐정', 8)}`;
     default: return '';
@@ -355,13 +362,25 @@ function floorArt(loc, map, season = 'spring') {
         ${[330, 390, 450].map(dy => `<rect x="${tx + (tx ? 6 : 44)}" y="${dy}" width="10" height="34" fill="#8fb8d8"/>`).join('')}`).join('')}
       <rect x="62" y="244" width="96" height="18" rx="3" fill="#1f5c3a"/>${label(110, 257, '← 교대·서초 방면', 9)}
       <rect x="202" y="244" width="96" height="18" rx="3" fill="#1f5c3a"/>${label(250, 257, '역삼·선릉 방면 →', 9)}
-      <rect x="138" y="458" width="84" height="30" rx="4" fill="#3f7d3a"/>${label(180, 472, '주말 노선', 10)}${label(180, 483, '공원·시장·영화관', 8, '#dcefd6')}`;
+      <rect x="138" y="458" width="84" height="30" rx="4" fill="#3f7d3a"/>${label(180, 472, '주말 노선', 10)}${label(180, 483, '공원·시장·영화관·한강', 7, '#dcefd6')}`;
   }
   if (loc === 'cho') {
     return `<rect width="${map.w}" height="${map.h}" fill="${street.paving}"/>
       <g stroke="${street.grout}">${Array.from({ length: 16 }, (_, i) => `<path d="M${i * 40} 150 V${map.h}"/>`).join('')}<path d="M0 232 H640 M0 294 H640 M0 356 H640"/></g>
       <rect width="${map.w}" height="150" fill="${street.sky}"/>
       ${Array.from({ length: 6 }, (_, i) => `<rect x="${-30 + i * 118}" y="${28 - (i % 3) * 10}" width="114" height="${122 + (i % 3) * 10}" fill="${['#e7d3b4', '#d6c3b0', '#ead9c4'][i % 3]}"/><rect x="${-18 + i * 118}" y="96" width="90" height="54" fill="#8c959e"/>`).join('')}
+      <rect x="284" y="406" width="72" height="22" rx="4" fill="#2e7d4f"/>${label(320, 421, '🚇 강남역', 10)}`;
+  }
+  if (loc === 'song-han') {
+    const grass = { spring: '#a9c98f', summer: '#82b878', autumn: '#c4b17b', winter: '#d4e0df' }[season] || '#a9c98f';
+    return `<rect width="${map.w}" height="${map.h}" fill="${grass}"/>
+      <rect width="${map.w}" height="50" fill="${street.sky}"/>
+      ${Array.from({ length: 13 }, (_, i) => `<rect x="${i * 50 - 4}" y="${10 + ((i * 7) % 5) * 5}" width="44" height="40" fill="${['#b7c4d0', '#c8d2db', '#a9b8c6'][i % 3]}"/><rect x="${i * 50 + 6}" y="${22 + ((i * 7) % 5) * 4}" width="7" height="8" fill="#ffe2a8"/><rect x="${i * 50 + 22}" y="${22 + ((i * 7) % 5) * 4}" width="7" height="8" fill="#ffe2a8"/>`).join('')}
+      <rect y="46" width="${map.w}" height="78" fill="${season === 'winter' ? '#8fb3c7' : '#5a9fc2'}"/>
+      <g stroke="#cfe6f1" stroke-width="2" opacity=".6">${Array.from({ length: 14 }, (_, i) => `<path d="M${(i * 97) % 620} ${88 + (i % 4) * 8} h26"/>`).join('')}</g>
+      ${Array.from({ length: 6 }, (_, i) => `<rect x="${40 + i * 112}" y="62" width="12" height="26" fill="#aab4bd"/><path d="M${46 + i * 112} 58 q56 -34 112 0" fill="none" stroke="#e2704a" stroke-width="4"/>`).join('')}
+      <rect y="56" width="${map.w}" height="9" fill="#e5e9ec"/><g fill="#ffcf33">${Array.from({ length: 16 }, (_, i) => `<circle cx="${20 + i * 40}" cy="60" r="2.4"/>`).join('')}</g>
+      <rect y="124" width="${map.w}" height="24" fill="#d9cba9"/><path d="M0 238 H640 V262 H0 Z M296 262 H344 V440 H296 Z" fill="#d9cba9"/>
       <rect x="284" y="406" width="72" height="22" rx="4" fill="#2e7d4f"/>${label(320, 421, '🚇 강남역', 10)}`;
   }
   if (loc === 'rap-phim') {

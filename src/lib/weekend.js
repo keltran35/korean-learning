@@ -2,6 +2,7 @@
 // Hàm thuần, không đụng DOM; ngày truyền vào dạng 'YYYY-MM-DD'.
 import { native, sino, clockKo } from './games.js';
 import { hash } from './town.js';
+import { isRecent } from './world.js';
 
 // ---- Chợ: giỏ là { chữ Hàn: số lượng }
 
@@ -82,3 +83,38 @@ export const LATE = 10;
 export const EARLY = 20;
 /** Giờ hẹn còn kịp chọn lúc `t` (cách ít nhất 30 phút; muộn quá thì chỉ còn giờ cuối). */
 export const meetTimes = t => { const l = MEET.filter(m => m >= t + 30); return l.length ? l : MEET.slice(-1); };
+
+// ---- Sông Hàn: nấu mì ở máy
+
+/** Các bước nấu mì theo đúng thứ tự: [tiếng Hàn, nghĩa]. */
+export const RAMEN = [
+  ['라면을 그릇에 넣어요.', 'Cho mì vào bát.'],
+  ['버튼을 눌러요.', 'Bấm nút (máy rót nước nóng).'],
+  ['계란을 넣어요.', 'Cho trứng vào.'],
+  ['사 분 기다려요.', 'Đợi 4 phút.'],
+  ['맛있게 먹어요!', 'Ăn thật ngon!'],
+];
+/** Thứ tự bày các bước trên máy hôm `date` (chỉ số trong RAMEN), không bao giờ trùng thứ tự đúng. */
+export function ramenOrder(date) {
+  const l = RAMEN.map((_, i) => i);
+  let h = hash(`${date}-mi`);
+  for (let i = l.length - 1; i > 0; i--) { const j = h % (i + 1); [l[i], l[j]] = [l[j], l[i]]; h = hash(`${h}`); }
+  return l.every((x, i) => x === i) ? l.reverse() : l;
+}
+
+// ---- Đầu tuần: kể lại cuối tuần
+
+// [các sự kiện, kể lại (quá khứ), nghĩa, nói trống không, sai thì (tương lai)], việc đáng kể nhất đứng trước.
+const STORIES = [
+  [['xem-phim'], '영화를 봤어요', 'Tôi đã xem phim', '영화 봤어', '영화를 볼 거예요'],
+  [['an-mi'], '한강에서 라면을 먹었어요', 'Tôi đã ăn mì ở sông Hàn', '한강에서 라면 먹었어', '한강에서 라면을 먹을 거예요'],
+  [['minji-song-han'], '한강에 갔어요', 'Tôi đã ra sông Hàn', '한강에 갔어', '한강에 갈 거예요'],
+  [['cho-mua'], '시장에 갔어요', 'Tôi đã đi chợ', '시장에 갔어', '시장에 갈 거예요'],
+  [['di-dao-minji'], '공원에서 산책했어요', 'Tôi đã đi dạo ở công viên', '공원에서 산책했어', '공원에서 산책할 거예요'],
+  [[], '집에서 쉬었어요', 'Tôi đã nghỉ ở nhà', '집에서 쉬었어', '집에서 쉴 거예요'],
+];
+/** Việc người chơi thật sự đã làm 1–3 ngày trước `date` theo `seen`, thành các chỗ điền {chuyện}…; không làm gì thì là nghỉ ở nhà. */
+export function weekendStory(seen, date) {
+  const [, ko, vi, bare, wrong] = STORIES.find(([flags]) => !flags.length || flags.some(f => isRecent(seen[f], date)));
+  return { 'chuyện': ko, 'chuyện-vi': vi, 'chuyện-trống': bare, 'chuyện-sai': wrong };
+}

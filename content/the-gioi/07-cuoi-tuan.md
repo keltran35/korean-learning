@@ -86,7 +86,7 @@ Khung: Trưa · Nơi: cho · Người: ban-an-vat · Mở sau: 45 · Ngày: cu�
 - 네, 멋있어요! = Vâng, ngầu lắm ạ! | 멋있어요 là "ngầu, bảnh". Khen đồ ăn ngon là 맛있어요.
 
 ## Cảnh: minji-ru-phim – Minji nhắn tin rủ xem phim
-Khung: Sáng · Nơi: pho · Người: minji · Mở sau: 48 · Cần thân: minji 1 · Ngày: cuối tuần · Kiểu: tin nhắn · Tùy chọn: có · Việc: Trả lời tin nhắn của Minji (chạm 📱)
+Khung: Sáng · Nơi: pho · Người: minji · Mở sau: 48 · Cần thân: minji 1 · Ngày: cuối tuần · Thời tiết: trời quang, tuyết · Kiểu: tin nhắn · Tùy chọn: có · Việc: Trả lời tin nhắn của Minji (chạm 📱)
 
 > minji: {tên} 씨, 오늘 바빠요? 같이 영화 봐요! = {tên-vi} ơi, hôm nay bận không? Đi xem phim với mình đi!
 + 아니요, 안 바빠요. 좋아요! = Không, mình không bận. Hay đấy!
@@ -194,6 +194,7 @@ Khung: Chiều · Nơi: rap-phim · Người: minji · Mở sau: 52 · Ngày: cu
 - 떡볶이 = Bánh gạo cay · 4.000 · an-vat
 - 호떡 = Bánh hotteok nhân đường · 1.500 · an-vat
 - 어묵 = Chả cá xiên · 1.000 · an-vat
+- 붕어빵 = Bánh cá nhân đậu đỏ · 2.000 · an-vat · tuyết
 
 ## Hàng: rap-phim
 - 고양이 탐정 = Thám tử mèo · 12.000 · ve

@@ -276,6 +276,16 @@ describe('hướng dẫn sử dụng', () => {
     for (const [name] of PLAN) expect(guide, `thiếu phần ${name}`).toContain(name);
   });
 
+  it('cách chơi Một năm ở Seoul nằm ở file riêng, hướng dẫn chung và README có link tới', () => {
+    const seoul = readFileSync(join(contentDir, 'huong-dan', 'seoul.md'), 'utf8'), refs = parse(seoul).refs;
+    expect(refs.length).toBeGreaterThan(5);
+    for (const r of refs) expect(r.md.length, r.title).toBeGreaterThan(40);
+    expect(guide).toContain('(seoul.md)');
+    expect(readFileSync(join(contentDir, '..', 'README.md'), 'utf8')).toContain('(content/huong-dan/seoul.md)');
+    // Nơi cuối tuần nào cũng được nhắc tới.
+    for (const id of WEEKEND_PLACES) expect(seoul.toLowerCase(), id).toContain(MAP[id].vi.toLowerCase());
+  });
+
   it('không có buổi học, mục nào cũng có nội dung', () => {
     const g = parse(guide);
     expect(g.days).toEqual([]);

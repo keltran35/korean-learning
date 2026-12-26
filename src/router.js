@@ -31,7 +31,7 @@ const ROUTES = [
   [/^practice$/, () => showPractice()],
   [/^game-([a-z]+(?:-[a-z]+)*)$/, m => showGame(m[1])],
   [/^seoul(?:-([a-z0-9-]+))?$/, m => showSeoul(m[1] || '')],
-  [/^huong-dan$/, () => showGuide()],
+  [/^huong-dan(?:-(seoul))?$/, m => showGuide(m[1])],
   [/^tra-cuu$/, () => showLookup()],
   [/^so-tay$/, () => showGrammar()],
 ];
@@ -44,7 +44,8 @@ export function route(next) {
   // Lần đầu mở app: chọn cấp độ, kỹ năng, thời lượng trước khi học (hoặc làm bài test xếp lớp).
   if (!state.profile) {
     if (current === 'test') return showTest();
-    if (current === 'huong-dan') return showGuide();
+    const guide = current.match(/^huong-dan(?:-(seoul))?$/);
+    if (guide) return showGuide(guide[1]);
     return showStart(current.match(/^start-(cap-\d+)$/)?.[1]);
   }
   for (const [re, show] of ROUTES) {

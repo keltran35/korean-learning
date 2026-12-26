@@ -3,7 +3,7 @@
 import {
   AdditiveBlending, BoxGeometry, CanvasTexture, CircleGeometry, Color, CylinderGeometry, Euler, Float32BufferAttribute, Group,
   IcosahedronGeometry, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, Quaternion, RepeatWrapping, Shape,
-  ShapeGeometry, SphereGeometry, SRGBColorSpace, Vector3,
+  ShapeGeometry, SphereGeometry, SRGBColorSpace, TorusGeometry, Vector3,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -735,6 +735,11 @@ export const BUILD = {
     k.box(x + 9, f - 6, w - 18, 10, 1, '#ffffff', { z: 15, r: 0.2 });
     label3(k, x + 5, f + 0.4, w - 10, 9, 1, '프린터', '#4a5a69', 7.4);
   },
+  water(k, p) {
+    const [x, y, w, d] = p.box, f = y + d, cx = x + w / 2, cy = y + d / 2;
+    k.box(x, y, w, d, 32, '#f3f6f8', { r: 2.4 }); k.box(x + 3, f - 0.4, w - 6, 1.4, 11, '#3a4048', { z: 15, r: 0.8 });
+    k.put(new CylinderGeometry(7.6, 7.6, 20, 18), '#8cc8ea', cx, cy, 39); k.put(new SphereGeometry(7.6, 16, 8), '#a9d8f2', cx, cy, 46, { s: [1, 0.5, 1] });
+  },
   'wall-lift'(k, p) {
     const [x, y, w, d] = p.box;
     k.box(x, y, 146, d, 12, '#7f8d9b', { r: 1.6 }); k.box(214, y, w - 214, d, 12, '#7f8d9b', { r: 1.6 });
@@ -809,9 +814,67 @@ export const BUILD = {
   'market-sign'(k, p, { snow }) {
     const [x, y, w, d] = p.box;
     for (const px of [x + 5, x + w - 8]) k.box(px, y + 1, 3, 3, 56, '#7a4e2d', { r: 0.6 });
-    k.box(x, y, w, d - 3, 29, '#c0392b', { z: 26, r: 1.6 });
-    k.box(x - 2, y - 1, w + 4, d, 3, snow ? SNOW : '#8e2a20', { z: 54.4, r: 1, shade: 0 });
-    label3(k, x + 3, y + d - 2.6, w - 6, 23, 29, '행복시장', '#fff3d6', 14, '#b23222');
+    k.box(x, y, w, d - 3, 29, p.color || '#c0392b', { z: 26, r: 1.6 });
+    k.box(x - 2, y - 1, w + 4, d, 3, snow ? SNOW : new Color(p.color || '#c0392b').multiplyScalar(0.7), { z: 54.4, r: 1, shade: 0 });
+    label3(k, x + 3, y + d - 2.6, w - 6, 23, 29, p.text || '행복시장', '#fff3d6', 14, p.color || '#b23222');
+  },
+
+  // ---- Sông Hàn
+  railing(k, p, { snow }) {
+    const [x, y, w] = p.box;
+    for (let i = 0; i <= w / 20 + 10; i++) k.box(x - 100 + i * 20, y + 3, 2, 2, p.h, '#aeb9c3', { r: 0.4 });
+    for (const z of [5, p.h - 2]) k.box(x - 100, y + 2.6, w + 200, 2.8, 2, snow && z > 6 ? SNOW : '#e9eef2', { z, r: 0.5, shade: 0 });
+  },
+  'stall-ramen'(k, p, o) {
+    const [x, y, w] = p.box;
+    stall(k, p, o, '한강 편의점', '#2c6e9b', ['#2c6e9b', '#fdf6ea']);
+    // Mì bát xếp hai bên, trứng, ấm nước; chừa giữa cho người bán.
+    ['#e2483d', '#f39a3d', '#f7cf4d', '#3fae7a'].forEach((c, i) => {
+      for (let r = 0; r < 2; r++) for (const z of [20, 29]) {
+        const cx = x + 82 + i * 16, cy = y + 11 + r * 13;
+        k.put(new CylinderGeometry(6, 4.8, 11, 14), c, cx, cy, z + 4); k.put(new CylinderGeometry(6.2, 6.2, 1.2, 14), '#fbf6ea', cx, cy, z + 8.2);
+      }
+    });
+    k.box(x + 8, y + 10, 26, 18, 3, '#d8b27a', { z: 20, r: 0.8 });
+    for (let i = 0; i < 6; i++) k.put(new SphereGeometry(3.2, 10, 8), '#f1d9bd', x + 13 + (i % 3) * 8, y + 14 + (i > 2 ? 9 : 0), 25, { s: [1, 1.25, 1] });
+    k.box(x + w - 80, y + 36.4, 66, 0.8, 12, '#ffcf33', { z: 4, r: 0.4, shade: 0 });
+  },
+  'ramen-machine'(k, p, { snow }) {
+    const [x, y, w, d] = p.box;
+    k.box(x, y, w, d, 20, '#c9d2d9', { r: 1.6 });
+    k.box(x, y, w, 9, p.h, '#dfe5ea', { r: 1.6 });
+    k.box(x - 2, y - 2, w + 4, 16, 3, snow ? SNOW : '#c0392b', { z: p.h - 1, r: 1, shade: 0 });
+    for (let i = 0; i < 2; i++) {
+      const cx = x + 17 + i * 32;
+      k.box(cx - 12, y + 9, 24, 1.4, 12, '#2b3037', { z: 25, r: 0.6, shade: 0 });
+      k.box(cx - 2, y + 10, 11, 1.2, 6, '#9fe2bf', { z: 28, r: 0.2, shade: 0, glow: true });
+      k.put(new SphereGeometry(1.8, 8, 6), '#e2483d', cx - 7, y + 10.8, 31);
+      k.put(new CylinderGeometry(8, 6.4, 7, 16), '#e8c34a', cx, y + 19, 23); k.put(new CylinderGeometry(7, 7, 1, 16), '#e07b3a', cx, y + 19, 26);
+    }
+    label3(k, x + 12, y + d + 0.6, w - 24, 13, 3, '라면', '#fff', 10.5, '#c0392b');
+  },
+  'picnic-table'(k, p, { snow }) {
+    const [x, y, w, d] = p.box, wood = '#d8a46c';
+    for (const by of [y, y + d - 8]) { k.box(x + 4, by, w - 8, 8, 3, snow ? SNOW : '#b98a55', { z: 9, r: 1, shade: 0 }); for (const lx of [10, w - 14]) k.box(x + lx, by + 2, 4, 4, 9, '#7a5a3a', { r: 0.6 }); }
+    for (const lx of [12, w - 18]) k.box(x + lx, y + d / 2 - 3, 6, 6, 18, '#7a5a3a', { r: 0.8 });
+    for (let i = 0; i < 3; i++) k.box(x, y + 9 + i * 6.2, w, 5.6, 3, wood, { z: p.h - 3, r: 0.8, shade: 0 });
+    if (snow) k.box(x + 3, y + 10, w - 6, 16, 2, SNOW, { z: p.h - 0.4, r: 1, shade: 0 });
+  },
+  bike(k, p) {
+    const [x, y, , d] = p.box, cy = y + d / 2, bar = (x1, z1, x2, z2, c, r = 1.2) => {
+      const dx = x2 - x1, dz = (z2 - z1) * R;
+      k.put(new CylinderGeometry(r, r, Math.hypot(dx, dz), 8), c, (x1 + x2) / 2, cy, (z1 + z2) / 2, { rot: [0, 0, Math.atan2(-dx, dz)] });
+    };
+    const one = (ox, c) => {
+      for (const wx of [12, 46]) {
+        k.put(new TorusGeometry(9.5, 1.3, 8, 22), '#2b3037', x + ox + wx, cy, 8);
+        for (let i = 0; i < 3; i++) k.put(new CylinderGeometry(0.3, 0.3, 18, 4), '#c3ccd4', x + ox + wx, cy, 8, { rot: [0, 0, i * Math.PI / 3] });
+      }
+      const X = x + ox;
+      bar(X + 12, 8, X + 22, 20, c); bar(X + 22, 20, X + 41, 20, c); bar(X + 41, 20, X + 28, 8, c); bar(X + 28, 8, X + 12, 8, c); bar(X + 28, 8, X + 21, 23, c); bar(X + 46, 8, X + 40, 26, c);
+      k.box(X + 16, cy - 2.4, 11, 4.8, 2, '#3a2f2a', { z: 23, r: 0.8 }); k.box(X + 38, cy - 6, 3, 12, 1.6, '#3a2f2a', { z: 26, r: 0.5 });
+    };
+    one(0, '#2f9e77'); one(62, '#e2704a');
   },
 
   // ---- Rạp phim
@@ -900,9 +963,9 @@ function patch(k, pts, color, z) {
 }
 /** Vũng nước đọng ngày mưa, chỉ ở chỗ trống trên mặt đất. */
 export function puddles(k, map, loc) {
-  // Công viên: cỏ thấm nước, chỉ lối đi đọng vũng.
-  const [top, deep] = loc === 'cong-vien' ? [300, 34] : [20, map.h - 40];
-  for (let i = 0; i < (loc === 'cong-vien' ? 9 : 15); i++) {
+  // Công viên, bờ sông: cỏ thấm nước, chỉ lối đi đọng vũng.
+  const path = { 'cong-vien': [300, 34], 'song-han': [240, 14] }[loc], [top, deep] = path || [20, map.h - 40];
+  for (let i = 0; i < (path ? 9 : 15); i++) {
     const x = 20 + rnd(i + 200) * (map.w - 40), y = top + rnd(i + 300) * deep, r = 9 + rnd(i + 400) * 13;
     if ([[0, 0], [-r, 0], [r, 0]].some(([dx, dy]) => blocked(map, x + dx, y + dy))) continue;
     for (const [dx, dy, s, c, z] of [[0, 0, 1, '#a3b2bb', 0.7], [r * 0.6, 3, 0.62, '#a3b2bb', 0.72], [-1, -0.6, 0.8, '#c3d3de', 0.8], [r * 0.6, 2.6, 0.44, '#c3d3de', 0.82]]) {
@@ -961,6 +1024,54 @@ export const PLACES_3D = {
     // Dây cờ và đèn lồng giữa hai sạp; đèn của sạp sáng khi trời tối.
     for (const [a, b] of [[388, 424]]) for (let i = 0; i < 3; i++) k.put(new SphereGeometry(4.4, 12, 9), ['#e2553f', '#f3b13c', '#e2553f'][i], a + 6 + i * ((b - a - 12) / 2), 134, 88 - (i === 1 ? 4 : 0), { s: [1, 1.2, 1], glow: true });
     for (const x of [125, 306, 517]) k.pool(x, 214, 74);
+    hedge(k, c, snow, 462, [262, 378]);
+    k.decal(276, 402, 88, 25, (g, w, h) => { g.fillStyle = '#2e7d4f'; g.beginPath(); g.roundRect(0, 0, w, h, 5); g.fill(); write(g, '🚇 강남역', w / 2, h / 2 + 0.6, 12.5, '#fff'); }, 1);
+    for (const [x, y] of [[60, 520], [200, 556], [450, 524], [580, 560], [-70, 330], [712, 320]]) tree(k, x, y, o.season, 1);
+  },
+  'song-han'(k, map, o) {
+    const c = seasonOf(o.season), { snow, wet } = o, W = map.w;
+    const lawn = repeat(80, g => {
+      g.fillStyle = c.grass; g.fillRect(0, 0, 80, 80);
+      for (let i = 0; i < 150; i++) { g.fillStyle = i % 2 ? 'rgba(255,255,255,.13)' : 'rgba(30,70,20,.1)'; g.fillRect(rnd(i + 700) * 79, rnd(i + 1500) * 76, 0.9, 3.4); }
+    });
+    k.floor(-260, 114, W + 520, 760, lawn, 80);
+    // Đường dạo ven sông, lối ngang và lối ra ga.
+    for (const [x, y, w, d] of [[-260, 124, W + 520, 26], [-260, 236, W + 520, 24], [296, 258, 48, 500]]) {
+      k.box(x, y, w, d, 0.4, new Color(c.walk).multiplyScalar(0.88), { r: 0, shade: 0 }); k.box(x + 2, y + 2, w - 4, d - 4, 0.6, c.walk, { r: 0, shade: 0 });
+    }
+    // Mặt sông, kè đá, gợn nước.
+    k.box(-260, 34, W + 520, 80, 1, snow ? '#8fb3c7' : wet ? '#5b879d' : '#4f97bb', { z: -4, r: 0, shade: 0 });
+    k.box(-260, 110, W + 520, 6, 4, '#aab1b6', { z: -3, r: 0.8, shade: 0 });
+    for (let i = 0; i < 46; i++) k.box(-120 + rnd(i + 11) * (W + 240), 74 + rnd(i + 51) * 32, 12 + rnd(i + 5) * 22, 1.1, 0.3, snow ? '#cfe2ec' : '#8cc3dc', { z: -2.8, r: 0, shade: 0 });
+    // Bờ bên kia: hàng cây, dãy nhà sáng đèn.
+    k.box(-260, -420, W + 520, 456, 1, new Color(c.far).multiplyScalar(0.8), { z: -1, r: 0, shade: 0 });
+    // Dãy nhà cao phía sau nhạt dần vào trời, lấp phần trên khung hình.
+    for (let i = 0; i < 12; i++) {
+      const x = -150 + i * 82, h = 62 + rnd(i + 21) * 56, back = new Color(c.far).lerp(new Color('#dfe8f0'), 0.35).multiplyScalar(0.9 + rnd(i + 33) * 0.14);
+      k.box(x, -70, 78, 50, h, back, { r: 2, shade: 0.1 });
+      for (let r = 0; r * 13 < h - 40; r++) for (let j = 0; j < 5; j++) k.box(x + 8 + j * 13, -20, 7, 0.8, 6, '#c6d6e0', { z: h - 12 - r * 13, r: 0, shade: 0, glow: rnd(i * 5 + r * 11 + j) > 0.55 });
+    }
+    for (let i = 0; i < 21; i++) {
+      const x = -140 + i * 45, h = 18 + rnd(i + 2) * 34;
+      k.box(x, 0, 38, 24, h, new Color(c.far).multiplyScalar(0.84 + rnd(i + 3) * 0.2), { r: 1.4, shade: 0.15 });
+      for (let r = 0; r * 9 < h - 10; r++) for (let j = 0; j < 4; j++) k.box(x + 4 + j * 8.4, 24, 5, 0.8, 4.4, '#b9cfdb', { z: h - 8 - r * 9, r: 0, shade: 0, glow: rnd(i * 7 + r * 5 + j) > 0.35 });
+    }
+    for (let i = 0; i < 44; i++) k.put(new IcosahedronGeometry(5 + rnd(i) * 2, 0), snow ? '#e3ecf0' : new Color(c.hedge).multiplyScalar(0.85 + rnd(i + 8) * 0.2), -130 + i * 20.6, 30, 3);
+    // Cầu qua sông: trụ, mặt cầu, vòm màu cam, dãy đèn; ban đêm đèn màu soi xuống mặt nước.
+    for (let i = -1; i < 7; i++) {
+      const x = 46 + i * 112;
+      k.box(x - 7, 54, 14, 16, 18, '#aab4bd', { z: -3, r: 1.4 });
+      for (let j = 0; j < 8; j++) {
+        const f = a => [x + a * 14, 20 + Math.sin(a / 8 * Math.PI) * 17], [x1, z1] = f(j), [x2, z2] = f(j + 1), dx = x2 - x1, dz = (z2 - z1) * R;
+        k.put(new CylinderGeometry(1.6, 1.6, Math.hypot(dx, dz) + 0.8, 6), '#e2704a', (x1 + x2) / 2, 70, (z1 + z2) / 2, { rot: [0, 0, Math.atan2(-dx, dz)] });
+        if (j) k.box(x1 - 0.4, 69.6, 0.8, 0.8, z1 - 20, '#f0b49c', { z: 20, r: 0, shade: 0 });
+      }
+      k.pool(x + 56, 88, 52, ['#ff7a6b', '#ffb347', '#ffe066', '#7be08a', '#6bb8ff', '#b58cff'][(i + 6) % 6]);
+    }
+    k.box(-260, 52, W + 520, 20, 5, snow ? '#eef3f6' : '#d9dee2', { z: 15, r: 0.8 });
+    for (let i = 0; i < 36; i++) k.box(-140 + i * 26, 71.6, 4, 1, 2.4, '#ffe2a8', { z: 16.4, r: 0.4, shade: 0, glow: true });
+    for (const [x, col] of [[110, '#e2483d'], [262, '#f5f6f7'], [430, '#f0a43c'], [560, '#4f7cac']]) { k.box(x, 57, 18, 8, 5, col, { z: 20, r: 1.4 }); k.box(x + 4, 58, 10, 6, 3, '#39414b', { z: 25, r: 1 }); }
+    k.pool(115, 226, 80);
     hedge(k, c, snow, 462, [262, 378]);
     k.decal(276, 402, 88, 25, (g, w, h) => { g.fillStyle = '#2e7d4f'; g.beginPath(); g.roundRect(0, 0, w, h, 5); g.fill(); write(g, '🚇 강남역', w / 2, h / 2 + 0.6, 12.5, '#fff'); }, 1);
     for (const [x, y] of [[60, 520], [200, 556], [450, 524], [580, 560], [-70, 330], [712, 320]]) tree(k, x, y, o.season, 1);
@@ -1118,7 +1229,7 @@ export const PLACES_3D = {
     way(62, '← 교대·서초 방면'); way(202, '역삼·선릉 방면 →');
     // Biển tuyến cuối tuần, ghế chờ, máy bán hàng tự động.
     for (const px of [146, 212]) k.box(px, 487, 2.4, 2.4, 30, '#59656f', { r: 0.4 });
-    k.panel(138, 490.4, 84, 29, 3, (g, w, h) => { g.fillStyle = '#3f7d3a'; g.beginPath(); g.roundRect(0, 0, w, h, 4); g.fill(); write(g, '주말 노선', w / 2, 10.6, 11, '#fff'); write(g, '공원 · 시장 · 영화관', w / 2, 22.2, 7.4, '#dcefd6', 600); }, { res: 5 });
+    k.panel(138, 490.4, 84, 29, 3, (g, w, h) => { g.fillStyle = '#3f7d3a'; g.beginPath(); g.roundRect(0, 0, w, h, 4); g.fill(); write(g, '주말 노선', w / 2, 10.6, 11, '#fff'); write(g, '공원 · 시장 · 영화관 · 한강', w / 2, 22.2, 6.6, '#dcefd6', 600); }, { res: 5 });
     k.box(296, 88, 46, 24, 52, '#c8453c', { r: 3 });
     k.box(300, 112, 27, 1, 34, '#e8f5fb', { z: 13, r: 0.4, shade: 0, glow: true });
     for (let r = 0; r < 3; r++) for (let i = 0; i < 4; i++) k.put(new CylinderGeometry(2.1, 2.1, 9, 10), ['#f39a3d', '#4c8fd0', '#59a96a', '#f7cf4d'][(i + r) % 4], 304 + i * 6.4, 113.6, 18 + r * 11);
@@ -1141,10 +1252,8 @@ export const PLACES_3D = {
     k.box(264, 79.6, 76, 2.4, 70, '#8a5a36', { r: 1, shade: 0 }); k.box(268, 81.4, 68, 1.4, 65, '#d9bd92', { r: 0.6, shade: 0 });
     k.box(276, 82.4, 30, 1, 30, '#b9d8e6', { z: 14, r: 0.6, shade: 0 }); k.box(326, 82.6, 3, 3, 9, '#59656f', { z: 26, r: 0.8 });
     label3(k, 278, 83.6, 48, 13, 49, '회의실', '#24476b', 9.5);
-    // Máy lọc nước.
-    k.box(254, 330, 22, 20, 32, '#f3f6f8', { r: 2.4 }); k.box(257, 349.6, 16, 1.4, 11, '#3a4048', { z: 15, r: 0.8 });
-    k.put(new CylinderGeometry(7.6, 7.6, 20, 18), '#8cc8ea', 265, 340, 39); k.put(new SphereGeometry(7.6, 16, 8), '#a9d8f2', 265, 340, 46, { s: [1, 0.5, 1] });
-    k.box(40, 288, 280, 26, 0.5, '#aebccb', { r: 0.2, shade: 0 });
+    // Thảm lối đi giữa dãy bàn và tủ.
+    k.box(40, 242, 280, 24, 0.5, '#aebccb', { r: 0.2, shade: 0 });
     k.decal(150, 436, 60, 24, (g, w, h) => { g.fillStyle = '#5d6b7a'; g.beginPath(); g.roundRect(0, 0, w, h, 4); g.fill(); write(g, '엘리베이터', w / 2, h / 2, 9.4, '#fff'); }, 1);
   },
 };

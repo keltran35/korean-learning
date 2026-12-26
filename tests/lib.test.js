@@ -1142,6 +1142,11 @@ Khung: Sáng · Nơi: tien-loi · Người: nv-tien-loi · Việc: x
     for (const [loc, m] of Object.entries(Town.MAP)) {
       for (const p of [...m.props, ...(Town.DECOR[loc] || [])]) if (!p.kind.startsWith('wall-')) expect(Town.THINGS[p.kind], `${loc}: ${p.kind}`).toBeTruthy();
     }
+    // Không đồ vật nào đứng chắn lối đi (`lanes`).
+    for (const [loc, m] of Object.entries(Town.MAP)) for (const [lx, ly, lw, ld] of m.lanes || []) for (const p of m.props) {
+      const [x, y, w, d] = p.box;
+      expect(x < lx + lw && x + w > lx && y < ly + ld && y + d > ly, `${loc}: ${p.id} chắn lối đi`).toBe(false);
+    }
     for (const [k, vi] of Object.values(Town.THINGS)) { expect(k).toMatch(/^[가-힣 ]+$/); expect(vi).toBeTruthy(); }
     for (const [id, m] of Object.entries(Town.MAP)) {
       for (const s of [...m.spots.map(s => [s.id, s.at]), ['start', m.start]]) {
@@ -1553,6 +1558,47 @@ describe('Seoul cuối tuần: chợ, rạp phim, lương tuần', async () => {
     const ve = { p: '고양이 탐정', t: 800, h: 2, r: '다', s: 4 };
     expect(day({ ve, cho: { 사과: 3, '<b>': 1, 귤: -1, 배: 1.5 }, hen: 780 })).toMatchObject({ ve, cho: { 사과: 3 }, hen: 780 });
     expect(day({ ve: { ...ve, r: '<b>' }, hen: 'x', da: [1] })).toMatchObject({ ve: null, hen: 0, da: {} });
+  });
+  it('nấu mì: đủ các bước, không bày sẵn đúng thứ tự', () => {
+    for (let d = 1; d <= 28; d++) {
+      const l = E.ramenOrder(`2026-02-${String(d).padStart(2, '0')}`);
+      expect([...l].sort()).toEqual(E.RAMEN.map((_, i) => i));
+      expect(l.every((x, i) => x === i)).toBe(false);
+    }
+  });
+  it('kể lại cuối tuần theo việc đã làm thật, quá 3 ngày hay chưa làm gì thì nghỉ ở nhà', () => {
+    const tell = (seen, date = '2026-12-28') => E.weekendStory(seen, date)['chuyện'];
+    expect(tell({ 'xem-phim': '2026-12-26', 'an-mi': '2026-12-27' })).toBe('영화를 봤어요');
+    expect(tell({ 'an-mi': '2026-12-27' })).toBe('한강에서 라면을 먹었어요');
+    expect(tell({ 'cho-mua': '2026-12-26' }, '2026-12-30')).toBe('집에서 쉬었어요');
+    expect(tell({})).toBe('집에서 쉬었어요');
+    for (const seen of [{}, { 'xem-phim': '2026-12-27' }]) for (const k of Object.keys(E.weekendStory(seen, '2026-12-28'))) expect(W.FILLS).toContain(k);
+  });
+  it('cảnh theo thời tiết và chuyện mới đây', () => {
+    const [sky, news] = W.parseScenes(`## Cảnh: a – A
+Khung: Sáng · Nơi: pho · Người: minji · Thời tiết: trời quang, tuyết · Việc: x
+## Cảnh: b – B
+Khung: Sáng · Nơi: pho · Người: minji · Mới đây: xem-phim / a · Việc: y`);
+    expect(sky.sky).toEqual(['quang', 'tuyet']);
+    expect(['quang', 'mua', 'tuyet'].map(weather => W.sceneOpen(sky, { weather }))).toEqual([true, false, true]);
+    const open = (seen, date) => W.sceneOpen(news, { seen, date });
+    expect(open({ 'xem-phim': '2026-12-26' }, '2026-12-26')).toBe(false);
+    expect(open({ 'xem-phim': '2026-12-26' }, '2026-12-28')).toBe(true);
+    expect(open({ a: '2026-12-26' }, '2026-12-30')).toBe(false);
+    // Đã nhắc rồi thì thôi (chơi lại cùng ngày vẫn gặp), tuần sau có chuyện mới thì nhắc tiếp.
+    expect(open({ a: '2026-12-26', b: '2026-12-28' }, '2026-12-28')).toBe(true);
+    expect(open({ a: '2026-12-26', b: '2026-12-28' }, '2026-12-29')).toBe(false);
+    expect(open({ a: '2027-01-02', b: '2026-12-28' }, '2027-01-04')).toBe(true);
+    // Mục Sắp mở: không báo chuyện mới đây, không coi thời tiết là khoá.
+    expect(W.upcomingScenes([sky, news], ['a', 'b'], { weather: 'mua' })).toEqual([]);
+    // Hai bản theo thời tiết của cùng một việc chỉ hiện một dòng Sắp mở.
+    const [nang, mua] = ['nang', 'mua'].map(id => ({ ...sky, id, after: 48, task: 'Trả lời tin nhắn' }));
+    expect(W.upcomingScenes([nang, mua], ['nang', 'mua'], { level: 'cap-1' }).map(s => s.id)).toEqual(['nang']);
+    const bad = W.parseScenes('## Cảnh: c – C\nKhung: Sáng · Thời tiết: nắng · Mới đây: khong-co · Việc: z');
+    const errs = W.checkScenes(bad, { places: new Set(), people: new Set() }).join();
+    expect(errs).toContain('Thời tiết');
+    expect(errs).toContain('khong-co');
+    expect(Town.parseGoods('## Hàng: cho\n- 붕어빵 = Bánh cá · 2.000 · an-vat · tuyết').cho[0]).toMatchObject({ loan: false, snow: true });
   });
   it('bà Kim cuối tuần ở ngoài cả ngày tới 21:00, ngày thường theo giờ cũ', () => {
     const kim = Town.MAP.pho.spots.find(s => s.id === 'ba-kim');
