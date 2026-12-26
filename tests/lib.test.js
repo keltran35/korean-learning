@@ -320,7 +320,7 @@ describe('sao lưu', () => {
     kh_game: { best: { 'on-nhanh': 120 }, plays: 2, daily: '2026-03-01', xp: 240, coins: 40, freezes: 1 },
     kh_world: {
       day: 3, date: '2026-03-01', ended: '2026-03-01', seen: { 'di-dao-minji': '2026-02-28' }, ontime: 2, rel: { minji: 2 }, m: { 'ca-phe': 1 }, plays: 7, name: '마이', vi: 'Mai', look: 'nu', cash: { 10000: 2, 500: 1 },
-      today: { date: '2026-03-01', t: 480, loc: 'tien-loi', x: 200, y: 300, list: ['우유', '빵'], bag: ['우유'], did: { chao: true }, cup: 1, end: false, pts: 30 },
+      today: { date: '2026-03-01', t: 480, loc: 'tien-loi', x: 200, y: 300, list: ['우유', '빵'], bag: ['우유'], cho: { 사과: 2 }, da: { 귤: 3 }, hen: 780, ve: { p: '우주 식당', t: 800, h: 2, r: '다', s: 4 }, did: { chao: true }, cup: 1, end: false, pts: 30 },
     },
     kh_theme: 'dark',
   };
@@ -1068,7 +1068,7 @@ Khung: Sáng · Nơi: tien-loi · Người: nv-tien-loi · Việc: x
       today: { date: '2026-03-01', t: 99999, loc: 'tien-loi', x: -5, list: ['우유', '<b>', 3], bag: 'x', did: { chao: true, ga: 1 }, cup: 5, end: 'yes', pts: 10 },
     });
     expect(w).toMatchObject({ name: '란', vi: 'x'.repeat(20), look: 'nu', cash: { 10000: 2 } });
-    expect(w.today).toEqual({ date: '2026-03-01', t: 1440, loc: 'tien-loi', x: 0, y: Town.MAP.pho.start[1], list: ['우유'], bag: [], did: { chao: true }, cup: 0, end: false, pts: 10 });
+    expect(w.today).toEqual({ date: '2026-03-01', t: 1440, loc: 'tien-loi', x: 0, y: Town.MAP.pho.start[1], list: ['우유'], bag: [], cho: {}, da: {}, hen: 0, ve: null, did: { chao: true }, cup: 0, end: false, pts: 10 });
     expect(W.cleanWorld({ date: '2026-03-01', today: { date: '2026-03-01', loc: 'mat-trang' } }).today).toBeNull();
     // Buổi sáng của ngày khác ngày game thì bỏ.
     expect(W.cleanWorld({ date: '2026-03-02', today: { date: '2026-03-01', loc: 'pho' } }).today).toBeNull();
@@ -1149,7 +1149,7 @@ Khung: Sáng · Nơi: tien-loi · Người: nv-tien-loi · Việc: x
         expect(Town.findPath(m, m.start, s[1]).length > 0 || s[0] === 'start' || Math.hypot(s[1][0] - m.start[0], s[1][1] - m.start[1]) < 10, `${id}/${s[0]} không tới được`).toBe(true);
       }
       // Cửa sang nơi khác thì nơi đó có cửa dẫn ngược lại (để đứng đúng chỗ khi quay ra).
-      for (const s of m.spots) if (s.kind === 'door' && Town.MAP[s.to]) expect(Town.MAP[s.to].spots.some(d => d.to === id), `${id} → ${s.to}`).toBe(true);
+      for (const s of m.spots) if (s.kind === 'door' && Town.MAP[s.to]) expect(Town.MAP[s.to].spots.some(d => d.to === id || d.lines?.includes(id)), `${id} → ${s.to}`).toBe(true);
     }
     expect(Town.clockText(Town.START)).toBe('07:50');
     expect(Town.clockText(Town.WORK + 0.9)).toBe('09:00');
@@ -1478,6 +1478,85 @@ describe('trình bày đáp án: giải thích từng lựa chọn', () => {
   it('"; ② …; ③ …" trong một câu thành các dòng con', () => {
     expect(answerMd('Câu 1. ① – vì A; ② sai B; ③ sai C. Câu 2. ④'))
       .toBe('- Câu 1. ① – vì A\n  - ② sai B\n  - ③ sai C.\n- Câu 2. ④');
+  });
+});
+
+describe('Seoul cuối tuần: chợ, rạp phim, lương tuần', async () => {
+  const W = await import('../src/lib/world.js');
+  const E = await import('../src/lib/weekend.js');
+  const Town = await import('../src/lib/town.js');
+  const items = [{ ko: '사과', vi: 'Táo', price: 1000 }, { ko: '귤', vi: 'Quýt', price: 500 }, { ko: '감자', vi: 'Khoai tây', price: 600 }];
+  it('danh sách chợ cố định theo ngày: 2 món, 2–5 cái', () => {
+    for (let d = 1; d <= 28; d++) {
+      const date = `2026-02-${String(d).padStart(2, '0')}`, l = E.marketList(items, date);
+      expect(E.marketList(items, date)).toEqual(l);
+      expect(Object.keys(l).length).toBe(2);
+      for (const n of Object.values(l)) { expect(n).toBeGreaterThanOrEqual(2); expect(n).toBeLessThanOrEqual(5); }
+    }
+    expect(E.marketList([], '2026-02-01')).toEqual({});
+  });
+  it('đọc giỏ bằng số thuần Hàn, tính tiền, bớt giá, còn thiếu', () => {
+    const c = { 사과: 3, 귤: 5 };
+    expect(E.cartKo(c)).toBe('사과 세 개하고 귤 다섯 개');
+    expect(E.cartKo({ 사과: 1 })).toBe('사과 한 개');
+    expect(E.cartKo(c, true)).toBe('사과 삼 개하고 귤 오 개');
+    expect(E.cartKo({})).toBe('');
+    expect(E.cartVi(c, { 사과: 'Táo', 귤: 'Quýt' })).toBe('3 táo, 5 quýt');
+    expect(E.cartTotal(items, { ...c, 'lạ': 2 })).toBe(5500);
+    expect([100, 500, 5500, 12300].map(E.haggle)).toEqual([100, 400, 5000, 11100]);
+    expect(E.cartMissing(c, { 사과: 1, 귤: 6 })).toEqual({ 사과: 2 });
+    expect(E.addCart(c, { 귤: 1, 감자: 2 })).toEqual({ 사과: 3, 귤: 6, 감자: 2 });
+  });
+  it('suất chiếu: ba phim ba phòng khác nhau, suất kế tiếp, hết suất, ghế trong rạp', () => {
+    const films = E.showTimes([{ ko: '가' }, { ko: '나' }, { ko: '다' }], '2026-12-26');
+    expect(films.map(f => f.hall).sort()).toEqual([1, 2, 3]);
+    for (const f of films) {
+      expect(f.times.length).toBeGreaterThan(3);
+      expect(E.nextShow(f, f.times[1] + 1)).toBe(f.times[2]);
+      expect(E.nextShow(f, 22 * 60)).toBeNull();
+      // Suất cuối vẫn xem xong trước nửa đêm.
+      expect(f.times.at(-1) + E.FILM_LEN).toBeLessThan(Town.MIDNIGHT);
+      const [r, n] = E.seatOf('2026-12-26', f.ko);
+      expect(E.SEAT_ROWS).toContain(r);
+      expect(n >= 1 && n <= E.SEAT_COLS).toBe(true);
+    }
+    expect([610, 720, 730, 13 * 60, 0].map(E.timeKo)).toEqual(['오전 열 시 십 분', '오후 열두 시', '오후 열두 시 십 분', '오후 한 시', '오전 열두 시']);
+    expect(E.meetTimes(8 * 60)).toEqual(E.MEET);
+    expect(E.meetTimes(13 * 60)).toEqual([15 * 60, 17 * 60]);
+    expect(E.meetTimes(20 * 60)).toEqual([17 * 60]);
+  });
+  it('lương tuần: một lần mỗi cuối tuần, chỉ khi tuần đó có đi làm', () => {
+    const w = (date, work) => ({ date, seen: work ? { 'di-lam': work } : {} });
+    expect(W.weekPayDue(w('2026-12-25', '2026-12-25'), '2026-12-26')).toBe(true);
+    expect(W.weekPayDue(w('2026-12-21', '2026-12-21'), '2026-12-27')).toBe(true); // mở lại vào Chủ nhật
+    expect(W.weekPayDue(w('2026-12-26', '2026-12-25'), '2026-12-27')).toBe(false); // thứ 7 đã nhận
+    expect(W.weekPayDue(w('2026-12-20', '2026-12-18'), '2026-12-26')).toBe(false); // tuần trước mới đi làm
+    expect(W.weekPayDue(w('2026-12-25', null), '2026-12-26')).toBe(false);
+    expect(W.weekPayDue(w('2026-12-27', '2026-12-25'), '2026-12-28')).toBe(false); // thứ 2
+    expect(W.weekPayDue({}, '2026-12-26')).toBe(false);
+    const s = W.startDay({ ...W.emptyWorld(), ...w('2026-12-25', '2026-12-25'), cash: {} }, '2026-12-26');
+    expect(Town.cashTotal(s.cash)).toBe(45000);
+    expect(Town.cashTotal(W.startDay({ ...s }, '2026-12-27').cash)).toBe(70000);
+  });
+  it('việc cuối tuần đều tùy chọn; đồ mua hộ bà Kim, hẹn Minji, xem phim', () => {
+    const today = W.newToday('2026-12-26', ['우유']);
+    const scenes = [{ id: 'tien-loi' }, { id: 'cho-mua', task: 'x', slot: 'sang' }, { id: 'mua-ve', task: 'x', slot: 'chieu' }, { id: 'sau-phim', task: 'y', slot: 'chieu', opt: true }];
+    const open = { scenes, cho: { vi: '3 táo', nho: true, du: false }, phim: true, hen: '13:00' };
+    const ids = o => W.dayTasks({ ...today, ...o }, open, true).map(t => t.id);
+    expect(ids({})).toEqual(['mua', 'cho', 'gap-minji', 'xem-phim', 'ngu']);
+    expect(W.dayTasks(today, open, true).filter(t => !t.opt).map(t => t.id)).toEqual(['ngu']);
+    open.cho.du = true;
+    expect(ids({ did: { 'gap-minji': true } })).toEqual(expect.arrayContaining(['cho-dua', 'sau-phim']));
+  });
+  it('vé, giỏ, giờ hẹn hỏng trong bản sao lưu thì bỏ', () => {
+    const day = o => W.cleanWorld({ date: '2026-12-26', today: { ...W.newToday('2026-12-26'), ...o } }).today;
+    const ve = { p: '고양이 탐정', t: 800, h: 2, r: '다', s: 4 };
+    expect(day({ ve, cho: { 사과: 3, '<b>': 1, 귤: -1, 배: 1.5 }, hen: 780 })).toMatchObject({ ve, cho: { 사과: 3 }, hen: 780 });
+    expect(day({ ve: { ...ve, r: '<b>' }, hen: 'x', da: [1] })).toMatchObject({ ve: null, hen: 0, da: {} });
+  });
+  it('bà Kim cuối tuần ở ngoài cả ngày tới 21:00, ngày thường theo giờ cũ', () => {
+    const kim = Town.MAP.pho.spots.find(s => s.id === 'ba-kim');
+    expect([Town.present(kim, 15 * 60), Town.present(kim, 15 * 60, true), Town.present(kim, 21 * 60, true)]).toEqual([false, true, false]);
   });
 });
 

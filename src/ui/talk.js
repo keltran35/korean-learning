@@ -13,10 +13,11 @@ const AGAIN = ['네? 다시 한번 말해 주세요.', 'Dạ? Bạn nói lại �
  * Chạy cảnh `sc` trong phần tử `box`. `opts`:
  *   mode: cách đáp ban đầu, onMood(mood): đổi nét mặt người đang nói trong khung cảnh, onTime(phút): cộng giờ trong game,
  *   onReply(câu, sai): câu người chơi vừa nói, onAct(act, el, done): vẽ hành động (vd. trả tiền) vào `el`, gọi done() khi xong,
+ *   onClose(): người chơi bấm ✕ vì chưa muốn nói chuyện (không tính là đã chơi cảnh); nút tự ẩn khi đã làm xong một hành động,
  *   onEnd({ first, total, rude, missed, easy, mode }): hết cảnh.
  * Trả về hàm dừng (dọn timer, micro) để gọi khi rời màn hình.
  */
-export function talk(box, sc, { mode: m0, onMood = () => {}, onTime = () => {}, onReply = () => {}, onAct, onEnd }) {
+export function talk(box, sc, { mode: m0, onMood = () => {}, onTime = () => {}, onReply = () => {}, onAct, onClose, onEnd }) {
   let mode = m0, easy = false;
   const res = { first: 0, total: sc.steps.filter(s => s.replies?.length).length, rude: 0, missed: [] };
   let i = -1, tries = 0, busy = false, stopMic = null, showVi = false, dead = false, mood = 'bt', who = sc.npc, note = '';
@@ -25,11 +26,12 @@ export function talk(box, sc, { mode: m0, onMood = () => {}, onTime = () => {}, 
   const timers = new Set();
   const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); if (!dead) fn(); }, ms); timers.add(t); };
 
-  box.innerHTML = `<div class="tk-head"><span class="tk-pic" aria-hidden="true"></span><b class="tk-name"></b><span class="sw-chip" id="tkMode"></span></div>
+  box.innerHTML = `<div class="tk-head"><span class="tk-pic" aria-hidden="true"></span><b class="tk-name"></b><span class="sw-chip" id="tkMode"></span><button class="sw-x" type="button" id="tkClose" aria-label="Đóng, để sau">✕</button></div>
     <p class="tk-note" hidden></p><div class="tk-line" aria-live="polite"></div><div class="tk-tip"></div><div class="tk-in"></div>`;
   const $ = s => box.querySelector(s);
   const line = $('.tk-line'), tipBox = $('.tk-tip'), inp = $('.tk-in');
 
+  $('#tkClose').onclick = () => { if (!dead) onClose?.(); };
   const drawPic = () => {
     $('.tk-pic').innerHTML = `<svg viewBox="14 12 72 84">${person(who, mood)}</svg>`;
     $('.tk-name').textContent = PEOPLE[who]?.name || '';

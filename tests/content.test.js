@@ -8,7 +8,7 @@ import { parseQuiz } from '../src/lib/quiz.js';
 import { splitMcq, mcqKeys } from '../src/lib/mcq.js';
 import { contentFiles, contentDir, levelDirs, loadDir } from './helpers.js';
 import { parseScenes, checkScenes, parseGreets, checkGreets } from '../src/lib/world.js';
-import { parseGoods, checkGoods, MAP } from '../src/lib/town.js';
+import { parseGoods, checkGoods, MAP, PHONE, WEEKEND_PLACES } from '../src/lib/town.js';
 import { PEOPLE, PLACES } from '../src/ui/seoul-art.js';
 
 const shared = parse(loadDir('tai-lieu'));
@@ -236,6 +236,7 @@ describe('một năm ở Seoul', () => {
         if (s.kind === 'desk') expect(sc.kind, id).not.toBe('');
       }
     }
+    for (const id of PHONE.scenes) { expect(scenes.find(x => x.id === id)?.kind, id).toBe('tin'); placed.add(id); }
     for (const s of scenes) expect(s.lv === 0 ? placed.has(s.alt) : placed.has(s.id), `${s.id} chưa có chỗ trên bản đồ`).toBe(true);
     for (const id of Object.keys(goods)) expect(MAP[id], id).toBeTruthy();
     // Lời chào: người có thật, cờ là mã cảnh hoặc sự kiện của code; ai có cảnh trên bản đồ cũng nên có câu chào.
@@ -246,6 +247,10 @@ describe('một năm ở Seoul', () => {
     for (const s of scenes.filter(x => ['tien-loi', 'ca-phe'].includes(x.place))) expect(s.days, s.id).toBe('ca');
     // Cảnh có trả tiền thì phải biết giá ({giá}, cảnh Nhập môn chưa học đọc số thì {giá-số}).
     for (const s of scenes) if (s.steps.some(st => st.act === 'tra-tien')) expect(JSON.stringify(s.steps), s.id).toContain(s.lv === 0 ? '{giá-số}' : '{giá}');
+    // Chợ và rạp: đủ món tên từ mượn cho Nhập môn, giá phim giống bảng, cảnh chỉ diễn ra cuối tuần.
+    expect(goods.cho.filter(g => g.loan && g.shelf !== 'an-vat').length).toBeGreaterThanOrEqual(4);
+    expect(goods['rap-phim'].filter(g => g.shelf === 've').length).toBe(3);
+    for (const s of scenes.filter(x => WEEKEND_PLACES.includes(x.place))) expect(s.days, s.id).toBe('cuoi');
     // Người học Nhập môn cần đủ món tên từ mượn để có danh sách mua.
     expect(goods['tien-loi'].filter(g => g.loan).length).toBeGreaterThanOrEqual(4);
   });

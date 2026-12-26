@@ -3,7 +3,7 @@
 // nói chuyện theo cảnh viết trong content/the-gioi/*.md. Hàm thuần, không đụng DOM; ngày truyền vào dạng
 // 'YYYY-MM-DD' để test được.
 import { compare } from './dictation.js';
-import { START, START_CASH, DAILY_CASH, DENOMS, addCash, MAP } from './town.js';
+import { START, START_CASH, DAILY_CASH, WEEK_PAY, DENOMS, addCash, MAP } from './town.js';
 
 /** Khung giờ trong ngày, theo thứ tự. */
 export const SLOTS = [
@@ -21,14 +21,16 @@ export const MASTERY_MAX = 3;
 
 // ---- Đọc cảnh từ Markdown (định dạng: mục "Thế giới ảo" trong CONTRIBUTING.md)
 
-/** Hành động chèn giữa cảnh (dòng `! mã`): trả tiền mặt ở quầy. */
-export const ACTS = ['tra-tien', 'in'];
+/** Hành động chèn giữa cảnh (dòng `! mã`): trả tiền mặt ở quầy, in tài liệu, chọn giờ hẹn. */
+export const ACTS = ['tra-tien', 'in', 'hen'];
 
 /**
  * Chỗ điền trong câu, thay lúc chơi: tên người chơi (Hàn, Việt; kèm 이에요/예요, 이야/야 theo patchim),
- * hàng trong giỏ và tổng tiền (đọc bằng số Hán-Hàn, và viết bằng số).
+ * hàng trong giỏ và tổng tiền (đọc bằng số Hán-Hàn, và viết bằng số); đi chợ: giỏ có số lượng (`đếm`, `đếm-sai` đếm nhầm
+ * bằng số Hán-Hàn) và giá đã bớt; món đang gọi; rạp phim: tên phim, giờ chiếu, phòng, ghế.
  */
-export const FILLS = ['tên', 'tên-vi', 'tên+이에요', 'tên+이야', 'hàng', 'hàng-vi', 'giá', 'giá-số'];
+export const FILLS = ['tên', 'tên-vi', 'tên+이에요', 'tên+이야', 'hàng', 'hàng-vi', 'giá', 'giá-số',
+  'đếm', 'đếm-sai', 'đếm-vi', 'giá-bớt', 'giá-bớt-số', 'món', 'món-vi', 'phim', 'phim-vi', 'giờ', 'giờ-số', 'phòng', 'phòng-số', 'ghế', 'ghế-số'];
 
 const pair = s => {
   const [ko, vi = ''] = s.split(/\s=\s/);
@@ -207,9 +209,9 @@ export function sceneOpen(s, { level = 'cap-1', isDone = () => false, rel = {}, 
 
 /**
  * Sự kiện do code ghi (không phải cảnh), dùng trong `Cần cờ`: giup-nhom (ở lại làm thêm giúp nhóm, dùng được cả trong
- * lời chào), dung-gio-3 (đi làm đúng giờ 3 ngày liền, tính từ `ontime`).
+ * lời chào), cho-dua (mua đồ ở chợ về cho bà Kim), dung-gio-3 (đi làm đúng giờ 3 ngày liền, tính từ `ontime`).
  */
-export const CODE_FLAGS = ['giup-nhom', 'dung-gio-3'];
+export const CODE_FLAGS = ['giup-nhom', 'dung-gio-3', 'cho-dua'];
 
 /** Sự kiện đã xảy ra: { mã cảnh hoặc CODE_FLAGS: ngày gần nhất } (`seen` của kh_world, thêm dung-gio-3 theo `ontime`). */
 export const flagsOf = w => ({ ...(w?.seen || {}), ...((w?.ontime || 0) >= 3 && { 'dung-gio-3': w.date || '' }) });
@@ -289,9 +291,10 @@ export function fillScene(scene, vals) {
 
 /**
  * Một buổi sáng: { date, t: giờ trong game (phút), loc: nơi đang đứng, x, y: vị trí, list: món cần mua (chữ Hàn),
- * bag: giỏ hàng, did: { việc: true }, cup: 0 chưa gọi / 1 đang chờ chuông / 2 đã lấy, end: đã xong buổi, pts: điểm }.
+ * bag: giỏ hàng, cho: giỏ ở chợ { món: số lượng } chưa trả tiền, da: đồ đã mua ở chợ, hen: giờ hẹn Minji (phút, 0 = không hẹn),
+ * ve: vé xem phim { p: tên phim, t: giờ chiếu, h: phòng, r: hàng ghế, s: số ghế } hoặc null, did: { việc: true }, cup: 0 chưa gọi / 1 đang chờ chuông / 2 đã lấy, end: đã xong buổi, pts: điểm }.
  */
-export const newToday = (date, list = []) => ({ date, t: START, loc: 'pho', x: MAP.pho.start[0], y: MAP.pho.start[1], list, bag: [], did: {}, cup: 0, end: false, pts: 0 });
+export const newToday = (date, list = []) => ({ date, t: START, loc: 'pho', x: MAP.pho.start[0], y: MAP.pho.start[1], list, bag: [], cho: {}, da: {}, hen: 0, ve: null, did: {}, cup: 0, end: false, pts: 0 });
 
 /**
  * { day: số ngày đã sống ở Seoul, date: ngày thật của ngày game hiện tại, rel: { người: độ thân },
@@ -302,11 +305,23 @@ export const newToday = (date, list = []) => ({ date, t: START, loc: 'pho', x: M
  */
 export const emptyWorld = () => ({ day: 0, date: null, rel: {}, m: {}, plays: 0, name: '란', vi: 'Lan', look: 'nu', cash: { ...START_CASH }, today: null, ended: null, seen: {}, ontime: 0 });
 
-/** Sang ngày thật mới thì mở ngày game mới: đếm ngày, nạp tiền tiêu trong ngày, buổi sáng mới với danh sách mua `list`. */
+/**
+ * Hôm nay có được lương tuần không: là cuối tuần, chưa mở game ở cuối tuần này, và từ thứ 2 tới thứ 6 có ngày đi làm
+ * (`seen['di-lam']`).
+ */
+export function weekPayDue(w, date) {
+  if (!isWeekend(date)) return false;
+  const sun = weekday(date) === 0 ? 1 : 0, ago = d => daysBetween(d, date) - sun; // số ngày trước thứ 7 tuần này
+  if (w?.date && ago(w.date) <= 0) return false;
+  const last = w?.seen?.['di-lam'];
+  return !!last && ago(last) >= 1 && ago(last) <= 5;
+}
+
+/** Sang ngày thật mới thì mở ngày game mới: đếm ngày, nạp tiền tiêu trong ngày (và lương tuần), buổi sáng mới với danh sách mua `list`. */
 export function startDay(w, date, list = []) {
   const s = { ...emptyWorld(), ...w };
   if (s.date === date) return s.today?.date === date ? s : { ...s, today: newToday(date, list) };
-  return { ...s, date, day: s.day + 1, cash: addCash(s.cash, DAILY_CASH), today: newToday(date, list) };
+  return { ...s, date, day: s.day + 1, cash: addCash(addCash(s.cash, DAILY_CASH), weekPayDue(s, date) ? WEEK_PAY : {}), today: newToday(date, list) };
 }
 
 /** Chơi lại buổi sáng hôm nay (giữ ví, độ thân, độ thạo). */
@@ -348,19 +363,28 @@ export function endMorning(w, late) {
 /**
  * Việc trong ngày, theo khung giờ. `open`: { bien (số biển cần tìm, Nhập môn), scenes: [{ id, task, slot, kind, errand, opt }]
  * các cảnh đã mở có trên bản đồ hôm nay (errand: cảnh giao việc đi lấy tài liệu ở máy in) }, `weekend`.
- * Ngày thường phải tới công ty trước 9:00, tối về nhà đi ngủ; cuối tuần không đi làm.
+ * Ngày thường phải tới công ty trước 9:00, tối về nhà đi ngủ; cuối tuần không đi làm, việc nào cũng tùy chọn.
+ * `open.cho`: { vi: đồ cần mua ở chợ, nho: bà Kim nhờ (mua xong thì mang về cho bà), du: đã mua đủ }, `open.phim`: có chiếu phim, `open.hen`: giờ hẹn Minji.
  * Cảnh `opt` và việc mua cà phê là việc tùy chọn (không làm cũng không sao). Trả về [{ id, vi, slot, done, opt }] theo thứ tự khung giờ.
  */
 export function dayTasks(today, open, weekend, goodsVi = {}) {
   const did = today.did, t = [];
   const add = (id, vi, slot, done = !!did[id], opt = false) => t.push({ id, vi, slot, done, opt });
-  if (open.bien) add('bien', `Nghe rồi tìm đúng ${open.bien} biển hiệu trên phố`, 'sang');
+  if (open.bien) add('bien', `Nghe rồi tìm đúng ${open.bien} biển hiệu ${weekend ? 'ở chợ' : 'trên phố'}`, 'sang', !!did.bien, weekend);
   for (const s of open.scenes || []) {
-    if (s.id === 'tien-loi') add('mua', `Mua ${today.list.map(k => (goodsVi[k] || k).toLowerCase()).join(' và ')} ở cửa hàng tiện lợi`, 'sang');
+    if (s.id === 'tien-loi') add('mua', `Mua ${today.list.map(k => (goodsVi[k] || k).toLowerCase()).join(' và ')} ở cửa hàng tiện lợi`, 'sang', !!did.mua, weekend);
+    // Chợ và vé phim có dòng việc riêng (open.cho, open.phim); nói chuyện sau phim chỉ tính khi đã gặp Minji.
+    else if (['cho-mua', 'mua-ve'].includes(s.id) || (s.id === 'sau-phim' && !did['gap-minji'])) continue;
     else if (s.id === 'ca-phe') add('cafe', 'Mua một ly americano đá mang đi', 'sang', !!did.cafe, true);
     else add(s.id, `${s.kind === 'email' ? '📧 ' : s.kind === 'tin' ? '💬 ' : ''}${s.task}`, s.slot || 'sang', !!did[s.id], !!s.opt);
     if (s.errand && did['in-cho']) add('in', 'Lấy tài liệu ở máy in, đưa trưởng nhóm', s.slot || 'sang');
   }
+  if (open.cho) {
+    add('cho', `Ra chợ mua ${open.cho.vi}${open.cho.nho ? ' cho bà Kim' : ''}`, 'sang', open.cho.du, true);
+    if (open.cho.nho && open.cho.du) add('cho-dua', 'Mang đồ về cho bà Kim (tới 21:00)', 'chieu', !!did['cho-dua'], true);
+  }
+  if (open.hen) add('gap-minji', `Gặp Minji ở rạp phim lúc ${open.hen}`, 'trua', !!did['gap-minji'], true);
+  if (open.phim) add('xem-phim', 'Xem một bộ phim ở rạp', 'chieu', !!did['xem-phim'], true);
   if (!weekend) add('den', 'Tới công ty trước 9:00 (đi tàu từ ga 강남 tới ga 역삼)', 'sang');
   add('ngu', weekend ? 'Về nhà nghỉ ngơi' : 'Tan làm, đi tàu về rồi về nhà đi ngủ', 'toi', !!today.end);
   const order = id => SLOTS.findIndex(s => s.id === id);
@@ -408,6 +432,8 @@ export function cleanWorld(v) {
     ? Object.fromEntries(DENOMS.filter(d => Number.isInteger(v.cash[d]) && v.cash[d] > 0).map(d => [d, Math.min(v.cash[d], 999)]))
     : base.cash;
   const words = a => (Array.isArray(a) ? a.filter(x => typeof x === 'string' && /^[가-힣 ]{1,12}$/.test(x)).slice(0, 12) : []);
+  const cart = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {})
+    .filter(([k, n]) => words([k]).length && Number.isInteger(n) && n > 0).slice(0, 12).map(([k, n]) => [k, Math.min(n, 99)]));
   const t = v.today;
   const today = t && typeof t === 'object' && isDate(t.date) && typeof t.loc === 'string' && key(t.loc) && MAP[t.loc] ? {
     date: t.date,
@@ -415,7 +441,10 @@ export function cleanWorld(v) {
     loc: t.loc,
     x: Number.isFinite(t.x) ? Math.max(0, Math.min(5000, t.x)) : MAP.pho.start[0],
     y: Number.isFinite(t.y) ? Math.max(0, Math.min(5000, t.y)) : MAP.pho.start[1],
-    list: words(t.list), bag: words(t.bag),
+    list: words(t.list), bag: words(t.bag), cho: cart(t.cho), da: cart(t.da),
+    hen: int(t.hen, 24 * 60),
+    ve: t.ve && words([t.ve.p]).length && ['t', 'h', 's'].every(k => Number.isInteger(t.ve[k]) && t.ve[k] > 0) && /^[가-힣]$/.test(t.ve.r)
+      ? { p: t.ve.p, t: int(t.ve.t, 24 * 60), h: int(t.ve.h, 9), r: t.ve.r, s: int(t.ve.s, 99) } : null,
     did: Object.fromEntries(Object.entries(t.did && typeof t.did === 'object' ? t.did : {}).filter(([k, x]) => key(k) && x === true)),
     cup: [0, 1, 2].includes(t.cup) ? t.cup : 0,
     end: t.end === true,
