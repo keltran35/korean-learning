@@ -18,11 +18,11 @@ Mục tiêu: tìm lỗi thật trước khi người học gặp, không phải 
 
 **Đúng/sai và trường hợp biên**
 - Dữ liệu rỗng (chưa học buổi nào, bộ flashcard trống, chưa có hồ sơ), dữ liệu rất lớn, ngày qua nửa đêm/đổi múi giờ, chuyển cấp.
-- Logic thuần nằm trong `src/lib/` và có test; ngày truyền vào thay vì gọi `new Date()` bên trong.
+- Logic thuần nằm trong `src/lib/` hoặc `src/seoul/lib/` và có test trong `tests/unit/`; ngày truyền vào thay vì gọi `new Date()` bên trong.
 
 **Dữ liệu người học (localStorage, không có backend)**
 - Đổi cấu trúc khoá `kh_*` phải tương thích dữ liệu cũ (giá trị mặc định, chuyển đổi một lần), không làm mất tiến độ.
-- Khoá mới: thêm vào `KEYS` và làm sạch trong `checkBackup` (`src/lib/backup.js`), có test sao lưu ↔ khôi phục.
+- Khoá mới: thêm vào `KEYS` và làm sạch trong `checkBackup` (`src/app/backup.js`), có test sao lưu ↔ khôi phục.
 
 **Bảo mật**
 - Chuỗi từ nội dung/người dùng chèn vào HTML phải qua `esc()` hoặc `textContent`; không `innerHTML` với dữ liệu chưa escape, không `eval`/`new Function`.
@@ -40,9 +40,9 @@ Mục tiêu: tìm lỗi thật trước khi người học gặp, không phải 
 
 **Bảo trì và quy ước repo**
 - Giao diện, chú thích, nội dung bằng tiếng Việt; tên ví dụ chung chung.
-- Code mới theo cấu trúc sẵn có (`src/lib` thuần, `src/views` mỗi màn một file, route trong `src/router.js`); không trùng lặp hàm đã có (`esc`, `mdNode`, `say`, `toast`…).
+- Code mới theo cấu trúc sẵn có (`src/lib` thuần theo miền, `src/views` mỗi màn một file, game Seoul nằm gọn trong `src/seoul`, tầng dưới không import tầng trên: xem `docs/kien-truc.md`; route trong `src/app/router.js`); không trùng lặp hàm đã có (`esc`, `mdNode`, `say`, `toast`…).
 - Bài tập đánh số có đáp án trong mục Đáp án của cấp.
 
 **Tài liệu**
-- Tính năng mới hoặc đổi hành vi: README.md (phần người học và cấu trúc), hướng dẫn sử dụng `content/huong-dan/huong-dan.md`, riêng Một năm ở Seoul là `content/huong-dan/seoul.md` (số liệu phải khớp code) và CLAUDE.md (kiến trúc, khoá lưu trữ) đã cập nhật chưa.
+- Tính năng mới hoặc đổi hành vi: README.md (phần người học và cấu trúc), hướng dẫn sử dụng `content/huong-dan/huong-dan.md`, riêng Một năm ở Seoul là `content/huong-dan/seoul.md` (số liệu phải khớp code) và `docs/kien-truc.md`, `docs/kien-truc-seoul.md` (kiến trúc, khoá lưu trữ), CLAUDE.md nếu đổi thư mục hay quy tắc đã cập nhật chưa.
 - Test và build: `npm test`, `npm run build` đều qua.

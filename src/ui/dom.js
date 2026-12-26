@@ -1,5 +1,5 @@
 import { md2html } from '../lib/markdown.js';
-import { hangulRun } from '../lib/hangul.js';
+import { hangulRun } from '../lib/korean/hangul.js';
 
 export const $ = s => document.querySelector(s);
 export const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;

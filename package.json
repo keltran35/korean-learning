@@ -2,7 +2,7 @@
   "name": "han-ngu-30-phut",
   "version": "1.0.0",
   "private": true,
-  "description": "Ứng dụng học tiếng Hàn sơ cấp 30 phút mỗi ngày, lộ trình 12 tuần bám TOPIK I.",
+  "description": "Ứng dụng web (PWA) học tiếng Hàn cho người Việt, từ bảng chữ cái tới Trung cấp (TOPIK I–II).",
   "type": "module",
   "scripts": {
     "dev": "vite",

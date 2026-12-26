@@ -1,0 +1,29 @@
+/* báo lỗi, góp ý, mời cà phê */
+.sp-list{display:grid;gap:10px}
+.sp-treats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 6px}
+.sp-treat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;line-height:1.3;text-align:center;cursor:pointer}
+.sp-treat.on{border-color:var(--hi);box-shadow:0 0 0 2px var(--hi) inset;background:var(--soft)}
+.sp-ic{font-size:30px;line-height:1.2}.sp-amt{color:var(--hi);font-weight:700}
+.sp-line{min-height:1.6em;font-style:italic;color:var(--mut)}
+.sp-bank dd{overflow-wrap:anywhere}
+.btn.sm{min-height:44px;padding:0 12px;font-size:13px;border-radius:10px;margin-left:6px}
+.sp-qr{margin:12px 0;text-align:center}.sp-qr img{display:block;margin:0 auto 6px;width:min(100%,280px);height:auto;border-radius:14px}
+.sp-or{font-weight:600;margin:16px 0 8px}
+.sp-foot{margin-top:28px;text-align:center}
+.sp-form{display:grid;gap:6px;margin:8px 0}
+.sp-kinds{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.sp-kind{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.sp-kind.on{border-color:var(--hi);box-shadow:0 0 0 2px var(--hi) inset;background:var(--soft);color:var(--hi)}
+.sp-lbl{font-size:14px;color:var(--mut);margin-top:4px}
+/* chữ 16px để iOS không tự phóng to khi gõ */
+.sp-form textarea,.sp-form input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;font-family:inherit;resize:vertical}
+.sp-form textarea:focus,.sp-form input[type=text]:focus{outline:2px solid var(--hi);outline-offset:1px}
+.sp-check{display:flex;gap:8px;align-items:center;min-height:44px;font-size:14px}
+.sp-check input{width:20px;height:20px;accent-color:var(--hi)}
+.sp-dev summary{font-size:13px;color:var(--mut);cursor:pointer}
+.sp-dev pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:var(--mut);margin:6px 0 0}
+/* hướng dẫn sử dụng */
+.gd-toc{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--soft);margin:12px 0 8px}
+.gd-toc ol{margin:6px 0 0;padding-left:22px}
+.gd-toc button{min-height:36px;padding:2px 0;border:0;background:none;color:var(--hi);font:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.gd h3{scroll-margin-top:16px}

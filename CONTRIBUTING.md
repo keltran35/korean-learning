@@ -30,7 +30,7 @@ Giáo trình chia theo cấp độ. Mỗi cấp là một thư mục trong `cont
 | `xep-lop/` | Ngân hàng câu hỏi bài test xếp lớp (quy ước soạn câu ghi ngay đầu file) |
 | `huong-dan/` | Hướng dẫn cho người học: `huong-dan.md` cả app (`#huong-dan`), `seoul.md` game Một năm ở Seoul (`#huong-dan-seoul`); sửa khi app thêm hoặc đổi tính năng |
 
-Danh sách cấp (tên, mô tả, tên thư mục) nằm trong `src/lib/levels.js`. Trong mỗi cấp, số `Ngày N` đếm lại từ 1. Cấp nào cũng phải có một mục `## Đáp án …` riêng.
+Danh sách cấp (tên, mô tả, tên thư mục) nằm trong `src/lib/course/levels.js`. Trong mỗi cấp, số `Ngày N` đếm lại từ 1. Cấp nào cũng phải có một mục `## Đáp án …` riêng.
 
 ### Quy ước định dạng
 
@@ -95,7 +95,7 @@ Phiên âm để trong ngoặc vuông có dấu `\`: `학교 \[학꾜\]`. App s�
 
 ### Thế giới ảo "Một năm ở Seoul" (`content/the-gioi/`)
 
-Mỗi cảnh là một mục `## Cảnh:`; app gộp các file theo thứ tự tên. Người chơi gặp cảnh khi chạm vào nhân vật trong khu phố, hoặc mở hộp thư ở bàn làm việc trong công ty (vị trí người, cửa, kệ, bàn nằm trong `MAP` của `src/lib/town.js`). Mỗi nhân vật/bàn có danh sách `scenes`; cảnh mới phải được thêm vào danh sách của đúng chỗ (test báo nếu cảnh không nằm ở đâu). Nhân vật có `hours` chỉ có mặt trong khung giờ đó (vd. Minji ra quán ăn lúc 12:00–13:00).
+Mỗi cảnh là một mục `## Cảnh:`; app gộp các file theo thứ tự tên. Người chơi gặp cảnh khi chạm vào nhân vật trong khu phố, hoặc mở hộp thư ở bàn làm việc trong công ty (vị trí người, cửa, kệ, bàn nằm trong `MAP` của `src/seoul/lib/map.js`). Mỗi nhân vật/bàn có danh sách `scenes`; cảnh mới phải được thêm vào danh sách của đúng chỗ (test báo nếu cảnh không nằm ở đâu). Nhân vật có `hours` chỉ có mặt trong khung giờ đó (vd. Minji ra quán ăn lúc 12:00–13:00).
 
 ```
 ## Cảnh: ca-phe – Mua cà phê trước giờ làm
@@ -109,7 +109,7 @@ Khung: Sáng · Nơi: ca-phe · Người: nv-cafe · Mở sau: 45 · Việc: Mua
 - 아이스 아메리카노 일 잔 주세요. = (sai cách đếm) | Đếm ly dùng số thuần Hàn: 한 잔.
 ```
 
-- `Khung`: Sáng (trước 12:00), Trưa (12:00–13:00), Chiều (13:00–18:00) hoặc Tối; cảnh chỉ diễn ra trong buổi đó và hiện trong menu Việc hôm nay theo buổi. `Nơi` là mã bản đồ trong `MAP` (`src/lib/town.js`) hoặc nền cũ `PLACES`, `Người` là mã trong `PEOPLE` (`src/ui/seoul-art.js`); thêm nơi hay nhân vật mới thì vẽ thêm ở đó. `Mở sau`: số buổi Sơ cấp 1 dạy ngữ pháp cảnh cần dùng. Tuỳ chọn: `Cần thân: minji 2` (mở khi đủ độ thân), `Ngày: cuối tuần` hoặc `Ngày: cả tuần` (mặc định chỉ ngày thường; cảnh mở cửa cửa hàng tiện lợi, quán cà phê phải là `cả tuần`), `Kiểu: tin nhắn` hoặc `Kiểu: email` (cảnh đọc trên máy tính ở bàn làm việc, phải nằm trong `scenes` của bàn `ban`).
+- `Khung`: Sáng (trước 12:00), Trưa (12:00–13:00), Chiều (13:00–18:00) hoặc Tối; cảnh chỉ diễn ra trong buổi đó và hiện trong menu Việc hôm nay theo buổi. `Nơi` là mã bản đồ trong `MAP` (`src/seoul/lib/map.js`) hoặc nền cũ `PLACES` (`src/seoul/art/backdrops.js`), `Người` là mã trong `PEOPLE` (`src/seoul/art/people.js`); thêm nơi hay nhân vật mới thì vẽ thêm ở đó. `Mở sau`: số buổi Sơ cấp 1 dạy ngữ pháp cảnh cần dùng. Tuỳ chọn: `Cần thân: minji 2` (mở khi đủ độ thân), `Ngày: cuối tuần` hoặc `Ngày: cả tuần` (mặc định chỉ ngày thường; cảnh mở cửa cửa hàng tiện lợi, quán cà phê phải là `cả tuần`), `Kiểu: tin nhắn` hoặc `Kiểu: email` (cảnh đọc trên máy tính ở bàn làm việc, phải nằm trong `scenes` của bàn `ban`).
 - Việc và sự kiện: `Tùy chọn: có` (việc không bắt buộc, dấu ☆), `Một lần: có` (chơi xong là không gặp lại), `Cần cờ: <mã>` (chỉ mở khi cảnh `<mã>` đã từng chơi, hoặc sự kiện `giup-nhom` là đã ở lại làm thêm, `cho-dua` là đã mua đồ ở chợ về cho bà Kim, `dung-gio-3` là đi làm đúng giờ 3 ngày liền). `Thời tiết: trời quang, tuyết` (chỉ diễn ra những ngày như vậy; ghi `trời quang`, `mưa`, `tuyết`). `Mới đây: <mã> / <mã>` (chỉ mở 1–3 ngày sau khi một trong các chuyện đó xảy ra, mỗi lần xảy ra chỉ nhắc một lần; mã là mã cảnh, sự kiện ở trên, hoặc `xem-phim`, `an-mi`, `cuoi-tuan`: có chơi hôm cuối tuần). Cảnh có `Cần cờ`, `Một lần` hoặc `Mới đây` không hiện trong mục 🔒 Sắp mở. Ví dụ ở `content/the-gioi/05-su-kien.md`.
 - Bản rút gọn cho người học Nhập môn: thêm `Cấp: Nhập môn · Thay cho: <mã cảnh Sơ cấp 1 cùng chỗ>` (vd. `content/the-gioi/03-nhap-mon.md`). Khi đó `Mở sau` là số buổi **Nhập môn**, câu `+` chỉ dùng câu đã học ở Nhập môn (안녕하세요, 감사합니다, 네, 아니요, 미안해요, 안녕히 가세요, 저는 … 이에요), cảnh trả tiền ghi giá bằng `{giá-số}` vì chưa học đọc số.
 - Sau mỗi câu `>` cần người chơi đáp: đúng một câu `+` (hay nhất), thêm ít nhất một câu `~` (hiểu được nhưng chưa hợp, thường là sai mức lịch sự) hoặc `-` (sai, người kia không hiểu). Câu `~` và `-` bắt buộc có ghi chú sau `|` giải thích vì sao. Câu `>` không có câu đáp nào thì chỉ để nghe rồi bấm Tiếp.
@@ -117,12 +117,12 @@ Khung: Sáng · Nơi: ca-phe · Người: nv-cafe · Mở sau: 45 · Việc: Mua
 - Câu `+` nên chỉ dùng ngữ pháp đã học tới buổi `Mở sau`.
 - Người chơi tự đặt tên, nên không viết thẳng tên mà dùng chỗ điền: `{tên}` (tên Hàn), `{tên-vi}` (tên Việt), `{tên+이에요}` và `{tên+이야}` (tự chọn 이에요/예요, 이야/야 theo patchim). Ở quầy: `{giá}` (tổng tiền đọc bằng chữ Hàn), `{giá-số}` (bằng số), `{hàng}` / `{hàng-vi}` (các món trong giỏ).
 - Dòng `! tra-tien` mở ví để người chơi tự đếm tiền mặt trả (cảnh có dòng này phải có `{giá}`; giá là món đầu tiên trong `## Hàng:` của nơi đó nếu không có giỏ hàng). Dòng `! in` gửi tài liệu ra máy in: thêm việc lấy tài liệu ở máy in rồi đưa trưởng nhóm. Dòng `! hen` hiện các giờ để người chơi chọn giờ hẹn.
-- Cuối tuần (`content/the-gioi/07-cuoi-tuan.md`, `08-song-han.md`): cảnh ở công viên, chợ, rạp phim, sông Hàn phải ghi `Ngày: cuối tuần`. Tin nhắn trên điện thoại nằm trong `PHONE` (`src/lib/town.js`). Chỗ điền riêng: `{đếm}`, `{đếm-sai}`, `{đếm-vi}` (giỏ có số lượng), `{giá-bớt}`, `{giá-bớt-số}` (giá đã bớt), `{món}`, `{món-vi}`, và cho vé phim `{phim}`, `{phim-vi}`, `{giờ}`, `{giờ-số}`, `{phòng}`, `{phòng-số}`, `{ghế}`, `{ghế-số}`. Code chỉ điền chúng ở đúng cảnh cần (cho-mua, ba-kim-nho-cho, an-vat, mua-ve). `{chuyện}`, `{chuyện-vi}`, `{chuyện-trống}`, `{chuyện-sai}` là việc người chơi đã làm cuối tuần rồi (câu mẫu trong `STORIES`, `src/lib/weekend.js`), dùng trong cảnh gặp người ở bản đồ.
+- Cuối tuần (`content/the-gioi/07-cuoi-tuan.md`, `08-song-han.md`): cảnh ở công viên, chợ, rạp phim, sông Hàn phải ghi `Ngày: cuối tuần`. Tin nhắn trên điện thoại nằm trong `PHONE` (`src/seoul/lib/map.js`). Chỗ điền riêng: `{đếm}`, `{đếm-sai}`, `{đếm-vi}` (giỏ có số lượng), `{giá-bớt}`, `{giá-bớt-số}` (giá đã bớt), `{món}`, `{món-vi}`, và cho vé phim `{phim}`, `{phim-vi}`, `{giờ}`, `{giờ-số}`, `{phòng}`, `{phòng-số}`, `{ghế}`, `{ghế-số}`. Code chỉ điền chúng ở đúng cảnh cần (cho-mua, ba-kim-nho-cho, an-vat, mua-ve). `{chuyện}`, `{chuyện-vi}`, `{chuyện-trống}`, `{chuyện-sai}` là việc người chơi đã làm cuối tuần rồi (câu mẫu trong `STORIES`, `src/seoul/lib/weekend.js`), dùng trong cảnh gặp người ở bản đồ.
 - `npm test` báo lỗi nếu cảnh sai định dạng, thiếu ghi chú, dùng nơi/nhân vật chưa có hình, chỗ điền hay hành động lạ.
 
 Lời chào khi không còn chuyện gì để nói nằm ở mục `## Lời chào: <người>` (`content/the-gioi/06-loi-chao.md`): dòng `- 한국어 = nghĩa` là câu thường (mỗi người cần ít nhất một câu), dòng `- <mã>: 한국어 = nghĩa` chỉ nói 1–3 ngày sau khi cảnh `<mã>` (hoặc `giup-nhom`) xảy ra, nên đừng viết "hôm qua". Mã `quang`, `mua`, `tuyet` là thời tiết: câu đó chỉ nói vào ngày trời quang, mưa hoặc tuyết rơi. Trong cảnh và câu thường đừng khen hay chê thời tiết, vì hôm đó trời có thể đang mưa.
 
-Hàng bày trong cửa hàng và trên bảng menu nằm ở mục `## Hàng: <nơi>`, mỗi dòng `- 우유 = Sữa · 1.500 · tu-lanh` (chữ Hàn = nghĩa · giá won, bội của 100 · kệ). Kệ phải có trên bản đồ (`shelf` của điểm chạm, hoặc `look` cho bảng menu). Thêm `· mượn` ở cuối dòng nếu tên món là từ mượn (콜라, 바나나…): người học Nhập môn chỉ nhận danh sách mua từ các món này. Danh sách mua mỗi sáng lấy ngẫu nhiên 2 món của cửa hàng tiện lợi. Mục `## Hàng: quan-an` là bảng menu quán ăn trưa. `## Hàng: cho` có kệ `trai-cay`, `rau` (bán theo 개) và `an-vat`; thêm `· tuyết` cuối dòng thì món chỉ bán ngày tuyết rơi; `## Hàng: song-han` là mì và trứng (bán chung một phần); `## Hàng: rap-phim` có `ve` (tên phim, giá vé) và `bap` (bỏng ngô, nước). Đổi tên phim thì sửa cả bảng giờ chiếu vẽ trong `src/ui/seoul-3d-places.js` và `src/ui/seoul-art.js`.
+Hàng bày trong cửa hàng và trên bảng menu nằm ở mục `## Hàng: <nơi>`, mỗi dòng `- 우유 = Sữa · 1.500 · tu-lanh` (chữ Hàn = nghĩa · giá won, bội của 100 · kệ). Kệ phải có trên bản đồ (`shelf` của điểm chạm, hoặc `look` cho bảng menu). Thêm `· mượn` ở cuối dòng nếu tên món là từ mượn (콜라, 바나나…): người học Nhập môn chỉ nhận danh sách mua từ các món này. Danh sách mua mỗi sáng lấy ngẫu nhiên 2 món của cửa hàng tiện lợi. Mục `## Hàng: quan-an` là bảng menu quán ăn trưa. `## Hàng: cho` có kệ `trai-cay`, `rau` (bán theo 개) và `an-vat`; thêm `· tuyết` cuối dòng thì món chỉ bán ngày tuyết rơi; `## Hàng: song-han` là mì và trứng (bán chung một phần); `## Hàng: rap-phim` có `ve` (tên phim, giá vé) và `bap` (bỏng ngô, nước). Đổi tên phim thì sửa cả bảng giờ chiếu vẽ trong `src/seoul/3d/places.js` và `src/seoul/art/map-art.js`.
 
 ## Sửa code
 
@@ -132,9 +132,10 @@ npm run dev      # mở http://localhost:5173, sửa code là trang tự tải l
 npm test
 ```
 
-- **`src/lib/`** là logic thuần (không đụng DOM): đọc giáo trình, Markdown, Hangul, thứ tự nét. Thêm hoặc sửa gì ở đây thì thêm test trong `tests/lib.test.js`.
-- **`src/views/`** mỗi file một màn hình. Màn hình gọi `enter(tab)` khi mở và `onLeave(fn)` để dọn timer/animation.
-- **Thứ tự nét** nằm trong `src/lib/strokes.js`: mỗi chữ là danh sách nét theo đúng thứ tự viết, toạ độ trong ô 100×100. Test sẽ kiểm tra toạ độ hợp lệ.
+- **`src/lib/`** là logic thuần (không đụng DOM), chia theo miền: `course/` giáo trình, `korean/` tiếng Hàn, `progress/` ôn thẻ và nhật ký, `games/` mini-game. Thêm hoặc sửa gì ở đây thì thêm test vào file cùng miền trong `tests/unit/`.
+- **`src/seoul/`** là game Một năm ở Seoul: `lib/` logic thuần, `art/` hình SVG, `3d/` hình three.js, `view/` màn chơi. Chi tiết ở [docs/kien-truc-seoul.md](docs/kien-truc-seoul.md).
+- **`src/views/`** mỗi file một màn hình, xếp theo tab: `learn/`, `practice/`, `me/`. Màn hình gọi `enter(tab)` khi mở và `onLeave(fn)` để dọn timer/animation.
+- **Thứ tự nét** nằm trong `src/lib/korean/strokes.js`: mỗi chữ là danh sách nét theo đúng thứ tự viết, toạ độ trong ô 100×100. Test sẽ kiểm tra toạ độ hợp lệ.
 - Giao diện phải dùng tốt ở màn hình 360px và cả chế độ tối.
 - Không thêm thư viện nếu không thật cần: app nên nhẹ để tải nhanh và chạy offline. Ngoại lệ duy nhất là three.js, chỉ tải khi mở Một năm ở Seoul.
 - Mọi chuỗi lấy từ nội dung đều phải qua `esc()` hoặc `textContent` trước khi chèn vào trang.

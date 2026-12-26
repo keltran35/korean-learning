@@ -1,6 +1,6 @@
 ## Một năm ở Seoul – Hàng trong cửa hàng
 
-Hàng bày trên kệ và bảng menu. Mỗi dòng: `- chữ Hàn = nghĩa · giá (won) · kệ`. Kệ phải có trên bản đồ (`MAP` trong `src/lib/town.js`): cửa hàng tiện lợi có `tu-lanh` (tủ lạnh), `ke-com` (đồ ăn), `ke-mi` (mì, bánh); quán cà phê bày hết trên bảng menu (`look`). Thêm `· mượn` ở cuối nếu tên món là từ mượn (커피, 바나나…): người học Nhập môn chỉ nhận danh sách mua từ các món này, vì đọc ra là đoán được nghĩa. Danh sách mua mỗi sáng lấy ngẫu nhiên 2 món của cửa hàng tiện lợi.
+Hàng bày trên kệ và bảng menu. Mỗi dòng: `- chữ Hàn = nghĩa · giá (won) · kệ`. Kệ phải có trên bản đồ (`MAP` trong `src/seoul/lib/map.js`): cửa hàng tiện lợi có `tu-lanh` (tủ lạnh), `ke-com` (đồ ăn), `ke-mi` (mì, bánh); quán cà phê bày hết trên bảng menu (`look`). Thêm `· mượn` ở cuối nếu tên món là từ mượn (커피, 바나나…): người học Nhập môn chỉ nhận danh sách mua từ các món này, vì đọc ra là đoán được nghĩa. Danh sách mua mỗi sáng lấy ngẫu nhiên 2 món của cửa hàng tiện lợi.
 
 ## Hàng: tien-loi
 - 우유 = Sữa · 1.500 · tu-lanh

@@ -15,7 +15,7 @@ Chỉ bản sửa lỗi mới đi vào nhánh `test`; tính năng mới viết t
 2. **Tìm nguyên nhân, không đoán**
    - Đọc code liên quan, tìm điều kiện làm lỗi xảy ra (thiết bị, chế độ PWA standalone hay trình duyệt, dữ liệu localStorage, cấp độ…).
    - Tái hiện được thì tái hiện (test Vitest cho logic `src/lib/`, Chrome headless cho giao diện). Không tái hiện được (vd. chỉ có trên iPhone thật) thì nói rõ đây là giả thuyết.
-3. **Sửa tối thiểu, đúng chỗ.** Lỗi logic trong `src/lib/` thì thêm test chặn tái diễn vào `tests/lib.test.js` hoặc `tests/content.test.js`.
+3. **Sửa tối thiểu, đúng chỗ.** Lỗi logic trong `src/lib/` hoặc `src/seoul/lib/` thì thêm test chặn tái diễn vào file cùng miền trong `tests/unit/` hoặc `tests/content.test.js`.
 4. **Kiểm tra**: `npm test` và `npm run build` phải qua; lỗi giao diện thì kiểm tra cả màn 360px và chế độ tối.
 5. **Review**: chạy skill `senior-review` trên diff, sửa các vấn đề nó tìm ra.
 6. **Tài liệu**: lỗi làm thay đổi cách dùng hoặc giới hạn đã biết thì cập nhật README.md / CLAUDE.md.

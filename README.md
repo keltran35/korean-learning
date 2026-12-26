@@ -70,16 +70,20 @@ content/          Giáo trình (Markdown): mỗi cấp một thư mục (cap-0-n
                   bài đào sâu kỹ năng (30-…36-ky-nang-*.md) và đáp án; tai-lieu/ dùng chung; xep-lop/ đề test xếp lớp; huong-dan/ hướng dẫn sử dụng;
                   the-gioi/ cảnh hội thoại và hàng trong cửa hàng của Một năm ở Seoul
 src/
-  lib/            Logic thuần, có test: giáo trình, cấp độ, lộ trình, flashcard (SRS), nhật ký/chuỗi ngày,
-                  sao lưu, test xếp lớp, mini-game, Ôn nhanh, chia động từ, trợ từ, gọi món, nghe chép, thế giới Seoul, tra cứu, báo lỗi/ủng hộ, Markdown, Hangul, thứ tự nét
-  ui/             Tiện ích giao diện: DOM, giọng đọc, nhận giọng nói, vẽ canvas, hình SVG và 3D Seoul, khung app, lượt ôn flashcard
-  views/          Các màn hình: Hôm nay, Lộ trình, Buổi học, Flashcard, Luyện tập, Game, Một năm ở Seoul, Luyện viết, Tôi,
-                  Chọn cấp, Test xếp lớp, Sao lưu, Báo lỗi & ủng hộ, Tài liệu, Tra cứu & Sổ tay, Hướng dẫn
-  router.js       Điều hướng theo #hash
-  state.js        Tiến độ học (localStorage)
   main.js         Điểm khởi động
+  app/            Điều phối: router.js (#hash), state.js (tiến độ, localStorage), content.js (nạp giáo trình), backup.js (sao lưu)
+  lib/            Logic thuần, có test, chia theo miền
+    course/       Giáo trình, cấp độ, lộ trình, đáp án, bài tập tự chấm, test xếp lớp, tra cứu
+    korean/       Hangul, thứ tự nét, chia động từ, trợ từ, đọc số
+    progress/     Flashcard (SRS), nhật ký, chuỗi ngày học
+    games/        Mini-game, Ôn nhanh, gọi món, nghe chép, điểm
+  ui/             Tiện ích giao diện dùng chung: DOM, khung app, giọng đọc, nhận giọng nói, vẽ canvas, lượt ôn thẻ
+  views/          Các màn hình, xếp theo tab: learn/ (Hôm nay, Lộ trình, Buổi học, Flashcard, Tài liệu…), practice/, me/
+  seoul/          Game Một năm ở Seoul: lib/ (logic thuần), art/ (hình SVG), 3d/ (three.js), view/ (màn chơi, hội thoại)
+  styles/         CSS, mỗi khu vực một file
 public/           manifest, service worker, icon (copy nguyên vào bản build)
-tests/            Test bằng Vitest
+tests/            Vitest: unit/ (logic, theo miền), content.test.js (giáo trình), helpers/
+docs/             Kiến trúc (kien-truc.md, kien-truc-seoul.md) và checklist duyệt tiếng Hàn
 ```
 
 ### Hộp thư báo lỗi (Google Form)

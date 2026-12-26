@@ -1,8 +1,8 @@
 // Lượt ôn thẻ: hiện nghĩa tiếng Việt → người học nói/viết tiếng Hàn → lật thẻ, nghe → tự chấm 4 mức.
 // Dùng ở tab Flashcard và phần "Ôn bài cũ" của buổi học. Trả về hàm dọn dẹp.
 import { esc } from '../lib/util.js';
-import { GRADES, nextLabel } from '../lib/srs.js';
-import { state, gradeCard, today0 } from '../state.js';
+import { GRADES, nextLabel } from '../lib/progress/srs.js';
+import { state, gradeCard, today0 } from '../app/state.js';
 import { say } from './speech.js';
 
 /**

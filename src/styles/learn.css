@@ -1,0 +1,66 @@
+/* phần trong buổi học */
+.ph-title{margin-top:8px}.ph-hint{font-size:15px;margin:-4px 0 14px}
+.acts.center{justify-content:center}.gap-top{margin-top:16px}
+.answers{margin:16px 0;border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.answers summary{cursor:pointer;font-weight:600;color:var(--hi);padding:11px 0}
+.answers[open]{padding-bottom:10px}
+/* chọn cấp độ / hồ sơ */
+.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.choice{display:grid;gap:2px;text-align:left;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.choice b{font-size:17px}.choice small{font-size:13px;color:var(--hi);font-weight:600}.choice span{font-size:14px;color:var(--mut)}
+.choice.on{border-color:var(--hi);box-shadow:0 0 0 2px var(--hi) inset;background:var(--soft)}
+.choice:disabled{opacity:.5;cursor:default}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:0 0 16px}
+.facts dt{color:var(--mut)}.facts dd{margin:0;font-weight:600}
+@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}.facts dd{margin-bottom:6px}}
+.tools-row{margin:6px 0 14px}
+/* ôn thẻ (SRS) */
+.rv{display:grid;gap:14px}
+.rv-count{margin:0;text-align:center}
+.rv-card{border:1px solid var(--line);border-radius:18px;background:var(--soft);padding:28px 18px;text-align:center;cursor:pointer;min-height:180px;display:grid;align-content:center;gap:10px}
+.rv-vi{font-size:22px;font-weight:700;margin:0}
+.rv-ask{margin:0}
+.rv-ko{margin:0;font-size:30px;line-height:1.3}
+.rv-flip .btn{min-width:180px}
+.rv-grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rv-grades .btn{flex-direction:column;gap:3px;padding:8px 4px;min-height:64px;position:relative}
+.rv-grades small{font-size:12px;font-weight:500;color:var(--mut)}
+.rv-grades kbd{position:absolute;top:4px;right:6px;font-family:inherit;font-size:11px;line-height:1;color:var(--mut)}
+@media(hover:none){.rv-grades kbd{display:none}}
+.rv-again{border-color:var(--red)!important}.rv-again b{color:var(--red)}
+.rv-good b,.rv-easy b{color:var(--hi)}
+.rv-end{text-align:center}
+.rv-big{font-size:22px;font-weight:700;margin:8px 0}
+/* biểu đồ 7 ngày */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:150px;align-items:end;margin:8px 0}
+.wk-col{display:grid;grid-template-rows:18px minmax(0,1fr) 20px;height:100%;text-align:center;font-size:12px;color:var(--mut)}
+.wk-col i{align-self:end;display:block;width:100%;max-width:36px;margin:0 auto;min-height:3px;border-radius:6px 6px 2px 2px;background:var(--hi);opacity:.75}
+.wk-col.now i{opacity:1}.wk-col.now .wk-d{color:var(--ink);font-weight:700}
+/* sao lưu */
+.note{padding:12px 14px;border-radius:12px;background:var(--soft);border-left:4px solid var(--hi)}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.bk-box{display:grid;gap:8px;align-content:start;padding:14px;border:1px solid var(--line);border-radius:12px}
+.bk-box .hint{margin:0}
+.bk textarea{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:13px/1.4 ui-monospace,monospace;word-break:break-all;resize:vertical}
+.bk-ask{margin-top:14px;padding:14px;border:2px solid var(--red);border-radius:12px;background:var(--soft)}
+.bk-ask ul{margin:6px 0;padding-left:20px}
+/* bài test xếp lớp */
+.quiz{display:grid;gap:10px}
+.quiz .hint{margin:0}
+.quiz-bar{background:var(--line)}.quiz-bar i{background:var(--hi)}
+.quiz-q{font-size:20px;font-weight:600;margin:6px 0}
+.quiz-opts{display:grid;gap:8px}
+.quiz-opts .choice{grid-template-columns:28px minmax(0,1fr);align-items:center;gap:10px}
+.quiz-opts .choice b{font-size:15px;color:var(--mut)}.quiz-opts .choice span{font-size:17px;color:var(--ink)}
+.quiz-res{margin-top:0}
+/* bài tập trắc nghiệm tự chấm */
+.mcq{margin:8px 0 14px}.mcq .choice{padding:10px 12px;min-height:44px}.mcq .choice span{font-size:16px}
+.mcq-res p{margin:6px 0}.mcq-res .btn{margin-bottom:8px}
+@media(max-width:420px){.timer .acts{gap:6px}.timer .acts .btn{padding:0 11px;font-size:14px}}
+/* bài đào sâu, khối nghe */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.tags span{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--hi)}
+.row.deep .n{border-style:dashed;border-color:var(--hi);color:var(--hi)}
+.listen{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:12px 0;padding:10px 12px;border:1px dashed var(--line);border-radius:12px}
+.listen details{flex:1 1 160px}.listen summary{cursor:pointer;color:var(--mut);font-size:14px}
+.listen details p{margin:6px 0 0}

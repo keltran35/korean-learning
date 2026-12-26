@@ -2,14 +2,17 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { parse, splitDay, pairsOf, exerciseIds, answersOf, PLAN } from '../src/lib/course.js';
-import { LEVELS, SKILLS, levelByDir } from '../src/lib/levels.js';
-import { parseQuiz } from '../src/lib/quiz.js';
-import { splitMcq, mcqKeys } from '../src/lib/mcq.js';
-import { contentFiles, contentDir, levelDirs, loadDir } from './helpers.js';
-import { parseScenes, checkScenes, parseGreets, checkGreets } from '../src/lib/world.js';
-import { parseGoods, checkGoods, MAP, PHONE, WEEKEND_PLACES } from '../src/lib/town.js';
-import { PEOPLE, PLACES } from '../src/ui/seoul-art.js';
+import { parse, splitDay, pairsOf, exerciseIds, answersOf, PLAN } from '../src/lib/course/course.js';
+import { LEVELS, SKILLS, levelByDir } from '../src/lib/course/levels.js';
+import { parseQuiz } from '../src/lib/course/quiz.js';
+import { splitMcq, mcqKeys } from '../src/lib/course/mcq.js';
+import { contentFiles, contentDir, levelDirs, loadDir } from './helpers/content.js';
+import { parseScenes, checkScenes } from '../src/seoul/lib/scenes.js';
+import { parseGreets, checkGreets } from '../src/seoul/lib/greets.js';
+import { parseGoods, checkGoods } from '../src/seoul/lib/goods.js';
+import { MAP, PHONE, WEEKEND_PLACES } from '../src/seoul/lib/map.js';
+import { PEOPLE } from '../src/seoul/art/people.js';
+import { PLACES } from '../src/seoul/art/backdrops.js';
 
 const shared = parse(loadDir('tai-lieu'));
 
@@ -198,7 +201,7 @@ it('PLAN đủ 30 phút', () => {
 });
 
 describe('game chia động từ mở đúng buổi', () => {
-  // verbScope (src/lib/conjugate.js) mở dạng chia theo số buổi của Sơ cấp 1; đổi thứ tự buổi thì sửa cả ở đó.
+  // verbScope (src/lib/korean/conjugate.js) mở dạng chia theo số buổi của Sơ cấp 1; đổi thứ tự buổi thì sửa cả ở đó.
   const days = parse(loadDir('cap-1-so-cap-1'), 'cap-1').days;
   const title = n => days.find(d => d.n === n)?.title || '';
   it('buổi 29 dạy 아요/어요, buổi 33 dạy bất quy tắc ㅂ, buổi 51 dạy quá khứ', () => {
@@ -207,7 +210,7 @@ describe('game chia động từ mở đúng buổi', () => {
     expect(title(51)).toMatch(/Quá khứ/);
   });
 
-  // ROLES (src/lib/particles.js) và numberScope (src/lib/games.js) cũng gắn với số buổi Sơ cấp 1.
+  // ROLES (src/lib/korean/particles.js) và numberScope (src/lib/games/games.js) cũng gắn với số buổi Sơ cấp 1.
   it('buổi trợ từ, số thuần Hàn và giờ giấc đúng số buổi', () => {
     const want = { 17: /은 \/ 는/, 19: /이 \/ 가/, 24: /에 있어요/, 25: /의/, 32: /을 \/ 를/, 39: /랑/, 45: /Số thuần Hàn/, 46: /Giờ/, 48: /에/, 50: /에서/ };
     for (const [n, re] of Object.entries(want)) expect(title(+n)).toMatch(re);
@@ -267,11 +270,11 @@ describe('hướng dẫn sử dụng', () => {
   const tabs = [...readFileSync(join(contentDir, '..', 'index.html'), 'utf8').matchAll(/<\/svg>\s*([^<]+?)\s*</g)].map(m => m[1]);
 
   it('nhắc đủ các tab, các game và các phần của buổi học', async () => {
-    const { GAMES } = await import('../src/lib/games.js');
+    const { GAMES } = await import('../src/lib/games/games.js');
     expect(tabs.length).toBe(5);
     for (const t of tabs) expect(guide, `thiếu tab ${t}`).toContain(`Tab ${t}`);
     for (const g of GAMES) expect(guide, `thiếu game ${g.name}`).toContain(g.name);
-    const { TOPICS } = await import('../src/lib/quick.js');
+    const { TOPICS } = await import('../src/lib/games/quick.js');
     for (const t of TOPICS) expect(guide, `thiếu chủ đề Ôn nhanh ${t.name}`).toContain(t.name);
     for (const [name] of PLAN) expect(guide, `thiếu phần ${name}`).toContain(name);
   });

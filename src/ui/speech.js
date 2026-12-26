@@ -1,6 +1,6 @@
 // Đọc tiếng Hàn bằng giọng có sẵn của thiết bị (Web Speech API).
-import { spoken } from '../lib/hangul.js';
-import { state } from '../state.js';
+import { spoken } from '../lib/korean/hangul.js';
+import { state } from '../app/state.js';
 import { toast } from './dom.js';
 
 const VOICE_HELP =

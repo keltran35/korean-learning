@@ -1,7 +1,7 @@
-import './styles.css';
-import { openLevel } from './content.js';
-import { profile } from './state.js';
-import { initRouter, route } from './router.js';
+import './styles/index.css';
+import { openLevel } from './app/content.js';
+import { profile } from './app/state.js';
+import { initRouter, route } from './app/router.js';
 import { initSpeech } from './ui/speech.js';
 import { view } from './ui/shell.js';
 

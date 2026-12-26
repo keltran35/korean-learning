@@ -1,6 +1,6 @@
 // Vẽ lên canvas: giấy ô vuông, nét chữ mẫu, số thứ tự nét, chữ theo font.
 // Các hàm nhận ctx đã scale về đơn vị CSS px.
-import { S } from '../lib/strokes.js';
+import { S } from '../lib/korean/strokes.js';
 
 export const COLORS = { paper: '#fffdf7', guide: '#f0b8ae', frame: '#d9412e', ghost: '#dfe7e4', reveal: '#f3c9c1', teal: '#0e5a54', ink: '#14201f' };
 
