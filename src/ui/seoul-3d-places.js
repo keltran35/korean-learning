@@ -2,12 +2,12 @@
 // Sân khấu, nhân vật, ánh sáng ở src/ui/seoul-3d.js; vị trí đồ vật lấy từ MAP và DECOR của src/lib/town.js.
 import {
   AdditiveBlending, BoxGeometry, CanvasTexture, CircleGeometry, Color, CylinderGeometry, Euler, Float32BufferAttribute, Group,
-  IcosahedronGeometry, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, Quaternion, RepeatWrapping,
-  SphereGeometry, SRGBColorSpace, Vector3,
+  IcosahedronGeometry, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry, Quaternion, RepeatWrapping, Shape,
+  ShapeGeometry, SphereGeometry, SRGBColorSpace, Vector3,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { CAR_SCALE, DECOR } from '../lib/town.js';
+import { blocked, CAR_SCALE, DECOR } from '../lib/town.js';
 
 /** Hệ số kéo chiều cao và chiều sâu để điểm (x, y) cao h hiện đúng ở (x, y − h) (xem seoul-3d.js). */
 export const R = Math.SQRT2;
@@ -151,10 +151,10 @@ export const glowTexture = () => (glowTex ??= canvasTexture(64, 64, g => {
 // ---- Bảng màu theo mùa
 
 const SEASONS = {
-  spring: { pave: '#e4dac9', grout: '#cdbfa9', road: '#6a7079', leaf: ['#f6bccb', '#f3a9bd', '#fbd3dc'], hedge: '#7fae62', far: '#d9cfc6' },
-  summer: { pave: '#dcd8c6', grout: '#c3beaa', road: '#666d75', leaf: ['#5fa858', '#4b9550', '#7bbb66'], hedge: '#4f9150', far: '#cfd6cf' },
-  autumn: { pave: '#e0d0b8', grout: '#c8b496', road: '#6b6c70', leaf: ['#e69a45', '#d9793a', '#f0b858'], hedge: '#a8964c', far: '#dccbb8' },
-  winter: { pave: '#d9dfe6', grout: '#cdd2d6', road: '#727a83', leaf: ['#ffffff', '#eef4f8', '#ffffff'], hedge: '#6d9076', far: '#d5dce3' },
+  spring: { pave: '#e4dac9', grout: '#cdbfa9', road: '#6a7079', leaf: ['#f6bccb', '#f3a9bd', '#fbd3dc'], hedge: '#7fae62', far: '#d9cfc6', grass: '#a5c987', walk: '#e2d3b2' },
+  summer: { pave: '#dcd8c6', grout: '#c3beaa', road: '#666d75', leaf: ['#5fa858', '#4b9550', '#7bbb66'], hedge: '#4f9150', far: '#cfd6cf', grass: '#7fb870', walk: '#ddd0ad' },
+  autumn: { pave: '#e0d0b8', grout: '#c8b496', road: '#6b6c70', leaf: ['#e69a45', '#d9793a', '#f0b858'], hedge: '#a8964c', far: '#dccbb8', grass: '#bdb271', walk: '#dfcba6' },
+  winter: { pave: '#d9dfe6', grout: '#cdd2d6', road: '#727a83', leaf: ['#ffffff', '#eef4f8', '#ffffff'], hedge: '#6d9076', far: '#d5dce3', grass: '#e6edf2', walk: '#c5c8c6' },
 };
 const SNOW = '#fbfdff';
 const seasonOf = s => SEASONS[s] || SEASONS.spring;
@@ -164,7 +164,8 @@ const rnd = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v 
 
 // ---- Đồ vật ngoài phố
 
-function tree(k, x, y, season) {
+/** `fine`: độ mịn tán lá (cây làm nền ở xa dùng 1 cho nhẹ). */
+function tree(k, x, y, season, fine = 2) {
   const { leaf } = seasonOf(season), bark = '#8a6248';
   k.put(new CylinderGeometry(3, 4.6, 46, 8), bark, x, y, 16, { shade: 0.25 });
   if (season === 'winter') {
@@ -176,11 +177,20 @@ function tree(k, x, y, season) {
     return;
   }
   for (const [dx, dy, z, r, c] of [[0, 0, 50, 21, 0], [-15, 3, 39, 15, 1], [15, 2, 41, 16, 1], [3, 9, 37, 14, 2], [-5, -5, 61, 13, 2]]) {
-    k.put(new IcosahedronGeometry(r, 2), leaf[c], x + dx, y + dy, z, { shade: 0.16, s: [1, 0.92, 1] });
+    k.put(new IcosahedronGeometry(r, fine), leaf[c], x + dx, y + dy, z, { shade: 0.16, s: [1, 0.92, 1] });
   }
   if (season !== 'summer') for (let i = 0; i < 12; i++) {
     k.put(new CircleGeometry(1.7, 5), leaf[i % 3], x + (rnd(x + i) - 0.5) * 66, y + (rnd(x * 2 + i) - 0.35) * 40, 0.4 + i * 0.02, { rot: [-Math.PI / 2, 0, i] });
   }
+}
+
+/** Ghế dài gỗ, chân sắt. */
+function seatBench(k, [x, y, w, d], snow) {
+  const wood = '#c98c58';
+  for (let i = 0; i < 3; i++) k.box(x, y + 2 + i * 6.6, w, 5.6, 2.6, wood, { z: 12, r: 0.8, shade: 0 });
+  for (let i = 0; i < 2; i++) k.box(x, y + 0.4, w, 2, 5, wood, { z: 18 + i * 6.6, r: 0.8, shade: 0 });
+  for (const lx of [8, w / 2 - 2, w - 12]) { k.box(x + lx, y + 1, 4, d - 3, 12, '#4c5763', { r: 1 }); k.box(x + lx, y, 4, 2, 30, '#4c5763', { r: 0.8 }); }
+  if (snow) k.box(x + 1, y + 2, w - 2, 9, 2, SNOW, { z: 14.2, r: 1.2, shade: 0 });
 }
 
 function lamp(k, x, y, side = 1) {
@@ -383,11 +393,8 @@ export const BUILD = {
   },
   tree(k, p, { season }) { const [x, y, w, d] = p.box; tree(k, x + w / 2, y + d / 2, season); },
   bench(k, p, { snow }) {
-    const [x, y, w, d] = p.box, wood = '#c98c58';
-    for (let i = 0; i < 3; i++) k.box(x, y + 2 + i * 6.6, w, 5.6, 2.6, wood, { z: 12, r: 0.8, shade: 0 });
-    for (let i = 0; i < 2; i++) k.box(x, y + 0.4, w, 2, 5, wood, { z: 18 + i * 6.6, r: 0.8, shade: 0 });
-    for (const lx of [8, w / 2 - 2, w - 12]) { k.box(x + lx, y + 1, 4, d - 3, 12, '#4c5763', { r: 1 }); k.box(x + lx, y, 4, 2, 30, '#4c5763', { r: 0.8 }); }
-    if (snow) k.box(x + 1, y + 2, w - 2, 9, 2, SNOW, { z: 14.2, r: 1.2, shade: 0 });
+    const [x, y] = p.box;
+    seatBench(k, p.box, snow);
     // Trạm xe buýt.
     k.put(new CylinderGeometry(1.7, 1.7, 146, 8), '#4c5763', x - 12, y + 20, 50);
     k.put(new CylinderGeometry(5, 6, 4, 14), '#4c5763', x - 12, y + 20, 1);
@@ -460,6 +467,68 @@ export const BUILD = {
       sign: '은행', signBg: '#2e7d4f', door: 615, closed: true, windows: [[546, 14, 34, 48], [650, 14, 34, 48]],
     }, snow);
     acUnit(k, x + 30, y + 16, h + 1, snow); acUnit(k, x + w - 60, y + 16, h + 1, snow);
+  },
+
+  // ---- Công viên
+  'park-bench'(k, p, { snow }) { seatBench(k, p.box, snow); },
+  lamp(k, p) { const [x, y, w, d] = p.box; lamp(k, x + w / 2, y + d / 2, x > 280 ? -1 : 1); },
+  flowerbed(k, p, { season, snow }) {
+    const [x, y, w, d] = p.box, leaf = { spring: '#7fae62', summer: '#4f9150', autumn: '#9c9148', winter: SNOW }[season] || '#7fae62';
+    k.box(x, y, w, d, 6, '#b26a45', { r: 1.6 });
+    k.box(x + 2.4, y + 2.4, w - 4.8, d - 4.8, 2.4, leaf, { z: 5, r: 1, shade: 0 });
+    const blooms = season === 'autumn' ? ['#e0a22e', '#c8562f', '#f3e3b0'] : ['#e8606b', '#f7c948', '#f08aa8', '#ffffff', '#b57edc'];
+    for (let i = 0; i < w / 7 - 1; i++) for (const r of [0, 1]) {
+      if (snow && (i + r) % 3) continue;
+      k.put(new IcosahedronGeometry(snow ? 4 : 3.1, 1), snow ? '#6d9076' : blooms[(i * 2 + r) % blooms.length], x + 6 + i * 7 + r * 3, y + 6.5 + r * (d - 13), 10 + rnd(i + r * 9 + x) * 2);
+    }
+  },
+  pavilion(k, p, { snow }) {
+    const [x, y, w, d] = p.box, red = '#b5483a', roof = snow ? SNOW : '#56646f';
+    // Bệ đá, sàn gỗ, cột đỏ, lan can, mái ngói hai tầng.
+    k.box(x - 3, y - 2, w + 6, d + 6, 6, '#b4b9bd', { r: 1.6 });
+    k.box(x, y, w, d, 3, '#c99a66', { z: 5.4, r: 0.8, shade: 0 });
+    for (const px of [x + 6, x + w / 2, x + w - 6]) for (const py of [y + 5, y + d - 5]) k.put(new CylinderGeometry(2.8, 3.2, 50 * R, 10), red, px, py, 33);
+    for (const [bx, bw] of [[x + 6, w / 2 - 22], [x + w / 2 + 16, w / 2 - 22]]) k.box(bx, y + d - 6, bw, 2, 3, red, { z: 17, r: 0.6 });
+    k.box(x + 6, y + 4, w - 12, 2, 3, red, { z: 17, r: 0.6 });
+    k.box(x - 2, y - 1, w + 4, d + 2, 5, '#3f8a6d', { z: 55, r: 1, shade: 0 });
+    for (let i = 0; i < 8; i++) k.box(x + 3 + i * ((w - 10) / 7), y + d + 0.6, 4, 1.2, 3, '#e9b949', { z: 56, r: 0.3, shade: 0 });
+    // Mái bốn mặt phẳng: cạnh đáy 1 đơn vị rồi kéo theo cỡ đình.
+    const hip = (rw, rd, rh, z, top) => {
+      const g = new CylinderGeometry(top * Math.SQRT1_2, Math.SQRT1_2, 1, 4, 1).rotateY(Math.PI / 4).toNonIndexed();
+      g.computeVertexNormals();
+      k.put(g, roof, x + w / 2, y + d / 2, z + rh / 2, { s: [rw, rh * R, rd * R], shade: 0.18 });
+    };
+    k.box(x - 13, y - 10, w + 26, d + 20, 2.6, snow ? SNOW : '#414d57', { z: 59.4, r: 0.8, shade: 0 });
+    hip(w + 26, d + 20, 17, 62, 0.42);
+    k.box(x + w / 2 - 32, y + d / 2 - 2.6, 64, 5.2, 4, snow ? SNOW : '#414d57', { z: 77, r: 1.4, shade: 0 });
+  },
+  pond(k, p, { season, snow, wet }) {
+    const [x, y, w, d] = p.box, cx = x + w / 2, cy = y + d / 2, flat = [-Math.PI / 2, 0, 0];
+    const disc = (dx, dy, rx, ry, c, z) => k.put(new CircleGeometry(1, 40), c, cx + dx, cy + dy, z, { rot: flat, s: [rx, ry * R, 1] });
+    disc(0, 0, w / 2, d / 2, snow ? '#c3dbe8' : wet ? '#5f8ea6' : '#58a4c4', 0.8);
+    disc(6, 3, w * 0.38, d * 0.36, snow ? '#d6e8f1' : wet ? '#6c9bb2' : '#6fb7d3', 1);
+    disc(-20, -13, 19, 6, snow ? '#eef7fb' : '#93cde2', 1.2);
+    for (let i = 0; i < 30; i++) {
+      const a = (i / 30) * Math.PI * 2, r = 5 + rnd(i + 60) * 3.4, sx = cx + Math.cos(a) * (w / 2 - 1), sy = cy + Math.sin(a) * (d / 2 - 1);
+      k.put(new IcosahedronGeometry(r, 1), new Color('#a4abb0').multiplyScalar(0.86 + rnd(i + 20) * 0.24), sx, sy, 1.6, { s: [1.15, 0.72, 1], shade: 0.2 });
+      if (snow) k.put(new SphereGeometry(r * 0.8, 10, 6), SNOW, sx, sy, 4, { s: [1.1, 0.4, 1] });
+    }
+    // Lau sậy; lá sen và vịt khi hồ không đóng băng.
+    for (const [dx, dy] of [[-58, -20], [-52, -27], [56, 21], [61, 14], [50, 27]]) for (let j = 0; j < 3; j++) {
+      k.put(new CylinderGeometry(0.5, 0.9, 30 + j * 5, 5), snow ? '#b9a887' : '#6d9a4c', cx + dx + j * 3.4, cy + dy + j, 11, { rot: [0, 0, (j - 1) * -0.12] });
+      if (j === 1) k.put(new CylinderGeometry(1.7, 1.7, 8, 8), '#8a5a36', cx + dx + 3.4, cy + dy + 1, 24);
+    }
+    if (snow) return;
+    for (const [dx, dy, r] of [[-40, 20, 7], [-28, 26, 5], [36, -24, 6.4], [48, -16, 5]]) disc(dx, dy, r, r * 0.62, season === 'autumn' ? '#a79a4a' : '#5da257', 1.5);
+    if (season !== 'autumn') k.put(new IcosahedronGeometry(3, 1), '#f3a9bd', cx - 40, cy + 20, 3.4);
+    DECOR['cong-vien'].filter(t => t.kind === 'duck').forEach((t, i) => {
+      const s = t.side, body = i === 1 ? '#a87a4e' : '#fbfaf4', head = i === 1 ? '#2f7d5b' : '#fbfaf4';
+      k.put(new SphereGeometry(6, 16, 12), body, t.x, t.y, 3.4, { s: [1.35, 0.8, 0.9], shade: 0.15 });
+      k.put(new SphereGeometry(2.6, 10, 8), body, t.x - s * 7.4, t.y, 5.4, { s: [1.2, 0.8, 0.8] });
+      k.put(new SphereGeometry(3.7, 12, 10), head, t.x + s * 6, t.y, 9.4);
+      k.box(t.x + s * 9.4 - 2, t.y - 1, 4, 2.4, 1.4, '#f39a3d', { z: 8, r: 0.5, shade: 0 });
+      k.put(new SphereGeometry(0.7, 6, 6), '#2a2322', t.x + s * 7.4, t.y + 3, 10.4);
+    });
   },
 
   // ---- Cửa hàng tiện lợi
@@ -683,16 +752,68 @@ function skyline(k, c, snow, W, base = 70) {
     for (let r = 0; r * 26 < h - 34; r++) for (let j = 0; j < 3; j++) k.box(bx + 9 + j * 19, by + 74, 12, 1.4, 14, '#b4ccd9', { z: h - 24 - r * 26, r: 0.4, shade: 0, glow: rnd(i * 9 + r * 3 + j) > 0.45 });
   }
 }
-/** Hàng rào cây ở mép dưới. */
-function hedge(k, c, snow, y) {
+/** Hàng rào cây ở mép dưới; `gap` [từ, tới]: chừa lối đi. */
+function hedge(k, c, snow, y, gap = [0, 0]) {
   for (let i = 0; i < 40; i++) {
     const r = 13 + rnd(i) * 6, x = -30 + i * 20;
+    if (x > gap[0] && x < gap[1]) continue;
     k.put(new IcosahedronGeometry(r, 1), new Color(c.hedge).multiplyScalar(0.9 + rnd(i + 40) * 0.2), x, y + rnd(i + 7) * 8, 7, { shade: 0.25 });
     if (snow && i % 2) k.put(new SphereGeometry(r * 0.72, 10, 6), SNOW, x, y, 16, { s: [1.1, 0.45, 1] });
   }
 }
 
+/** Mảng màu phẳng trên mặt đất, viền là các điểm bản đồ `pts`. */
+function patch(k, pts, color, z) {
+  const s = new Shape();
+  pts.forEach(([x, y], i) => s[i ? 'lineTo' : 'moveTo'](x, -y * R));
+  k.put(new ShapeGeometry(s), color, 0, 0, z, { rot: [-Math.PI / 2, 0, 0] });
+}
+/** Vũng nước đọng ngày mưa, chỉ ở chỗ trống trên mặt đất. */
+export function puddles(k, map, loc) {
+  // Công viên: cỏ thấm nước, chỉ lối đi đọng vũng.
+  const [top, deep] = loc === 'cong-vien' ? [300, 34] : [20, map.h - 40];
+  for (let i = 0; i < (loc === 'cong-vien' ? 9 : 15); i++) {
+    const x = 20 + rnd(i + 200) * (map.w - 40), y = top + rnd(i + 300) * deep, r = 9 + rnd(i + 400) * 13;
+    if ([[0, 0], [-r, 0], [r, 0]].some(([dx, dy]) => blocked(map, x + dx, y + dy))) continue;
+    for (const [dx, dy, s, c, z] of [[0, 0, 1, '#a3b2bb', 0.7], [r * 0.6, 3, 0.62, '#a3b2bb', 0.72], [-1, -0.6, 0.8, '#c3d3de', 0.8], [r * 0.6, 2.6, 0.44, '#c3d3de', 0.82]]) {
+      k.put(new CircleGeometry(1, 24), c, x + dx, y + dy, z, { rot: [-Math.PI / 2, 0, 0], s: [r * s, r * s * 0.5 * R, 1] });
+    }
+  }
+}
+
 export const PLACES_3D = {
+  'cong-vien'(k, map, o) {
+    const c = seasonOf(o.season), { snow } = o, W = map.w;
+    const lawn = repeat(80, g => {
+      g.fillStyle = c.grass; g.fillRect(0, 0, 80, 80);
+      for (let i = 0; i < 150; i++) { g.fillStyle = i % 2 ? 'rgba(255,255,255,.13)' : snow ? 'rgba(90,120,150,.08)' : 'rgba(30,70,20,.12)'; g.fillRect(rnd(i + 900) * 79, rnd(i + 1300) * 76, 0.9, 3.4); }
+    });
+    k.floor(-260, -420, W + 520, 1260, lawn, 80);
+    // Lối đi: đường ngang uốn nhẹ, nhánh ra ga, lên đình và tới hồ.
+    const wave = x => 316 + Math.sin(x / 88) * 11, edge = new Color(c.walk).multiplyScalar(0.86);
+    const band = (half, dir) => Array.from({ length: 53 }, (_, i) => { const x = -240 + i * 20; return [x, wave(x) + half * dir]; });
+    const lane = (x0, y0, x1, y1, half) => Array.from({ length: 13 }, (_, i) => { const t = i / 12; return [x0 + (x1 - x0) * t + Math.sin(t * Math.PI) * 9, y0 + (y1 - y0) * t, half]; });
+    for (const [grow, color, z] of [[3, edge, 0.3], [0, c.walk, 0.5]]) {
+      patch(k, [...band(28 + grow, -1), ...band(28 + grow, 1).reverse()], color, z);
+      for (const l of [lane(280, 330, 280, 820, 34), lane(176, 82, 190, 306, 15), lane(405, 205, 392, 306, 15)]) patch(k, [...l.map(([x, y, h]) => [x - h - grow, y]), ...l.map(([x, y, h]) => [x + h + grow, y]).reverse()], color, z);
+    }
+    // Cánh hoa, lá rụng hay hoa dại trên cỏ.
+    const bits = { spring: ['#f6bccb', '#ffffff', '#f7d774'], summer: ['#ffffff', '#f7d774'], autumn: ['#e69a45', '#d9793a', '#c8562f'] }[o.season] || [];
+    if (bits.length) for (let i = 0; i < 90; i++) k.put(new CircleGeometry(1.7, 5), bits[i % bits.length], -60 + rnd(i + 31) * (W + 120), -10 + rnd(i + 77) * 440, 0.6, { rot: [-Math.PI / 2, 0, i] });
+    // Phía xa: nhà cao tầng, đồi có tháp, hàng cây.
+    skyline(k, c, snow, W, 26);
+    const hill = new Color(snow ? '#dfe8ec' : c.hedge).multiplyScalar(0.92);
+    k.put(new SphereGeometry(1, 32, 16), hill, 450, -36, 0, { s: [190, 66, 60], shade: 0.15 });
+    k.put(new SphereGeometry(1, 28, 14), new Color(hill).multiplyScalar(0.93), 40, -40, 0, { s: [170, 48, 50], shade: 0.15 });
+    k.put(new CylinderGeometry(2, 3.4, 60, 10), '#e9edf0', 462, -36, 64); k.put(new CylinderGeometry(7, 5.4, 11, 16), '#cfd6dc', 462, -36, 78);
+    k.put(new CylinderGeometry(5, 5, 3, 16), '#ffe2a8', 462, -36, 83, { glow: true }); k.put(new CylinderGeometry(0.5, 1.2, 30, 6), '#d8574a', 462, -36, 95);
+    for (let i = 0; i < 13; i++) { const x = -230 + i * 84 + rnd(i + 5) * 24; tree(k, x, -10 - rnd(i + 12) * 14, o.season, 1); }
+    // Mép dưới: hàng rào chừa cổng ra ga, hai trụ đá, thảm tên ga.
+    hedge(k, c, snow, 440, [214, 346]);
+    for (const x of [224, 324]) { k.box(x, 414, 12, 10, 26, '#b4b9bd', { r: 1.6 }); k.box(x - 1.6, 412.4, 15.2, 13, 3, snow ? SNOW : '#8f9ba6', { z: 25.4, r: 1, shade: 0 }); }
+    k.decal(236, 384, 88, 25, (g, w, h) => { g.fillStyle = '#2e7d4f'; g.beginPath(); g.roundRect(0, 0, w, h, 5); g.fill(); write(g, '🚇 강남역', w / 2, h / 2 + 0.6, 12.5, '#fff'); }, 1);
+    for (const [x, y] of [[40, 500], [150, 540], [420, 505], [530, 548], [-70, 380], [636, 372], [-90, 160], [650, 150]]) tree(k, x, y, o.season, 1);
+  },
   pho(k, map, o) {
     const c = seasonOf(o.season), { snow } = o, W = map.w, stone = paving(c);
     // Vỉa hè hai bên, lòng đường thấp hơn, chừa lỗ cầu thang ga [530..670, 480..549].

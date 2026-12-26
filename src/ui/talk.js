@@ -161,6 +161,7 @@ export function talk(box, sc, { mode: m0, onMood = () => {}, onTime = () => {}, 
     if (r.kind === '~') {
       res.rude++;
       missed(st);
+      setMood('buc');
       tip(`💡 ${esc(r.note)}<br>Nên nói: <b class="gm-ko">${esc(bestReply(st).ko)}</b>`, 'warn');
       onTime(1);
       return nextBtn();

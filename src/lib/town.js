@@ -110,6 +110,11 @@ export const MAP = {
       { id: 'cay-2', kind: 'tree', box: [460, 276, 26, 20], h: 0 },
       { id: 'cay-3', kind: 'tree', box: [72, 300, 26, 20], h: 0 },
       { id: 'ghe-cong-vien', kind: 'park-bench', box: [170, 286, 92, 20], h: 18 },
+      { id: 'dinh', kind: 'pavilion', box: [118, 26, 116, 58], h: 84 },
+      { id: 'den-1', kind: 'lamp', box: [134, 262, 8, 6], h: 88 },
+      { id: 'den-2', kind: 'lamp', box: [404, 262, 8, 6], h: 88 },
+      { id: 'hoa-1', kind: 'flowerbed', box: [286, 40, 96, 22], h: 8 },
+      { id: 'hoa-2', kind: 'flowerbed', box: [44, 206, 72, 20], h: 8 },
     ],
     spots: [
       { id: 'ra-ga', kind: 'door', at: [280, 376], hit: [236, 350, 88, 58], to: 'ga', vi: 'Ga 강남' },
@@ -308,7 +313,7 @@ export const THINGS = {
   office: ['회사', 'công ty'], restaurant: ['식당', 'quán ăn'], bank: ['은행', 'ngân hàng'], pond: ['연못', 'hồ nước nhỏ'],
   lamp: ['가로등', 'đèn đường'], light: ['신호등', 'đèn giao thông'], car: ['자동차', 'ô tô'], taxi: ['택시', 'xe taxi'],
   bin: ['쓰레기통', 'thùng rác'], stop: ['버스 정류장', 'trạm xe buýt'], road: ['도로', 'đường xe chạy'], crosswalk: ['횡단보도', 'vạch qua đường'],
-  bush: ['덤불', 'bụi cây'], window: ['창문', 'cửa sổ'], flower: ['화분', 'chậu hoa, chậu cây'], plant: ['화분', 'chậu hoa, chậu cây'],
+  bush: ['덤불', 'bụi cây'], pavilion: ['정자', 'đình nghỉ mát'], flowerbed: ['꽃밭', 'bồn hoa'], duck: ['오리', 'con vịt'], window: ['창문', 'cửa sổ'], flower: ['화분', 'chậu hoa, chậu cây'], plant: ['화분', 'chậu hoa, chậu cây'],
   aircon: ['에어컨', 'máy điều hoà'], tank: ['물탱크', 'bồn nước'], laundry: ['빨래', 'quần áo phơi'], parasol: ['파라솔', 'dù che nắng'],
   door: ['문', 'cửa'], stairs: ['계단', 'cầu thang'], lift: ['엘리베이터', 'thang máy'], train: ['지하철', 'tàu điện ngầm'],
   ticket: ['교통카드 충전기', 'máy nạp thẻ giao thông'], gate: ['개찰구', 'cổng soát vé'],
@@ -365,20 +370,25 @@ export const DECOR = {
     ...flat('board', [[176, 14, 74, 44]]), ...flat('room', [[262, 10, 80, 66]], {}), ...flat('water', [[252, 286, 26, 66]]),
     ...flat('computer', [[137, 70, 32, 32], [47, 170, 32, 32], [237, 170, 32, 32]]), ...flat('chair', [[106, 158, 22, 34]]),
   ],
+  // Vịt ra hồ vào mùa ấm (`warm`); vị trí dùng chung với src/ui/seoul-3d-places.js.
+  'cong-vien': [
+    ...[[372, 150, 1], [424, 172, -1], [396, 184, 1]].map(([x, y, side]) => ({ kind: 'duck', d3: true, warm: true, solo: true, x, y, side, hit: [x - 11, y - 14, 22, 20] })),
+    ...flat('bush', [[-60, 424, 270, 40], [350, 424, 270, 40]]),
+  ],
   ga: [...flat('stairs', [[140, 10, 80, 66]], {}), ...flat('train', [[0, 260, 60, 250], [300, 260, 60, 250]], {}), ...flat('vending', [[296, 36, 46, 78]])],
 };
 
 /** Vùng chạm của một đồ vật trong `props`. */
-const propHit = ({ kind, box: [x, y, w, d], h }) => (kind === 'tree' ? [x + w / 2 - 28, y + d / 2 - 70, 56, 74] : [x, y - h, w, d + h]);
+const propHit = ({ kind, box: [x, y, w, d], h }) => (kind === 'tree' ? [x + w / 2 - 28, y + d / 2 - 70, 56, 74] : kind === 'lamp' ? [x - 9, y - h, w + 18, d + h] : [x, y - h, w, d + h]);
 
 /**
  * Đồ vật ở điểm (x, y), ưu tiên vật nhỏ nhất (cửa sổ trước toà nhà): { kind, ko, vi, solo, walk } hoặc null.
- * `in3d`: đang vẽ cảnh 3D (có thêm xe, đèn đường…).
+ * `in3d`: đang vẽ cảnh 3D (có thêm xe, đèn đường…); `winter`: mùa đông hồ đóng băng, không có vịt.
  */
-export function thingAt(loc, x, y, in3d = false) {
+export function thingAt(loc, x, y, in3d = false, winter = false) {
   const all = [
     ...MAP[loc].props.filter(p => THINGS[p.kind]).map(p => ({ kind: p.kind, hit: propHit(p) })),
-    ...(DECOR[loc] || []).filter(t => in3d || !t.d3),
+    ...(DECOR[loc] || []).filter(t => (in3d || !t.d3) && !(winter && t.warm)),
   ];
   const t = all.filter(v => inRect(x, y, v.hit)).sort((a, b) => a.hit[2] * a.hit[3] - b.hit[2] * b.hit[3])[0];
   return t ? { kind: t.kind, ko: THINGS[t.kind][0], vi: THINGS[t.kind][1], solo: !!t.solo, walk: !!t.walk } : null;

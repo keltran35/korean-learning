@@ -1133,6 +1133,11 @@ Khung: Sáng · Nơi: tien-loi · Người: nv-tien-loi · Việc: x
     expect(Town.thingAt('pho', 360, 360).walk).toBe(true);
     expect(Town.thingAt('pho', 300, 250)).toBeNull();
     expect(ko('cong-ty', 318, 330)).toBe('프린터');
+    // Công viên: vịt chỉ có trong cảnh 3D, mùa đông hồ đóng băng thì không còn vịt.
+    expect(ko('cong-vien', 372, 146, true)).toBe('오리');
+    expect(Town.thingAt('cong-vien', 372, 146, true, true).ko).toBe('연못');
+    expect(ko('cong-vien', 372, 146)).toBe('연못');
+    expect(ko('cong-vien', 176, 0)).toBe('정자');
     // Mọi đồ vật đều có tên (trừ tường), tên là chữ Hàn.
     for (const [loc, m] of Object.entries(Town.MAP)) {
       for (const p of [...m.props, ...(Town.DECOR[loc] || [])]) if (!p.kind.startsWith('wall-')) expect(Town.THINGS[p.kind], `${loc}: ${p.kind}`).toBeTruthy();
@@ -1520,6 +1525,21 @@ Khung: Trưa · Nơi: cong-ty · Người: minji · Mở sau: 0 · Cần cờ: d
     expect(W.checkScenes(sc, known)).toEqual([]);
     expect(W.checkScenes([{ ...sc[1], req: 'khong-co' }], known).join()).toMatch(/Cần cờ lạ/);
     expect(W.checkScenes([{ ...sc[1], once: '?' }, sc[0]], known).join()).toMatch(/Một lần/);
+  });
+  it('thời tiết: cố định theo ngày, đúng mùa, lời chào theo thời tiết', () => {
+    const count = { quang: 0, mua: 0, tuyet: 0 };
+    for (let i = 0; i < 730; i++) {
+      const d = new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10), w = W.weatherOf(d);
+      expect(W.weatherOf(d)).toBe(w);
+      if (w === 'tuyet') expect(W.seasonOf(d)).toBe('winter');
+      if (w === 'mua') expect(W.seasonOf(d)).not.toBe('winter');
+      count[w]++;
+    }
+    expect(count.quang).toBeGreaterThan(400);
+    expect(Math.min(count.mua, count.tuyet)).toBeGreaterThan(30);
+    const lines = [{ flag: 'mua', ko: '비가 와요', vi: 'Mưa' }, { flag: 'quang', ko: '맑아요', vi: 'Quang' }];
+    expect(W.greetFor(lines, {}, '2026-04-01', '', 'mua').ko).toBe('비가 와요');
+    expect(W.greetFor(lines, {}, '2026-04-01', '', 'tuyet')).toBeNull();
   });
   it('Cần cờ mở sau sự kiện, Một lần đóng sau khi chơi', () => {
     expect(W.sceneOpen(sc[1], { ...ctx, seen: {} })).toBe(false);

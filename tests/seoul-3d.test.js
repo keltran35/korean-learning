@@ -5,7 +5,7 @@ import { has3d, KINDS_3D, lightAt } from '../src/ui/seoul-3d.js';
 describe('Seoul 3D', () => {
   it('nơi đã dựng 3D có đủ cách dựng cho mọi đồ vật trên bản đồ', () => {
     const places = Object.keys(MAP).filter(has3d);
-    expect(places.sort()).toEqual(['ca-phe', 'cong-ty', 'ga', 'pho', 'pho-cty', 'quan-an', 'tien-loi']);
+    expect(places.sort()).toEqual(['ca-phe', 'cong-ty', 'cong-vien', 'ga', 'pho', 'pho-cty', 'quan-an', 'tien-loi']);
     for (const loc of places) for (const p of MAP[loc].props) expect(KINDS_3D, `${loc}: ${p.kind}`).toContain(p.kind);
   });
   it('nơi lạ thì không nhận là 3D', () => {
@@ -16,8 +16,11 @@ describe('Seoul 3D', () => {
     expect(lightAt(12 * 60).night).toBe(0);
     expect(lightAt(21 * 60).night).toBe(1);
     expect(lightAt(12 * 60).sunPower).toBeGreaterThan(lightAt(21 * 60).sunPower);
+    // Trời mưa thì nắng yếu hơn, đèn đường sáng sớm hơn.
+    expect(lightAt(12 * 60, 'mua').sunPower).toBeLessThan(lightAt(12 * 60).sunPower);
+    expect(lightAt(12 * 60, 'mua').night).toBeGreaterThan(0);
     for (let t = 0; t <= 1500; t += 10) {
-      const l = lightAt(t);
+      const l = lightAt(t, ['quang', 'mua', 'tuyet'][(t / 10) % 3]);
       for (const v of [l.sunPower, l.skyPower, l.night, l.sun.r, l.sky.g, l.ground.b]) expect(Number.isFinite(v), `phút ${t}`).toBe(true);
       expect(l.night).toBeGreaterThanOrEqual(0);
       expect(l.night).toBeLessThanOrEqual(1);

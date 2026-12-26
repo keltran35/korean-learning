@@ -124,11 +124,11 @@ Khung: Sáng · Nơi: cong-vien · Người: minji · Mở sau: 52 · Cần thâ
 ~ 응, 공원에 왔어. = Ừ, tớ tới công viên. | Minji là đồng nghiệp, hãy giữ mức lịch sự 요. Nói 네, 공원에 왔어요.
 - 네, 회사에 가요. = Vâng, tôi đi tới công ty. | Hôm nay là cuối tuần, Minji đang hỏi về công viên.
 
-> minji: 저는 여기서 책을 읽었어요. 날씨가 정말 좋아요. = Tôi đã đọc sách ở đây. Thời tiết đẹp lắm.
-+ 네, 날씨가 아주 좋아요. = Vâng, thời tiết đẹp lắm.
-  Chấp nhận: 네 좋아요 / 날씨가 좋아요 / 네 날씨가 정말 좋아요
-~ 응, 좋아. = Ừ, đẹp. | Nói với đồng nghiệp bằng 반말 nghe quá suồng sã. Dùng 좋아요.
-- 날씨가 나빠요. = Thời tiết xấu. | Hôm nay trời đẹp: Minji vừa khen 날씨가 좋네요.
+> minji: 저는 여기서 책을 자주 읽어요. 이 공원이 정말 예뻐요. = Tôi hay đọc sách ở đây. Công viên này đẹp lắm.
++ 네, 공원이 아주 예뻐요. = Vâng, công viên đẹp lắm.
+  Chấp nhận: 네 예뻐요 / 공원이 예뻐요 / 네 공원이 정말 예뻐요 / 네 정말 예뻐요
+~ 응, 예뻐. = Ừ, đẹp. | Nói với đồng nghiệp bằng 반말 nghe quá suồng sã. Dùng 예뻐요.
+- 공원에 안 가요. = Tôi không đi công viên. | Bạn đang ở công viên rồi: Minji vừa khen 공원이 예뻐요.
 
 > minji: 다음 주말에도 같이 산책해요! = Cuối tuần sau mình lại đi dạo cùng nhau nhé!
 + 좋아요! 같이 걸어요. = Hay đấy! Mình cùng đi bộ nhé.

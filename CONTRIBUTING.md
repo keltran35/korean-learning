@@ -119,7 +119,7 @@ Khung: Sáng · Nơi: ca-phe · Người: nv-cafe · Mở sau: 45 · Việc: Mua
 - Dòng `! tra-tien` mở ví để người chơi tự đếm tiền mặt trả (cảnh có dòng này phải có `{giá}`; giá là món đầu tiên trong `## Hàng:` của nơi đó nếu không có giỏ hàng). Dòng `! in` gửi tài liệu ra máy in: thêm việc lấy tài liệu ở máy in rồi đưa trưởng nhóm.
 - `npm test` báo lỗi nếu cảnh sai định dạng, thiếu ghi chú, dùng nơi/nhân vật chưa có hình, chỗ điền hay hành động lạ.
 
-Lời chào khi không còn chuyện gì để nói nằm ở mục `## Lời chào: <người>` (`content/the-gioi/06-loi-chao.md`): dòng `- 한국어 = nghĩa` là câu thường (mỗi người cần ít nhất một câu), dòng `- <mã>: 한국어 = nghĩa` chỉ nói 1–3 ngày sau khi cảnh `<mã>` (hoặc `giup-nhom`) xảy ra, nên đừng viết "hôm qua".
+Lời chào khi không còn chuyện gì để nói nằm ở mục `## Lời chào: <người>` (`content/the-gioi/06-loi-chao.md`): dòng `- 한국어 = nghĩa` là câu thường (mỗi người cần ít nhất một câu), dòng `- <mã>: 한국어 = nghĩa` chỉ nói 1–3 ngày sau khi cảnh `<mã>` (hoặc `giup-nhom`) xảy ra, nên đừng viết "hôm qua". Mã `quang`, `mua`, `tuyet` là thời tiết: câu đó chỉ nói vào ngày trời quang, mưa hoặc tuyết rơi. Trong cảnh và câu thường đừng khen hay chê thời tiết, vì hôm đó trời có thể đang mưa.
 
 Hàng bày trong cửa hàng và trên bảng menu nằm ở mục `## Hàng: <nơi>`, mỗi dòng `- 우유 = Sữa · 1.500 · tu-lanh` (chữ Hàn = nghĩa · giá won, bội của 100 · kệ). Kệ phải có trên bản đồ (`shelf` của điểm chạm, hoặc `look` cho bảng menu). Thêm `· mượn` ở cuối dòng nếu tên món là từ mượn (콜라, 바나나…): người học Nhập môn chỉ nhận danh sách mua từ các món này. Danh sách mua mỗi sáng lấy ngẫu nhiên 2 món của cửa hàng tiện lợi. Mục `## Hàng: quan-an` là bảng menu quán ăn trưa.
 

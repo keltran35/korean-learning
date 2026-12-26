@@ -25,7 +25,7 @@ export const playerDef = look => (look === 'nam'
   : { skin: 0, hair: 'dai', hairColor: '#2a1f1d', top: '#ff8a65', extra: ['the'], accent: '#3d6fb6', legs: '#3b4a6b' });
 
 /**
- * Hình nhân vật (nhóm SVG, ô 100×150). `who`: mã trong PEOPLE hoặc một bộ nhân vật. `mood`: 'vui' | 'bt' | 'ngac'.
+ * Hình nhân vật (nhóm SVG, ô 100×150). `who`: mã trong PEOPLE hoặc một bộ nhân vật. `mood`: 'vui' | 'bt' | 'ngac' (không hiểu) | 'buc' (phật ý).
  * `rear`: quay lưng (đi lên phía trên màn hình).
  */
 export function person(who, mood = 'bt', rear = false) {
@@ -73,11 +73,11 @@ export function person(who, mood = 'bt', rear = false) {
     ? `<circle cx="39" cy="58" r="4" fill="#fff" stroke="#2b2b2b" stroke-width="2"/><circle cx="61" cy="58" r="4" fill="#fff" stroke="#2b2b2b" stroke-width="2"/>`
     : mood === 'vui'
       ? `<path d="M34 59 Q39 53 44 59 M56 59 Q61 53 66 59" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>`
-      : `<ellipse cx="39" cy="58" rx="3.2" ry="4" fill="#2b2b2b"/><ellipse cx="61" cy="58" rx="3.2" ry="4" fill="#2b2b2b"/>`;
+      : `${mood === 'buc' ? '<path d="M31 47 L45 53 M69 47 L55 53" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>' : ''}<ellipse cx="39" cy="58" rx="3.2" ry="4" fill="#2b2b2b"/><ellipse cx="61" cy="58" rx="3.2" ry="4" fill="#2b2b2b"/>`;
   const mouth = mood === 'ngac' ? `<ellipse cx="50" cy="74" rx="4" ry="5" fill="#8a3b3b"/>`
     : mood === 'vui' ? `<path d="M42 71 Q50 80 58 71 Z" fill="#8a3b3b"/>`
-      : `<path d="M44 72 Q50 77 56 72" stroke="#8a3b3b" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-  let face = `<path d="M33 49 Q39 46 44 49 M56 49 Q62 46 67 49" stroke="${hc}" stroke-width="2.2" fill="none" stroke-linecap="round"/>${eyes}<circle cx="32" cy="68" r="5" fill="#f29b9b" opacity=".48"/><circle cx="68" cy="68" r="5" fill="#f29b9b" opacity=".48"/><path d="M49 62 L47 68" stroke="#b77d67" stroke-opacity=".35" stroke-width="1.4" stroke-linecap="round"/>${mouth}`;
+      : `<path d="${mood === 'buc' ? 'M43 76 Q50 69 57 76' : 'M44 72 Q50 77 56 72'}" stroke="#8a3b3b" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  let face = `${mood === 'buc' ? '' : `<path d="M33 49 Q39 46 44 49 M56 49 Q62 46 67 49" stroke="${hc}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`}${eyes}<circle cx="32" cy="68" r="5" fill="#f29b9b" opacity=".48"/><circle cx="68" cy="68" r="5" fill="#f29b9b" opacity=".48"/><path d="M49 62 L47 68" stroke="#b77d67" stroke-opacity=".35" stroke-width="1.4" stroke-linecap="round"/>${mouth}`;
   if (p.old) face += `<path d="M30 48 Q34 46 38 48 M62 48 Q66 46 70 48" stroke="#9a8f86" stroke-width="1.5" fill="none"/>`;
   if (has('kinh')) face += `<g fill="none" stroke="#3a3a3a" stroke-width="2"><circle cx="39" cy="58" r="8"/><circle cx="61" cy="58" r="8"/><path d="M47 58 L53 58"/></g>`;
   let hat = '';
@@ -253,6 +253,9 @@ function propArt(p, { closed, cup, season }) {
     });
     case 'tree': return tree(x + w / 2, y + d, season);
     case 'pond': return `<ellipse cx="${x + w / 2}" cy="${y + d - 4}" rx="${w / 2}" ry="${d / 2 + 8}" fill="#477f9b" stroke="#e7f1e8" stroke-width="7"/><path d="M${x + 24} ${y + d - 12} Q${x + 58} ${y + d - 26} ${x + 90} ${y + d - 12}" fill="none" stroke="#9bd0d1" stroke-width="4" stroke-linecap="round"/>`;
+    case 'lamp': return `<ellipse cx="${x + 4}" cy="${y + d}" rx="8" ry="3" fill="#000" opacity=".15"/><rect x="${x + 2}" y="${y + d - h}" width="4" height="${h}" fill="#4c5763"/><rect x="${x + 2}" y="${y + d - h}" width="22" height="3" fill="#4c5763"/><rect x="${x + 13}" y="${y + d - h + 3}" width="13" height="4" rx="2" fill="#fff3d6"/>`;
+    case 'flowerbed': return `${block(p.box, h, season === 'winter' ? '#eef4f4' : '#6f9a55', '#a5633f')}${season === 'winter' ? '' : Array.from({ length: Math.floor(w / 9) }, (_, i) => `<circle cx="${x + 6 + i * 9}" cy="${y - h + 6 + (i % 2) * 8}" r="4" fill="${['#e8606b', '#f4b63f', '#f08aa8', '#fff'][i % 4]}"/>`).join('')}`;
+    case 'pavilion': return `${block([x, y, w, d], 8, '#d8c3a0', '#9aa3ab')}${[x + 8, x + w - 14].map(px => `<rect x="${px}" y="${y + d - 60}" width="6" height="54" fill="#b5483a"/>`).join('')}<path d="M${x - 14} ${y + d - 54} Q${x + 10} ${y + d - 62} ${x + 26} ${y - h + 40} H${x + w - 26} Q${x + w - 10} ${y + d - 62} ${x + w + 14} ${y + d - 54} Z" fill="${season === 'winter' ? '#eef3f6' : '#4f5d68'}"/><rect x="${x - 4}" y="${y + d - 57}" width="${w + 8}" height="6" fill="#3f8a6d"/>`;
     case 'park-bench': return `${block(p.box, h, '#a76f43', '#70482f')}<rect x="${x + 8}" y="${y + d - 4}" width="6" height="6" fill="#596270"/><rect x="${x + w - 14}" y="${y + d - 4}" width="6" height="6" fill="#596270"/>`;
     case 'bench': return `${block(p.box, h, '#b07a4a', '#8a5a36')}<rect x="${x + 8}" y="${y + d - 4}" width="6" height="6" fill="#596270"/><rect x="${x + w - 14}" y="${y + d - 4}" width="6" height="6" fill="#596270"/>
       <rect x="${x - 14}" y="${y - 70}" width="4" height="${70 + d}" fill="#596270"/><rect x="${x - 26}" y="${y - 84}" width="40" height="18" rx="3" fill="#3d6fb6"/>${label(x - 6, y - 71, '버스', 10)}`;
