@@ -89,6 +89,7 @@ Phiên âm để trong ngoặc vuông có dấu `\`: `학교 \[학꾜\]`. App s�
 - Phần bài tập cũng vậy: mỗi câu (1), (2)… một dòng `- (1) …`; câu có nhiều câu tiếng Hàn con (để chuyển, dịch, đọc) thì mỗi câu con một dòng thụt vào `  - …` (danh sách chỉ lồng được 1 cấp). Không chèn dòng trống trong khối bài tập.
 - Mỗi buổi vừa đủ khoảng 30 phút. Thêm nội dung thì cân nhắc bớt chỗ khác.
 - Buổi nào cũng phải có phần bài tập: `**Bài tập <tuần>.<số>:**` (vd. `**Bài tập 3.2:**`, tuần 1–2 dùng `1.<ngày>`), `**Bài kiểm tra <tuần>.<số>:**`, hoặc `**Áp dụng:**` cho bài nói tự do.
+- Bài chia động từ viết `**Bài tập 5.1:** Chia sang 아요/어요: 가다, 오다.` (đáp án: `가요, 와요`, đúng thứ tự) hoặc từng dòng `- (1) 김치가 맵다` (đáp án: `(1) 김치가 매워요.`) thì app tự cho gõ và chấm.
 - Bài có đánh số thì phải có một dòng đáp án cùng mã trong mục Đáp án của cấp đó (vd. `content/cap-1-so-cap-1/22-dap-an.md`) (bài đọc to ghi "tự so với audio", bài tự do ghi "Gợi ý: …"). App hiện đáp án ngay dưới bài, còn `npm test` báo lỗi nếu thiếu.
 - Câu trắc nghiệm viết 4 lựa chọn trên 4 dòng liền nhau bắt đầu bằng `①` `②` `③` `④` (hoặc cả 4 trên cùng dòng với đề), dòng đề ghi `Câu N:`. Trong ô đáp án ghi `Câu N: ②` cho từng câu: app dùng chỗ này để biến lựa chọn thành nút bấm và chấm ngay, `npm test` báo lỗi nếu không tìm được đáp án của câu nào.
 - Nội dung bạn đóng góp được phát hành theo CC BY-NC 4.0 (xem `LICENSE`).

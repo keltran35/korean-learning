@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { answerMd, answersBlockMd, answerPageMd } from '../../src/lib/course/answers.js';
 import { weekOf, parse, splitDay, pairsOf, itemsFor, stripBrackets, exerciseIds, answersOf } from '../../src/lib/course/course.js';
 import { LEVELS, parseSlug, daySlug, migrateDone } from '../../src/lib/course/levels.js';
+import { conjSegs, splitExercises, checkConj } from '../../src/lib/course/conj.js';
 import { splitMcq, mcqKeys, qNum, mcqWords } from '../../src/lib/course/mcq.js';
 import { planFor, normalizeProfile, buildPath } from '../../src/lib/course/plan.js';
 import { parseQuiz, groupScore, placementResult, nearestAvailable } from '../../src/lib/course/quiz.js';
@@ -381,5 +382,51 @@ describe('trình bày đáp án: giải thích từng lựa chọn', () => {
   it('"; ② …; ③ …" trong một câu thành các dòng con', () => {
     expect(answerMd('Câu 1. ① – vì A; ② sai B; ③ sai C. Câu 2. ④'))
       .toBe('- Câu 1. ① – vì A\n  - ② sai B\n  - ③ sai C.\n- Câu 2. ④');
+  });
+});
+
+describe('bài chia động từ tự chấm', () => {
+  const items = segs => segs.filter(s => typeof s !== 'string');
+
+  it('danh sách động từ: ghép theo thứ tự, giữ câu đi kèm, bỏ ghi chú trong ngoặc', () => {
+    const segs = conjSegs('**Bài tập 5.2:** Chia sang 아요/어요: 보다, 듣다\\*, 가다. (\\*bất quy tắc)', '봐요, 들어요 (bất quy tắc ㄷ, đổi thành ㄹ), 가요');
+    expect(items(segs).map(i => [i.label, i.key])).toEqual([['보다', '봐요'], ['듣다', '들어요'], ['가다', '가요']]);
+    expect(segs.at(-1)).toContain('bất quy tắc');
+    const [bo, , ga] = items(segs);
+    expect(checkConj(bo, ' 봐요. ')).toBe(true);
+    expect(checkConj(bo, '보아요')).toBe(true);
+    expect(checkConj(bo, '보요')).toBe(false);
+    expect(checkConj(ga, '가아요')).toBe(false);
+    expect(checkConj(ga, '')).toBe(false);
+  });
+
+  it('hai dạng một lúc, và dạng nhiều từ không nhận mỗi phần đuôi', () => {
+    const two = items(conjSegs('**Bài tập 2.1:** Chia sang 아요/어요 và 았/었어요: 걷다, 받다.', '걸어요, 걸었어요. 받아요, 받았어요 (có quy tắc).'));
+    expect(two.map(i => i.key)).toEqual(['걸어요', '걸었어요', '받아요', '받았어요']);
+    const [will] = items(conjSegs('**Bài tập 9.1:** Chia sang (으)ㄹ 거예요: 보다.', '볼 거예요'));
+    expect(checkConj(will, '볼거예요')).toBe(true);
+    expect(checkConj(will, '거예요')).toBe(false);
+  });
+
+  it('từng dòng (1), (2): nhận cả câu hoặc phần đã chia, dòng không có động từ giữ nguyên', () => {
+    const segs = conjSegs('**Bài tập 9.4:** Đổi sang (으)ㅂ시다:\n- (1) 택시를 타다\n- (2) Rủ cô giáo đi ăn.', '(1) 택시를 탑시다. (2) 선생님, 식사하실까요?');
+    expect(items(segs)).toHaveLength(1);
+    expect(segs.at(-1)).toContain('Rủ cô giáo');
+    expect(checkConj(items(segs)[0], '택시를 탑시다')).toBe(true);
+    expect(checkConj(items(segs)[0], '탑시다')).toBe(true);
+  });
+
+  it('không phải bài chia, thiếu đáp án hoặc lệch số ý thì null', () => {
+    expect(conjSegs('**Bài tập 1.1:** Dịch: 가다.', '가요')).toBeNull();
+    expect(conjSegs('**Bài tập 1.1:** Chia sang 아요/어요: 가다, 오다.', '가요')).toBeNull();
+    expect(conjSegs('**Bài tập 1.1:** Chia sang 아요/어요: 가다.', undefined)).toBeNull();
+    expect(conjSegs('**Bài tập 1.1:** Chọn mẫu đúng, chia cho hợp:\n- (1) (간다고요 / 간대요)', '(1) 간다고요')).toBeNull();
+  });
+
+  it('tách từng bài, ghép lại thì nguyên vẹn', () => {
+    const md = 'Lời dẫn.\n\n**Bài tập 1.1:** Chia.\n\n**Bài tập 1.2:** Dịch.';
+    expect(splitExercises(md)).toHaveLength(3);
+    expect(splitExercises(md).join('\n')).toBe(md);
+    expect(splitExercises('')).toEqual(['']);
   });
 });

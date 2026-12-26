@@ -4,7 +4,7 @@
 
 - **Chọn cấp độ** hoặc làm **bài test xếp lớp**: Nhập môn (bảng chữ, 14 buổi) → Sơ cấp 1 (TOPIK I cấp 1, 81 buổi) → Sơ cấp 2 (TOPIK I cấp 2, 84 buổi) → Trung cấp 1 (TOPIK II cấp 3, 84 buổi) → Trung cấp 2 (TOPIK II cấp 4, 84 buổi)
 - **Lộ trình riêng**: chọn kỹ năng muốn đào sâu (Phát âm, Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết) và số phút mỗi ngày; app chèn bài đào sâu vào đúng chỗ trong lộ trình
-- Mỗi buổi 5 phần: Ôn bài cũ → Bài giảng → Bài tập (câu trắc nghiệm ①②③④ chạm là chấm ngay, làm sai thì từ trong câu được đưa vào Flashcard; bài khác xem đáp án tại chỗ) → Phản xạ → Flashcard
+- Mỗi buổi 5 phần: Ôn bài cũ → Bài giảng → Bài tập (câu trắc nghiệm ①②③④ chạm là chấm ngay, bài chia động từ gõ rồi chấm, làm sai thì từ trong câu được đưa vào Flashcard; bài khác xem đáp án tại chỗ) → Phản xạ → Flashcard
 - **Flashcard tự hẹn ngày ôn** (kiểu SM-2): học xong buổi là từ được thêm vào bộ thẻ
 - **Một năm ở Seoul**: thế giới ảo 3D luyện giao tiếp. Bạn tự đi lại, mua đồ, đi tàu, đi làm, cuối tuần đi chơi ở Seoul và nói chuyện bằng tiếng Hàn với mọi người; nơi và người mở dần theo bài đã học. Chi tiết: [content/huong-dan/seoul.md](content/huong-dan/seoul.md)
 - **Luyện tập**: luyện viết tay Hangul (tô mẫu, thứ tự nét, chấm điểm) và 4 mini-game ôn bài đã học, mỗi game một kiểu chơi: Ôn nhanh (trắc nghiệm theo chủ đề: nghe từ, giá tiền, chia động từ, trợ từ, gọi món, giờ/tuổi/đếm, hoặc trộn), Lật thẻ ghép đôi, Xếp câu, Nghe chép chính tả

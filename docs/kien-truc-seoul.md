@@ -6,7 +6,7 @@
 | --- | --- |
 | `lib/map.js` | Bản đồ `MAP`, nơi cuối tuần, tin nhắn điện thoại `PHONE` |
 | `lib/move.js` | Va chạm, tìm đường, điểm chạm gần, khung nhìn |
-| `lib/objects.js` | Tên đồ vật `THINGS`, đồ trang trí `DECOR`, `thingAt` |
+| `lib/objects.js` | Tên đồ vật `THINGS`, đồ trang trí `DECOR`, `thingAt`; bong bóng tên đồ vật (`nameThing` trong `town.js`) có nút ＋ Flashcard gọi `addToDeck` |
 | `lib/clock.js`, `lib/calendar.js` | Đồng hồ trong game; thứ, mùa, thời tiết theo ngày |
 | `lib/money.js`, `lib/goods.js` | Ví tiền mặt; hàng và danh sách mua |
 | `lib/scenes.js`, `lib/greets.js`, `lib/names.js` | Cảnh hội thoại và điều kiện mở; lời chào; chỗ điền `{tên}`, `{giá}` |

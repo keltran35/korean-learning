@@ -3,6 +3,8 @@ import { esc } from '../../lib/util.js';
 import { splitDay, pairsOf, phrasesOf, cardsOf, exerciseIds, answersOf } from '../../lib/course/course.js';
 import { daySlug } from '../../lib/course/levels.js';
 import { splitMcq, mcqKeys, mcqWords, MARKS } from '../../lib/course/mcq.js';
+import { splitExercises, conjSegs, checkConj } from '../../lib/course/conj.js';
+import { VERBS } from '../../lib/korean/conjugate.js';
 import { inl } from '../../lib/markdown.js';
 import { answersBlockMd } from '../../lib/course/answers.js';
 import { state, reviewQueue, addToDeck, reviewWrong } from '../../app/state.js';
@@ -167,22 +169,98 @@ function gradedExercise(box, segs, keys, onWrong) {
   }
 }
 
+/**
+ * Bài chia động từ: mỗi ý một ô gõ, bấm "Chấm bài" thì chấm các ô đã gõ; ô sai hiện đáp án.
+ * `segs` xen kẽ Markdown và ý (từ conjSegs), `onWrong(các ý sai)` trả về các từ đã đưa vào Flashcard.
+ */
+function conjExercise(box, segs, onWrong) {
+  const form = document.createElement('form'), rows = [];
+  form.className = 'conj';
+  for (const s of segs) {
+    if (typeof s === 'string') { form.append(mdNode(s)); continue; }
+    const row = document.createElement('label');
+    row.className = 'conj-row';
+    row.innerHTML = `<span>${inl(s.label)}</span><input type="text" lang="ko" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="Gõ chữ Hàn"><small hidden></small>`;
+    rows.push({ s, row, input: row.querySelector('input'), out: row.querySelector('small') });
+    // Nút chấm đứng ngay sau ý cuối, trước phần còn lại của bài (vd. câu dịch).
+    form.append(row);
+  }
+  const foot = document.createElement('div');
+  foot.className = 'conj-foot';
+  foot.innerHTML = '<button class="btn pri" type="submit">Chấm bài</button><p class="hint" aria-live="polite"></p>';
+  rows.at(-1).row.after(foot);
+  const btn = foot.querySelector('button'), res = foot.querySelector('p');
+  rows.forEach((r, i) => (r.input.onkeydown = e => {
+    // Đang ghép chữ Hàn thì Enter chỉ chốt chữ, chưa sang ô sau.
+    if (e.key !== 'Enter' || e.isComposing || i === rows.length - 1) return;
+    e.preventDefault();
+    rows[i + 1].input.focus();
+  }));
+  let finished = false;
+  form.onsubmit = e => {
+    e.preventDefault();
+    if (finished) {
+      finished = false;
+      for (const r of rows) { r.input.value = ''; r.input.readOnly = false; r.row.classList.remove('ok', 'bad'); r.out.hidden = true; }
+      btn.textContent = 'Chấm bài'; res.textContent = '';
+      rows[0].input.focus();
+      return;
+    }
+    const wrong = [];
+    for (const r of rows) {
+      if (r.input.readOnly || !r.input.value.trim()) continue;
+      const ok = checkConj(r.s, r.input.value);
+      r.input.readOnly = true;
+      r.row.classList.add(ok ? 'ok' : 'bad');
+      r.out.textContent = ok ? '✓ Đúng' : `Đáp án: ${r.s.key}`;
+      r.out.hidden = false;
+      if (!ok) wrong.push(r.s);
+    }
+    const done = rows.filter(r => r.input.readOnly), right = done.filter(r => r.row.classList.contains('ok')).length;
+    if (!done.length) { res.textContent = 'Gõ ít nhất một ô rồi chấm nhé.'; return; }
+    const kos = wrong.length ? onWrong(wrong) : [];
+    finished = done.length === rows.length;
+    res.textContent = `Đúng ${right}/${done.length}${finished ? '' : ` · còn ${rows.length - done.length} ô chưa làm`}.${kos.length ? ` Đã đưa ${kos.join(', ')} vào Flashcard để ôn lại.` : ''}`;
+    if (finished) btn.textContent = 'Làm lại';
+  };
+  box.append(form);
+}
+
 function exercises(box, day, parts, pairs) {
-  const ansText = exerciseIds(parts.ex).map(id => answers()[id]).filter(Boolean).join(' · ');
-  const mcq = parts.ex ? splitMcq(parts.ex) : { parts: [], qs: [] };
-  const keys = mcqKeys(ansText, mcq.qs);
-  box.innerHTML = head('Bài tập', keys
-    ? 'Câu trắc nghiệm: chạm vào lựa chọn, app chấm ngay. Phần còn lại làm bằng cả tay và miệng: viết ra rồi đọc to, làm xong mới mở đáp án.'
+  // Bài chia động từ vẽ riêng (gõ rồi chấm); các bài liền nhau còn lại gộp thành một khối, có thể có câu trắc nghiệm.
+  const blocks = [];
+  for (const md of parts.ex ? splitExercises(parts.ex) : []) {
+    const segs = conjSegs(md, answers()[exerciseIds(md)[0]]);
+    if (segs) blocks.push({ segs });
+    else if (blocks.at(-1)?.md) blocks.at(-1).md += `\n${md}`;
+    else blocks.push({ md });
+  }
+  for (const b of blocks) {
+    if (b.segs) continue;
+    b.mcq = splitMcq(b.md);
+    b.keys = mcqKeys(exerciseIds(b.md).map(id => answers()[id]).filter(Boolean).join(' · '), b.mcq.qs);
+  }
+  const hasMcq = blocks.some(b => b.keys), hasConj = blocks.some(b => b.segs);
+  box.innerHTML = head('Bài tập', hasMcq || hasConj
+    ? `${hasMcq ? 'Câu trắc nghiệm: chạm vào lựa chọn, app chấm ngay. ' : ''}${hasConj ? 'Bài chia động từ: gõ vào ô rồi bấm Chấm bài. ' : ''}Phần còn lại làm bằng cả tay và miệng: viết ra rồi đọc to, làm xong mới mở đáp án.`
     : 'Làm bằng cả tay và miệng: viết ra rồi đọc to. Làm xong mới mở đáp án.');
   // Câu sai: từ trong đề, đáp án đúng và lựa chọn đã chọn được đưa vào Flashcard (từ của bài, hoặc thẻ đã có).
   const known = () => [...cardsOf(day.md), ...Object.entries(state.srs).map(([ko, c]) => ({ ko, vi: c.vi }))];
-  const onWrong = (q, stem, k) => {
+  const onWrong = (mcq, keys) => (q, stem, k) => {
     const words = mcqWords([stem, q.options[keys[mcq.qs.indexOf(q)]], q.options[k]].join('\n'), known());
     return words.length ? reviewWrong(words, day.id) : [];
   };
-  if (keys) gradedExercise(box, mcq.parts, keys, onWrong);
-  else if (parts.ex) box.append(mdNode(parts.ex));
-  else box.insertAdjacentHTML('beforeend', '<p>Hôm nay làm theo nội dung ở mục Bài giảng, rồi luyện thêm bên dưới.</p>');
+  // Từ gốc chia sai: lấy nghĩa trong bài, trong bộ thẻ, không có thì trong kho động từ.
+  const onWrongVerbs = items => {
+    const all = [...known(), ...VERBS], words = [...new Set(items.map(i => i.verb))].map(ko => all.find(c => c.ko === ko)).filter(Boolean);
+    return words.length ? reviewWrong(words.map(({ ko, vi }) => ({ ko, vi })), day.id) : [];
+  };
+  for (const b of blocks) {
+    if (b.segs) conjExercise(box, b.segs, onWrongVerbs);
+    else if (b.keys) gradedExercise(box, b.mcq.parts, b.keys, onWrong(b.mcq, b.keys));
+    else box.append(mdNode(b.md));
+  }
+  if (!parts.ex) box.insertAdjacentHTML('beforeend', '<p>Hôm nay làm theo nội dung ở mục Bài giảng, rồi luyện thêm bên dưới.</p>');
 
   // Đáp án ngay dưới bài, ẩn cho tới khi người học mở ra.
   const ids = exerciseIds(parts.ex).filter(id => answers()[id]);

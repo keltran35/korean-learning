@@ -2,6 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { conjSegs, splitExercises } from '../src/lib/course/conj.js';
 import { parse, splitDay, pairsOf, exerciseIds, answersOf, PLAN } from '../src/lib/course/course.js';
 import { LEVELS, SKILLS, levelByDir } from '../src/lib/course/levels.js';
 import { parseQuiz } from '../src/lib/course/quiz.js';
@@ -141,6 +142,15 @@ describe.each(levelDirs())('cấp %s', dir => {
     it('dòng đáp án nào cũng trỏ tới một bài tập có thật', () => {
       const known = new Set(ids.map(x => x.id));
       expect(Object.keys(answers).filter(k => !known.has(k))).toEqual([]);
+    });
+
+    it('bài mở đầu bằng "Chia" hoặc "Đổi sang" nào cũng tách được để app chấm', () => {
+      const bad = [];
+      for (const d of [...course.days, ...lessons]) for (const md of splitExercises(splitDay(d.md).ex)) {
+        const id = exerciseIds(md)[0];
+        if (/^\*\*Bài tập [^*]+\*\* (Chia|Đổi sang) /.test(md.trim()) && !conjSegs(md, answers[id])) bad.push(`${id} (${d.label})`);
+      }
+      expect(bad).toEqual([]);
     });
 
     it('câu trắc nghiệm ①②③④ nào cũng tìm được đáp án trong mục Đáp án (để app tự chấm)', () => {

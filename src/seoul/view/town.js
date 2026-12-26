@@ -2,7 +2,7 @@
 // Logic ở src/seoul/lib/, hình phẳng ở src/seoul/art/, hình 3D ở src/seoul/3d/; hội thoại ở talk.js cùng thư mục; cảnh và hàng ở content/the-gioi/*.md (tải riêng ở lần đầu).
 import { blocked, cameraAt, slide, dirOf, stepTo, findPath, spotAt, spotNear } from '../lib/move.js';
 import { MAP, WEEKEND_PLACES, PHONE } from '../lib/map.js';
-import { today0, worldCtx, state, saveWorld, logPlay, gainPoints, reviewWrong } from '../../app/state.js';
+import { today0, worldCtx, state, saveWorld, logPlay, gainPoints, reviewWrong, addToDeck } from '../../app/state.js';
 import { isWeekend, weatherOf, seasonOf, SEASON_NAMES, WEATHER, dayName, weekday } from '../lib/calendar.js';
 import { pickScene, onDay, sceneOpen, upcomingScenes, SLOTS, sceneLock, isEvent } from '../lib/scenes.js';
 import { scenes, goods, art3d, greets } from './data.js';
@@ -379,9 +379,15 @@ export function town() {
   const nameThing = (t, wx, wy) => {
     named.add(t.kind);
     // Hiện ngay trên chỗ chạm, không chui dưới thanh trên.
-    bubble('vat', wx, Math.max(wy - 12, camXY[1] + vw.top + 72 * scale), `<span class="gm-ko">${esc(t.ko)}</span><small class="sw-bvi">${esc(t.vi)}</small>`, { cls: 'thing', ms: 3200 });
+    bubble('vat', wx, Math.max(wy - 12, camXY[1] + vw.top + 72 * scale), `<span class="gm-ko">${esc(t.ko)}</span><small class="sw-bvi">${esc(t.vi)}</small>${state.srs[t.ko] ? '<small class="sw-has">✓ Đã có trong Flashcard</small>' : `<button class="sw-add" type="button" data-ko="${esc(t.ko)}" data-vi="${esc(t.vi)}">＋ Flashcard</button>`}`, { cls: 'thing', ms: 5000 });
     say(t.ko);
   };
+  bubs.addEventListener('click', e => {
+    const b = e.target.closest('.sw-add');
+    if (!b) return;
+    addToDeck([{ ko: b.dataset.ko, vi: b.dataset.vi }], 'Seoul');
+    b.outerHTML = '<small class="sw-has" role="status">✓ Đã thêm vào Flashcard</small>';
+  });
   svg.addEventListener('click', e => {
     if (locked) return;
     const r = svg.getBoundingClientRect();

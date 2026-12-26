@@ -55,6 +55,9 @@
 .quiz-res{margin-top:0}
 /* bài tập trắc nghiệm tự chấm */
 .mcq{margin:8px 0 14px}.mcq .choice{padding:10px 12px;min-height:44px}.mcq .choice span{font-size:16px}
+.conj{margin:8px 0 14px}.conj-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px;align-items:center;margin:8px 0}.conj-row small{grid-column:2;font-size:14px;color:var(--mut)}
+.conj-row input{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:17px}
+.conj-row.ok input{border:2px solid var(--hi)}.conj-row.bad input{border:2px solid var(--red)}.conj-foot .hint{margin:6px 0}
 .mcq-res p{margin:6px 0}.mcq-res .btn{margin-bottom:8px}
 @media(max-width:420px){.timer .acts{gap:6px}.timer .acts .btn{padding:0 11px;font-size:14px}}
 /* bài đào sâu, khối nghe */

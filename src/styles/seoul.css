@@ -93,6 +93,8 @@ body.sw-lock{overflow:hidden}body.sw-lock #toast{top:calc(112px + env(safe-area-
 .sw-dh.now{color:var(--hi)}.sw-tasks li.miss{color:var(--mut);text-decoration:line-through}
 .sw-tasks li.opt:not(.done){color:var(--mut)}.sw-tasks li small{font-size:12px;color:var(--mut)}
 .sw-bub.thing{text-align:center}
+.sw-add{display:block;margin:6px auto 0;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#0f766e;color:#fff;font:600 14px system-ui;pointer-events:auto;cursor:pointer}
+.sw-has{display:block;margin-top:4px;font-size:13px;color:#0f766e}
 .sw-bvi{display:block;margin-top:2px;font-size:13px;color:#555}
 .sw-inbox{display:grid;gap:8px}.sw-mail{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font:inherit;cursor:pointer}
 .sw-mail small{grid-column:2;color:var(--mut)}

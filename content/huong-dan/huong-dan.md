@@ -72,6 +72,7 @@ Mỗi buổi có 5 phần. Thời gian từng phần theo số phút bạn chọ
 **3. Bài tập:**
 
 - **Câu trắc nghiệm ①②③④:** chạm vào lựa chọn, app chấm ngay. Viền xanh là đáp án đúng, viền đỏ là bạn chọn sai. Làm hết các câu, app báo số câu đúng và có nút **Làm lại trắc nghiệm**. Câu nào chọn sai, các từ của bài có trong đề hoặc trong lựa chọn (tối đa 3 từ) được đưa vào Flashcard để ôn lại: từ chưa có thì thêm thành thẻ mới, từ đã học thì hẹn ôn ngay hôm nay.
+- **Bài chia động từ:** gõ đáp án bằng chữ Hàn vào từng ô rồi bấm **Chấm bài**. Ô sai hiện đáp án đúng, động từ chia sai được đưa vào Flashcard. Không cần gõ đúng dấu cách, dấu câu; đề là cả câu (vd. 김치가 맵다) thì chỉ gõ phần đã chia (매워요) cũng được. Có thể làm vài ô rồi chấm trước, làm tiếp sau.
 - **Các bài còn lại:** viết ra giấy rồi đọc to, làm xong mới mở **Xem đáp án** ngay dưới bài. Đáp án tách sẵn từng câu, mỗi ý một dòng.
 - **Luyện thêm: dịch nhanh:** nhìn nghĩa, nói câu tiếng Hàn, rồi chạm thẻ để xem đáp án.
 - Có nút **Luyện viết chữ trong bài** và (ở Sơ cấp 1 từ buổi 15 trở đi) **Câu hỏi dạng TOPIK**.
