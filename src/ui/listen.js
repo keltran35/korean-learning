@@ -6,36 +6,54 @@ const SR = typeof window !== 'undefined' ? window.SpeechRecognition || window.we
 /** Máy có nhận giọng nói được không. */
 export const canListen = () => !!SR;
 
+const MAX_QUIET = 20000; // không có chữ mới lâu tới mức này thì thôi, khỏi treo nút "Đang nghe"
+const AFTER_STOP = 1500; // chờ kết quả cuối sau khi bấm dừng
+
+/** Các cách nghe từ kết quả của máy: ghép các đoạn, bỏ đoạn đã lặp lại trong đoạn sau; chưa có đoạn "xong" thì dùng chữ tạm. */
+function heardFrom(results) {
+  const parts = [];
+  for (const r of results) {
+    const alts = [...r].map(a => a.transcript.trim()).filter(Boolean);
+    if (!alts.length) continue;
+    // Android gửi lại cả phần trước trong đoạn sau.
+    if (parts.length && alts[0].startsWith(parts.at(-1)[0])) parts.pop();
+    parts.push(alts);
+  }
+  if (!parts.length) return [];
+  const before = parts.slice(0, -1).map(p => p[0]);
+  return parts.at(-1).map(a => [...before, a].join(' '));
+}
+
 /**
  * Nghe một câu. `onPartial(text)`: chữ tạm thời trong lúc nói. Trả về { done: Promise<string[]> (các cách nghe,
  * tốt nhất trước; rỗng nếu không nghe được gì), stop() }. Lỗi (chưa cho phép micro…) thì Promise bị từ chối
- * với lời nhắn tiếng Việt.
+ * với lời nhắn tiếng Việt. Máy không báo kết thúc thì `done` vẫn tự xong.
  */
 export function listen(onPartial = () => {}) {
   const rec = new SR();
   rec.lang = 'ko-KR';
   rec.interimResults = true;
   rec.maxAlternatives = 3;
-  let alts = [];
+  let alts = [], timer = 0, finish;
   const done = new Promise((resolve, reject) => {
-    rec.onresult = e => {
-      const r = e.results[e.results.length - 1];
-      if (r.isFinal) alts = [...r].map(a => a.transcript.trim()).filter(Boolean);
-      onPartial([...e.results].map(x => x[0].transcript).join(' '));
-    };
-    rec.onerror = e => {
-      const msg = {
-        'not-allowed': 'Chưa cho phép dùng micro. Hãy cho phép trong cài đặt trình duyệt.',
-        'service-not-allowed': 'Trình duyệt này chưa cho nhận giọng nói.',
-        'no-speech': '',
-        'audio-capture': 'Không tìm thấy micro.',
-        network: 'Nhận giọng nói cần có mạng.',
-      }[e.error];
-      if (msg === '') resolve([]);
-      else reject(new Error(msg || 'Không nghe được, thử lại nhé.'));
-    };
-    rec.onend = () => resolve(alts);
+    finish = err => { clearTimeout(timer); if (err && !alts.length) reject(new Error(err)); else resolve(alts); };
   });
-  rec.start();
-  return { done, stop: () => { try { rec.stop(); } catch { /* đã dừng */ } } };
+  const giveUp = ms => { clearTimeout(timer); timer = setTimeout(() => { try { rec.abort(); } catch { /* đã dừng */ } finish(); }, ms); };
+  let stopped = false;
+  rec.onresult = e => {
+    alts = heardFrom(e.results);
+    if (!stopped) giveUp(MAX_QUIET);
+    onPartial(alts[0] || '');
+  };
+  rec.onerror = e => finish({
+    'not-allowed': 'Chưa cho phép dùng micro. Hãy cho phép trong cài đặt trình duyệt.',
+    'service-not-allowed': 'Trình duyệt này chưa cho nhận giọng nói. iPhone: bật Siri và Đọc chính tả trong Cài đặt, hoặc mở app bằng Safari.',
+    'no-speech': '',
+    aborted: '',
+    'audio-capture': 'Không tìm thấy micro.',
+    network: 'Nhận giọng nói cần có mạng.',
+  }[e.error] ?? 'Không nghe được, thử lại nhé.');
+  rec.onend = () => finish();
+  try { rec.start(); giveUp(MAX_QUIET); } catch { finish('Chưa mở được micro, thử lại nhé.'); }
+  return { done, stop: () => { stopped = true; try { rec.stop(); } catch { /* đã dừng */ } giveUp(AFTER_STOP); } };
 }

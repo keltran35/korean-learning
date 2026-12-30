@@ -6,7 +6,7 @@ import { MODE_NAMES, tileSet, judge, matchReply } from '../lib/reply.js';
 import { bestReply } from '../lib/scenes.js';
 import { PEOPLE, person } from '../art/people.js';
 import { listen } from '../../ui/listen.js';
-import { say } from '../../ui/speech.js';
+import { hush, say } from '../../ui/speech.js';
 
 const AGAIN = ['네? 다시 한번 말해 주세요.', 'Dạ? Bạn nói lại được không?'];
 
@@ -143,6 +143,7 @@ export function talk(box, sc, { mode: m0, onMood = () => {}, onTime = () => {}, 
         if (stopMic) { stopMic(); return; }
         const mic = $('#tkMic'), heard = $('#tkHeard');
         mic.textContent = '⏹️ Đang nghe… bấm để dừng';
+        hush(); // micro không thu nhầm giọng máy đang đọc
         const h = listen(t => { heard.textContent = t; });
         stopMic = h.stop;
         h.done.then(alts => {

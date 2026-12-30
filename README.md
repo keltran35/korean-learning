@@ -75,7 +75,7 @@ src/
   app/            Điều phối: router.js (#hash), state.js (tiến độ, localStorage), content.js (nạp giáo trình), backup.js (sao lưu)
   lib/            Logic thuần, có test, chia theo miền
     course/       Giáo trình, cấp độ, lộ trình, đáp án, bài tập tự chấm, test xếp lớp, thi thử, tra cứu
-    korean/       Hangul, thứ tự nét, chia động từ, trợ từ, đọc số, chấm câu đọc to
+    korean/       Hangul, thứ tự nét, chia động từ, trợ từ, đọc số, chọn giọng đọc, chấm câu đọc to
     progress/     Flashcard (SRS), nhật ký, chuỗi ngày học
     games/        Mini-game, Ôn nhanh, gọi món, nghe chép, điểm
   ui/             Tiện ích giao diện dùng chung: DOM, khung app, giọng đọc, nhận giọng nói, đọc to vào micro, vẽ canvas, lượt ôn thẻ

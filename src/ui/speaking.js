@@ -42,10 +42,7 @@ export function speaking(box, items, { top = i => `Câu ${i + 1}/${items.length}
       mic.textContent = '⏹️ Đang nghe… bấm để dừng';
       res.innerHTML = '<p class="hint" data-t></p>';
       const idle = () => { stop = null; mic.textContent = tries ? '🎤 Đọc lại' : '🎤 Đọc'; };
-      let h;
-      try { h = listen(t => { const p = res.querySelector('[data-t]'); if (my === turn && p) p.textContent = t; }); } catch {
-        idle(); res.innerHTML = '<p>Chưa mở được micro, thử lại nhé.</p>'; return;
-      }
+      const h = listen(t => { const p = res.querySelector('[data-t]'); if (my === turn && p) p.textContent = t; });
       stop = h.stop;
       h.done.then(alts => {
         if (my !== turn) return;

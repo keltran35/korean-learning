@@ -159,7 +159,7 @@ Chủ đề của **Ôn nhanh** (mở dần theo bài đã học):
 - Máy không có giọng đọc tiếng Hàn thì câu nghe hiện thành chữ để đọc.
 - Game bị khoá khi bạn chưa học đủ từ. Xếp câu cần câu ví dụ dài, nên ở Sơ cấp 1 mở từ khoảng buổi 22.
 - Nghe chép cần giọng đọc tiếng Hàn trên máy và bàn phím tiếng Hàn (xem mục **Gõ chữ Hàn** bên dưới).
-- Đọc to cần mạng, micro và trình duyệt nhận được giọng nói: tốt nhất là Chrome trên Android hoặc máy tính, iPhone có máy dùng được có máy không, Firefox chưa hỗ trợ. Giọng nói do dịch vụ của trình duyệt (Google, Apple) chuyển thành chữ, app không lưu. Máy cũng có lúc nghe nhầm hoặc tự đoán đúng giúp bạn, nên hãy coi kết quả là gợi ý, không phải điểm phát âm chính xác.
+- Đọc to cần mạng, micro và trình duyệt nhận được giọng nói: tốt nhất là Chrome trên Android hoặc máy tính, iPhone có máy dùng được có máy không (cần bật Siri và Đọc chính tả trong Cài đặt; không được thì mở app bằng Safari thay vì biểu tượng trên màn hình chính), Firefox chưa hỗ trợ. Nói xong mà máy vẫn nghe thì bấm **⏹️** để chấm luôn. Giọng nói do dịch vụ của trình duyệt (Google, Apple) chuyển thành chữ, app không lưu. Máy cũng có lúc nghe nhầm hoặc tự đoán đúng giúp bạn, nên hãy coi kết quả là gợi ý, không phải điểm phát âm chính xác.
 - Từ trả lời sai hiện trong mục **Cần ôn lại** ở màn kết quả, và (nếu đã có trong bộ Flashcard) được hẹn ôn lại ngay hôm nay.
 - Thời gian chơi được cộng vào số phút học hôm nay.
 - **Thử thách hôm nay:** mỗi ngày một game (chỉ chọn trong các game bạn đã mở khoá), chơi một lượt là xong.
@@ -241,7 +241,7 @@ App miễn phí, không quảng cáo. Nếu thấy có ích, vào **Tôi › M�
 **Chạm chữ Hàn mà không nghe thấy tiếng?**
 Máy cần có giọng đọc tiếng Hàn.
 
-- iPhone: Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Hàn → tải **Yuna (Nâng cao)**. Kiểm tra cả công tắc im lặng và âm lượng.
+- iPhone: Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Hàn → tải **Yuna (Nâng cao)**; app tự chọn giọng này khi trình duyệt cho dùng. Kiểm tra cả công tắc im lặng và âm lượng.
 - Android: Cài đặt › Chuyển văn bản thành giọng nói › cài dữ liệu giọng **Tiếng Hàn**.
 
 **Dùng được khi không có mạng không?**
