@@ -28,6 +28,10 @@ export const PEOPLE = {
   'duoc-si': { name: '약사', vi: 'Dược sĩ', skin: 1, hair: 'dai', hairColor: '#4a3024', top: '#f7dfa8', extra: ['cardigan', 'the'], accent: '#fbfcfd' },
   'nv-ngan-hang': { name: '은행원', vi: 'Nhân viên ngân hàng', skin: 0, hair: 'ngan', hairColor: '#26201d', top: '#2e7d4f', extra: ['ca-vat', 'the'], accent: '#ffd23f' },
   'nv-buu-dien': { name: '우체국 직원', vi: 'Nhân viên bưu điện', skin: 2, hair: 'xoan', hairColor: '#33261f', top: '#d8473d', extra: ['the'], accent: '#ffd23f' },
+  'moi-gioi': { name: '중개사님', vi: 'Cô môi giới nhà đất', skin: 0, hair: 'ngan', hairColor: '#5a3426', top: '#c9566b', extra: ['cardigan', 'the'], accent: '#3f4a63' },
+  'chu-nha': { name: '집주인 아저씨', vi: 'Chú chủ nhà', skin: 2, hair: 'hoi', hairColor: '#77726c', top: '#5f7f5a', extra: ['khan'], old: true },
+  'hang-xom': { name: '준호 씨', vi: 'Junho, hàng xóm mới', skin: 1, hair: 'xoan', hairColor: '#2c2320', top: '#e0b13c', extra: [], legs: '#3b5a86' },
+  'giam-doc': { name: '이 이사님', vi: 'Giám đốc Lee', skin: 0, hair: 'bui', hairColor: '#3a3330', top: '#2f3b57', extra: ['kinh', 'the'], accent: '#d9b45a' },
   'nv-tien-loi': { name: '직원', vi: 'Nhân viên cửa hàng tiện lợi', skin: 0, hair: 'xoan', hairColor: '#7a4b2a', top: '#2a8fbd', extra: ['the'], accent: '#ffd23f' },
 };
 

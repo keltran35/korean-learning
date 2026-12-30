@@ -1,6 +1,6 @@
 // Tiến độ Một năm ở Seoul (khoá kh_world): ngày mới, việc trong ngày, độ thân, điểm, làm sạch dữ liệu khôi phục.
 import { START } from './clock.js';
-import { MAP } from './map.js';
+import { MAP, homeOf } from './map.js';
 import { START_CASH, addCash, DAILY_CASH, WEEK_PAY, DENOMS } from './money.js';
 import { isWeekend, weekday, daysBetween } from './calendar.js';
 import { MASTERY_MAX } from './reply.js';
@@ -9,12 +9,15 @@ import { cleanName, cleanViName } from './names.js';
 
 // ---- Tiến độ thế giới (khoá kh_world)
 
+/** Chỗ đứng trước cửa nhà trên phố (nhà mới sau khi dọn nhà ở Mùa 2). */
+export const homeDoor = (seen = {}) => MAP.pho.spots.find(s => s.kind === 'door' && s.to === homeOf(seen)).at;
+
 /**
  * Một buổi sáng: { date, t: giờ trong game (phút), loc: nơi đang đứng, x, y: vị trí, list: món cần mua (chữ Hàn),
  * bag: giỏ hàng, cho: giỏ ở chợ { món: số lượng } chưa trả tiền, da: đồ đã mua ở chợ, hen: giờ hẹn Minji (phút, 0 = không hẹn),
  * ve: vé xem phim { p: tên phim, t: giờ chiếu, h: phòng, r: hàng ghế, s: số ghế } hoặc null, did: { việc: true }, cup: 0 chưa gọi / 1 đang chờ chuông / 2 đã lấy, end: đã xong buổi, pts: điểm }.
  */
-export const newToday = (date, list = []) => ({ date, t: START, loc: 'pho', x: MAP.pho.start[0], y: MAP.pho.start[1], list, bag: [], cho: {}, da: {}, hen: 0, ve: null, did: {}, cup: 0, end: false, pts: 0 });
+export const newToday = (date, list = [], seen = {}) => ({ date, t: START, loc: 'pho', x: homeDoor(seen)[0], y: homeDoor(seen)[1], list, bag: [], cho: {}, da: {}, hen: 0, ve: null, did: {}, cup: 0, end: false, pts: 0 });
 
 /**
  * { day: số ngày đã sống ở Seoul, date: ngày thật của ngày game hiện tại, rel: { người: độ thân },
@@ -41,12 +44,12 @@ export function weekPayDue(w, date) {
 /** Sang ngày thật mới thì mở ngày game mới: đếm ngày, nạp tiền tiêu trong ngày (và lương tuần), buổi sáng mới với danh sách mua `list`. */
 export function startDay(w, date, list = []) {
   const s = { ...emptyWorld(), ...w };
-  if (s.date === date) return s.today?.date === date ? s : { ...s, today: newToday(date, list) };
-  return { ...s, date, day: s.day + 1, cash: addCash(addCash(s.cash, DAILY_CASH), weekPayDue(s, date) ? WEEK_PAY : {}), today: newToday(date, list) };
+  if (s.date === date) return s.today?.date === date ? s : { ...s, today: newToday(date, list, s.seen) };
+  return { ...s, date, day: s.day + 1, cash: addCash(addCash(s.cash, DAILY_CASH), weekPayDue(s, date) ? WEEK_PAY : {}), today: newToday(date, list, s.seen) };
 }
 
 /** Chơi lại buổi sáng hôm nay (giữ ví, độ thân, độ thạo). */
-export const replayDay = (w, list = []) => ({ ...w, today: newToday(w.date, list) });
+export const replayDay = (w, list = []) => ({ ...w, today: newToday(w.date, list, w.seen) });
 
 /**
  * Ghi kết quả một cảnh. `res`: { first (số lượt đáp đúng ngay lần đầu), total (số lượt cần đáp), rel: { người: ±n },

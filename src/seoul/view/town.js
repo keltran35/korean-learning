@@ -1,7 +1,7 @@
 // "Một năm ở Seoul" (#seoul): khu phố đi lại được, màn game toàn màn hình.
 // Logic ở src/seoul/lib/, hình phẳng ở src/seoul/art/, hình 3D ở src/seoul/3d/; hội thoại ở talk.js cùng thư mục; cảnh và hàng ở content/the-gioi/*.md (tải riêng ở lần đầu).
 import { blocked, cameraAt, slide, dirOf, stepTo, findPath, spotAt, spotNear } from '../lib/move.js';
-import { MAP, WEEKEND_PLACES, PHONE } from '../lib/map.js';
+import { MAP, WEEKEND_PLACES, PHONE, ROOMS, homeOf } from '../lib/map.js';
 import { today0, worldCtx, state, saveWorld, logPlay, gainPoints, reviewWrong, addToDeck } from '../../app/state.js';
 import { isWeekend, weatherOf, seasonOf, SEASON_NAMES, WEATHER, dayName, weekday } from '../lib/calendar.js';
 import { pickScene, onDay, sceneOpen, upcomingScenes, SLOTS, sceneLock, isEvent, levelName } from '../lib/scenes.js';
@@ -85,7 +85,7 @@ export function town() {
   const me = playerDef(state.world.look);
   // Cảnh có chỗ trên bản đồ hôm nay (cuối tuần không tới khu công ty), theo thứ tự bản đồ.
   const idsOf = m => m.spots.flatMap(s => [s.scene, ...(s.scenes || [])]).filter(Boolean);
-  const dayMaps = weekend ? ['pho', 'tien-loi', 'ca-phe', 'ga', ...WEEKEND_PLACES] : Object.keys(MAP).filter(id => !WEEKEND_PLACES.includes(id));
+  const dayMaps = weekend ? ['pho', 'tien-loi', 'ca-phe', 'nha-dat', ...Object.keys(ROOMS), 'ga', ...WEEKEND_PLACES] : Object.keys(MAP).filter(id => !WEEKEND_PLACES.includes(id));
   const placedIds = [...new Set([...dayMaps.flatMap(id => idsOf(MAP[id])), ...(weekend ? PHONE.scenes : [])])];
   // Đi chợ: Sơ cấp 1 mua đồ bà Kim nhờ, Nhập môn thì mua cho mình.
   const kimAsked = () => !!T.did['ba-kim-nho-cho'];
@@ -148,10 +148,15 @@ export function town() {
   const map = () => MAP[T.loc];
   // Người chỉ có mặt theo giờ (`hours`); người trên phố, ở ga chỉ xuất hiện khi có cảnh đã mở hoặc đã từng nói chuyện (met). Vùng chạm = quanh hình người.
   const met = id => { const sc = sceneOf(id); return !!sc && !!ctx.seen[sc.id]; };
-  const indoorsWork = () => ['cong-ty', 'quan-an', 'ngan-hang', 'benh-vien'].includes(T.loc);
+  const indoorsWork = () => ['cong-ty', 'quan-an', 'ngan-hang', 'benh-vien', 'nha-dat'].includes(T.loc);
+  // Khách tới phòng, giám đốc phỏng vấn (`khi`): chỉ có mặt khi cảnh của họ đang mở hoặc vừa chơi hôm nay.
+  const called = s => s.khi.some(id => open(id) || T.did[id]) && present(s, T.t, weekend);
+  const home = () => homeOf(state.world.seen);
+  // Hàng xóm (`sang`): đang ở trong phòng bạn thì không đứng ngoài phố nữa.
+  const visiting = id => !!MAP[home()]?.spots.some(s => s.id === id && s.khi && called(s));
   // Minji ở rạp: chỉ khi có hẹn, tới trước giờ hẹn một chút và đợi bạn; xem phim xong, bạn ra khỏi rạp thì cô ấy cũng về.
   const minjiHere = () => T.hen > 0 && T.t >= T.hen - EARLY && !T.did['minji-ve'];
-  const spots = () => map().spots.filter(s => s.kind !== 'npc' || (s.hen ? minjiHere() : (!s.moi || T.did[s.moi]) && present(s, T.t, weekend) && (s.staff || indoorsWork() || (s.scenes || []).some(id => open(id) || met(id)))))
+  const spots = () => map().spots.filter(s => s.kind !== 'npc' || (s.khi ? called(s) : s.hen ? minjiHere() : (!s.moi || T.did[s.moi]) && !(s.sang && visiting(s.id)) && present(s, T.t, weekend) && (s.staff || indoorsWork() || (s.scenes || []).some(id => open(id) || met(id)))))
     .map(s => (s.hit || !s.pos ? s : { ...s, hit: [s.pos[0] - 22, s.pos[1] - 80, 44, 84] }));
   const whoOf = s => s.who || s.id;
   const closed = () => new Set(['tien-loi', 'ca-phe'].filter(id => !open(id)));
@@ -275,6 +280,7 @@ export function town() {
     });
     for (const s of npcs) if (feel(s)) marks.push([s.pos[0] + 16, s.pos[1] - headY() + 6, feel(s)]);
     for (const s of all) {
+      if (s.kind === 'door' && ROOMS[s.to] && s.to === home()) marks.push([s.at[0], s.at[1] - 24, '🏠']);
       if (s.kind === 'train' && weekend && s.lines) marks.push([s.at[0], s.at[1] - 24, '🚇']);
       if (s.kind === 'desk' && deskItems(s).length) marks.push([s.at[0], s.hit[1] - 4, '📧']);
       if (s.kind === 'printer' && T.did['in-cho'] && !T.did['in-cam']) marks.push([s.at[0], s.hit[1] - 4, '📄']);
@@ -883,6 +889,7 @@ export function town() {
     if (s.kind === 'desk') return deskPanel(s);
     if (s.kind === 'printer') return printer();
     if (s.kind === 'number') return takeNumber();
+    if (s.kind === 'bed') return T.loc === home() ? sleepPanel() : toast('Phòng này chưa phải nhà bạn, đừng ngủ thử nhé!');
   }
 
   // Máy lấy số ở ngân hàng: có số mới tới quầy được (mỗi ngày một số).
@@ -982,18 +989,12 @@ export function town() {
   }
 
   function door(s) {
-    if (s.to === 'nha') {
-      // Ngày thường: đi làm về (hoặc đã quá giờ tan làm) mới được đi ngủ.
-      if (!weekend && !T.did.vao && T.t < OFF) return toast('Sáng nay phải đi làm! Lối xuống ga 강남 ở bên kia đường.');
-      openSheet('confirm', `<p>🏠 Về nhà đi ngủ? Ngày hôm nay sẽ kết thúc, mai (ngày thật) bạn sống tiếp ngày ${state.world.day + 1} ở Seoul.</p>
-        <div class="acts"><button class="btn pri" type="button" id="swGo">😴 Đi ngủ</button><button class="btn" type="button" data-close>Chơi tiếp</button></div>
-        ${weekend && T.t < 20 * 60 ? `<p>Hoặc nghỉ ở nhà một lúc:</p><div class="acts">${restTimes().slice(0, 5).map(([t, label]) => `<button class="btn" type="button" data-t="${t}">⏩ ${label}</button>`).join('')}</div>` : ''}`);
-      bindRest();
-      $('#swGo').onclick = () => { closeSheet(); finishDay(); };
-      return;
-    }
+    if (s.to === 'nha' && home() !== 'nha') return toast(`Bạn đã dọn đi rồi. Nhà mới: ${MAP.pho.spots.find(d => d.to === home()).vi}, có dấu 🏠.`);
+    if (s.to === 'nha') return sleepPanel();
     if (s.to === 'tau-ve') return trainHome();
     if (!present(s, T.t)) return toast(`${s.vi} đóng cửa rồi. Giờ mở cửa: ${s.hours.map(h => h.map(clockText).join('–')).join(', ')}.`);
+    // Phòng thuê: nhà của bạn, hoặc đang có người dẫn đi xem.
+    if (ROOMS[s.to] && s.to !== home() && !MAP[s.to].spots.some(p => p.khi && called(p))) return toast(`${s.vi}: phòng cho thuê, phải có cô môi giới dẫn vào xem.`);
     if (WEEKEND_PLACES.includes(T.loc)) addTime(COST.ride);
     if (s.scene && !open(s.scene)) return toast(`${s.vi}: ${sceneLock(sceneOf(s.scene), ctx)}`);
     goTo(s.to);
@@ -1002,7 +1003,19 @@ export function town() {
     else if (s.to === 'quan-an') npcSay('nv-quan-an', '어서 오세요!');
     else if (s.to === 'ngan-hang') npcSay('nv-ngan-hang', '어서 오세요. 번호표를 뽑아 주세요.', 'Xin mời vào. Vui lòng lấy số thứ tự.');
     else if (s.to === 'benh-vien') npcSay('y-ta', '안녕하세요. 이쪽으로 오세요.', 'Xin chào. Mời đi lối này ạ.');
+    else if (s.to === 'nha-dat') npcSay('moi-gioi', '어서 오세요. 편하게 보세요.', 'Mời vào. Cứ xem thoải mái nhé.');
     else if (s.to === 'cong-ty') arrive();
+  }
+
+  // Về nhà (cửa chung cư, hoặc giường ở nhà mới): đi ngủ, cuối tuần thì nghỉ được tới giờ chọn.
+  function sleepPanel() {
+    // Ngày thường: đi làm về (hoặc đã quá giờ tan làm) mới được đi ngủ.
+    if (!weekend && !T.did.vao && T.t < OFF) return toast('Sáng nay phải đi làm! Lối xuống ga 강남 ở bên kia đường.');
+    openSheet('confirm', `<p>🏠 Về nhà đi ngủ? Ngày hôm nay sẽ kết thúc, mai (ngày thật) bạn sống tiếp ngày ${state.world.day + 1} ở Seoul.</p>
+      <div class="acts"><button class="btn pri" type="button" id="swGo">😴 Đi ngủ</button><button class="btn" type="button" data-close>Chơi tiếp</button></div>
+      ${weekend && T.t < 20 * 60 ? `<p>Hoặc nghỉ ở nhà một lúc:</p><div class="acts">${restTimes().slice(0, 5).map(([t, label]) => `<button class="btn" type="button" data-t="${t}">⏩ ${label}</button>`).join('')}</div>` : ''}`);
+    bindRest();
+    $('#swGo').onclick = () => { closeSheet(); finishDay(); };
   }
 
   // Đọc biển: ai cũng nghe được; đang có việc tìm biển (Nhập môn) thì kiểm tra có đúng biển cần tìm không.

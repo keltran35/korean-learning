@@ -267,12 +267,12 @@ Khung: Sáng · Nơi: tien-loi · Người: nv-tien-loi · Việc: x
     const pho = Town.MAP.pho;
     expect(Town.cameraAt(50, 50, pho)).toEqual([0, 0]);
     expect(Town.cameraAt(400, 300, pho)).toEqual([220, 120]);
-    expect(Town.cameraAt(710, 590, pho)).toEqual([360, 300]);
+    expect(Town.cameraAt(1170, 590, pho)).toEqual([pho.w - 360, 300]);
     // Màn điện thoại cao: chừa thanh trên/dưới; phòng nhỏ hơn phần còn thấy thì đặt giữa.
     const tall = { w: 360, h: 700, top: 50, bottom: 170 };
     expect(Town.cameraAt(90, 380, Town.MAP['tien-loi'], tall)).toEqual([0, -80]);
     expect(Town.cameraAt(125, 216, pho, tall)).toEqual([0, -50]);
-    expect(Town.cameraAt(600, 590, pho, tall)).toEqual([360, 70]);
+    expect(Town.cameraAt(1100, 590, pho, tall)).toEqual([pho.w - 360, 70]);
     // Màn rộng (máy tính): phòng hẹp hơn khung nhìn thì đặt giữa theo chiều ngang.
     expect(Town.cameraAt(90, 200, Town.MAP['ca-phe'], { w: 560, h: 320 })[0]).toBe(-100);
     expect(Town.spotNear(pho.spots, 360, 225).id).toBe('tien-loi');
@@ -590,5 +590,32 @@ Khung: Trưa · Nơi: cong-ty · Người: minji · Mở sau: 0 · Cần cờ: d
     expect(c.seen).toEqual({ 'di-dao': '2026-03-07' });
     expect(c.ontime).toBe(4);
     expect(W.cleanWorld({}).ontime).toBe(0);
+  });
+});
+
+describe('nhà mới ở Mùa 2', () => {
+  const moved = { 'truyen2-chuyen-nha': '2026-03-07' }, gan = { ...moved, 'chon-gan': '2026-03-05' }, re = { ...moved, 'chon-re': '2026-03-05' };
+  it('homeOf: chỉ đổi nhà sau khi đã dọn, theo phòng đã chọn', () => {
+    expect(Town.homeOf()).toBe('nha');
+    expect(Town.homeOf({ 'chon-gan': '2026-03-05' })).toBe('nha');
+    expect(Town.homeOf(moved)).toBe('nha');
+    expect(Town.homeOf(gan)).toBe('phong-gan');
+    expect(Town.homeOf(re)).toBe('phong-re');
+  });
+  it('ngày mới bắt đầu trước cửa nhà đang ở', () => {
+    const at = seen => { const { loc, x, y } = W.startDay({ ...W.emptyWorld(), date: '2026-03-07', seen }, '2026-03-09', []).today; return [loc, x, y]; };
+    const door = to => ['pho', ...Town.MAP.pho.spots.find(s => s.kind === 'door' && s.to === to).at];
+    expect(at({})).toEqual(['pho', ...Town.MAP.pho.start]);
+    expect(at(gan)).toEqual(door('phong-gan'));
+    expect(at(re)).toEqual(door('phong-re'));
+  });
+  it('mỗi phòng thuê có giường và cửa trên phố; `khi` chỉ gồm cảnh có thật trong người đó hoặc cảnh tân gia', () => {
+    for (const id of Object.keys(Town.ROOMS)) {
+      expect(Town.MAP[id].spots.some(s => s.kind === 'bed'), id).toBe(true);
+      for (const s of Town.MAP[id].spots.filter(x => x.kind === 'npc')) for (const sc of s.scenes) expect(s.khi, `${id} ${s.id}`).toContain(sc);
+    }
+  });
+  it('chỉ đường tới cảnh trong phòng mình', () => {
+    expect(W.whenText({ slot: 'toi', place: 'nha-moi', days: 'ca-tuan', id: 'x' })).toBe('Buổi tối ở nhà mới của bạn, ngày nào cũng được');
   });
 });

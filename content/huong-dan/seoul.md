@@ -33,17 +33,18 @@ Thế giới ảo để luyện nói như ngoài đời. Bạn vào vai một ng
 
 ## Cốt truyện và Sổ hành trình
 
-Ngoài các việc hằng ngày, game có một câu chuyện dài chia làm hai mùa. **Mùa 1** (Sơ cấp 1) có **6 chương, 18 chuyện**: từ lúc bạn vừa sang Seoul, lỡ lời với trưởng nhóm, học nấu canh kimchi với bà Kim, tới buổi thuyết trình đầu tiên bằng tiếng Hàn. **Mùa 2: Ở lại Seoul** (Sơ cấp 2) hiện có **2 chương, 12 chuyện**: ốm khi xa nhà, rồi mở tài khoản ngân hàng đầu tiên và gửi quà về cho mẹ. Các chương sau đang được viết tiếp.
+Ngoài các việc hằng ngày, game có một câu chuyện dài chia làm hai mùa. **Mùa 1** (Sơ cấp 1) có **6 chương, 18 chuyện**: từ lúc bạn vừa sang Seoul, lỡ lời với trưởng nhóm, học nấu canh kimchi với bà Kim, tới buổi thuyết trình đầu tiên bằng tiếng Hàn. **Mùa 2: Ở lại Seoul** (Sơ cấp 2 tới Trung cấp 2) có **5 chương, 29 chuyện**: ốm khi xa nhà, mở tài khoản ngân hàng đầu tiên, đi thuê nhà, làm quen hàng xóm mới, rồi buổi phỏng vấn quyết định bạn ở lại hay không.
 
 - **Tìm chuyện tiếp theo:** ai có dấu **📖** trên đầu thì đang có chuyện. Bấm 📋, thẻ **📔 Sổ hành trình** ở đầu menu ghi rõ gặp ai, ở đâu, buổi nào, hoặc còn thiếu điều kiện gì.
 - **Mỗi ngày một chuyện.** Chơi xong thì mai câu chuyện mới tiếp tục. Không vào game hôm nào cũng không lỡ, truyện chờ bạn.
 - **Mùa 1 mở theo bài đã học (Sơ cấp 1):** chương 1 sau buổi 33, chương 2 sau buổi 51, chương 3 sau buổi 59, 65 và 72, chương 4–6 sau buổi 72. Có chuyện cần thân đủ với người đó (bà Kim ❤️ 2, trưởng nhóm ❤️ 2, Minji ❤️ 3). Người học Sơ cấp 2 trở lên chỉ cần độ thân.
-- **Mùa 2 mở theo bài đã học ở Sơ cấp 2:** chương 1 từ buổi 43 tới 72, chương 2 sau buổi 73 và 74. Người học Trung cấp trở lên thì mở hết. Bình thường xong Mùa 1 mới tới Mùa 2; đã học đủ bài mà Mùa 1 còn dở thì trong Sổ hành trình có nút **▶️ Chơi Mùa 2 trước**, bấm lại **↩️ Chơi tiếp Mùa 1** lúc nào cũng được, hai bên đều giữ nguyên chỗ đang dở.
-- **Rẽ nhánh:** ở Mùa 1 chương 4 và Mùa 2 chương 1, Minji hỏi ý kiến bạn. Câu nào cũng được, không chấm đúng sai, nhưng chuyện sau đó sẽ khác.
+- **Mùa 2 mở theo bài đã học:** chương 1 từ buổi 43 tới 72 và chương 2 sau buổi 73, 74 của Sơ cấp 2; chương 3 từ buổi 6 tới 34 và chương 4 từ buổi 40 tới 62 của Trung cấp 1; chương 5 từ buổi 10 tới 61 của Trung cấp 2. Đang học cấp cao hơn thì chuyện của các cấp dưới mở sẵn. Bình thường xong Mùa 1 mới tới Mùa 2; đã học đủ bài mà Mùa 1 còn dở thì trong Sổ hành trình có nút **▶️ Chơi Mùa 2 trước**, bấm lại **↩️ Chơi tiếp Mùa 1** lúc nào cũng được, hai bên đều giữ nguyên chỗ đang dở.
+- **Rẽ nhánh:** ở Mùa 1 chương 4 và Mùa 2 chương 1, 3, 5 bạn phải chọn. Câu nào cũng được, không chấm đúng sai, nhưng chuyện sau đó sẽ khác: chương 3 chọn phòng gần ga hay phòng rẻ trên dốc (chuyện ở chương 4 đổi theo), chương 5 chọn công việc và có hai cái kết.
+- **Thuê nhà và nhà mới:** văn phòng nhà đất **부동산** nằm bên phải khu phố, cạnh hai tòa nhà cho thuê 한빛원룸 và 언덕빌라, mở 10:00–22:00 mỗi ngày. Hai căn phòng chỉ vào được khi cô môi giới hẹn bạn xem (buổi tối). Dọn nhà xong, mỗi ngày bạn bắt đầu trước cửa nhà mới, cửa có dấu **🏠**; muốn đi ngủ thì vào phòng và chạm **giường**.
 - **Ngân hàng, bưu điện, bệnh viện** chỉ mở ngày thường: ngân hàng và bưu điện 9:00–16:00, bệnh viện và nhà thuốc 9:00–18:00. Các chuyện ở đây diễn ra trong giờ nghỉ trưa. Ở ngân hàng phải lấy số ở máy **번호표** giữa sảnh rồi mới tới quầy 은행; quầy 우체국 thì không cần. Thuốc và cước gửi quà trả bằng tiền mặt trong ví. Chưa tới chuyện ở đó thì bạn vẫn vào xem và chạm đồ vật để học từ được.
 - **Xong mỗi chương** được thêm 30 điểm.
 
-**📔 Sổ hành trình** có 4 trang: **Truyện** (nhật ký từng chuyện đã xảy ra), **Người quen** (độ thân ❤️ với từng người), **Nơi đã đến** (13 nơi) và **Từ** (tên đồ vật bạn đã chạm quanh mình, bấm để nghe lại).
+**📔 Sổ hành trình** có 4 trang: **Truyện** (nhật ký từng chuyện đã xảy ra), **Người quen** (độ thân ❤️ với từng người), **Nơi đã đến** (16 nơi) và **Từ** (tên đồ vật bạn đã chạm quanh mình, bấm để nghe lại).
 
 ## Tiền, giờ giấc và điểm
 

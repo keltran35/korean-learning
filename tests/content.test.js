@@ -245,7 +245,7 @@ describe('một năm ở Seoul', () => {
   const scenes = parseScenes(loadDir('the-gioi'));
   it('cảnh đúng định dạng, có hình cho mọi nơi và nhân vật', () => {
     expect(scenes.length).toBeGreaterThan(0);
-    expect(checkScenes(scenes, { places: new Set([...Object.keys(PLACES), ...Object.keys(MAP)]), people: new Set(Object.keys(PEOPLE)) })).toEqual([]);
+    expect(checkScenes(scenes, { places: new Set([...Object.keys(PLACES), ...Object.keys(MAP), 'nha-moi']), people: new Set(Object.keys(PEOPLE)) })).toEqual([]);
   });
   it('hàng đúng định dạng; cảnh mà khu phố dùng đều có', () => {
     const goods = parseGoods(loadDir('the-gioi'));
@@ -283,7 +283,7 @@ describe('một năm ở Seoul', () => {
   });
   it('cốt truyện: các chương liền nhau, đi hết được ở cả hai nhánh, buổi học không lùi', () => {
     const chapters = parseChapters(loadDir('the-gioi')), story = scenes.filter(s => s.chapter);
-    expect(chapters.map(c => c.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(chapters.map(c => c.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
     // Mùa 1 theo buổi Sơ cấp 1, Mùa 2 từ Sơ cấp 2 trở lên.
     for (const s of story) expect(s.lv > 1, s.id).toBe(seasonNo(s.chapter) === 2);
     for (const c of chapters) expect(c.intro && c.outro, c.name).toBeTruthy();
@@ -292,7 +292,7 @@ describe('một năm ở Seoul', () => {
     expect(at).toEqual([...at].sort((a, b) => a - b));
     // Mỗi lượt đi hết truyện chọn cùng một phía ở mọi ngã rẽ.
     const forks = story.flatMap(s => s.steps.filter(st => st.picks?.length).map(st => st.picks.map(p => p.code)));
-    expect(forks).toEqual([['chon-o-lai', 'chon-theo-mo'], ['chon-bao-nghi', 'chon-di-lam']]);
+    expect(forks).toEqual([['chon-o-lai', 'chon-theo-mo'], ['chon-bao-nghi', 'chon-di-lam'], ['chon-gan', 'chon-re'], ['chon-seoul', 'chon-ha-noi']]);
     const ends = [0, 1].map(side => {
       const seen = {}, order = [];
       for (let d = 1; d < 60; d++) {

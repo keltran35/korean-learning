@@ -6,7 +6,7 @@ import { lightAt } from '../../src/seoul/3d/light.js';
 describe('Seoul 3D', () => {
   it('nơi đã dựng 3D có đủ cách dựng cho mọi đồ vật trên bản đồ', () => {
     const places = Object.keys(MAP).filter(has3d);
-    expect(places.sort()).toEqual(['benh-vien', 'ca-phe', 'cho', 'cong-ty', 'cong-vien', 'ga', 'ngan-hang', 'pho', 'pho-cty', 'quan-an', 'rap-phim', 'song-han', 'tien-loi']);
+    expect(places.sort()).toEqual(['benh-vien', 'ca-phe', 'cho', 'cong-ty', 'cong-vien', 'ga', 'ngan-hang', 'nha-dat', 'pho', 'pho-cty', 'phong-gan', 'phong-re', 'quan-an', 'rap-phim', 'song-han', 'tien-loi']);
     for (const loc of places) for (const p of MAP[loc].props) expect(KINDS_3D, `${loc}: ${p.kind}`).toContain(p.kind);
   });
   it('nơi lạ thì không nhận là 3D', () => {

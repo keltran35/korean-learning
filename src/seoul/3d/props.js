@@ -451,6 +451,85 @@ export const BUILD = {
     }
   },
 
+  // ---- Nhà thuê: hai toà nhà, văn phòng nhà đất, đồ trong phòng
+  'villa-new'(k, p, { snow }) {
+    const [x, y] = p.box;
+    building(k, p.box, p.h, {
+      wall: '#e9edf0', base: '#5c7285', trim: '#ffffff', roof: '#8ea0ae', frame: '#4a6072', glass: '#b5dbea', mat: '#4a6072',
+      sign: '한빛원룸', signBg: '#2f6f8f', door: 796, windows: [...[738, 770, 802, 834].map(wx => [wx, 72, 20, 26]), [738, 16, 22, 34], [832, 16, 22, 34]],
+    }, snow);
+    acUnit(k, x + 16, y + 16, p.h + 1, snow); acUnit(k, x + 96, y + 16, p.h + 1, snow);
+  },
+  'villa-old'(k, p, { snow }) {
+    const [x, y, , d] = p.box, h = p.h, f = y + d;
+    building(k, p.box, h, {
+      wall: '#c98d6b', base: '#8a5f49', trim: '#e6d3bf', roof: '#7fa08c', frame: '#f1e4d3', glass: '#a9cbd6', mat: '#7a5038',
+      sign: '언덕빌라', signBg: '#6b4a3a', door: 1106, windows: [...[1056, 1090, 1124].map(wx => [wx, 66, 22, 20]), [1054, 16, 20, 30], [1138, 16, 20, 30]],
+    }, snow);
+    // Bồn nước trên mái, ống ga chạy dọc tường, chậu hoa bên cửa sổ.
+    k.put(new CylinderGeometry(14, 14, 24, 20), '#4f8fc4', x + 34, y + 32, h + 11, { shade: 0.15 }); k.put(new CylinderGeometry(10, 14.6, 5, 20), snow ? SNOW : '#78b0dc', x + 34, y + 32, h + 21);
+    k.box(x + 4, f + 0.4, 2, 2, h - 34, '#e0c25a', { z: 2, r: 0.4, shade: 0 });
+    for (const wx of [1050, 1134]) flowers(k, wx, f + 0.5, 28, 6, snow);
+  },
+  agency(k, p, { snow }) {
+    const [x, y, , d] = p.box, f = y + d;
+    building(k, p.box, p.h, {
+      wall: '#f7efe2', base: '#a8475a', trim: '#fff8ec', roof: '#c2a68a', frame: '#a8475a', glass: '#cfe6ee', mat: '#a8475a',
+      sign: '부동산', signBg: '#c9566b', door: 956, windows: [[904, 12, 22, 40], [986, 12, 22, 40]],
+    }, snow);
+    // Giấy ghi giá phòng dán kín cửa kính.
+    for (const wx of [904, 986]) for (let i = 0; i < 6; i++) k.box(wx + 2 + (i % 2) * 10, f + 2.6, 8, 0.6, 9, ['#fffdf6', '#fff0a8', '#ffd9d9'][(i + (wx > 950 ? 1 : 0)) % 3], { z: 15 + Math.floor(i / 2) * 12, r: 0.1, shade: 0 });
+    acUnit(k, x + 14, y + 16, p.h + 1, snow);
+  },
+  'agency-desk'(k, p) {
+    const [x, y, w, d] = p.box, f = y + d;
+    k.box(x, y, w, d, 3, '#c79a6b', { z: 17, r: 1.4 }); k.box(x + 2, f - 5, w - 4, 2.4, 15, '#a97c50', { z: 2, r: 0.8 });
+    for (const lx of [x + 2, x + w - 6]) k.box(lx, y + 2, 4, d - 5, 17, '#8f6640', { r: 0.8 });
+    k.box(x + 17, y + 12, 6, 5, 6, '#3a4048', { z: 20, r: 0.6 }); k.box(x + 6, y + 11, 28, 3, 17, '#2b3037', { z: 23, r: 1.4 });
+    // Tập hợp đồng, chùm chìa khoá, điện thoại bàn.
+    k.box(x + w - 34, y + 12, 20, 14, 2, '#ffffff', { z: 20, r: 0.2 }); k.box(x + w - 60, y + 14, 14, 10, 4, '#c9566b', { z: 20, r: 1 });
+    for (let i = 0; i < 3; i++) k.box(x + 98 + i * 3, y + 20 + i * 2, 7, 2, 1, '#e3b93f', { z: 20, r: 0.3, shade: 0 });
+  },
+  'low-table'(k, p) {
+    const [x, y, w, d] = p.box, tea = w < 82;
+    for (const lx of [x + 4, x + w - 8]) for (const ly of [y + 4, y + d - 8]) k.box(lx, ly, 4, 4, 10, '#7a5236', { r: 0.8 });
+    k.box(x, y, w, d, 3, '#b27d50', { z: 9, r: 2.4 });
+    k.put(new CylinderGeometry(3, 2.4, 5, 14), '#fbf6ec', x + 18, y + d / 2, 14.5); k.put(new CylinderGeometry(3, 2.4, 5, 14), '#fbf6ec', x + w - 18, y + d / 2, 14.5);
+    if (!tea) for (const [cx, cy] of [[x - 14, y + d / 2], [x + w + 14, y + d / 2], [x + w / 2, y + d + 10]]) k.put(new CylinderGeometry(10, 11, 4, 20), '#e2a64a', cx, cy, 2.4);
+  },
+  bed(k, p) {
+    const [x, y, w, d] = p.box;
+    k.box(x, y, w, d, 9, '#a9794f', { r: 1.6 }); k.box(x + 2, y + 2, w - 4, d - 4, 6, '#fbf8f1', { z: 8, r: 2.4, shade: 0 });
+    k.box(x + 6, y + 8, 22, d - 16, 5, '#ffffff', { z: 14, r: 2.4 });
+    k.box(x + 34, y + 1, w - 35, d - 1, 5, '#7f9fc4', { z: 12, r: 2.6 }); k.box(x + 34, y + 0.6, 12, d, 5.6, '#e8eef6', { z: 12, r: 2.6 });
+  },
+  wardrobe(k, p, { loc }) {
+    const [x, y, w, d] = p.box, f = y + d, c = loc === 'phong-re' ? ['#8b5e3c', '#a06f48'] : ['#e9e4da', '#f7f4ee'];
+    k.box(x, y, w, d, p.h * 0.72, c[0], { r: 1.4 });
+    for (const s of [0, 1]) { k.box(x + 2 + s * (w / 2 - 1), f, w / 2 - 3, 1.4, p.h * 0.72 - 6, c[1], { z: 3, r: 0.6, shade: 0 }); k.box(x + w / 2 - 4 + s * 6, f + 1.4, 1.6, 1.2, 9, '#c8a24a', { z: 24, r: 0.4 }); }
+  },
+  kitchenette(k, p, { loc }) {
+    const [x, y, w, d] = p.box, f = y + d, old = loc === 'phong-re';
+    counterTop(k, p.box, 22, old ? '#c8b28c' : '#dfe6ea', old ? '#e9e2d2' : '#ffffff');
+    for (let i = 0; i < 3; i++) k.box(x + 3 + i * (w / 3), f + 0.4, w / 3 - 6, 1, 15, old ? '#d9c6a3' : '#f3f6f8', { z: 3, r: 0.5, shade: 0 });
+    // Bồn rửa, vòi nước, bếp ga và nồi.
+    k.box(x + 8, y + 6, 30, 14, 1, '#aab5be', { z: 24, r: 0.6, shade: 0 }); k.box(x + 22, y + 2, 2, 2, 10, '#8b97a3', { z: 24, r: 0.6 }); k.box(x + 22, y + 2, 2, 9, 2, '#8b97a3', { z: 33, r: 0.6 });
+    k.box(x + 56, y + 5, 32, 16, 2, '#2f343a', { z: 24, r: 0.8 }); k.put(new CylinderGeometry(7, 6.4, 8, 18), old ? '#d8c04a' : '#c9566b', x + 72, y + 13, 30); k.put(new CylinderGeometry(7.3, 7.3, 1, 18), '#e9edf0', x + 72, y + 13, 34.6);
+    k.box(x, y, w, 9, 16, old ? '#c8b28c' : '#dfe6ea', { z: 50, r: 1.2 });
+  },
+  washer(k, p) {
+    const [x, y, w, d] = p.box, f = y + d;
+    k.box(x, y, w, d, 27, '#f5f7f9', { r: 1.8 }); k.box(x + 3, f, w - 6, 0.8, 4, '#c9d2da', { z: 21, r: 0.3, shade: 0 });
+    k.put(new CylinderGeometry(9, 9, 1.4, 24), '#9aa7b2', x + w / 2, f + 0.4, 11, { rot: [Math.PI / 2, 0, 0] }); k.put(new CylinderGeometry(7, 7, 1.8, 24), '#5f8fb0', x + w / 2, f + 0.6, 11, { rot: [Math.PI / 2, 0, 0] });
+  },
+  boiler(k, p) {
+    const [x, y, w, d] = p.box, f = y + d;
+    k.box(x, y, w, d - 3, 34, '#efe9dc', { z: 20, r: 1.6 }); k.box(x + 7, f - 3, w - 14, 0.8, 8, '#4a525b', { z: 38, r: 0.3, shade: 0 }); k.box(x + 9, f - 2.4, 6, 0.6, 3, '#e0533f', { z: 40, r: 0.1, shade: 0, glow: true });
+    for (const px of [x + 6, x + 16, x + 26]) k.box(px, y + 3, 2.4, 2.4, 20, '#c07f4e', { r: 0.6 });
+    k.put(new CylinderGeometry(4, 4, 26, 14), '#c3ccd4', x + w / 2, y + 5, 66);
+    label3(k, x + 3, f - 2.6, w - 6, 8, 25, '보일러', '#8a6b4a', 7);
+  },
+
   // ---- Bệnh viện, nhà thuốc
   'clinic-desk'(k, p) {
     const [x, y, w, d] = p.box, f = y + d;

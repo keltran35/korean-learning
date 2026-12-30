@@ -53,6 +53,15 @@ function hedge(k, c, snow, y, gap = [0, 0], W = 720) {
   }
 }
 
+/** Cửa sổ có rèm trên tường sau (y = 84) của phòng ở. */
+function bigWindow(k, x, w, z, h, curtain) {
+  k.box(x, 83.4, w, 2, h, '#fdfdfb', { z, r: 0.6, shade: 0 });
+  k.outside(x + 3, 85.7, w - 6, h - 6, z + 3);
+  k.box(x + w / 2 - 1, 85.2, 2, 1.6, h - 4, '#fdfdfb', { z: z + 2, r: 0.2, shade: 0 });
+  for (const cx of [x - 5, x + w - 9]) k.box(cx, 85.4, 14, 3, h + 8, curtain, { z: z - 5, r: 1.4 });
+  k.box(x - 8, 85, w + 16, 2.4, 2, '#8a7a68', { z: z + h + 3, r: 0.6, shade: 0 });
+}
+
 /** Mảng màu phẳng trên mặt đất, viền là các điểm bản đồ `pts`. */
 function patch(k, pts, color, z) {
   const s = new Shape();
@@ -205,7 +214,7 @@ export const PLACES_3D = {
     k.floor(-60, -420, W + 120, 720, stone, 80);
     k.floor(-60, 420, W + 120, 60, stone, 80);
     k.floor(-60, 480, 590, 69, stone, 80);
-    k.floor(670, 480, 110, 69, stone, 80);
+    k.floor(670, 480, W - 610, 69, stone, 80);
     k.floor(-60, 549, W + 120, 420, stone, 80);
     k.floor(-60, 298, W + 120, 124, asphalt(c), 64, -2.5);
     for (const y of [296, 420]) k.box(-60, y, W + 120, 4, 3.4, '#b4bac0', { z: -2.9, r: 0.8, shade: 0 });
@@ -221,7 +230,7 @@ export const PLACES_3D = {
       k.box(x + 3, 172, 13, 11, 17, x < 300 ? '#3f8f63' : '#e0a33b', { r: 2 });
       k.box(x + 2, 171, 15, 13, 3, snow ? SNOW : '#38424c', { z: 16, r: 1.4, shade: 0 });
     }
-    for (const x of [4, 703]) k.put(new IcosahedronGeometry(9, 1), c.hedge, x + 5, 180, 7, { shade: 0.2 });
+    for (const x of [4, W - 14]) k.put(new IcosahedronGeometry(9, 1), c.hedge, x + 5, 180, 7, { shade: 0.2 });
     // Đèn đường, đèn qua đường, xe đỗ sát lề (đều nằm ngoài chỗ đi được).
     for (const t of decor('lamp')) lamp(k, t.x, t.y, t.side);
     k.put(new CylinderGeometry(1.8, 2.2, 104, 8), '#4c5763', 414, 304, 36);
@@ -231,7 +240,7 @@ export const PLACES_3D = {
     go.position.set(414, 66 * R, 313 * R);
     k.group.add(go);
     for (const t of [...decor('taxi'), ...decor('car')]) car(k, t.x, t.y, t);
-    hedge(k, c, snow, 612);
+    hedge(k, c, snow, 612, [0, 0], W);
     if (snow) for (let i = 0; i < 26; i++) {
       const x = -20 + i * 30;
       if (x > 296 && x < 420) continue;
@@ -269,6 +278,30 @@ export const PLACES_3D = {
     }, { res: 6 });
     k.box(24, 86, 60, 14, 20, '#c3ccd5', { r: 1.4 }); k.box(274, 86, 30, 16, 14, '#d3a56b', { r: 0.8 }); k.box(280, 87, 20, 12, 9, '#e2c090', { z: 14, r: 0.8 });
     k.decal(188, 380, 64, 24, (g, w, h) => { g.fillStyle = '#7d8a95'; g.beginPath(); g.roundRect(0, 0, w, h, 4); g.fill(); write(g, '은행 · 우체국', w / 2, h / 2 + 0.4, 9, '#fff'); }, 1);
+  },
+  'nha-dat'(k, map) {
+    room(k, map, 84, { floor: planks('#c9a57c', 'rgba(90,60,35,.32)'), size: 120, wall: '#f4efe4', base: '#c9566b', side: '#9c8a78' });
+    // Bảng tin dán giá phòng và bản đồ khu phố.
+    k.panel(18, 85.2, 104, 56, 16, (g, w, h) => {
+      g.fillStyle = '#8b5e3c'; g.fillRect(0, 0, w, h); g.fillStyle = '#d9b88a'; g.fillRect(2.5, 2.5, w - 5, h - 5);
+      ['월세 40', '월세 60', '전세', '원룸', '투룸', '월세 55'].forEach((t, i) => { const px = 6 + (i % 3) * 32, py = 6 + Math.floor(i / 3) * 24; g.fillStyle = ['#fffdf6', '#fff3b8', '#e6f3ff'][i % 3]; g.fillRect(px, py, 28, 20); write(g, t, px + 14, py + 8, 6.4, '#8d2f43'); g.fillStyle = '#b9c0c8'; g.fillRect(px + 4, py + 14, 20, 1.6); });
+    }, { res: 6 });
+    k.panel(250, 85.2, 84, 48, 18, (g, w, h) => {
+      g.fillStyle = '#eef3ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#cfe3c4'; g.fillRect(4, 4, 22, 16); g.fillStyle = '#fff'; g.fillRect(0, 24, w, 5); g.fillRect(34, 0, 5, h);
+      g.fillStyle = '#9fc7e6'; g.fillRect(44, 34, 38, 10); g.fillStyle = '#c9566b'; g.beginPath(); g.arc(56, 14, 3.4, 0, 7); g.fill(); write(g, '우리 동네', 62, 7, 5.6, '#3f4a63');
+    }, { res: 6 });
+    label3(k, 162, 85, 80, 20, 60, '부동산', '#c9566b', 12.5);
+    k.box(150, 86, 120, 12, 18, '#a98e72', { r: 1.4 });
+  },
+  'phong-gan'(k, map) {
+    room(k, map, 84, { floor: planks('#e0c39a', 'rgba(130,90,50,.28)'), size: 120, wall: '#f8f6f1', base: '#d8cbb6', side: '#b8c4cc' });
+    bigWindow(k, 238, 96, 22, 46, '#8fb7d6');
+    k.box(184, 210, 128, 108, 0.8, '#b9cfd8', { r: 0.4, shade: 0 }); k.box(190, 216, 116, 96, 1, '#d5e3e8', { r: 0.4, shade: 0 });
+  },
+  'phong-re'(k, map) {
+    room(k, map, 84, { floor: planks('#b98a5c', 'rgba(80,45,20,.4)'), size: 120, wall: '#efe4cc', base: '#8a6b4a', side: '#a58c6c' });
+    bigWindow(k, 34, 62, 24, 40, '#c9a36b');
+    k.box(214, 210, 128, 108, 0.8, '#a5533f', { r: 0.4, shade: 0 }); k.box(220, 216, 116, 96, 1, '#c97a5d', { r: 0.4, shade: 0 });
   },
   'benh-vien'(k, map) {
     room(k, map, 84, { floor: tiles('#e2edef', '#d6e4e7', '#c3d5d9'), size: 80, wall: '#f6fbfc', base: '#2a8f9b', side: '#93b4ba' });
@@ -390,4 +423,4 @@ export const PLACES_3D = {
   },
 };
 /** Nơi trong nhà: đèn sáng cố định, không theo nắng. */
-export const INDOOR = new Set(['tien-loi', 'ca-phe', 'quan-an', 'ga', 'cong-ty', 'rap-phim', 'ngan-hang', 'benh-vien']);
+export const INDOOR = new Set(['tien-loi', 'ca-phe', 'quan-an', 'ga', 'cong-ty', 'rap-phim', 'ngan-hang', 'benh-vien', 'nha-dat', 'phong-gan', 'phong-re']);

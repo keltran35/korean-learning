@@ -16,33 +16,46 @@ export const VIEW_H = 300;
  * Các nơi đi lại được: { vi, w, h, start: [x, y], walls: [[x, y, w, d]], props: [{ id, kind, box, h }],
  *   spots: [{ id, kind, at: [x, y] (chỗ đứng để làm việc), hit: [x, y, w, d] (vùng chạm trên màn hình), … }] }.
  * Điểm chạm: door (sang nơi `to`; `scene` = cảnh phải mở thì cửa mới mở), npc (người ở `pos`, các cảnh `scenes` theo thứ tự;
- * `staff` = đứng sau quầy; `weekend` = giờ có mặt riêng cho cuối tuần; `hen` = chỉ tới khi có hẹn; `moi` = chỉ tới sau khi hôm nay đã chơi cảnh đó (vd. tin nhắn rủ đi); `hours` = [[từ, tới]] phút trong ngày người đó có mặt), shelf (kệ hàng `shelf`), look (đọc bảng),
+ * `staff` = đứng sau quầy; `weekend` = giờ có mặt riêng cho cuối tuần; `hen` = chỉ tới khi có hẹn; `moi` = chỉ tới sau khi hôm nay đã chơi cảnh đó (vd. tin nhắn rủ đi); `khi` = chỉ có mặt khi một trong các cảnh đó đang mở hoặc vừa chơi hôm nay; `sang` = không đứng đây khi đang sang phòng bạn; `hours` = [[từ, tới]] phút trong ngày người đó có mặt), shelf (kệ hàng `shelf`), look (đọc bảng),
  * pickup (quầy lấy đồ), sign (biển hiệu: `ko` là từ để đọc/tìm, `text` là chữ trên biển), train (lên tàu ở sân ga, `ok` = đúng
- * chiều tới công ty; `lines` = tàu cuối tuần, chọn một trong các nơi đó), hall (cửa phòng chiếu số `n`), rest (chỗ ngồi nghỉ cho qua giờ), cook (máy nấu mì), desk (bàn làm việc, các việc ở bàn `scenes`), printer (máy in), number (máy lấy số thứ tự). Cửa có `hours` thì chỉ mở trong giờ đó.
+ * chiều tới công ty; `lines` = tàu cuối tuần, chọn một trong các nơi đó), hall (cửa phòng chiếu số `n`), rest (chỗ ngồi nghỉ cho qua giờ), cook (máy nấu mì), desk (bàn làm việc, các việc ở bàn `scenes`), printer (máy in), number (máy lấy số thứ tự), bed (giường ở phòng của bạn: đi ngủ). Cửa có `hours` thì chỉ mở trong giờ đó.
  */
 export const MAP = {
   pho: {
-    vi: 'Khu phố', w: 720, h: 600, start: [125, 216],
-    walls: [[0, 0, 720, 196], [0, 300, 320, 120], [400, 300, 320, 120], [0, 0, 6, 600], [714, 0, 6, 600], [0, 594, 720, 6]],
+    vi: 'Khu phố', w: 1180, h: 600, start: [125, 216],
+    walls: [[0, 0, 1180, 196], [0, 300, 320, 120], [400, 300, 780, 120], [0, 0, 6, 600], [1174, 0, 6, 600], [0, 594, 1180, 6]],
     props: [
       { id: 'nha', kind: 'apt', box: [20, 120, 210, 70], h: 120 },
       { id: 'tien-loi', kind: 'store', box: [256, 120, 208, 70], h: 120 },
       { id: 'ca-phe', kind: 'cafe', box: [490, 120, 210, 70], h: 120 },
+      { id: 'phong-gan', kind: 'villa-new', box: [726, 120, 140, 70], h: 140 },
+      { id: 'nha-dat', kind: 'agency', box: [896, 120, 120, 70], h: 104 },
+      { id: 'phong-re', kind: 'villa-old', box: [1046, 120, 120, 70], h: 126 },
       { id: 'cay-1', kind: 'tree', box: [236, 270, 14, 10], h: 0 },
       { id: 'cay-2', kind: 'tree', box: [470, 270, 14, 10], h: 0 },
       { id: 'cay-3', kind: 'tree', box: [40, 520, 14, 10], h: 0 },
+      { id: 'cay-4', kind: 'tree', box: [1034, 270, 14, 10], h: 0 },
+      { id: 'cay-5', kind: 'tree', box: [1100, 520, 14, 10], h: 0 },
+      { id: 'ghe-2', kind: 'park-bench', box: [860, 500, 92, 20], h: 18 },
       { id: 'ghe', kind: 'bench', box: [110, 500, 110, 22], h: 18 },
       { id: 'ga', kind: 'subway', box: [520, 480, 160, 80], h: 34 },
     ],
     spots: [
       { id: 'nha', kind: 'door', at: [125, 216], hit: [95, 120, 60, 80], to: 'nha', vi: 'Nhà bạn' },
-      { id: 'ba-kim', kind: 'npc', pos: [186, 236], at: [186, 262], scenes: ['truyen2-tieng-ho', 'truyen2-chao-nong', 'truyen2-qua-cho-me', 'truyen2-tin-cua-me', 'truyen-hang-xom', 'truyen-qua-tao', 'truyen-quyen-so', 'truyen-nau-canh', 'truyen-tap-duot', 'truyen-bua-toi', 'thu-hai-ba-kim', 'thang-may', 'ba-kim-chuyen-pho', 'ba-kim-nho-cho', 'nho-ba-kim', 've-nha'], hours: [[0, 9 * 60], [18 * 60, 18 * 60 + 30]], weekend: [[0, 21 * 60]] }, // ngày thường, tối 18:30 bà vào nhà: ở lại làm thêm thì lỡ gặp
+      { id: 'ba-kim', kind: 'npc', pos: [186, 236], at: [186, 262], scenes: ['truyen2-chuyen-nha', 'truyen2-ket-seoul', 'truyen2-ket-ha-noi', 'truyen2-tieng-ho', 'truyen2-chao-nong', 'truyen2-qua-cho-me', 'truyen2-tin-cua-me', 'truyen-hang-xom', 'truyen-qua-tao', 'truyen-quyen-so', 'truyen-nau-canh', 'truyen-tap-duot', 'truyen-bua-toi', 'thu-hai-ba-kim', 'thang-may', 'ba-kim-chuyen-pho', 'ba-kim-nho-cho', 'nho-ba-kim', 've-nha'], hours: [[0, 9 * 60], [18 * 60, 18 * 60 + 30]], weekend: [[0, 21 * 60]] }, // ngày thường, tối 18:30 bà vào nhà: ở lại làm thêm thì lỡ gặp
       { id: 'tien-loi', kind: 'door', at: [360, 216], hit: [330, 120, 60, 80], to: 'tien-loi', scene: 'tien-loi', vi: 'Cửa hàng tiện lợi' },
       { id: 'ca-phe', kind: 'door', at: [595, 216], hit: [565, 120, 60, 80], to: 'ca-phe', scene: 'ca-phe', vi: 'Quán cà phê' },
+      { id: 'phong-gan', kind: 'door', at: [796, 216], hit: [766, 120, 60, 80], to: 'phong-gan', vi: 'Tòa 한빛원룸' },
+      { id: 'nha-dat', kind: 'door', at: [956, 216], hit: [926, 120, 60, 80], to: 'nha-dat', vi: 'Văn phòng nhà đất', hours: [[10 * 60, 22 * 60]] },
+      { id: 'phong-re', kind: 'door', at: [1106, 216], hit: [1076, 120, 60, 80], to: 'phong-re', vi: 'Tòa 언덕빌라' },
+      { id: 'hang-xom', kind: 'npc', pos: [880, 238], at: [880, 264], sang: true, scenes: ['truyen2-lam-quen'], hours: [[18 * 60, 22 * 60]] },
       { id: 'ga', kind: 'door', at: [600, 462], hit: [520, 400, 160, 120], to: 'ga', vi: 'Ga 강남' },
       { id: 'bien-apt', kind: 'sign', at: [60, 216], hit: [30, 78, 190, 22], ko: '아파트', text: '행복아파트' },
       { id: 'bien-tien-loi', kind: 'sign', at: [300, 216], hit: [266, 78, 188, 22], ko: '편의점', text: '편의점 24' },
       { id: 'bien-ca-phe', kind: 'sign', at: [530, 216], hit: [500, 78, 190, 22], ko: '카페', text: '카페 봄' },
+      { id: 'bien-phong-gan', kind: 'sign', at: [745, 216], hit: [736, 58, 120, 22], ko: '원룸', text: '한빛원룸' },
+      { id: 'bien-nha-dat', kind: 'sign', at: [915, 216], hit: [906, 94, 100, 22], ko: '부동산', text: '부동산' },
+      { id: 'bien-phong-re', kind: 'sign', at: [1062, 216], hit: [1056, 72, 100, 22], ko: '빌라', text: '언덕빌라' },
       { id: 'bien-bus', kind: 'sign', at: [80, 450], hit: [84, 414, 40, 22], ko: '버스', text: '버스' },
       { id: 'bien-ga', kind: 'sign', at: [700, 440], hit: [616, 344, 86, 30], ko: '강남역', text: '강남역 3번 출구' },
     ],
@@ -250,8 +263,9 @@ export const MAP = {
     ],
     spots: [
       { id: 'ra', kind: 'door', at: [180, 446], hit: [150, 440, 60, 40], to: 'pho-cty', vi: 'Thang máy xuống' },
-      { id: 'truong-phong', kind: 'npc', pos: [196, 98], at: [196, 160], hit: [156, 16, 80, 118], scenes: ['truyen2-xin-nghi', 'truyen2-gui-nham', 'truyen2-giay-san', 'truyen2-giay-cho', 'truyen-loi-hua', 'truyen-xin-loi', 'truyen-doi-tot', 'truyen-nhiem-vu', 'truyen-thuyet-trinh', 'truyen-hop-dong', 'thu-hai-park', 'park-khen', 'park-cam-on', 'lich-hop'] },
-      { id: 'minji', kind: 'npc', pos: [275, 198], at: [275, 262], hit: [235, 116, 80, 118], scenes: ['truyen2-minji-lo', 'truyen2-tien-mat', 'truyen-luyen-noi', 'truyen-lo-loi', 'truyen-hop-canh', 'truyen-minji-o-lai', 'truyen-minji-theo-mo', 'truyen-ly-ca-phe', 'truyen-bien-hieu', 'thu-hai-phim', 'thu-hai-song-han', 'gioi-thieu', 'minji-viet-nam', 'tim-do'], hours: [[0, 12 * 60], [13 * 60, 24 * 60]] },
+      { id: 'truong-phong', kind: 'npc', pos: [196, 98], at: [196, 160], hit: [156, 16, 80, 118], scenes: ['truyen2-thong-bao', 'truyen2-ket-qua', 'truyen2-xin-nghi', 'truyen2-gui-nham', 'truyen2-giay-san', 'truyen2-giay-cho', 'truyen-loi-hua', 'truyen-xin-loi', 'truyen-doi-tot', 'truyen-nhiem-vu', 'truyen-thuyet-trinh', 'truyen-hop-dong', 'thu-hai-park', 'park-khen', 'park-cam-on', 'lich-hop'] },
+      { id: 'minji', kind: 'npc', pos: [275, 198], at: [275, 262], hit: [235, 116, 80, 118], scenes: ['truyen2-chon-phong', 'truyen2-ru-tan-gia', 'truyen2-ho-so', 'truyen2-minji-lo', 'truyen2-tien-mat', 'truyen-luyen-noi', 'truyen-lo-loi', 'truyen-hop-canh', 'truyen-minji-o-lai', 'truyen-minji-theo-mo', 'truyen-ly-ca-phe', 'truyen-bien-hieu', 'thu-hai-phim', 'thu-hai-song-han', 'gioi-thieu', 'minji-viet-nam', 'tim-do'], hours: [[0, 12 * 60], [13 * 60, 24 * 60]] },
+      { id: 'giam-doc', kind: 'npc', pos: [262, 112], at: [262, 160], hit: [240, 32, 44, 84], scenes: ['truyen2-phong-van'], khi: ['truyen2-phong-van'], hours: [[13 * 60, 18 * 60]] },
       { id: 'ban', kind: 'desk', at: [85, 262], hit: [40, 150, 90, 84], scenes: ['tn-chao', 'email-in', 'tn-an-trua', 'email-hop-mai', 'tn-ve'], vi: 'Bàn của bạn' },
       { id: 'may-in', kind: 'printer', at: [318, 384], hit: [292, 290, 52, 70], vi: 'Máy in' },
     ],
@@ -298,6 +312,68 @@ export const MAP = {
     ],
   },
   // Bệnh viện nhỏ: quầy đăng ký 접수, phòng khám ở giữa, quầy nhà thuốc 약국 bên phải.
+  // Văn phòng nhà đất 부동산 trong khu phố.
+  'nha-dat': {
+    vi: 'Văn phòng nhà đất', w: 360, h: 400, start: [90, 350],
+    walls: [[0, 0, 360, 84], [0, 0, 10, 400], [350, 0, 10, 400], [0, 384, 60, 16], [120, 384, 240, 16], [130, 84, 160, 34]],
+    props: [
+      { id: 'ban-moi-gioi', kind: 'agency-desk', box: [130, 118, 160, 34], h: 32 },
+      { id: 'cay', kind: 'plant', box: [310, 96, 26, 20], h: 40 },
+      { id: 'ghe', kind: 'sofa', box: [210, 246, 104, 28], h: 24 },
+      { id: 'ban-tra', kind: 'low-table', box: [222, 296, 80, 34], h: 16 },
+      { id: 'may-nuoc', kind: 'water', box: [22, 206, 22, 20], h: 46 },
+      { id: 'tuong-duoi', kind: 'wall-bottom', box: [0, 384, 360, 16], h: 16 },
+    ],
+    spots: [
+      { id: 'ra', kind: 'door', at: [90, 366], hit: [60, 358, 60, 42], to: 'pho', vi: 'Ra phố' },
+      { id: 'moi-gioi', kind: 'npc', pos: [214, 116], at: [214, 184], hit: [172, 36, 84, 116], scenes: ['truyen2-tim-phong', 'truyen2-hop-dong-nha'] },
+    ],
+  },
+  // Phòng gần ga: nhà mới, tường mỏng.
+  'phong-gan': {
+    vi: 'Phòng ở 한빛원룸', w: 360, h: 400, start: [90, 350],
+    walls: [[0, 0, 360, 84], [0, 0, 10, 400], [350, 0, 10, 400], [0, 384, 60, 16], [120, 384, 240, 16]],
+    props: [
+      { id: 'tu-ao', kind: 'wardrobe', box: [16, 84, 56, 24], h: 74 },
+      { id: 'bep', kind: 'kitchenette', box: [80, 84, 96, 26], h: 40 },
+      { id: 'may-giat', kind: 'washer', box: [182, 84, 36, 26], h: 40 },
+      { id: 'giuong', kind: 'bed', box: [240, 100, 104, 66], h: 22 },
+      { id: 'ban', kind: 'low-table', box: [204, 266, 84, 40], h: 16 },
+      { id: 'cay', kind: 'plant', box: [314, 336, 26, 20], h: 40 },
+      { id: 'tuong-duoi', kind: 'wall-bottom', box: [0, 384, 360, 16], h: 16 },
+    ],
+    spots: [
+      { id: 'ra', kind: 'door', at: [90, 366], hit: [60, 358, 60, 42], to: 'pho', vi: 'Ra phố' },
+      { id: 'giuong', kind: 'bed', at: [292, 188], hit: [240, 78, 104, 88], vi: 'Giường' },
+      { id: 'moi-gioi', kind: 'npc', pos: [150, 170], at: [150, 218], scenes: ['truyen2-phong-gan'], khi: ['truyen2-phong-gan'], hours: [[18 * 60, 24 * 60]] },
+      { id: 'hang-xom', kind: 'npc', pos: [92, 196], at: [92, 244], scenes: ['truyen2-tieng-dan', 'truyen2-ve-moi', 'truyen2-tap-phong-van'], khi: ['truyen2-tieng-dan', 'truyen2-ve-moi', 'truyen2-tap-phong-van', 'truyen2-tan-gia'], hours: [[18 * 60, 24 * 60]] },
+      { id: 'ba-kim', kind: 'npc', pos: [222, 254], at: [180, 290], scenes: ['truyen2-tan-gia'], khi: ['truyen2-tan-gia'], hours: [[18 * 60, 24 * 60]] },
+      { id: 'minji', kind: 'npc', pos: [274, 254], at: [312, 290], scenes: [], khi: ['truyen2-tan-gia'], hours: [[18 * 60, 24 * 60]] },
+    ],
+  },
+  // Phòng trên dốc: rẻ, rộng, đồ cũ, có nồi hơi 보일러 trên tường.
+  'phong-re': {
+    vi: 'Phòng ở 언덕빌라', w: 400, h: 400, start: [90, 350],
+    walls: [[0, 0, 400, 84], [0, 0, 10, 400], [390, 0, 10, 400], [0, 384, 60, 16], [120, 384, 280, 16]],
+    props: [
+      { id: 'giuong', kind: 'bed', box: [16, 100, 104, 66], h: 22 },
+      { id: 'lo-hoi', kind: 'boiler', box: [150, 84, 34, 14], h: 78 },
+      { id: 'bep', kind: 'kitchenette', box: [200, 84, 96, 26], h: 40 },
+      { id: 'tu-ao', kind: 'wardrobe', box: [316, 84, 60, 24], h: 74 },
+      { id: 'ban', kind: 'low-table', box: [234, 266, 84, 40], h: 16 },
+      { id: 'cay', kind: 'plant', box: [356, 336, 26, 20], h: 40 },
+      { id: 'tuong-duoi', kind: 'wall-bottom', box: [0, 384, 400, 16], h: 16 },
+    ],
+    spots: [
+      { id: 'ra', kind: 'door', at: [90, 366], hit: [60, 358, 60, 42], to: 'pho', vi: 'Ra phố' },
+      { id: 'giuong', kind: 'bed', at: [68, 188], hit: [16, 78, 104, 88], vi: 'Giường' },
+      { id: 'moi-gioi', kind: 'npc', pos: [210, 176], at: [210, 224], scenes: ['truyen2-phong-re'], khi: ['truyen2-phong-re'], hours: [[18 * 60, 24 * 60]] },
+      { id: 'chu-nha', kind: 'npc', pos: [168, 146], at: [168, 194], scenes: ['truyen2-nuoc-lanh'], khi: ['truyen2-nuoc-lanh'], hours: [[18 * 60, 24 * 60]] },
+      { id: 'hang-xom', kind: 'npc', pos: [130, 226], at: [130, 274], scenes: ['truyen2-chan-dien', 'truyen2-tap-phong-van'], khi: ['truyen2-chan-dien', 'truyen2-tap-phong-van', 'truyen2-tan-gia'], hours: [[18 * 60, 24 * 60]] },
+      { id: 'ba-kim', kind: 'npc', pos: [252, 254], at: [210, 290], scenes: ['truyen2-tan-gia'], khi: ['truyen2-tan-gia'], hours: [[18 * 60, 24 * 60]] },
+      { id: 'minji', kind: 'npc', pos: [304, 254], at: [342, 290], scenes: [], khi: ['truyen2-tan-gia'], hours: [[18 * 60, 24 * 60]] },
+    ],
+  },
   'benh-vien': {
     vi: 'Bệnh viện, nhà thuốc', w: 520, h: 440, start: [260, 390],
     walls: [[0, 0, 520, 84], [0, 0, 10, 440], [510, 0, 10, 440], [0, 424, 230, 16], [290, 424, 230, 16], [10, 84, 140, 30], [384, 84, 126, 30]],
@@ -322,6 +398,11 @@ export const MAP = {
     ],
   },
 };
+
+/** Hai phòng thuê ở Mùa 2 (cùng đồ đạc, khác cách bày) và cờ chọn phòng. */
+export const ROOMS = { 'phong-gan': 'chon-gan', 'phong-re': 'chon-re' };
+/** Nhà hiện tại của người chơi: mã phòng thuê sau khi dọn nhà ở Mùa 2, còn trước đó là 'nha' (chung cư 행복아파트). */
+export const homeOf = (seen = {}) => (seen['truyen2-chuyen-nha'] && Object.keys(ROOMS).find(id => seen[ROOMS[id]])) || 'nha';
 
 /** Những nơi chỉ tới được cuối tuần (tàu cuối tuần ở ga 강남). */
 export const WEEKEND_PLACES = ['cong-vien', 'cho', 'rap-phim', 'song-han'];

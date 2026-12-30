@@ -130,6 +130,7 @@ Nhật ký: E.
     // Người học Sơ cấp 1 đã xong Mùa 1.
     const all = { ...seen, b: '2026-07-02', d: '2026-07-03' };
     expect(W.storyHint(sc2, { level: 'cap-1', isDone, seen: all })).toBe('Mùa 2 mở khi bạn học Sơ cấp 2 tới buổi 43.');
+    expect(W.storyHint([{ id: 'z', chapter: 9, lv: 3, after: 6, steps: [] }], { level: 'cap-2' })).toBe('Chuyện tiếp theo mở khi bạn học Trung cấp 1 tới buổi 6.');
     expect(W.storyHint(sc2, { level: 'cap-2', isDone: () => false, seen: all })).toBe('Chuyện tiếp theo mở sau buổi 43 (Sơ cấp 2).');
     expect(W.cleanWorld({ seen: first }).seen).toEqual(first);
   });

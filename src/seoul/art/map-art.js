@@ -27,9 +27,9 @@ const label = (x, y, text, size = 10, fill = '#fff') => `<text x="${x}" y="${y}"
 const closedSign = x => `<g transform="translate(${x} 150)"><rect x="-26" y="-12" width="52" height="20" rx="4" fill="#fff6e0" stroke="#c0392b" stroke-width="2"/>${label(0, 2, '준비 중', 10, '#c0392b')}</g>`;
 
 /** Mặt tiền một toà nhà: mái (mặt trên) + tường trước có cửa ở `door`. */
-function building([x, y, w, d], h, { roof, wall, sign, signBg, signFg = '#fff', door, win = '#cfe8f7', extra = '' }) {
+function building([x, y, w, d], h, { roof, wall, sign, signBg, signFg = '#fff', door, win = '#cfe8f7', extra = '', plain = false }) {
   const top = y - h, face = y + d - h, base = y + d;
-  const wins = Array.from({ length: Math.floor((w - 20) / 34) }, (_, i) => x + 14 + i * 34).filter(wx => Math.abs(wx + 11 - door) > 34)
+  const wins = plain ? '' : Array.from({ length: Math.floor((w - 20) / 34) }, (_, i) => x + 14 + i * 34).filter(wx => Math.abs(wx + 11 - door) > 34)
     .map(wx => `<rect x="${wx}" y="${base - 66}" width="22" height="30" rx="2" fill="${win}" stroke="#fff" stroke-width="2"/><path d="M${wx + 4} ${base - 62} V${base - 42}" stroke="#fff" stroke-width="2" opacity=".45"/>`).join('');
   return `<ellipse cx="${x + w / 2}" cy="${base + 5}" rx="${w * .56}" ry="10" fill="#26313b" opacity=".18"/>
     <rect x="${x}" y="${top}" width="${w}" height="${d}" fill="${roof}" stroke="#34404b" stroke-opacity=".12" stroke-width="2"/><rect x="${x}" y="${top + d - 6}" width="${w}" height="6" fill="#000" opacity=".12"/>
@@ -67,7 +67,7 @@ function goodsRows(x, y, w, h, colors, shape) {
   return out;
 }
 
-function propArt(p, { closed, cup, season }) {
+function propArt(p, { closed, cup, season, loc }) {
   const [x, y, w, d] = p.box, h = p.h;
   switch (p.kind) {
     case 'apt': return building(p.box, h, { roof: '#b9a382', wall: '#eadfca', sign: '행복아파트', signBg: '#5a6b7c', door: 125 });
@@ -107,6 +107,25 @@ function propArt(p, { closed, cup, season }) {
       roof: '#93a9b4', wall: '#f4f8fa', sign: '병원 · 약국', signBg: '#2a8f9b', door: 835, win: '#bfe3ea',
       extra: `${[746, 786, 858, 898].map(wx => `<rect x="${wx}" y="94" width="28" height="24" rx="2" fill="#bfe3ea" stroke="#fff" stroke-width="2"/>`).join('')}<g fill="#d8473d"><rect x="832" y="86" width="8" height="26" rx="1"/><rect x="823" y="95" width="26" height="8" rx="1"/></g>`,
     });
+    case 'villa-new': return building(p.box, h, {
+      roof: '#9aabb8', wall: '#e6ebef', sign: '한빛원룸', signBg: '#2f6f8f', door: 796, plain: true,
+      extra: [[738, 88, 20], [770, 88, 20], [802, 88, 20], [834, 88, 20], [738, 142, 24], [830, 142, 24]].map(([wx, wy, ww]) => `<rect x="${wx}" y="${wy}" width="${ww}" height="26" rx="2" fill="#b5dbea" stroke="#fff" stroke-width="2"/>`).join(''),
+    });
+    case 'villa-old': return building(p.box, h, {
+      roof: '#8aa694', wall: '#cf9a7a', sign: '언덕빌라', signBg: '#6b4a3a', door: 1106, plain: true,
+      extra: [[1056, 100, 20], [1090, 100, 20], [1124, 100, 20], [1054, 142, 28], [1136, 142, 28]].map(([wx, wy, wh]) => `<rect x="${wx}" y="${wy}" width="22" height="${wh}" rx="2" fill="#bcd7df" stroke="#f1e4d3" stroke-width="2"/>`).join(''),
+    });
+    case 'agency': return building(p.box, h, {
+      roof: '#c2a68a', wall: '#f7efe2', sign: '부동산', signBg: '#c9566b', door: 956, plain: true,
+      extra: [902, 988].map((wx, s) => `<rect x="${wx}" y="130" width="22" height="44" rx="2" fill="#cfe6ee" stroke="#a8475a" stroke-width="2"/>${Array.from({ length: 6 }, (_, i) => `<rect x="${wx + 3 + (i % 2) * 9}" y="${134 + Math.floor(i / 2) * 13}" width="7" height="9" fill="${['#fffdf6', '#fff0a8', '#ffd9d9'][(i + s) % 3]}"/>`).join('')}`).join(''),
+    });
+    case 'agency-desk': return `${block(p.box, h, '#cda274', '#a97c50')}<rect x="${x + 6}" y="${y - h - 20}" width="30" height="22" rx="2" fill="#2b2f36"/><rect x="${x + 9}" y="${y - h - 17}" width="24" height="14" fill="#cfeef2"/><rect x="${x + w - 34}" y="${y - h + 8}" width="20" height="14" fill="#fff" stroke="#b9c3ce"/><rect x="${x + w - 60}" y="${y - h + 8}" width="14" height="12" rx="2" fill="#c9566b"/>`;
+    case 'low-table': return `${w < 82 ? '' : [[x - 14, y + d / 2], [x + w + 14, y + d / 2], [x + w / 2, y + d + 8]].map(([cx, cy]) => `<ellipse cx="${cx}" cy="${cy}" rx="12" ry="8" fill="#e2a64a"/>`).join('')}${block(p.box, h, '#b98556', '#8f6040')}<circle cx="${x + 18}" cy="${y - h + d / 2}" r="4" fill="#fbf6ec"/><circle cx="${x + w - 18}" cy="${y - h + d / 2}" r="4" fill="#fbf6ec"/>`;
+    case 'bed': return `${block(p.box, h, '#fbf8f1', '#a9794f')}<rect x="${x + 6}" y="${y - h + 8}" width="20" height="${d - 16}" rx="5" fill="#fff" stroke="#dcd6c8"/><rect x="${x + 34}" y="${y - h}" width="${w - 34}" height="${d + 8}" rx="4" fill="#7f9fc4"/><rect x="${x + 34}" y="${y - h}" width="12" height="${d + 8}" rx="4" fill="#e8eef6"/>`;
+    case 'wardrobe': { const c = loc === 'phong-re' ? ['#a06f48', '#8b5e3c', '#6d472c'] : ['#f7f4ee', '#e4ded2', '#c4bcab']; return `${block(p.box, h, c[0], c[1])}<path d="M${x + w / 2} ${y + d - h + 4} V${y + d - 4}" stroke="${c[2]}" stroke-width="2"/><rect x="${x + w / 2 - 6}" y="${y + d - h / 2}" width="3" height="12" fill="#c8a24a"/><rect x="${x + w / 2 + 3}" y="${y + d - h / 2}" width="3" height="12" fill="#c8a24a"/>`; }
+    case 'kitchenette': return `${block(p.box, h, '#f4f6f7', loc === 'phong-re' ? '#cbb48d' : '#d3dce2')}<rect x="${x + 8}" y="${y - h + 6}" width="30" height="13" rx="3" fill="#aab5be"/><rect x="${x + 56}" y="${y - h + 5}" width="32" height="15" rx="2" fill="#2f343a"/><ellipse cx="${x + 72}" cy="${y - h + 8}" rx="9" ry="5" fill="#c9566b"/><path d="M${x + w / 3} ${y + d - h + 5} V${y + d - 3} M${x + w * 2 / 3} ${y + d - h + 5} V${y + d - 3}" stroke="#a5b0b8"/>`;
+    case 'washer': return `${block(p.box, h, '#fbfcfd', '#e6ebef')}<circle cx="${x + w / 2}" cy="${y + d - 18}" r="11" fill="#9aa7b2"/><circle cx="${x + w / 2}" cy="${y + d - 18}" r="8" fill="#5f8fb0"/>`;
+    case 'boiler': return `<rect x="${x + w / 2 - 4}" y="0" width="8" height="${y + d - h + 6}" fill="#c3ccd4"/><rect x="${x}" y="${y + d - h + 4}" width="${w}" height="46" rx="3" fill="#efe9dc" stroke="#cfc6b2"/><rect x="${x + 7}" y="${y + d - h + 10}" width="${w - 14}" height="10" fill="#4a525b"/><rect x="${x + 10}" y="${y + d - h + 13}" width="6" height="4" fill="#e0533f"/>${label(x + w / 2, y + d - h + 36, '보일러', 8, '#6b4a3a')}${[6, 16, 26].map(a => `<rect x="${x + a}" y="${y + d - h + 50}" width="3" height="${h - 50}" fill="#c07f4e"/>`).join('')}`;
     case 'bank-counter': return `${block(p.box, h, '#dfe9e2', '#2e7d4f')}<rect x="${x + 10}" y="${y - h - 18}" width="32" height="22" rx="2" fill="#2b2f36"/><rect x="${x + 13}" y="${y - h - 15}" width="26" height="15" fill="#9fe2bf"/>${label(x + w / 2, y + d - h + 26, '은행', 13)}`;
     case 'post-counter': return `${block(p.box, h, '#f6e3df', '#d8473d')}<rect x="${x + 132}" y="${y - h + 4}" width="30" height="14" rx="2" fill="#aeb8c1"/><rect x="${x + 138}" y="${y - h + 16}" width="18" height="6" fill="#9fe2bf"/>${label(x + w / 2, y + d - h + 26, '우체국', 13)}`;
     case 'clinic-desk': return `${block(p.box, h, '#e3f1f3', '#2a8f9b')}<rect x="${x + 10}" y="${y - h - 18}" width="32" height="22" rx="2" fill="#2b2f36"/><rect x="${x + 13}" y="${y - h - 15}" width="26" height="15" fill="#cfeef2"/>${label(x + w / 2, y + d - h + 26, '접수', 13)}`;
@@ -253,10 +272,10 @@ function floorArt(loc, map, season = 'spring') {
   }
   if (loc === 'pho') {
     return `<rect width="${map.w}" height="${map.h}" fill="${street.paving}"/>
-      <g stroke="${street.grout}">${Array.from({ length: 18 }, (_, i) => `<path d="M${i * 40} 196 V300 M${i * 40} 420 V600"/>`).join('')}<path d="M0 248 H720 M0 470 H720 M0 530 H720"/></g>
+      <g stroke="${street.grout}">${Array.from({ length: 30 }, (_, i) => `<path d="M${i * 40} 196 V300 M${i * 40} 420 V600"/>`).join('')}<path d="M0 248 H${map.w} M0 470 H${map.w} M0 530 H${map.w}"/></g>
       <rect x="0" y="0" width="${map.w}" height="196" fill="${street.sky}"/>
       <rect x="0" y="296" width="${map.w}" height="6" fill="#a89f90"/><rect x="0" y="300" width="${map.w}" height="120" fill="${street.road}"/><rect x="0" y="418" width="${map.w}" height="6" fill="#a89f90"/>
-      <g fill="#e9e3d6">${Array.from({ length: 18 }, (_, i) => `<rect x="${i * 40 + 6}" y="358" width="24" height="4"/>`).join('')}</g>
+      <g fill="#e9e3d6">${Array.from({ length: 30 }, (_, i) => `<rect x="${i * 40 + 6}" y="358" width="24" height="4"/>`).join('')}</g>
       <rect x="316" y="300" width="88" height="120" fill="#5b6470"/><g fill="#f4f1ea">${Array.from({ length: 6 }, (_, i) => `<rect x="320" y="${304 + i * 20}" width="80" height="11"/>`).join('')}</g>`;
   }
   if (loc === 'quan-an') {
@@ -282,6 +301,22 @@ function floorArt(loc, map, season = 'spring') {
         <rect x="296" y="14" width="34" height="46" rx="2" fill="#fff" stroke="#c9ced6"/>${label(313, 27, 'ㄱ', 12, '#2b3037')}${label(313, 39, 'ㅂ 3', 8, '#2b3037')}${label(313, 50, 'ㅅ 5 ㅎ', 6, '#2b3037')}
         <rect x="392" y="12" width="110" height="46" fill="#cfe3cc"/>${[0, 1].map(r => `<rect x="392" y="${32 + r * 23}" width="110" height="3" fill="#8fb48a"/>${Array.from({ length: 9 }, (_, i) => `<rect x="${396 + i * 12}" y="${19 + r * 23}" width="8" height="13" rx="1" fill="${['#fff', '#f39a3d', '#4c8fd0', '#e8606b'][(i + r) % 4]}"/>`).join('')}`).join('')}`}
       <rect width="10" height="${map.h}" fill="#7f98a0"/><rect x="${map.w - 10}" width="10" height="${map.h}" fill="#7f98a0"/>`;
+  }
+  if (loc === 'nha-dat' || loc === 'phong-gan' || loc === 'phong-re') {
+    const [floor, line, wall, base, side] = { 'nha-dat': ['#d1ae86', '#bf9a70', '#f4efe4', '#c9566b', '#9c8a78'], 'phong-gan': ['#e6cba4', '#d6b88d', '#f8f6f1', '#d8cbb6', '#b8c4cc'], 'phong-re': ['#c4966a', '#b08257', '#efe4cc', '#8a6b4a', '#a58c6c'] }[loc];
+    const pane = (wx, wy, ww, wh, curtain) => `<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="#bfe0f0" stroke="#fff" stroke-width="4"/><path d="M${wx + ww / 2} ${wy} v${wh}" stroke="#fff" stroke-width="3"/><rect x="${wx - 6}" y="${wy - 4}" width="14" height="${wh + 12}" rx="3" fill="${curtain}"/><rect x="${wx + ww - 8}" y="${wy - 4}" width="14" height="${wh + 12}" rx="3" fill="${curtain}"/>`;
+    const rug = (rx, c1, c2) => `<rect x="${rx}" y="210" width="128" height="108" rx="6" fill="${c1}"/><rect x="${rx + 6}" y="216" width="116" height="96" rx="4" fill="${c2}"/>`;
+    const wallArt = {
+      'nha-dat': () => `<rect x="18" y="10" width="104" height="58" fill="#d9b88a" stroke="#8b5e3c" stroke-width="4"/>${['월세 40', '월세 60', '전세', '원룸', '투룸', '월세 55'].map((t, i) => `<rect x="${24 + (i % 3) * 32}" y="${16 + Math.floor(i / 3) * 24}" width="28" height="20" fill="${['#fffdf6', '#fff3b8', '#e6f3ff'][i % 3]}"/>${label(38 + (i % 3) * 32, 28 + Math.floor(i / 3) * 24, t, 7, '#8d2f43')}`).join('')}
+        <rect x="172" y="4" width="70" height="20" rx="4" fill="#c9566b"/>${label(207, 18, '부동산', 12)}
+        <rect x="250" y="12" width="84" height="50" fill="#eef3ea" stroke="#b9c0c8"/><rect x="255" y="17" width="22" height="16" fill="#cfe3c4"/><path d="M250 40 H334 M286 12 V62" stroke="#fff" stroke-width="5"/><rect x="294" y="48" width="36" height="10" fill="#9fc7e6"/><circle cx="306" cy="28" r="4" fill="#c9566b"/>`,
+      'phong-gan': () => pane(242, 14, 88, 44, '#8fb7d6') + rug(184, '#b9cfd8', '#d5e3e8'),
+      'phong-re': () => pane(40, 16, 54, 38, '#c9a36b') + rug(214, '#a5533f', '#c97a5d'),
+    }[loc]();
+    return `<rect width="${map.w}" height="${map.h}" fill="${floor}"/>
+      <g stroke="${line}">${Array.from({ length: 11 }, (_, j) => `<path d="M0 ${108 + j * 28} H${map.w}"/>`).join('')}</g>
+      <rect width="${map.w}" height="84" fill="${wall}"/><rect y="78" width="${map.w}" height="6" fill="${base}"/>${wallArt}
+      <rect width="10" height="${map.h}" fill="${side}"/><rect x="${map.w - 10}" width="10" height="${map.h}" fill="${side}"/>`;
   }
   if (loc === 'cong-vien') {
     const grass = { spring: '#a9c98f', summer: '#82b878', autumn: '#c4b17b', winter: '#d4e0df' }[season] || '#a9c98f';
@@ -315,6 +350,6 @@ function floorArt(loc, map, season = 'spring') {
 export function mapArt(loc, map, { closed = new Set(), cup = 0, season = 'spring' } = {}) {
   return {
     floor: floorArt(loc, map, season),
-    props: map.props.map(p => ({ y: p.box[1] + p.box[3], svg: propArt(p, { closed, cup, season }) })),
+    props: map.props.map(p => ({ y: p.box[1] + p.box[3], svg: propArt(p, { closed, cup, season, loc }) })),
   };
 }

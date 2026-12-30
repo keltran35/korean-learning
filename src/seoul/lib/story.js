@@ -75,7 +75,7 @@ export function storyBook(chapters, scenes, seen = {}) {
 
 /** Giờ, nơi, ngày gặp được một cảnh: "Buổi tối ở Khu phố, ngày thường tới 18:30, cuối tuần tới 21:00". */
 export function whenText(scene) {
-  const part = SLOTS.find(s => s.id === scene.slot), place = MAP[scene.place]?.vi || '';
+  const part = SLOTS.find(s => s.id === scene.slot), place = scene.place === 'nha-moi' ? 'nhà mới của bạn' : MAP[scene.place]?.vi || '';
   const spot = MAP[scene.place]?.spots.find(s => s.scenes?.includes(scene.id));
   const until = hours => clockText(hours.at(-1)[1]);
   const day = scene.days === 'cuoi' ? 'cuối tuần'
@@ -92,7 +92,7 @@ export function whenText(scene) {
 export function storyHint(scenes, { level = 'cap-1', isDone = () => false, rel = {}, seen = {}, date = '' }, nameOf = who => who) {
   const s = storyAhead(scenes, seen), n = levelNum(level);
   if (!s) return '';
-  if (n < s.lv) return `${seasonNo(s.chapter) === 2 ? 'Mùa 2' : 'Truyện'} mở khi bạn học ${levelName(s.lv)} tới buổi ${s.after}.`;
+  if (n < s.lv) return `${s.chapter > SEASON_2 ? 'Chuyện tiếp theo' : s.chapter === SEASON_2 ? 'Mùa 2' : 'Truyện'} mở khi bạn học ${levelName(s.lv)} tới buổi ${s.after}.`;
   if (!learned(s.lv, s.after, n, isDone)) return `Chuyện tiếp theo mở sau buổi ${s.after} (${levelName(s.lv)}).`;
   const lack = [];
   if (s.req && !seen[s.req]) { const r = scenes.find(x => x.id === s.req); if (r) lack.push(`Trước hết: ${r.task.charAt(0).toLowerCase()}${r.task.slice(1)}.`); }
