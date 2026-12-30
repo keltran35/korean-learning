@@ -14,6 +14,7 @@ export const GAMES = [
   { id: 'lat-the', icon: '🃏', name: 'Lật thẻ ghép đôi', skill: 'Từ vựng', desc: 'Lật thẻ, ghép chữ Hàn với nghĩa. Nhanh và ít lần lật sai thì nhiều điểm.' },
   { id: 'xep-cau', icon: '🧩', name: 'Xếp câu', skill: 'Ngữ pháp', desc: 'Xếp các mảnh thành câu tiếng Hàn đúng thứ tự.' },
   { id: 'nghe-chep', icon: '📝', name: 'Nghe chép', skill: 'Nghe', desc: 'Nghe một từ hoặc câu đã học rồi gõ lại bằng chữ Hàn. App tô từng âm tiết đúng, sai.' },
+  { id: 'doc-to', icon: '🎤', name: 'Đọc to', skill: 'Phát âm', desc: 'Đọc to câu đã học vào micro. App ghi lại chữ nghe được, chỉ ra chỗ khác và mẹo phát âm.' },
 ];
 export const gameById = id => GAMES.find(g => g.id === id);
 
@@ -215,6 +216,11 @@ export function dictationItems(pool, n = 8, rng = Math.random) {
   return shuffle([...long.slice(0, k), ...short.slice(0, n - k), ...long.slice(k)].slice(0, n), rng);
 }
 
+// ---- Đọc to
+
+/** Từ/câu để đọc to: từ 3 âm tiết trở lên (từ quá ngắn thì máy hay nghe nhầm), xen ngắn và dài như nghe chép. */
+export const speakItems = (pool, n = 8, rng = Math.random) => dictationItems((pool || []).filter(c => syllables(c?.ko).length >= 3), n, rng);
+
 // ---- Chia động từ
 
 const FORM_SHORT = { 'hien-tai': 'hiện tại', 'qua-khu': 'quá khứ', 'trang-trong': 'trang trọng', 'kinh-ngu': 'kính ngữ' };
@@ -252,6 +258,7 @@ export function lockReason(id, pool, scope = null) {
   if (id === 'lat-the' && !matchTiles(pool).tiles.length) return 'Cần học thêm vài buổi để có đủ từ.';
   if (id === 'xep-cau' && cleanPool(pool).filter(isSentence).length < 3) return 'Cần học thêm vài buổi có câu ví dụ dài.';
   if (id === 'nghe-chep' && dictationItems(pool, 5).length < 5) return 'Cần học thêm vài buổi để có đủ từ.';
+  if (id === 'doc-to' && speakItems(pool, 5).length < 5) return 'Cần học thêm vài buổi để có đủ câu.';
   return '';
 }
 

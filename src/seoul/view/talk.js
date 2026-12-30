@@ -157,7 +157,7 @@ export function talk(box, sc, { mode: m0, onMood = () => {}, onTime = () => {}, 
           stopMic = null;
           if (dead) return;
           mic.textContent = '🎤 Bấm để nói';
-          heard.textContent = err.message;
+          heard.textContent = `${err.message} Bạn cũng có thể bấm "Gõ thay".`;
         });
       };
     }

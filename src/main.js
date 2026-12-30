@@ -1,7 +1,7 @@
 import './styles/index.css';
 import { openLevel } from './app/content.js';
 import { profile } from './app/state.js';
-import { initRouter, route } from './app/router.js';
+import { initRouter, preloadGuide, route } from './app/router.js';
 import { initSpeech } from './ui/speech.js';
 import { view } from './ui/shell.js';
 
@@ -18,5 +18,10 @@ openLevel(profile().level).then(() => route(), () => {
 
 // Service worker chỉ bật ở bản build, để lúc phát triển không bị cache cũ.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  const sw = navigator.serviceWorker;
+  addEventListener('load', () => sw.register('./sw.js').catch(() => {}));
+  // Chờ service worker nhận trang rồi mới tải sẵn, để file được lưu lại dùng offline.
+  const later = () => setTimeout(preloadGuide, 3000);
+  if (sw.controller) addEventListener('load', later);
+  else sw.addEventListener('controllerchange', later, { once: true });
 }

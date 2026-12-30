@@ -25,14 +25,14 @@ export function listen(onPartial = () => {}) {
     };
     rec.onerror = e => {
       const msg = {
-        'not-allowed': 'Chưa cho phép dùng micro. Hãy cho phép trong cài đặt trình duyệt, hoặc bấm "Gõ thay".',
-        'service-not-allowed': 'Trình duyệt này chưa cho nhận giọng nói. Bấm "Gõ thay".',
+        'not-allowed': 'Chưa cho phép dùng micro. Hãy cho phép trong cài đặt trình duyệt.',
+        'service-not-allowed': 'Trình duyệt này chưa cho nhận giọng nói.',
         'no-speech': '',
         'audio-capture': 'Không tìm thấy micro.',
-        network: 'Nhận giọng nói cần mạng. Bấm "Gõ thay" nếu đang offline.',
+        network: 'Nhận giọng nói cần có mạng.',
       }[e.error];
       if (msg === '') resolve([]);
-      else reject(new Error(msg || 'Không nghe được. Thử lại hoặc bấm "Gõ thay".'));
+      else reject(new Error(msg || 'Không nghe được, thử lại nhé.'));
     };
     rec.onend = () => resolve(alts);
   });

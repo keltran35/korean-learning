@@ -1,4 +1,5 @@
 // Màn #seoul: nạp dữ liệu, lần đầu thì đặt tên, rồi vào khu phố.
+import '../../styles/seoul.css';
 import { enter, view } from '../../ui/shell.js';
 import { load, load3d } from './data.js';
 import { state } from '../../app/state.js';

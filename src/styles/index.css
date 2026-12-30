@@ -1,4 +1,4 @@
-/* Thứ tự nạp quan trọng: file sau được ghi đè file trước. */
+/* Thứ tự nạp quan trọng: file sau được ghi đè file trước. seoul.css đi cùng game (src/seoul/view/index.js). */
 @import './base.css';
 @import './lesson.css';
 @import './writing.css';
@@ -6,4 +6,3 @@
 @import './learn.css';
 @import './practice.css';
 @import './me.css';
-@import './seoul.css';

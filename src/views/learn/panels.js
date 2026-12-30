@@ -5,12 +5,17 @@ import { daySlug } from '../../lib/course/levels.js';
 import { splitMcq, mcqKeys, mcqWords, MARKS } from '../../lib/course/mcq.js';
 import { splitExercises, conjSegs, checkConj } from '../../lib/course/conj.js';
 import { VERBS } from '../../lib/korean/conjugate.js';
+import { SPEAK_PASS } from '../../lib/korean/speech-check.js';
 import { inl } from '../../lib/markdown.js';
 import { answersBlockMd } from '../../lib/course/answers.js';
 import { state, reviewQueue, addToDeck, reviewWrong } from '../../app/state.js';
 import { mdNode, toast } from '../../ui/dom.js';
 import { say } from '../../ui/speech.js';
 import { reviewer } from '../../ui/reviewer.js';
+import { canListen } from '../../ui/listen.js';
+import { speaking } from '../../ui/speaking.js';
+import { speakItems } from '../../lib/games/games.js';
+import { dictatable } from '../../lib/games/dictation.js';
 
 /** Câu hỏi dạng TOPIK bắt đầu có ích từ tuần 3 của Sơ cấp 1 (sau phần phát âm). */
 const topikReady = d => d.level !== 'cap-0' && (d.level !== 'cap-1' || d.n >= 15);
@@ -74,7 +79,7 @@ function drill(el, items) {
     running ? show() : clearTimeout(timer);
   };
   el.querySelector('[data-a=next]').onclick = show;
-  return () => { running = false; clearTimeout(timer); };
+  return () => { running = false; goBtn.textContent = 'Bắt đầu luyện'; clearTimeout(timer); };
 }
 
 function review(box, day, prev) {
@@ -308,6 +313,29 @@ function flashcards(box, day) {
   draw();
 }
 
+/** Đọc to câu của buổi vào micro (máy không nhận giọng nói, hoặc buổi có dưới 3 câu hợp thì bỏ qua). `onStart` gọi khi bắt đầu đọc. Trả về hàm dọn dẹp. */
+function readAloud(box, items, onStart) {
+  const pool = items.filter(p => dictatable(p.ko)), list = canListen() ? speakItems(pool.map(p => ({ ko: p.ko, vi: p.vi || p.ko })), 5) : [];
+  if (list.length < 3) return () => {};
+  box.insertAdjacentHTML('beforeend', `<h3>🎤 Đọc to cho app nghe</h3>
+    <p class="hint ph-hint">Đọc ${list.length} câu của buổi này vào micro (cần mạng). App chỉ ra chỗ máy nghe khác; máy cũng có lúc nghe nhầm.</p><div class="rd-box"></div>`);
+  const w = box.lastElementChild;
+  let off = () => {};
+  const begin = () => {
+    w.innerHTML = '<div class="acts center"><button class="btn" type="button">Bắt đầu đọc</button></div>';
+    w.querySelector('button').onclick = () => {
+      let ok = 0;
+      onStart();
+      off = speaking(w, list.map(c => (c.vi === c.ko ? { ko: c.ko } : c)), {
+        onNext: (_, best) => { if (best?.score >= SPEAK_PASS) ok++; },
+        onEnd: () => { begin(); w.insertAdjacentHTML('afterbegin', `<p class="center">Đọc khớp ${ok}/${list.length} câu.</p>`); },
+      });
+    };
+  };
+  begin();
+  return () => off();
+}
+
 /** Vẽ phần thứ j (theo PLAN) của buổi `day` vào `box`. Trả về hàm dọn dẹp. */
 export function renderPanel(j, day, prev, box) {
   const parts = splitDay(day.md), pairs = pairsOf(day.md);
@@ -324,7 +352,10 @@ export function renderPanel(j, day, prev, box) {
       if (parts.rf) box.append(mdNode(parts.rf));
       const w = document.createElement('div');
       box.append(w);
-      return drill(w, pairs.length >= 4 ? pairs : phrasesOf(day.md));
+      const items = pairs.length >= 4 ? pairs : phrasesOf(day.md);
+      // Đọc vào micro thì dừng luyện phản xạ, kẻo micro nghe luôn giọng đọc của máy.
+      const stopDrill = drill(w, items), stopRead = readAloud(box, items, stopDrill);
+      return () => { stopDrill(); stopRead(); };
     }
     default: flashcards(box, day);
   }

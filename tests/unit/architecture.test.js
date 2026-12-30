@@ -26,6 +26,11 @@ describe('ranh giới các tầng', () => {
     const l = files.filter(f => !f.startsWith('seoul/')).flatMap(f => importsOf(f).filter(t => t.startsWith('seoul/')).map(t => `${f} → ${t}`));
     expect(l.filter(x => !/^app\/(router\.js → seoul\/view\/index\.js|(state|backup)\.js → seoul\/lib\/)/.test(x))).toEqual([]);
   });
+  it('Seoul, Thi thử, Hướng dẫn chỉ được import động (không vào chunk chính)', () => {
+    const heavy = /(seoul\/view\/index|practice\/exam|me\/guide)\.js'/;
+    const l = files.flatMap(f => readFileSync(join(root, f), 'utf8').split('\n').filter(x => heavy.test(x) && !/import\('/.test(x)).map(x => `${f}: ${x}`));
+    expect(l).toEqual([]);
+  });
   it('three.js chỉ được import trong seoul/3d/ (chunk tải riêng)', () => {
     const l = files.filter(f => importsOf(f).some(t => t.startsWith('three')));
     expect(l.length).toBeGreaterThan(0);

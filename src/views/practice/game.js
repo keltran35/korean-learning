@@ -1,14 +1,16 @@
 // Màn chơi mini-game (#game-<mã>, mã trong GAMES của src/lib/games/games.js).
 import { esc } from '../../lib/util.js';
-import { gameById, LIVES, matchTiles, sentenceQuestions, dictationItems, sameOrder } from '../../lib/games/games.js';
+import { gameById, LIVES, matchTiles, sentenceQuestions, dictationItems, speakItems, sameOrder } from '../../lib/games/games.js';
 import { rankOf, comboPoints, matchScore, sentencePoints } from '../../lib/games/score.js';
 import { FORMS } from '../../lib/korean/conjugate.js';
 import { compare, dictationPoints } from '../../lib/games/dictation.js';
+import { SPEAK_PASS, speakPoints } from '../../lib/korean/speech-check.js';
 import { TOPICS, topicById, topicLock, quickQuestions, OLD_GAMES } from '../../lib/games/quick.js';
 import { daySlug } from '../../lib/course/levels.js';
 import { state, today, learnedCards, reviewSoon, savePlay, logPlay, gameScope, gameLock } from '../../app/state.js';
 import { enter, onLeave, view } from '../../ui/shell.js';
 import { say } from '../../ui/speech.js';
+import { speaking } from '../../ui/speaking.js';
 import { showPractice } from './practice.js';
 
 const canSpeak = () => typeof speechSynthesis !== 'undefined';
@@ -70,7 +72,7 @@ export function showGame(slug) {
 
   const ctx = { box, later, every, end };
   if (id === 'on-nhanh') return runQuick(ctx, pool, scope, topic);
-  ({ 'lat-the': runMatch, 'xep-cau': runSentence, 'nghe-chep': runDictation })[id](ctx, pool, scope);
+  ({ 'lat-the': runMatch, 'xep-cau': runSentence, 'nghe-chep': runDictation, 'doc-to': runSpeaking })[id](ctx, pool, scope);
 }
 
 // ---- Ôn nhanh: chọn chủ đề
@@ -216,6 +218,22 @@ function runDictation({ box, end }, pool) {
     input.focus();
   };
   render();
+}
+
+// ---- Đọc to
+
+function runSpeaking({ box, end }, pool) {
+  let score = 0;
+  const missed = [], qs = speakItems(pool, 8);
+  box.innerHTML = '<div></div><p class="hint">Trình duyệt dùng dịch vụ nhận giọng nói của Google hoặc Apple nên cần mạng; app không lưu giọng của bạn. Máy cũng có lúc nghe nhầm, hãy coi đây là gợi ý.</p>';
+  onLeave(speaking(box.firstElementChild, qs, {
+    top: i => `<span>Câu ${i + 1}/${qs.length}</span><span>${score} điểm</span>`,
+    onNext: (q, best) => {
+      if (best) score += speakPoints(best, best.at);
+      if (!best || best.score < SPEAK_PASS) missed.push({ ko: q.ko, vi: q.vi });
+    },
+    onEnd: () => end(score, missed),
+  }));
 }
 
 // ---- Lật thẻ ghép đôi

@@ -7,7 +7,7 @@
 - Mỗi buổi 5 phần: Ôn bài cũ → Bài giảng → Bài tập (câu trắc nghiệm ①②③④ chạm là chấm ngay, bài chia động từ gõ rồi chấm, làm sai thì từ trong câu được đưa vào Flashcard; bài khác xem đáp án tại chỗ) → Phản xạ → Flashcard
 - **Flashcard tự hẹn ngày ôn** (kiểu SM-2): học xong buổi là từ được thêm vào bộ thẻ
 - **Một năm ở Seoul**: thế giới ảo 3D luyện giao tiếp. Bạn tự đi lại, mua đồ, đi tàu, đi làm, cuối tuần đi chơi ở Seoul và nói chuyện bằng tiếng Hàn với mọi người; nơi và người mở dần theo bài đã học, có cốt truyện 6 chương. Chi tiết: [content/huong-dan/seoul.md](content/huong-dan/seoul.md)
-- **Luyện tập**: luyện viết tay Hangul (tô mẫu, thứ tự nét, chấm điểm) và 4 mini-game ôn bài đã học, mỗi game một kiểu chơi: Ôn nhanh (trắc nghiệm theo chủ đề: nghe từ, giá tiền, chia động từ, trợ từ, gọi món, giờ/tuổi/đếm, hoặc trộn), Lật thẻ ghép đôi, Xếp câu, Nghe chép chính tả
+- **Luyện tập**: luyện viết tay Hangul (tô mẫu, thứ tự nét, chấm điểm) và 5 mini-game ôn bài đã học, mỗi game một kiểu chơi: Ôn nhanh (trắc nghiệm theo chủ đề: nghe từ, giá tiền, chia động từ, trợ từ, gọi món, giờ/tuổi/đếm, hoặc trộn), Lật thẻ ghép đôi, Xếp câu, Nghe chép chính tả, Đọc to (đọc vào micro, app chỉ ra âm tiết máy nghe khác và mẹo phát âm; có cả trong phần Phản xạ của buổi học)
 - **Thi thử TOPIK**: đề Nghe và Đọc tự soạn, làm có giờ, chấm điểm ngay, thống kê theo dạng câu và giải thích từng câu (TOPIK I đủ 70 câu; TOPIK II rút gọn 40 câu, không có phần Viết)
 - **Tra cứu và sổ tay ngữ pháp**: tìm từ, nghĩa (có dấu hay không dấu) hoặc mẫu ngữ pháp trong giáo trình mọi cấp; sổ tay gom mọi mẫu ngữ pháp theo thứ tự học
 - **Giữ thói quen**: mục tiêu phút mỗi ngày, chuỗi ngày học, thử thách game hằng ngày, điểm tích lũy và danh hiệu, đổi điểm lấy ❄️ đóng băng chuỗi
@@ -75,10 +75,10 @@ src/
   app/            Điều phối: router.js (#hash), state.js (tiến độ, localStorage), content.js (nạp giáo trình), backup.js (sao lưu)
   lib/            Logic thuần, có test, chia theo miền
     course/       Giáo trình, cấp độ, lộ trình, đáp án, bài tập tự chấm, test xếp lớp, thi thử, tra cứu
-    korean/       Hangul, thứ tự nét, chia động từ, trợ từ, đọc số
+    korean/       Hangul, thứ tự nét, chia động từ, trợ từ, đọc số, chấm câu đọc to
     progress/     Flashcard (SRS), nhật ký, chuỗi ngày học
     games/        Mini-game, Ôn nhanh, gọi món, nghe chép, điểm
-  ui/             Tiện ích giao diện dùng chung: DOM, khung app, giọng đọc, nhận giọng nói, vẽ canvas, lượt ôn thẻ
+  ui/             Tiện ích giao diện dùng chung: DOM, khung app, giọng đọc, nhận giọng nói, đọc to vào micro, vẽ canvas, lượt ôn thẻ
   views/          Các màn hình, xếp theo tab: learn/ (Hôm nay, Lộ trình, Buổi học, Flashcard, Tài liệu…), practice/, me/
   seoul/          Game Một năm ở Seoul: lib/ (logic thuần), art/ (hình SVG), 3d/ (three.js), view/ (màn chơi, hội thoại)
   styles/         CSS, mỗi khu vực một file

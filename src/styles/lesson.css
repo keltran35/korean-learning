@@ -43,3 +43,7 @@ button.ko{all:unset;cursor:pointer;font-family:"Noto Sans KR",sans-serif;color:v
 button.ko:focus-visible{outline:2px solid var(--red)}
 .endbox{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 16px;padding-top:20px;border-top:1px solid var(--line)}
 .pn{display:flex;justify-content:space-between;gap:10px}
+/* Đọc to vào micro */
+.rd-line{font:600 26px/1.5 "Noto Sans KR",sans-serif;text-align:center;margin:12px 0 4px;overflow-wrap:anywhere}
+.rd-vi{text-align:center;color:var(--mut);margin:0 0 12px}
+.rd-res{min-height:4.5em;text-align:center;margin:10px 0}.rd-res p{margin:4px 0}

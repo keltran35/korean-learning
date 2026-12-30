@@ -54,3 +54,5 @@ a.gm-card:hover{border-color:var(--hi)}
 .ex-kinds{list-style:none;padding:0;display:grid;gap:10px}.ex-kinds li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:15px}.ex-kinds .bar{grid-column:1/-1;display:block;background:var(--line)}.ex-kinds .bar i{display:block;background:var(--hi)}
 .ex-rev{padding:14px 0;border-bottom:1px solid var(--line)}.ex-opts{list-style:none;padding:0;margin:6px 0;display:grid;gap:4px}.ex-opts li{padding:6px 10px;border-radius:8px}.ex-opts .ok{background:var(--soft);box-shadow:0 0 0 1px var(--hi) inset}.ex-opts .bad{box-shadow:0 0 0 1px var(--red) inset}
 .ex-why{margin:4px 0 0;font-size:15px;color:var(--mut)}
+/* Thẻ vào Một năm ở Seoul */
+.gm-feature{margin:4px 0 14px;border-color:var(--hi);background:var(--soft)}

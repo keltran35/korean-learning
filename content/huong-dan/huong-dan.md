@@ -77,7 +77,7 @@ Mỗi buổi có 5 phần. Thời gian từng phần theo số phút bạn chọ
 - **Luyện thêm: dịch nhanh:** nhìn nghĩa, nói câu tiếng Hàn, rồi chạm thẻ để xem đáp án.
 - Có nút **Luyện viết chữ trong bài** và (ở Sơ cấp 1 từ buổi 15 trở đi) **Câu hỏi dạng TOPIK**.
 
-**4. Phản xạ:** bấm **Bắt đầu luyện**. Thấy nghĩa tiếng Việt thì nói to câu tiếng Hàn trước khi vạch đỏ chạy hết 3 giây, sau đó app đọc đáp án. Không cần đúng hoàn hảo, quan trọng là nói ra miệng nhanh.
+**4. Phản xạ:** bấm **Bắt đầu luyện**. Thấy nghĩa tiếng Việt thì nói to câu tiếng Hàn trước khi vạch đỏ chạy hết 3 giây, sau đó app đọc đáp án. Không cần đúng hoàn hảo, quan trọng là nói ra miệng nhanh. Bên dưới có **🎤 Đọc to cho app nghe**: đọc tối đa 5 câu của buổi vào micro, app chỉ ra âm tiết máy nghe khác kèm mẹo phát âm. Mục này chỉ hiện khi trình duyệt nhận được giọng nói và buổi học có từ 3 câu hợp để đọc.
 
 **5. Flashcard:** xem lại các thẻ của buổi, bấm **Thêm vào bộ ôn** nếu muốn ôn ngay.
 
@@ -133,7 +133,7 @@ Mỗi ngày app chỉ đưa thêm một ít thẻ mới (5 thẻ với 15 phút,
 - App giữ 20 lần thi gần nhất để xem lại. Thời gian làm bài tính vào số phút học.
 - Đề do dự án tự soạn theo cấu trúc TOPIK, không phải đề thật; giọng đọc là giọng của máy.
 
-**4 mini-game**, mỗi game một kiểu chơi khác nhau (mỗi lượt khoảng 2 phút, chỉ dùng từ và ngữ pháp trong các buổi bạn đã học):
+**5 mini-game**, mỗi game một kiểu chơi khác nhau (mỗi lượt khoảng 2 phút, chỉ dùng từ và ngữ pháp trong các buổi bạn đã học):
 
 | Game | Cách chơi | Điểm |
 | --- | --- | --- |
@@ -141,6 +141,7 @@ Mỗi ngày app chỉ đưa thêm một ít thẻ mới (5 thẻ với 15 phút,
 | 🃏 Lật thẻ ghép đôi | 12 thẻ úp: ghép chữ Hàn với nghĩa. Lật thẻ chữ Hàn thì app đọc to | Nhanh và ít lần lật sai thì nhiều điểm |
 | 🧩 Xếp câu | Chạm các mảnh theo đúng thứ tự để thành câu. 5 câu | 20 điểm mỗi câu; dùng **🔊 Gợi ý** (nghe cả câu) thì 10 điểm |
 | 📝 Nghe chép | App đọc một từ hoặc câu đã học, bạn gõ lại bằng chữ Hàn (bấm **🐢 Nghe chậm** nếu cần). App tô xanh âm tiết đúng, gạch đỏ chỗ thiếu hoặc sai. Không cần gõ dấu câu. 8 câu | Chép đúng hết 20 điểm; sai một phần thì theo số âm tiết đúng, tối đa 10 |
+| 🎤 Đọc to | Đọc to từ hoặc câu đã học vào micro. App hiện chữ máy nghe được, tô xanh âm tiết khớp, gạch đỏ chỗ khác và cho mẹo phát âm. Đọc lại bao nhiêu lần cũng được, tính lần tốt nhất. 8 câu | Khớp hết ngay lần đầu 20 điểm, ở lần sau 15; chưa khớp hết thì theo số âm tiết đúng, tối đa 10 |
 
 Chủ đề của **Ôn nhanh** (mở dần theo bài đã học):
 
@@ -158,6 +159,7 @@ Chủ đề của **Ôn nhanh** (mở dần theo bài đã học):
 - Máy không có giọng đọc tiếng Hàn thì câu nghe hiện thành chữ để đọc.
 - Game bị khoá khi bạn chưa học đủ từ. Xếp câu cần câu ví dụ dài, nên ở Sơ cấp 1 mở từ khoảng buổi 22.
 - Nghe chép cần giọng đọc tiếng Hàn trên máy và bàn phím tiếng Hàn (xem mục **Gõ chữ Hàn** bên dưới).
+- Đọc to cần mạng, micro và trình duyệt nhận được giọng nói: tốt nhất là Chrome trên Android hoặc máy tính, iPhone có máy dùng được có máy không, Firefox chưa hỗ trợ. Giọng nói do dịch vụ của trình duyệt (Google, Apple) chuyển thành chữ, app không lưu. Máy cũng có lúc nghe nhầm hoặc tự đoán đúng giúp bạn, nên hãy coi kết quả là gợi ý, không phải điểm phát âm chính xác.
 - Từ trả lời sai hiện trong mục **Cần ôn lại** ở màn kết quả, và (nếu đã có trong bộ Flashcard) được hẹn ôn lại ngay hôm nay.
 - Thời gian chơi được cộng vào số phút học hôm nay.
 - **Thử thách hôm nay:** mỗi ngày một game (chỉ chọn trong các game bạn đã mở khoá), chơi một lượt là xong.
