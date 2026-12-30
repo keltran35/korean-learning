@@ -12,7 +12,7 @@ import { state, reviewQueue, addToDeck, reviewWrong } from '../../app/state.js';
 import { mdNode, toast } from '../../ui/dom.js';
 import { say } from '../../ui/speech.js';
 import { reviewer } from '../../ui/reviewer.js';
-import { canListen } from '../../ui/listen.js';
+import { canListen, canDictate } from '../../ui/listen.js';
 import { speaking } from '../../ui/speaking.js';
 import { speakItems } from '../../lib/games/games.js';
 import { dictatable } from '../../lib/games/dictation.js';
@@ -315,10 +315,10 @@ function flashcards(box, day) {
 
 /** Đọc to câu của buổi vào micro (máy không nhận giọng nói, hoặc buổi có dưới 3 câu hợp thì bỏ qua). `onStart` gọi khi bắt đầu đọc. Trả về hàm dọn dẹp. */
 function readAloud(box, items, onStart) {
-  const pool = items.filter(p => dictatable(p.ko)), list = canListen() ? speakItems(pool.map(p => ({ ko: p.ko, vi: p.vi || p.ko })), 5) : [];
+  const pool = items.filter(p => dictatable(p.ko)), list = canListen() || canDictate() ? speakItems(pool.map(p => ({ ko: p.ko, vi: p.vi || p.ko })), 5) : [];
   if (list.length < 3) return () => {};
   box.insertAdjacentHTML('beforeend', `<h3>🎤 Đọc to cho app nghe</h3>
-    <p class="hint ph-hint">Đọc ${list.length} câu của buổi này vào micro (cần mạng). App chỉ ra chỗ máy nghe khác; máy cũng có lúc nghe nhầm.</p><div class="rd-box"></div>`);
+    <p class="hint ph-hint">Đọc ${list.length} câu của buổi này vào micro ${canListen() ? '(cần mạng)' : 'của bàn phím'}. App chỉ ra chỗ máy nghe khác; máy cũng có lúc nghe nhầm.</p><div class="rd-box"></div>`);
   const w = box.lastElementChild;
   let off = () => {};
   const begin = () => {

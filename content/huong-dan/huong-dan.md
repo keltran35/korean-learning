@@ -77,7 +77,7 @@ Mỗi buổi có 5 phần. Thời gian từng phần theo số phút bạn chọ
 - **Luyện thêm: dịch nhanh:** nhìn nghĩa, nói câu tiếng Hàn, rồi chạm thẻ để xem đáp án.
 - Có nút **Luyện viết chữ trong bài** và (ở Sơ cấp 1 từ buổi 15 trở đi) **Câu hỏi dạng TOPIK**.
 
-**4. Phản xạ:** bấm **Bắt đầu luyện**. Thấy nghĩa tiếng Việt thì nói to câu tiếng Hàn trước khi vạch đỏ chạy hết 3 giây, sau đó app đọc đáp án. Không cần đúng hoàn hảo, quan trọng là nói ra miệng nhanh. Bên dưới có **🎤 Đọc to cho app nghe**: đọc tối đa 5 câu của buổi vào micro, app chỉ ra âm tiết máy nghe khác kèm mẹo phát âm. Mục này chỉ hiện khi trình duyệt nhận được giọng nói và buổi học có từ 3 câu hợp để đọc.
+**4. Phản xạ:** bấm **Bắt đầu luyện**. Thấy nghĩa tiếng Việt thì nói to câu tiếng Hàn trước khi vạch đỏ chạy hết 3 giây, sau đó app đọc đáp án. Không cần đúng hoàn hảo, quan trọng là nói ra miệng nhanh. Bên dưới có **🎤 Đọc to cho app nghe**: đọc tối đa 5 câu của buổi vào micro, app chỉ ra âm tiết máy nghe khác kèm mẹo phát âm. Mục này chỉ hiện khi máy nhận được giọng nói (qua trình duyệt, hoặc nút 🎤 của bàn phím trên điện thoại) và buổi học có từ 3 câu hợp để đọc.
 
 **5. Flashcard:** xem lại các thẻ của buổi, bấm **Thêm vào bộ ôn** nếu muốn ôn ngay.
 
@@ -159,7 +159,7 @@ Chủ đề của **Ôn nhanh** (mở dần theo bài đã học):
 - Máy không có giọng đọc tiếng Hàn thì câu nghe hiện thành chữ để đọc.
 - Game bị khoá khi bạn chưa học đủ từ. Xếp câu cần câu ví dụ dài, nên ở Sơ cấp 1 mở từ khoảng buổi 22.
 - Nghe chép cần giọng đọc tiếng Hàn trên máy và bàn phím tiếng Hàn (xem mục **Gõ chữ Hàn** bên dưới).
-- Đọc to cần mạng, micro và trình duyệt nhận được giọng nói: tốt nhất là Chrome trên Android hoặc máy tính, iPhone có máy dùng được có máy không (cần bật Siri và Đọc chính tả trong Cài đặt; không được thì mở app bằng Safari thay vì biểu tượng trên màn hình chính), Firefox chưa hỗ trợ. Nói xong mà máy vẫn nghe thì bấm **⏹️** để chấm luôn. Giọng nói do dịch vụ của trình duyệt (Google, Apple) chuyển thành chữ, app không lưu. Máy cũng có lúc nghe nhầm hoặc tự đoán đúng giúp bạn, nên hãy coi kết quả là gợi ý, không phải điểm phát âm chính xác.
+- Đọc to cần mạng, micro và trình duyệt nhận được giọng nói: tốt nhất là Chrome trên Android hoặc máy tính. **iPhone, iPad mở app từ biểu tượng trên màn hình chính** không nhận được giọng nói trực tiếp (giới hạn của Apple), nên game hiện một ô để đọc bằng bàn phím: chạm vào ô, đổi sang bàn phím tiếng Hàn (🌐), bấm **🎤** trên bàn phím, đọc rồi bấm **✓ Chấm**. Không thấy 🎤 thì vào Cài đặt › Cài đặt chung › Bàn phím › bật **Đọc chính tả**. Máy khác mà micro không nghe được cũng có nút chuyển sang cách này (iPhone, Android). Nói xong mà máy vẫn nghe thì bấm **⏹️** để chấm luôn. Giọng nói do dịch vụ của trình duyệt (Google, Apple) chuyển thành chữ, app không lưu. Máy cũng có lúc nghe nhầm hoặc tự đoán đúng giúp bạn, nên hãy coi kết quả là gợi ý, không phải điểm phát âm chính xác.
 - Từ trả lời sai hiện trong mục **Cần ôn lại** ở màn kết quả, và (nếu đã có trong bộ Flashcard) được hẹn ôn lại ngay hôm nay.
 - Thời gian chơi được cộng vào số phút học hôm nay.
 - **Thử thách hôm nay:** mỗi ngày một game (chỉ chọn trong các game bạn đã mở khoá), chơi một lượt là xong.

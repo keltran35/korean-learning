@@ -12,7 +12,7 @@ import { particleRoles } from '../lib/korean/particles.js';
 import { topicLock } from '../lib/games/quick.js';
 import { verbScope } from '../lib/korean/conjugate.js';
 import { add, dayLog, prune, applyFreezes } from '../lib/progress/stats.js';
-import { canListen } from '../ui/listen.js';
+import { canListen, canDictate } from '../ui/listen.js';
 import { KEYS, makeBackup } from './backup.js';
 
 const store = {
@@ -235,11 +235,11 @@ export const gameScope = () => {
 
 /**
  * Lý do game `id` còn khoá trên máy này ('' nếu chơi được): kho từ, tiến độ (chia động từ, trợ từ, số),
- * Nghe chép cần trình duyệt đọc được tiếng Hàn, Đọc to cần nhận được giọng nói (Web Speech).
+ * Nghe chép cần trình duyệt đọc được tiếng Hàn, Đọc to cần nhận được giọng nói (Web Speech hoặc bàn phím có đọc chính tả).
  */
 export function gameLock(id, pool = learnedCards(), scope = gameScope()) {
   if (id === 'nghe-chep' && typeof speechSynthesis === 'undefined') return 'Trình duyệt này chưa đọc được tiếng Hàn.';
-  if (id === 'doc-to' && !canListen()) return 'Trình duyệt này chưa nhận được giọng nói. Hãy thử Chrome trên Android hoặc máy tính.';
+  if (id === 'doc-to' && !canListen() && !canDictate()) return 'Trình duyệt này chưa nhận được giọng nói. Hãy thử Chrome trên Android hoặc máy tính.';
   return lockReason(id, pool, scope);
 }
 

@@ -225,7 +225,7 @@ function runDictation({ box, end }, pool) {
 function runSpeaking({ box, end }, pool) {
   let score = 0;
   const missed = [], qs = speakItems(pool, 8);
-  box.innerHTML = '<div></div><p class="hint">Trình duyệt dùng dịch vụ nhận giọng nói của Google hoặc Apple nên cần mạng; app không lưu giọng của bạn. Máy cũng có lúc nghe nhầm, hãy coi đây là gợi ý.</p>';
+  box.innerHTML = '<div></div><p class="hint">Giọng nói do dịch vụ của Google hoặc Apple chuyển thành chữ nên thường cần mạng; app không lưu giọng của bạn. Máy cũng có lúc nghe nhầm, hãy coi đây là gợi ý.</p>';
   onLeave(speaking(box.firstElementChild, qs, {
     top: i => `<span>Câu ${i + 1}/${qs.length}</span><span>${score} điểm</span>`,
     onNext: (q, best) => {

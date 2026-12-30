@@ -26,7 +26,7 @@ Thế giới ảo để luyện nói như ngoài đời. Bạn vào vai một ng
   - Câu hay nhất: nhân vật vui, cuộc nói chuyện tiếp tục.
   - Câu hiểu được nhưng chưa hợp, thường là sai mức lịch sự (nói trống không 반말 với người lớn, nói cụt một từ): vẫn đi tiếp, app giải thích và cho câu nên nói.
   - Câu sai: nhân vật không hiểu, hỏi lại "네? 다시 한번 말해 주세요." và bạn nói lại.
-- **Cách đáp khó dần** theo độ thạo của từng cuộc nói chuyện: lần đầu **chọn câu**, nói tốt (đáp đúng ngay từ 80% số lượt) thì lần sau **ghép câu** từ các mảnh, rồi **tự gõ**, rồi **nói** vào micro. Máy không nhận được giọng nói (Safari, Firefox, không có mạng) thì bậc Nói thành tự gõ; khi nói cũng có nút **⌨️ Gõ thay**. Thấy khó thì bấm **Dễ hơn** để chọn câu (lần đó không tăng độ thạo).
+- **Cách đáp khó dần** theo độ thạo của từng cuộc nói chuyện: lần đầu **chọn câu**, nói tốt (đáp đúng ngay từ 80% số lượt) thì lần sau **ghép câu** từ các mảnh, rồi **tự gõ**, rồi **nói** vào micro. Máy không nhận được giọng nói (Firefox, iPhone mở app từ màn hình chính) thì bậc Nói thành tự gõ, vẫn nói được bằng nút 🎤 trên bàn phím tiếng Hàn; khi nói cũng có nút **⌨️ Gõ thay**. Thấy khó thì bấm **Dễ hơn** để chọn câu (lần đó không tăng độ thạo).
 - **Nét mặt:** bạn đáp đúng thì người đối diện cười 😊, nói chưa đúng ý thì họ ngơ ngác ❓, nói sai mức lịch sự thì họ phật ý 💢.
 - **Chưa muốn nói chuyện:** bấm **✕** ở góc hộp hội thoại, tin nhắn hoặc email (máy tính: phím Esc) để đóng. Việc đó vẫn còn, chạm lại để nói từ đầu, không bị trừ điểm hay độ thân. Đã trả tiền, hẹn giờ hoặc in tài liệu rồi thì nút ✕ ẩn đi, bạn nói nốt vài câu cho xong.
 - Câu bạn đáp chưa tốt, món mua nhầm hoặc còn thiếu được thêm vào Flashcard và hẹn ôn hôm nay. Thời gian chơi tính vào số phút học.

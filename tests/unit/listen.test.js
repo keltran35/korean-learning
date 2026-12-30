@@ -72,6 +72,16 @@ describe('nghe một câu qua micro', () => {
     expect(await h.done).toEqual(['감사합니다']);
     expect(rec.aborted).toBe(true);
   });
+  it('app mở từ màn hình chính iPhone, iPad: không dùng micro của trình duyệt mà dùng bàn phím', async () => {
+    const on = async navigator => { vi.resetModules(); vi.stubGlobal('navigator', navigator); const m = await import('../../src/ui/listen.js'); return [m.canListen(), m.canDictate()]; };
+    expect(await on({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X)', standalone: true })).toEqual([false, true]);
+    expect(await on({ userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', maxTouchPoints: 5, standalone: true })).toEqual([false, true]);
+    expect(await on({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X)', standalone: false })).toEqual([true, true]);
+    expect(await on({ userAgent: 'Mozilla/5.0 (Linux; Android 15) Chrome/140' })).toEqual([true, true]);
+    expect(await on({ userAgent: 'Mozilla/5.0 (Windows NT 10.0) Chrome/140', maxTouchPoints: 0 })).toEqual([true, false]);
+    vi.stubGlobal('window', {});
+    expect(await on({ userAgent: 'Mozilla/5.0 (Windows NT 10.0) Firefox/140' })).toEqual([false, false]);
+  });
   it('máy im lặng mãi không báo gì: tự xong sau tối đa 20 giây', async () => {
     const h = listen();
     vi.advanceTimersByTime(20000);

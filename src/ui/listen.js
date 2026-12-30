@@ -3,8 +3,17 @@
 
 const SR = typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
 
-/** Máy có nhận giọng nói được không. */
-export const canListen = () => !!SR;
+const nav = typeof navigator !== 'undefined' ? navigator : {};
+const isApple = () => /iPhone|iPad|iPod/.test(nav.userAgent) || (/Mac/.test(nav.userAgent) && nav.maxTouchPoints > 1);
+
+/**
+ * Trình duyệt có tự nhận giọng nói được không. iPhone, iPad mở app từ màn hình chính thì hàm có sẵn nhưng hỏng
+ * (micro sáng mà không trả chữ nào, WebKit bug 225298, 321436), nên coi như không.
+ */
+export const canListen = () => !!SR && !(isApple() && nav.standalone === true);
+
+/** Bàn phím của máy có nút 🎤 đọc chính tả (iPhone, iPad, Android): đường thay khi trình duyệt không nhận giọng nói. */
+export const canDictate = () => isApple() || /Android/.test(nav.userAgent);
 
 const MAX_QUIET = 20000; // không có chữ mới lâu tới mức này thì thôi, khỏi treo nút "Đang nghe"
 const AFTER_STOP = 1500; // chờ kết quả cuối sau khi bấm dừng
@@ -47,7 +56,7 @@ export function listen(onPartial = () => {}) {
   };
   rec.onerror = e => finish({
     'not-allowed': 'Chưa cho phép dùng micro. Hãy cho phép trong cài đặt trình duyệt.',
-    'service-not-allowed': 'Trình duyệt này chưa cho nhận giọng nói. iPhone: bật Siri và Đọc chính tả trong Cài đặt, hoặc mở app bằng Safari.',
+    'service-not-allowed': 'Trình duyệt này chưa cho nhận giọng nói. iPhone: bật Siri và Đọc chính tả trong Cài đặt.',
     'no-speech': '',
     aborted: '',
     'audio-capture': 'Không tìm thấy micro.',
