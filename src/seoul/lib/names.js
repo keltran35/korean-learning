@@ -36,6 +36,7 @@ export function fillScene(scene, vals) {
       ...(st.ko !== undefined && { ko: f(st.ko), vi: f(st.vi) }),
       ...(st.text !== undefined && { text: f(st.text) }),
       ...(st.replies && { replies: st.replies.map(r => ({ ...r, ko: f(r.ko), vi: f(r.vi), note: f(r.note) })) }),
+      ...(st.picks && { picks: st.picks.map(p => ({ ...p, ko: f(p.ko), vi: f(p.vi) })) }),
       ...(st.accept && { accept: st.accept.map(f) }),
     })),
   };

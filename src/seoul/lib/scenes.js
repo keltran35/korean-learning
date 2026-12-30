@@ -37,6 +37,7 @@ export const pair = s => {
  *   Khung: Sáng · Nơi: ca-phe · Người: nv-cafe · Mở sau: 45 · Việc: Mua cà phê mang đi · Cần thân: minji 2 · Ngày: thường
  *   (tuỳ chọn: Cần cờ: mã cảnh đã từng chơi hoặc sự kiện trong CODE_FLAGS · Một lần: có (chơi xong một lần là thôi) · Tùy chọn: có (việc không bắt buộc))
  *   (Thời tiết: trời quang, mưa, tuyết (chỉ diễn ra những ngày như vậy) · Mới đây: mã / mã (một trong các sự kiện này xảy ra 1–3 ngày trước, mỗi lần xảy ra chỉ nhắc một lần))
+ *   (cảnh truyện: Chương: 2 (tự thành Một lần, Tùy chọn; thứ tự mở theo thứ tự trong file, xem story.js), kèm dòng `Nhật ký: …` ghi vào Sổ hành trình)
  *   (bản rút gọn cho người học Nhập môn thêm: Cấp: Nhập môn · Thay cho: mã cảnh Sơ cấp 1 cùng chỗ; Mở sau tính theo buổi Nhập môn)
  *   > nv-cafe: 어서 오세요. = Xin mời vào.      (nhân vật nói)
  *   * Bạn đưa thẻ.                              (lời dẫn)
@@ -45,6 +46,7 @@ export const pair = s => {
  *     Chấp nhận: 아메리카노 한 잔 주세요 / …       (cách nói khác cũng đúng khi tự gõ, nói)
  *   ~ 아메리카노 줘. = … | ghi chú                (hiểu được nhưng chưa hợp, vd. sai mức lịch sự)
  *   - 아메리카노예요. = … | ghi chú                (sai, người kia không hiểu, phải nói lại)
+ *   ? chon-a: 이야기하세요. = Hãy nói chuyện.       (rẽ nhánh thay cho + ~ -: câu nào cũng được, mã được ghi vào `seen`)
  * Trả về [{ id, name, slot, place, npc, after (buổi Sơ cấp 1, hoặc Nhập môn nếu lv = 0), lv (0 | 1), alt (cảnh được thay), task, need: { who, n } | null, days: 'thuong'|'cuoi'|'ca',
  *   steps: [{ type: 'say', who, ko, vi, replies: [{ kind: '+'|'~'|'-', ko, vi, note }], accept: [] } | { type: 'note', text }
  *   | { type: 'act', act }] }]. Câu có thể chứa chỗ điền {tên}, {giá}… (FILLS), thay bằng fillScene trước khi chơi.
@@ -56,7 +58,7 @@ export function parseScenes(md) {
     const line = raw.trim();
     let m;
     if ((m = raw.match(/^## Cảnh:\s*([a-z0-9-]+)\s*[–-]\s*(.+)$/))) {
-      sc = { id: m[1], name: m[2].trim(), slot: '', place: '', npc: '', after: 0, lv: 1, alt: '', kind: '', task: '', need: null, days: 'thuong', req: '', once: false, opt: false, sky: [], fresh: [], steps: [] };
+      sc = { id: m[1], name: m[2].trim(), slot: '', place: '', npc: '', after: 0, lv: 1, alt: '', kind: '', task: '', need: null, days: 'thuong', req: '', once: false, opt: false, sky: [], fresh: [], chapter: 0, diary: '', steps: [] };
       scenes.push(sc);
       last = null;
     } else if (/^## /.test(raw)) {
@@ -84,9 +86,12 @@ export function parseScenes(md) {
         else if (key === 'Mới đây') sc.fresh = val.split('/').map(x => x.trim()).filter(Boolean);
         else if (key === 'Một lần') sc.once = val === 'có' || '?';
         else if (key === 'Tùy chọn') sc.opt = val === 'có' || '?';
+        else if (key === 'Chương') { sc.chapter = Number(val) || -1; sc.once = true; sc.opt = true; }
       }
+    } else if ((m = line.match(/^Nhật ký:\s*(.+)$/))) {
+      sc.diary = m[1];
     } else if ((m = line.match(/^>\s*([a-z0-9-]+):\s*(.+)$/))) {
-      last = { type: 'say', who: m[1], ...pair(m[2]), replies: [], accept: [] };
+      last = { type: 'say', who: m[1], ...pair(m[2]), replies: [], accept: [], picks: [] };
       sc.steps.push(last);
     } else if ((m = line.match(/^!\s*([a-z0-9-]+)$/))) {
       sc.steps.push({ type: 'act', act: m[1] });
@@ -94,6 +99,8 @@ export function parseScenes(md) {
     } else if ((m = line.match(/^\*\s+(.+)$/))) {
       sc.steps.push({ type: 'note', text: m[1] });
       last = null;
+    } else if ((m = line.match(/^\?\s*([a-z0-9-]+):\s*(.+)$/)) && last) {
+      last.picks.push({ code: m[1], ...pair(m[2]) });
     } else if ((m = line.match(/^([+~-])\s+(.+)$/)) && last) {
       const [body, note = ''] = m[2].split(/\s\|\s/);
       last.replies.push({ kind: m[1], ...pair(body), note: note.trim() });
@@ -107,12 +114,15 @@ export function parseScenes(md) {
 /** Câu đáp hay nhất của một lượt (null nếu lượt đó không cần đáp). */
 export const bestReply = step => step.replies?.find(r => r.kind === '+') || null;
 
+/** Mọi mã rẽ nhánh (dòng `?`) trong các cảnh. */
+export const pickCodes = scenes => scenes.flatMap(s => s.steps.flatMap(st => (st.picks || []).map(p => p.code)));
+
 /**
  * Kiểm tra cảnh: mỗi lượt có đáp thì đúng 1 câu '+', có ít nhất 1 lựa chọn khác; khung, nơi, người hợp lệ.
  * `known`: { places: Set, people: Set }. Trả về danh sách lỗi (chuỗi), rỗng là ổn.
  */
 export function checkScenes(scenes, known) {
-  const errs = [], ids = new Set();
+  const errs = [], ids = new Set(), codes = pickCodes(scenes);
   for (const s of scenes) {
     const at = `Cảnh ${s.id}`;
     if (ids.has(s.id)) errs.push(`${at}: trùng mã`);
@@ -125,12 +135,14 @@ export function checkScenes(scenes, known) {
     if (s.lv < 0) errs.push(`${at}: Cấp chỉ ghi được "Nhập môn"`);
     if (s.kind === '?') errs.push(`${at}: Kiểu chỉ ghi được "email" hoặc "tin nhắn"`);
     if (s.alt && !scenes.some(x => x.id === s.alt && x.lv === 1)) errs.push(`${at}: Thay cho cảnh lạ "${s.alt}"`);
-    if (s.req && !CODE_FLAGS.includes(s.req) && !scenes.some(x => x.id === s.req)) errs.push(`${at}: Cần cờ lạ "${s.req}" (phải là mã cảnh hoặc ${CODE_FLAGS.join(', ')})`);
+    if (s.req && !CODE_FLAGS.includes(s.req) && !codes.includes(s.req) && !scenes.some(x => x.id === s.req)) errs.push(`${at}: Cần cờ lạ "${s.req}" (phải là mã cảnh hoặc ${CODE_FLAGS.join(', ')})`);
     if (s.req === s.id) errs.push(`${at}: Cần cờ chính cảnh này thì không bao giờ mở`);
     if (s.sky.includes('?')) errs.push(`${at}: Thời tiết chỉ ghi được "trời quang", "mưa", "tuyết"`);
     for (const f of s.fresh) if (!CODE_FLAGS.includes(f) && !scenes.some(x => x.id === f)) errs.push(`${at}: Mới đây lạ "${f}"`);
     if (s.once === '?') errs.push(`${at}: Một lần chỉ ghi được "có"`);
     if (s.opt === '?') errs.push(`${at}: Tùy chọn chỉ ghi được "có"`);
+    if (s.chapter < 0) errs.push(`${at}: Chương phải là số từ 1`);
+    if (s.chapter && !s.diary) errs.push(`${at}: cảnh truyện thiếu dòng Nhật ký`);
     if (!s.steps.some(st => st.replies?.length)) errs.push(`${at}: không có lượt nào để người chơi đáp`);
     const fills = JSON.stringify(s.steps).match(/\{[^{}"]+\}/g) || [];
     for (const f of new Set(fills)) if (!FILLS.includes(f.slice(1, -1))) errs.push(`${at}: chỗ điền lạ ${f}`);
@@ -139,6 +151,14 @@ export function checkScenes(scenes, known) {
       if (st.type !== 'say') continue;
       if (!known.people.has(st.who)) errs.push(`${at}: nhân vật "${st.who}" chưa có`);
       if (!st.vi) errs.push(`${at}: câu "${st.ko}" thiếu nghĩa`);
+      if (st.picks?.length) {
+        if (!s.chapter) errs.push(`${at}: chỉ cảnh truyện mới rẽ nhánh được`);
+        if (st.replies.length || st.picks.length < 2) errs.push(`${at}: lượt "${st.ko}" rẽ nhánh cần từ 2 dòng '?' và không có câu đáp khác`);
+        for (const p of st.picks) {
+          if (!p.vi) errs.push(`${at}: lựa chọn "${p.ko}" thiếu nghĩa`);
+          if (!p.code.startsWith('chon-') || codes.filter(c => c === p.code).length > 1) errs.push(`${at}: mã rẽ nhánh "${p.code}" phải bắt đầu bằng chon- và không trùng`);
+        }
+      }
       if (!st.replies.length) continue;
       const best = st.replies.filter(r => r.kind === '+');
       if (best.length !== 1) errs.push(`${at}: lượt "${st.ko}" phải có đúng 1 câu '+' (đang có ${best.length})`);
@@ -157,14 +177,15 @@ export function checkScenes(scenes, known) {
  * Cảnh chơi được: đã học tới buổi `after` (Sơ cấp 1; từ Sơ cấp 2 trở lên mở hết), đủ độ thân nếu cảnh cần.
  * Cảnh `Cần cờ` chỉ mở khi sự kiện đó đã xảy ra, cảnh `Một lần` đóng hẳn sau lần chơi đầu.
  * Cảnh `Thời tiết` chỉ mở đúng thời tiết đó, cảnh `Mới đây` chỉ mở 1–3 ngày sau sự kiện và chưa nhắc lại sự kiện đó.
+ * Cảnh truyện (`Chương`) chỉ mở khi là chuyện tiếp theo `story` (storyNext trong story.js).
  * `ctx`: { level ('cap-1'…), isDone(mã buổi), rel: { người: điểm }, seen: sự kiện đã xảy ra (flagsOf), date, weather: hôm nay }.
  */
-export function sceneOpen(s, { level = 'cap-1', isDone = () => false, rel = {}, seen = {}, date = '', weather = '' } = {}) {
+export function sceneOpen(s, { level = 'cap-1', isDone = () => false, rel = {}, seen = {}, date = '', weather = '', story = '' } = {}) {
   const n = Number(String(level).replace('cap-', '')) || 0;
   // Cảnh Nhập môn: mở theo buổi Nhập môn; người đã lên cấp cao hơn thì coi như đã học.
   const learned = s.lv === 0 ? n >= 1 || !s.after || isDone(`cap-0:${s.after}`)
     : n >= 2 || (n === 1 && (!s.after || isDone(`cap-1:${s.after}`)));
-  return learned && (!s.need || (rel[s.need.who] || 0) >= s.need.n) && (!s.req || !!seen[s.req]) && (!s.once || !seen[s.id])
+  return learned && (!s.chapter || story === s.id) && (!s.need || (rel[s.need.who] || 0) >= s.need.n) && (!s.req || !!seen[s.req]) && (!s.once || !seen[s.id])
     && (!s.sky?.length || s.sky.includes(weather)) && (!s.fresh?.length || s.fresh.some(f => isRecent(seen[f], date) && (!seen[s.id] || seen[s.id] === date || seen[f] > seen[s.id])));
 }
 

@@ -6,8 +6,9 @@
 - **Lộ trình riêng**: chọn kỹ năng muốn đào sâu (Phát âm, Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết) và số phút mỗi ngày; app chèn bài đào sâu vào đúng chỗ trong lộ trình
 - Mỗi buổi 5 phần: Ôn bài cũ → Bài giảng → Bài tập (câu trắc nghiệm ①②③④ chạm là chấm ngay, bài chia động từ gõ rồi chấm, làm sai thì từ trong câu được đưa vào Flashcard; bài khác xem đáp án tại chỗ) → Phản xạ → Flashcard
 - **Flashcard tự hẹn ngày ôn** (kiểu SM-2): học xong buổi là từ được thêm vào bộ thẻ
-- **Một năm ở Seoul**: thế giới ảo 3D luyện giao tiếp. Bạn tự đi lại, mua đồ, đi tàu, đi làm, cuối tuần đi chơi ở Seoul và nói chuyện bằng tiếng Hàn với mọi người; nơi và người mở dần theo bài đã học. Chi tiết: [content/huong-dan/seoul.md](content/huong-dan/seoul.md)
+- **Một năm ở Seoul**: thế giới ảo 3D luyện giao tiếp. Bạn tự đi lại, mua đồ, đi tàu, đi làm, cuối tuần đi chơi ở Seoul và nói chuyện bằng tiếng Hàn với mọi người; nơi và người mở dần theo bài đã học, có cốt truyện 6 chương. Chi tiết: [content/huong-dan/seoul.md](content/huong-dan/seoul.md)
 - **Luyện tập**: luyện viết tay Hangul (tô mẫu, thứ tự nét, chấm điểm) và 4 mini-game ôn bài đã học, mỗi game một kiểu chơi: Ôn nhanh (trắc nghiệm theo chủ đề: nghe từ, giá tiền, chia động từ, trợ từ, gọi món, giờ/tuổi/đếm, hoặc trộn), Lật thẻ ghép đôi, Xếp câu, Nghe chép chính tả
+- **Thi thử TOPIK**: đề Nghe và Đọc tự soạn, làm có giờ, chấm điểm ngay, thống kê theo dạng câu và giải thích từng câu (TOPIK I đủ 70 câu; TOPIK II rút gọn 40 câu, không có phần Viết)
 - **Tra cứu và sổ tay ngữ pháp**: tìm từ, nghĩa (có dấu hay không dấu) hoặc mẫu ngữ pháp trong giáo trình mọi cấp; sổ tay gom mọi mẫu ngữ pháp theo thứ tự học
 - **Giữ thói quen**: mục tiêu phút mỗi ngày, chuỗi ngày học, thử thách game hằng ngày, điểm tích lũy và danh hiệu, đổi điểm lấy ❄️ đóng băng chuỗi
 - Chạm vào chữ Hàn để nghe phát âm (giọng đọc có sẵn của máy)
@@ -31,7 +32,7 @@
 - *Hôm nay*: buổi học tiếp theo, số flashcard cần ôn, nút "Chơi 2 phút" (thử thách game hôm nay), chuỗi ngày học.
 - *Lộ trình*: toàn bộ buổi học và bài đào sâu của cấp đang học.
 - *Flashcard*: ôn các thẻ đến hạn, chấm Quên/Khó/Nhớ/Dễ.
-- *Luyện tập*: luyện viết tay, Một năm ở Seoul ([cách chơi](content/huong-dan/seoul.md)) và mini-game. Game chỉ dùng từ và ngữ pháp đã học (chủ đề Ôn nhanh mở dần: Chia động từ sau buổi chia 아요/어요, Trợ từ sau buổi 을/를, Gọi món và Giờ sau buổi số thuần Hàn/giờ giấc); từ trả lời sai được hẹn ôn lại ngay hôm nay; thời gian chơi tính vào số phút học.
+- *Luyện tập*: luyện viết tay, Một năm ở Seoul ([cách chơi](content/huong-dan/seoul.md)), thi thử TOPIK và mini-game. Game chỉ dùng từ và ngữ pháp đã học (chủ đề Ôn nhanh mở dần: Chia động từ sau buổi chia 아요/어요, Trợ từ sau buổi 을/를, Gọi món và Giờ sau buổi số thuần Hàn/giờ giấc); từ trả lời sai được hẹn ôn lại ngay hôm nay; thời gian chơi tính vào số phút học.
 - *Tôi*: đổi cấp/kỹ năng/số phút, thống kê 7 ngày, tài liệu, tra cứu, sổ tay ngữ pháp, sao lưu, báo lỗi, góp ý, mời chủ sốp ly cà phê ☕ và thông tin tác giả, phiên bản (cuối trang).
 
 **Báo lỗi, góp ý**
@@ -67,13 +68,13 @@ Muốn đóng góp? Đọc [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ```
 content/          Giáo trình (Markdown): mỗi cấp một thư mục (cap-0-nhap-mon/, cap-1-so-cap-1/…) gồm buổi học,
-                  bài đào sâu kỹ năng (30-…36-ky-nang-*.md) và đáp án; tai-lieu/ dùng chung; xep-lop/ đề test xếp lớp; huong-dan/ hướng dẫn sử dụng;
-                  the-gioi/ cảnh hội thoại và hàng trong cửa hàng của Một năm ở Seoul
+                  bài đào sâu kỹ năng (30-…36-ky-nang-*.md) và đáp án; tai-lieu/ dùng chung; xep-lop/ đề test xếp lớp; thi-thu/ đề thi thử TOPIK; huong-dan/ hướng dẫn sử dụng;
+                  the-gioi/ cảnh hội thoại, cốt truyện và hàng trong cửa hàng của Một năm ở Seoul
 src/
   main.js         Điểm khởi động
   app/            Điều phối: router.js (#hash), state.js (tiến độ, localStorage), content.js (nạp giáo trình), backup.js (sao lưu)
   lib/            Logic thuần, có test, chia theo miền
-    course/       Giáo trình, cấp độ, lộ trình, đáp án, bài tập tự chấm, test xếp lớp, tra cứu
+    course/       Giáo trình, cấp độ, lộ trình, đáp án, bài tập tự chấm, test xếp lớp, thi thử, tra cứu
     korean/       Hangul, thứ tự nét, chia động từ, trợ từ, đọc số
     progress/     Flashcard (SRS), nhật ký, chuỗi ngày học
     games/        Mini-game, Ôn nhanh, gọi món, nghe chép, điểm

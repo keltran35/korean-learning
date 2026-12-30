@@ -3,6 +3,7 @@ import { migrateDone } from '../lib/course/levels.js';
 import { buildPath, normalizeProfile } from '../lib/course/plan.js';
 import { addCards, grade, queue, isNew, dayKey, newPerDay, dueToday } from '../lib/progress/srs.js';
 import { cardsOf } from '../lib/course/course.js';
+import { cleanExams, emptyExams } from '../lib/course/exam.js';
 import { recordPlay, emptyGameStore, buyFreeze as buy, migrateBest, addPoints } from '../lib/games/score.js';
 import { dailyGame, lockReason, GAMES, numberScope } from '../lib/games/games.js';
 import { emptyWorld, cleanWorld } from '../seoul/lib/progress.js';
@@ -49,6 +50,8 @@ export const state = {
   game: (g => ({ ...emptyGameStore(), ...g, best: migrateBest(g?.best) }))(store.get('kh_game', {})),
   /** Một năm ở Seoul: { day, date, rel, m, plays, name, vi, look, cash, today } (xem src/seoul/lib/progress.js) */
   world: cleanWorld(store.get('kh_world', null)) || emptyWorld(),
+  /** Thi thử TOPIK: { cur: bài đang làm dở, log: các lần đã nộp } (xem src/lib/course/exam.js) */
+  exams: cleanExams(store.get('kh_thi', null)) || emptyExams(),
   /** Các ngày nghỉ vừa được đóng băng tự động lần mở app này (để báo cho người học). */
   frozenNow: [],
 };
@@ -57,6 +60,12 @@ export const state = {
 export function saveWorld(w) {
   state.world = w;
   store.set('kh_world', w);
+}
+
+/** Ghi bài thi thử. */
+export function saveExams(v) {
+  state.exams = v;
+  store.set('kh_thi', v);
 }
 
 /** Bối cảnh mở cảnh Seoul: cấp, buổi đã xong, độ thân, sự kiện đã xảy ra (đọc lại mỗi lần dùng, vì kh_world đổi trong lúc chơi). */

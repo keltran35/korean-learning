@@ -117,7 +117,21 @@ Mỗi ngày app chỉ đưa thêm một ít thẻ mới (5 thẻ với 15 phút,
 - Thứ tự chung: trên → dưới, trái → phải.
 - Trong một âm tiết: phụ âm đầu → nguyên âm → patchim.
 
-**🏙️ Một năm ở Seoul:** thế giới ảo để luyện nói như ngoài đời. Bạn vào vai một người Việt mới sang Seoul đi làm, tự đi lại, mua đồ, gọi món, đi tàu, nói chuyện với hàng xóm và đồng nghiệp; cuối tuần đi chợ, xem phim, ra sông Hàn. Mỗi ngày thật là một ngày ở Seoul, nơi và người mở dần theo bài đã học, người học Nhập môn có bản dễ. Cách chơi đầy đủ: [Hướng dẫn Một năm ở Seoul](seoul.md).
+**🏙️ Một năm ở Seoul:** thế giới ảo để luyện nói như ngoài đời, có cốt truyện 6 chương. Bạn vào vai một người Việt mới sang Seoul đi làm, tự đi lại, mua đồ, gọi món, đi tàu, nói chuyện với hàng xóm và đồng nghiệp; cuối tuần đi chợ, xem phim, ra sông Hàn. Mỗi ngày thật là một ngày ở Seoul, nơi và người mở dần theo bài đã học, người học Nhập môn có bản dễ. Cách chơi đầy đủ: [Hướng dẫn Một năm ở Seoul](seoul.md).
+
+**📝 Thi thử TOPIK:** làm đề Nghe và Đọc có giờ, chấm điểm ngay.
+
+| Đề | Nghe | Đọc | Hợp với |
+| --- | --- | --- | --- |
+| TOPIK I · Đề 1 | 30 câu, 40 phút | 40 câu, 60 phút | Đã học xong Sơ cấp 1–2 |
+| TOPIK II rút gọn · Đề 1 | 20 câu, 24 phút | 20 câu, 28 phút | Đang học Trung cấp (đề ở mức cấp 3–4, không có phần Viết) |
+
+- Thi cả hai phần, hoặc chỉ Nghe, chỉ Đọc. Mỗi đoạn nghe phát tối đa 2 lần, nên bấm **🔊 Nghe thử** trước khi bắt đầu để chắc máy có giọng tiếng Hàn.
+- Nút **‹** để tạm dừng: đồng hồ đứng lại, lần sau bấm **Làm tiếp**. Nút giữa (vd. 12/30 câu) mở bảng số câu để nhảy tới câu bất kỳ trong phần đang làm.
+- Hết giờ một phần thì app tự chuyển sang phần sau hoặc nộp bài. Đã sang phần Đọc thì không quay lại phần Nghe.
+- **Kết quả:** mỗi phần 100 điểm. Làm cả hai phần thì có cấp ước lượng: TOPIK I từ 80 điểm là cấp 1, 140 là cấp 2; TOPIK II rút gọn từ 80 là cấp 3, 100 là cấp 4 (chỉ để tham khảo). Bên dưới là số câu đúng theo từng dạng và phần xem lại có lời thoại, đáp án, giải thích.
+- App giữ 20 lần thi gần nhất để xem lại. Thời gian làm bài tính vào số phút học.
+- Đề do dự án tự soạn theo cấu trúc TOPIK, không phải đề thật; giọng đọc là giọng của máy.
 
 **4 mini-game**, mỗi game một kiểu chơi khác nhau (mỗi lượt khoảng 2 phút, chỉ dùng từ và ngữ pháp trong các buổi bạn đã học):
 

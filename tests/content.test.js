@@ -6,10 +6,12 @@ import { conjSegs, splitExercises } from '../src/lib/course/conj.js';
 import { parse, splitDay, pairsOf, exerciseIds, answersOf, PLAN } from '../src/lib/course/course.js';
 import { LEVELS, SKILLS, levelByDir } from '../src/lib/course/levels.js';
 import { parseQuiz } from '../src/lib/course/quiz.js';
+import { EXAMS, parseExam, checkExam } from '../src/lib/course/exam.js';
 import { splitMcq, mcqKeys } from '../src/lib/course/mcq.js';
 import { contentFiles, contentDir, levelDirs, loadDir } from './helpers/content.js';
 import { parseScenes, checkScenes } from '../src/seoul/lib/scenes.js';
 import { parseGreets, checkGreets } from '../src/seoul/lib/greets.js';
+import { parseChapters, storyScenes, storyNext, storyBook } from '../src/seoul/lib/story.js';
 import { parseGoods, checkGoods } from '../src/seoul/lib/goods.js';
 import { MAP, PHONE, WEEKEND_PLACES } from '../src/seoul/lib/map.js';
 import { PEOPLE } from '../src/seoul/art/people.js';
@@ -18,8 +20,8 @@ import { PLACES } from '../src/seoul/art/backdrops.js';
 const shared = parse(loadDir('tai-lieu'));
 
 describe('cấu trúc thư mục', () => {
-  it('content/ chỉ chứa thư mục tai-lieu/, xep-lop/, huong-dan/, the-gioi/ và thư mục của các cấp trong LEVELS', () => {
-    const allowed = new Set(['tai-lieu', 'xep-lop', 'huong-dan', 'the-gioi', ...LEVELS.map(l => l.dir)]);
+  it('content/ chỉ chứa thư mục tai-lieu/, xep-lop/, huong-dan/, the-gioi/, thi-thu/ và thư mục của các cấp trong LEVELS', () => {
+    const allowed = new Set(['tai-lieu', 'xep-lop', 'huong-dan', 'the-gioi', 'thi-thu', ...LEVELS.map(l => l.dir)]);
     const extra = readdirSync(contentDir).filter(f => !allowed.has(f) || !statSync(join(contentDir, f)).isDirectory());
     expect(extra, 'File để thẳng trong content/ sẽ không được app nạp').toEqual([]);
   });
@@ -227,6 +229,18 @@ describe('game chia động từ mở đúng buổi', () => {
   });
 });
 
+describe('đề thi thử', () => {
+  const files = readdirSync(join(contentDir, 'thi-thu')).map(f => f.replace(/\.md$/, ''));
+  it('mỗi file là một đề trong EXAMS', () => expect(files.sort()).toEqual(EXAMS.map(e => e.id).sort()));
+  it.each(EXAMS)('$name: đủ câu, đủ đáp án, có đoạn nghe/đọc', e => {
+    const p = parseExam(readFileSync(join(contentDir, 'thi-thu', `${e.id}.md`), 'utf8'));
+    expect(checkExam(p, e)).toEqual([]);
+    // Đáp án rải đều: không ký hiệu nào chiếm quá 35%.
+    const keys = [...p.nghe, ...p.doc].flatMap(g => g.qs.map(q => q.answer));
+    for (const k of [0, 1, 2, 3]) expect(keys.filter(x => x === k).length / keys.length, `đáp án ${k + 1}`).toBeLessThan(0.35);
+  });
+});
+
 describe('một năm ở Seoul', () => {
   const scenes = parseScenes(loadDir('the-gioi'));
   it('cảnh đúng định dạng, có hình cho mọi nơi và nhân vật', () => {
@@ -266,6 +280,31 @@ describe('một năm ở Seoul', () => {
     for (const s of scenes.filter(x => WEEKEND_PLACES.includes(x.place))) expect(s.days, s.id).toBe('cuoi');
     // Người học Nhập môn cần đủ món tên từ mượn để có danh sách mua.
     expect(goods['tien-loi'].filter(g => g.loan).length).toBeGreaterThanOrEqual(4);
+  });
+  it('cốt truyện: 6 chương liền nhau, đi hết được ở cả hai nhánh, buổi học không lùi', () => {
+    const chapters = parseChapters(loadDir('the-gioi')), story = scenes.filter(s => s.chapter);
+    expect(chapters.map(c => c.n)).toEqual([1, 2, 3, 4, 5, 6]);
+    for (const c of chapters) expect(c.intro && c.outro, c.name).toBeTruthy();
+    expect(story.map(s => s.chapter)).toEqual([...story.map(s => s.chapter)].sort((a, b) => a - b));
+    expect(story.map(s => s.after)).toEqual([...story.map(s => s.after)].sort((a, b) => a - b));
+    const ends = ['chon-o-lai', 'chon-theo-mo'].map(pick => {
+      const seen = {}, order = [];
+      for (let d = 1; d < 60; d++) {
+        const date = `2026-0${1 + Math.floor(d / 28)}-${String(1 + (d % 28)).padStart(2, '0')}`, id = storyNext(scenes, seen, date);
+        if (!id) break;
+        const s = scenes.find(x => x.id === id);
+        if (s.req?.startsWith('chon-')) expect(s.req).toBe(pick);
+        seen[id] = date; order.push(id);
+        if (s.steps.some(st => st.picks?.length)) seen[pick] = date;
+        expect(storyNext(scenes, seen, date)).toBe('');
+      }
+      expect(storyBook(chapters, scenes, seen).every(c => c.state === 'xong')).toBe(true);
+      return order;
+    });
+    expect(ends[0].length).toBe(ends[1].length);
+    expect(ends[0]).not.toEqual(ends[1]);
+    expect(new Set(ends.flat()).size).toBe(story.length);
+    expect(storyScenes(scenes, {}).length).toBe(story.length);
   });
   it('mỗi khung giờ có cảnh, cảnh mở theo buổi Sơ cấp 1 có thật', () => {
     for (const slot of ['sang', 'trua', 'chieu', 'toi']) expect(scenes.some(s => s.slot === slot), slot).toBe(true);

@@ -11,6 +11,7 @@ import { showReview } from '../views/learn/review.js';
 import { showTest } from '../views/me/test.js';
 import { showPractice } from '../views/practice/practice.js';
 import { showGame } from '../views/practice/game.js';
+import { showExam } from '../views/practice/exam.js';
 import { showGuide } from '../views/me/guide.js';
 import { showLookup, showGrammar } from '../views/learn/lookup.js';
 import { showSeoul } from '../seoul/view/index.js';
@@ -30,6 +31,7 @@ const ROUTES = [
   [/^review$/, () => showReview()],
   [/^practice$/, () => showPractice()],
   [/^game-([a-z]+(?:-[a-z]+)*)$/, m => showGame(m[1])],
+  [/^thi-thu(?:-(lam|xem-\d+))?$/, m => showExam(m[1])],
   [/^seoul(?:-([a-z0-9-]+))?$/, m => showSeoul(m[1] || '')],
   [/^huong-dan(?:-(seoul))?$/, m => showGuide(m[1])],
   [/^tra-cuu$/, () => showLookup()],

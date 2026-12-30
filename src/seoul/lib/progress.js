@@ -21,9 +21,10 @@ export const newToday = (date, list = []) => ({ date, t: START, loc: 'pho', x: M
  *   m: { cảnh: độ thạo 0–3 }, plays: số cảnh đã chơi, name/vi: tên nhân vật (Hàn/Việt), look: 'nu' | 'nam',
  *   cash: ví { mệnh giá: số tờ }, today: buổi sáng đang chơi (newToday) hoặc null,
  *   ended: ngày đã tới công ty/hết ngày lần đầu (để chơi lại không bị trừ độ thân nữa),
+ *   noi: { nơi đã tới: ngày đầu tiên }, tu: { tên đồ vật đã chạm (chữ Hàn): ngày đầu tiên },
  *   seen: { mã cảnh hoặc sự kiện CODE_FLAGS: ngày gần nhất xảy ra }, ontime: số ngày làm liền đi đúng giờ }
  */
-export const emptyWorld = () => ({ day: 0, date: null, rel: {}, m: {}, plays: 0, name: '란', vi: 'Lan', look: 'nu', cash: { ...START_CASH }, today: null, ended: null, seen: {}, ontime: 0 });
+export const emptyWorld = () => ({ day: 0, date: null, rel: {}, m: {}, plays: 0, name: '란', vi: 'Lan', look: 'nu', cash: { ...START_CASH }, today: null, ended: null, seen: {}, ontime: 0, noi: {}, tu: {} });
 
 /**
  * Hôm nay có được lương tuần không: là cuối tuần, chưa mở game ở cuối tuần này, và từ thứ 2 tới thứ 6 có ngày đi làm
@@ -49,7 +50,7 @@ export const replayDay = (w, list = []) => ({ ...w, today: newToday(w.date, list
 
 /**
  * Ghi kết quả một cảnh. `res`: { first (số lượt đáp đúng ngay lần đầu), total (số lượt cần đáp), rel: { người: ±n },
- * easy (đã bấm "Dễ hơn"), date (ghi vào `seen`) }. Độ thạo +1 khi đúng ngay ≥ 80% số lượt và không bấm Dễ hơn (tối đa 3), −1 khi dưới 50%.
+ * easy (đã bấm "Dễ hơn"), date (ghi vào `seen`), picks (mã rẽ nhánh đã chọn, cũng ghi vào `seen`) }. Độ thạo +1 khi đúng ngay ≥ 80% số lượt và không bấm Dễ hơn (tối đa 3), −1 khi dưới 50%.
  */
 export function finishScene(w, scene, res) {
   const s = { ...emptyWorld(), ...w, rel: { ...(w?.rel || {}) }, m: { ...(w?.m || {}) } };
@@ -57,7 +58,7 @@ export function finishScene(w, scene, res) {
   const cur = s.m[scene.id] || 0;
   s.m[scene.id] = ratio >= 0.8 && !res.easy ? Math.min(MASTERY_MAX, cur + 1) : ratio < 0.5 ? Math.max(0, cur - 1) : cur;
   addRel(s.rel, res.rel);
-  if (res.date) s.seen = { ...s.seen, [scene.id]: res.date };
+  if (res.date) s.seen = { ...s.seen, [scene.id]: res.date, ...Object.fromEntries((res.picks || []).map(c => [c, res.date])) };
   s.plays += 1;
   return s;
 }
@@ -69,6 +70,9 @@ function addRel(rel, d = {}) {
 
 /** Ghi một sự kiện do code xảy ra hôm `date` (xem CODE_FLAGS). */
 export const markSeen = (w, flag, date) => ({ ...w, seen: { ...(w.seen || {}), [flag]: date } });
+
+/** Ghi lần đầu tới một nơi (`noi`) hoặc chạm một đồ vật (`tu`) cho Sổ hành trình; đã có thì trả lại nguyên `w`. */
+export const keepFirst = (w, kind, key, date) => (w[kind]?.[key] ? w : { ...w, [kind]: { ...w[kind], [key]: date } });
 
 /** Đổi độ thân ngoài cảnh (vd. đi làm muộn). */
 export const bumpRel = (w, d) => { const rel = { ...w.rel }; addRel(rel, d); return { ...w, rel }; };
@@ -154,6 +158,8 @@ export function cleanWorld(v) {
   const words = a => (Array.isArray(a) ? a.filter(x => typeof x === 'string' && /^[가-힣 ]{1,12}$/.test(x)).slice(0, 12) : []);
   const cart = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {})
     .filter(([k, n]) => words([k]).length && Number.isInteger(n) && n > 0).slice(0, 12).map(([k, n]) => [k, Math.min(n, 99)]));
+  const dated = (o, ok) => Object.fromEntries(Object.entries(o && typeof o === 'object' && !Array.isArray(o) ? o : {})
+    .filter(([k, d]) => ok(k) && isDate(d)).slice(0, 500));
   const t = v.today;
   const today = t && typeof t === 'object' && isDate(t.date) && typeof t.loc === 'string' && key(t.loc) && MAP[t.loc] ? {
     date: t.date,
@@ -182,8 +188,9 @@ export function cleanWorld(v) {
     cash,
     today: today && today.date === v.date ? today : null,
     ended: isDate(v.ended) ? v.ended : null,
-    seen: Object.fromEntries(Object.entries(v.seen && typeof v.seen === 'object' && !Array.isArray(v.seen) ? v.seen : {})
-      .filter(([k, d]) => key(k) && isDate(d)).slice(0, 500)),
+    seen: dated(v.seen, key),
     ontime: int(v.ontime, 1000),
+    noi: dated(v.noi, k => key(k) && !!MAP[k]),
+    tu: dated(v.tu, k => words([k]).length > 0),
   };
 }

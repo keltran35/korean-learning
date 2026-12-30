@@ -33,6 +33,10 @@ export async function worldMarkdown() {
   return worldMd;
 }
 
+const examFiles = import.meta.glob('../../content/thi-thu/*.md', { query: '?raw', import: 'default' });
+/** Markdown một đề thi thử (mã đề là tên file), tải riêng khi mở đề. */
+export const examMarkdown = id => examFiles[`../../content/thi-thu/${id}.md`]();
+
 /** Cấp có nội dung hay chưa. */
 export const hasContent = id => levelDirs.includes(levelById(id)?.dir);
 

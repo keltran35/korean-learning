@@ -12,7 +12,7 @@
 
 Đọc [docs/kien-truc.md](docs/kien-truc.md) trước khi sửa phần chưa quen; game Seoul ở [docs/kien-truc-seoul.md](docs/kien-truc-seoul.md). Định dạng nội dung ở CONTRIBUTING.md.
 
-- `content/`: giáo trình Markdown, mỗi cấp một thư mục, tải lười; `the-gioi/` cảnh của Seoul, `huong-dan/` hướng dẫn người học, `tai-lieu/` dùng chung, `xep-lop/` đề xếp lớp.
+- `content/`: giáo trình Markdown, mỗi cấp một thư mục, tải lười; `the-gioi/` cảnh của Seoul, `huong-dan/` hướng dẫn người học, `tai-lieu/` dùng chung, `xep-lop/` đề xếp lớp, `thi-thu/` đề thi thử TOPIK.
 - `src/app/`: điều phối. `router.js` (màn hình theo `#hash`), `state.js` (tiến độ, khoá localStorage `kh_*`), `content.js` (nạp giáo trình), `backup.js` (sao lưu; thêm khoá tiến độ thì thêm vào `KEYS` và `checkBackup`).
 - `src/lib/`: logic thuần theo miền `course/`, `korean/`, `progress/`, `games/`. Không đụng DOM, ngày truyền qua tham số.
 - `src/ui/`: tiện ích giao diện dùng chung (`mdNode`, `toast`, `say`, `enter`/`onLeave`…).

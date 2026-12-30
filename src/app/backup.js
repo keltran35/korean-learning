@@ -1,13 +1,14 @@
 // Sao lưu / chuyển tiến độ giữa các máy: đóng gói các khoá localStorage thành file JSON
 // hoặc một "mã tiến độ" ngắn (nén + base64) để chép/dán. Hàm thuần, không đụng DOM.
 import { migrateDone, levelById } from '../lib/course/levels.js';
+import { cleanExams } from '../lib/course/exam.js';
 import { cleanGameStore } from '../lib/games/score.js';
 import { cleanWorld } from '../seoul/lib/progress.js';
 
 export const APP = 'han-ngu-30-phut';
 export const VERSION = 1;
 /** Các khoá được sao lưu (cài đặt hiển thị như giao diện sáng/tối không cần mang theo). */
-export const KEYS = ['kh_profile', 'kh_done', 'kh_ok', 'kh_slow', 'kh_srs', 'kh_log', 'kh_game', 'kh_world'];
+export const KEYS = ['kh_profile', 'kh_done', 'kh_ok', 'kh_slow', 'kh_srs', 'kh_log', 'kh_game', 'kh_world', 'kh_thi'];
 
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -49,6 +50,8 @@ export function checkBackup(obj) {
   if (game) data.kh_game = game;
   const world = cleanWorld(src.kh_world);
   if (world) data.kh_world = world;
+  const exams = cleanExams(src.kh_thi);
+  if (exams) data.kh_thi = exams;
   if (!Object.keys(data).length) throw new Error('Bản sao lưu không có dữ liệu tiến độ nào.');
 
   const at = typeof obj.at === 'string' && !isNaN(Date.parse(obj.at)) ? obj.at : null;

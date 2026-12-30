@@ -28,6 +28,7 @@ Giáo trình chia theo cấp độ. Mỗi cấp là một thư mục trong `cont
 | `cap-4-trung-cap-2/` | Trung cấp 2 (TOPIK II cấp 4), 84 buổi, cấu trúc như Sơ cấp 2 |
 | `tai-lieu/` | Tài liệu dùng chung mọi cấp: Đề TOPIK, Công cụ phản xạ |
 | `xep-lop/` | Ngân hàng câu hỏi bài test xếp lớp (quy ước soạn câu ghi ngay đầu file) |
+| `thi-thu/` | Đề thi thử TOPIK, mỗi file một đề (xem mục *Đề thi thử* bên dưới) |
 | `huong-dan/` | Hướng dẫn cho người học: `huong-dan.md` cả app (`#huong-dan`), `seoul.md` game Một năm ở Seoul (`#huong-dan-seoul`); sửa khi app thêm hoặc đổi tính năng |
 
 Danh sách cấp (tên, mô tả, tên thư mục) nằm trong `src/lib/course/levels.js`. Trong mỗi cấp, số `Ngày N` đếm lại từ 1. Cấp nào cũng phải có một mục `## Đáp án …` riêng.
@@ -121,9 +122,32 @@ Khung: Sáng · Nơi: ca-phe · Người: nv-cafe · Mở sau: 45 · Việc: Mua
 - Cuối tuần (`content/the-gioi/07-cuoi-tuan.md`, `08-song-han.md`): cảnh ở công viên, chợ, rạp phim, sông Hàn phải ghi `Ngày: cuối tuần`. Tin nhắn trên điện thoại nằm trong `PHONE` (`src/seoul/lib/map.js`). Chỗ điền riêng: `{đếm}`, `{đếm-sai}`, `{đếm-vi}` (giỏ có số lượng), `{giá-bớt}`, `{giá-bớt-số}` (giá đã bớt), `{món}`, `{món-vi}`, và cho vé phim `{phim}`, `{phim-vi}`, `{giờ}`, `{giờ-số}`, `{phòng}`, `{phòng-số}`, `{ghế}`, `{ghế-số}`. Code chỉ điền chúng ở đúng cảnh cần (cho-mua, ba-kim-nho-cho, an-vat, mua-ve). `{chuyện}`, `{chuyện-vi}`, `{chuyện-trống}`, `{chuyện-sai}` là việc người chơi đã làm cuối tuần rồi (câu mẫu trong `STORIES`, `src/seoul/lib/weekend.js`), dùng trong cảnh gặp người ở bản đồ.
 - `npm test` báo lỗi nếu cảnh sai định dạng, thiếu ghi chú, dùng nơi/nhân vật chưa có hình, chỗ điền hay hành động lạ.
 
+**Cốt truyện** (`content/the-gioi/09-cot-truyen.md`): mỗi chương mở bằng `## Chương: 1 – Tên`, đoạn văn ngay dưới là lời mở chương, dòng `Kết: …` là lời kết. Cảnh truyện là cảnh thường có thêm `Chương: 1` ở dòng thông tin (tự hiểu là một lần và tùy chọn) và dòng riêng `Nhật ký: …` (một câu tiếng Việt ngôi "tôi", hiện trong Sổ hành trình). Truyện đi theo thứ tự trong file, mỗi ngày một cảnh. Rẽ nhánh: sau câu `>` viết từ hai dòng `? chon-<mã>: 한국어 = nghĩa` thay cho câu đáp; cảnh của nhánh ghi `Cần cờ: chon-<mã>`. Mã cảnh truyện đặt ở đầu danh sách `scenes` của nhân vật trong `MAP`.
+
 Lời chào khi không còn chuyện gì để nói nằm ở mục `## Lời chào: <người>` (`content/the-gioi/06-loi-chao.md`): dòng `- 한국어 = nghĩa` là câu thường (mỗi người cần ít nhất một câu), dòng `- <mã>: 한국어 = nghĩa` chỉ nói 1–3 ngày sau khi cảnh `<mã>` (hoặc `giup-nhom`) xảy ra, nên đừng viết "hôm qua". Mã `quang`, `mua`, `tuyet` là thời tiết: câu đó chỉ nói vào ngày trời quang, mưa hoặc tuyết rơi. Trong cảnh và câu thường đừng khen hay chê thời tiết, vì hôm đó trời có thể đang mưa.
 
 Hàng bày trong cửa hàng và trên bảng menu nằm ở mục `## Hàng: <nơi>`, mỗi dòng `- 우유 = Sữa · 1.500 · tu-lanh` (chữ Hàn = nghĩa · giá won, bội của 100 · kệ). Kệ phải có trên bản đồ (`shelf` của điểm chạm, hoặc `look` cho bảng menu). Thêm `· mượn` ở cuối dòng nếu tên món là từ mượn (콜라, 바나나…): người học Nhập môn chỉ nhận danh sách mua từ các món này. Danh sách mua mỗi sáng lấy ngẫu nhiên 2 món của cửa hàng tiện lợi. Mục `## Hàng: quan-an` là bảng menu quán ăn trưa. `## Hàng: cho` có kệ `trai-cay`, `rau` (bán theo 개) và `an-vat`; thêm `· tuyết` cuối dòng thì món chỉ bán ngày tuyết rơi; `## Hàng: song-han` là mì và trứng (bán chung một phần); `## Hàng: rap-phim` có `ve` (tên phim, giá vé) và `bap` (bỏng ngô, nước). Đổi tên phim thì sửa cả bảng giờ chiếu vẽ trong `src/seoul/3d/places.js` và `src/seoul/art/map-art.js`.
+
+### Đề thi thử (`content/thi-thu/`)
+
+Mỗi đề một file, tên file là mã đề, khai báo trong `EXAMS` của `src/lib/course/exam.js` (số phút, số câu mỗi phần, mốc cấp). Tự soạn câu mới theo cấu trúc TOPIK, **không chép đề thật**.
+
+```
+## Phần: Nghe                          ← rồi tới "## Phần: Đọc"
+### [1~4] 다음을 듣고 … = Câu lệnh tiếng Việt
+**Câu 1:**
+🔊 남자: 학생이에요?                      ← 남자/여자 để đổi giọng; mỗi lượt lời một dòng
+① 네, 학생이에요. ② … ③ … ④ …
+Đáp án: ① | Giải thích bằng tiếng Việt.
+
+### [49~50] 다음을 읽고 … = Đọc đoạn sau rồi trả lời 2 câu hỏi.
+> Đoạn đọc chung đặt trước câu đầu tiên thì dùng cho cả nhóm (đoạn nghe 🔊 cũng vậy)
+**Câu 49:** Câu hỏi riêng của câu này
+```
+
+- Phần Nghe cần dòng `🔊`, phần Đọc cần dòng `>`. Số câu liền nhau từ phần Nghe sang phần Đọc. Chỗ được hỏi tới thì in đậm `**…**`.
+- Bốn lựa chọn khác nhau, chỉ một câu đúng, đáp án rải đều ①–④ (test báo lỗi khi một ký hiệu chiếm từ 35%).
+- Đề đã phát hành thì không đổi thứ tự câu hay lựa chọn: bài đã nộp của người học lưu theo số câu và vị trí lựa chọn.
 
 ## Sửa code
 

@@ -31,6 +31,18 @@ Thế giới ảo để luyện nói như ngoài đời. Bạn vào vai một ng
 - **Chưa muốn nói chuyện:** bấm **✕** ở góc hộp hội thoại, tin nhắn hoặc email (máy tính: phím Esc) để đóng. Việc đó vẫn còn, chạm lại để nói từ đầu, không bị trừ điểm hay độ thân. Đã trả tiền, hẹn giờ hoặc in tài liệu rồi thì nút ✕ ẩn đi, bạn nói nốt vài câu cho xong.
 - Câu bạn đáp chưa tốt, món mua nhầm hoặc còn thiếu được thêm vào Flashcard và hẹn ôn hôm nay. Thời gian chơi tính vào số phút học.
 
+## Cốt truyện và Sổ hành trình
+
+Ngoài các việc hằng ngày, game có một câu chuyện dài **6 chương, 18 chuyện**: từ lúc bạn vừa sang Seoul, lỡ lời với trưởng nhóm, học nấu canh kimchi với bà Kim, tới buổi thuyết trình đầu tiên bằng tiếng Hàn.
+
+- **Tìm chuyện tiếp theo:** ai có dấu **📖** trên đầu thì đang có chuyện. Bấm 📋, thẻ **📔 Sổ hành trình** ở đầu menu ghi rõ gặp ai, ở đâu, buổi nào, hoặc còn thiếu điều kiện gì.
+- **Mỗi ngày một chuyện.** Chơi xong thì mai câu chuyện mới tiếp tục. Không vào game hôm nào cũng không lỡ, truyện chờ bạn.
+- **Mở theo bài đã học (Sơ cấp 1):** chương 1 sau buổi 33, chương 2 sau buổi 51, chương 3 sau buổi 59, 65 và 72, chương 4–6 sau buổi 72. Có chuyện cần thân đủ với người đó (bà Kim ❤️ 2, trưởng nhóm ❤️ 2, Minji ❤️ 3). Người học Sơ cấp 2 trở lên chỉ cần độ thân.
+- **Rẽ nhánh:** ở chương 4, Minji hỏi ý kiến bạn. Câu nào cũng được, không chấm đúng sai, nhưng chuyện sau đó và một cảnh ở chương 6 sẽ khác.
+- **Xong mỗi chương** được thêm 30 điểm.
+
+**📔 Sổ hành trình** có 4 trang: **Truyện** (nhật ký từng chuyện đã xảy ra), **Người quen** (độ thân ❤️ với từng người), **Nơi đã đến** (11 nơi) và **Từ** (tên đồ vật bạn đã chạm quanh mình, bấm để nghe lại).
+
 ## Tiền, giờ giấc và điểm
 
 - **Trả tiền mặt:** nhân viên đọc giá bằng tiếng Hàn (vd. 사천오백 원), bạn tự chạm các tờ tiền, đồng xu trong ví để đưa. Đưa thiếu thì nhân viên báo còn thiếu bao nhiêu; đưa đủ thì được thối lại tiền lẻ. Đưa vừa đủ được 10 điểm, đưa hợp lý (không thừa tờ nào) 5 điểm. Ví lúc mới sang có 50.000원, mỗi ngày mới được nạp thêm 25.000원.

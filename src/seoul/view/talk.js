@@ -20,7 +20,7 @@ const AGAIN = ['네? 다시 한번 말해 주세요.', 'Dạ? Bạn nói lại �
  */
 export function talk(box, sc, { mode: m0, onMood = () => {}, onTime = () => {}, onReply = () => {}, onAct, onClose, onEnd }) {
   let mode = m0, easy = false;
-  const res = { first: 0, total: sc.steps.filter(s => s.replies?.length).length, rude: 0, missed: [] };
+  const res = { first: 0, total: sc.steps.filter(s => s.replies?.length).length, rude: 0, missed: [], picks: [] };
   let i = -1, tries = 0, busy = false, stopMic = null, showVi = false, dead = false, mood = 'bt', who = sc.npc, note = '';
   // Lựa chọn đã loại (chọn sai) và thứ tự lựa chọn của từng lượt.
   const gone = new Set(), orders = new Map();
@@ -74,7 +74,7 @@ export function talk(box, sc, { mode: m0, onMood = () => {}, onTime = () => {}, 
     tipBox.innerHTML = '';
     const st = stepNow();
     if (!st) { dead = true; return onEnd({ ...res, easy, mode }); }
-    if (st.type === 'note') { note = st.text; return next(); }
+    if (st.type === 'note') { note = [note, st.text].filter(Boolean).join(' '); return next(); }
     const n = $('.tk-note');
     n.hidden = !note;
     n.textContent = note;
@@ -84,12 +84,27 @@ export function talk(box, sc, { mode: m0, onMood = () => {}, onTime = () => {}, 
     setMood('bt');
     showLine(st.who, st.ko, st.vi);
     say(st.ko);
+    if (st.picks?.length) return drawPicks(st);
     if (!st.replies.length) {
       // Lời nói không cần đáp: hành động ngay sau đó (vd. trả tiền) thì mở luôn, giữ câu (giá tiền) trên màn hình.
       if (sc.steps[i + 1]?.type === 'act') { i++; act(sc.steps[i]); } else nextBtn();
       return;
     }
     drawAsk();
+  };
+
+  /** Rẽ nhánh: câu nào cũng được nên luôn hiện nghĩa và không chấm. */
+  const drawPicks = st => {
+    inp.innerHTML = `<p class="sw-want">💭 Câu nào cũng được. Hãy chọn điều bạn thật sự nghĩ:</p>
+      <div class="sw-opts">${st.picks.map((p, k) => `<button class="choice" type="button" data-k="${k}"><span class="gm-ko">${esc(p.ko)}</span><small>${esc(p.vi)}</small></button>`).join('')}</div>`;
+    inp.querySelectorAll('[data-k]').forEach(b => (b.onclick = () => {
+      if (busy) return;
+      const p = st.picks[+b.dataset.k];
+      res.picks.push(p.code);
+      onReply(p.ko, false);
+      setMood('vui');
+      goOn();
+    }));
   };
 
   const drawAsk = () => {

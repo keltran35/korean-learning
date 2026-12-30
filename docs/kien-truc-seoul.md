@@ -11,10 +11,11 @@
 | `lib/money.js`, `lib/goods.js` | Ví tiền mặt; hàng và danh sách mua |
 | `lib/scenes.js`, `lib/greets.js`, `lib/names.js` | Cảnh hội thoại và điều kiện mở; lời chào; chỗ điền `{tên}`, `{giá}` |
 | `lib/reply.js`, `lib/progress.js` | Cách đáp và chấm câu; tiến độ `kh_world`, việc trong ngày, độ thân, `cleanWorld` |
+| `lib/story.js` | Cốt truyện 6 chương, dữ liệu 4 trang Sổ hành trình |
 | `lib/weekend.js` | Chợ, rạp phim, hẹn Minji, sông Hàn, chuyện đầu tuần |
 | `art/` | SVG: `people.js` nhân vật, `backdrops.js` nền, `map-art.js` bản đồ phẳng; `weather.js` mưa tuyết |
 | `3d/` | `stage.js` sân khấu, `figure.js` nhân vật, `light.js` ánh sáng, `kit.js` bộ dựng khối, `parts.js` mảnh ghép, `props.js` từng loại đồ vật (`BUILD`), `places.js` từng nơi (`PLACES_3D`) |
-| `view/` | `index.js` vào game, `data.js` nạp dữ liệu, `name-form.js` đặt tên, `town.js` màn game, `talk.js` hội thoại |
+| `view/` | `index.js` vào game, `data.js` nạp dữ liệu, `name-form.js` đặt tên, `town.js` màn game, `talk.js` hội thoại, `book.js` HTML Sổ hành trình |
 
 ## Bản đồ và đồ vật
 
@@ -47,6 +48,14 @@
 - Thời tiết `weatherOf(ngày)` + `WEATHER` suy từ ngày, không lưu.
 - Việc tùy chọn `opt` không tính vào số đỏ và không bị đánh dấu lỡ.
 - Làm thêm thứ 3, 5 (`askOvertime` trong view, `did['tang-ca-hoi']`/`['tang-ca']`).
+
+## Cốt truyện và Sổ hành trình
+
+- Nội dung ở `content/the-gioi/09-cot-truyen.md`: `## Chương: N – Tên` (`parseChapters`) và các cảnh có dòng `Chương: N` (`scene.chapter`, tự thành một lần + tùy chọn, có `diary`). Thứ tự truyện là thứ tự trong file.
+- `storyNext(scenes, seen, ngày)` trả mã cảnh truyện duy nhất được mở hôm đó ('' nếu hôm nay đã chơi một cảnh). View đưa vào `ctx.story`, `sceneOpen` chỉ mở cảnh có `chapter` khi `ctx.story === scene.id`; các điều kiện khác (`Mở sau`, `Cần thân`, `Cần cờ`) vẫn xét như cảnh thường. Trong `MAP`, mã cảnh truyện đứng đầu danh sách `scenes` để được nói trước.
+- Rẽ nhánh: dòng `? mã: 한국어 = nghĩa` thành `step.picks`; `talk()` trả `res.picks`, `finishScene` ghi mã vào `seen` như một cờ. `storyScenes` bỏ các cảnh `Cần cờ` thuộc nhánh không chọn.
+- `kh_world.noi` { mã nơi: ngày đến lần đầu }, `kh_world.tu` { từ đã chạm: ngày } ghi bằng `keepFirst`; người chơi cũ chưa có `noi` thì `placesOf` suy từ cảnh đã chơi. Bốn trang: `storyBook`, `friendsOf`, `placesOf`, `wordsOf`; lời chỉ đường `storyHint`.
+- Xong cảnh cuối chương cộng `CHAPTER_POINTS` (town.js).
 
 ## Người học Nhập môn, cảnh sắp mở
 

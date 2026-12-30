@@ -115,9 +115,10 @@ describe('sao lưu', () => {
     kh_log: { '2026-03-01': { m: 30, c: 1, n: 1, d: 1 } },
     kh_game: { best: { 'on-nhanh': 120 }, plays: 2, daily: '2026-03-01', xp: 240, coins: 40, freezes: 1 },
     kh_world: {
-      day: 3, date: '2026-03-01', ended: '2026-03-01', seen: { 'di-dao-minji': '2026-02-28' }, ontime: 2, rel: { minji: 2 }, m: { 'ca-phe': 1 }, plays: 7, name: '마이', vi: 'Mai', look: 'nu', cash: { 10000: 2, 500: 1 },
+      day: 3, date: '2026-03-01', ended: '2026-03-01', seen: { 'di-dao-minji': '2026-02-28' }, ontime: 2, noi: { pho: '2026-12-20' }, tu: { '나무': '2026-12-21' }, rel: { minji: 2 }, m: { 'ca-phe': 1 }, plays: 7, name: '마이', vi: 'Mai', look: 'nu', cash: { 10000: 2, 500: 1 },
       today: { date: '2026-03-01', t: 480, loc: 'tien-loi', x: 200, y: 300, list: ['우유', '빵'], bag: ['우유'], cho: { 사과: 2 }, da: { 귤: 3 }, hen: 780, ve: { p: '우주 식당', t: 800, h: 2, r: '다', s: 4 }, did: { chao: true }, cup: 1, end: false, pts: 30 },
     },
+    kh_thi: { cur: { id: 'topik-1-de-1', parts: ['nghe', 'doc'], part: 'doc', left: 1200, page: 3, ans: { 1: 0, 31: 2 }, plays: { 1: 2 } }, log: [{ id: 'topik-1-de-1', date: '2026-02-20', parts: ['doc'], ans: { 31: 0 } }] },
     kh_theme: 'dark',
   };
   const b = makeBackup(k => ls[k], new Date('2026-03-01T10:00:00Z'));

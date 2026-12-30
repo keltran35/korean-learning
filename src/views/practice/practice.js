@@ -17,6 +17,8 @@ export function showPractice() {
     <p class="lead">Viết tay và chơi game. Game dùng từ, câu và ngữ pháp trong các buổi bạn đã học. Từ nào trả lời sai sẽ được hẹn ôn lại trong Flashcard.</p>
     <a class="gm-card gm-write" href="#write-${daySlug(today())}"><span class="gm-ic">✍️</span>
       <span><b>Luyện viết</b><small>Tô chữ theo mẫu, xem thứ tự nét, viết nhớ và chấm điểm.</small></span></a>
+    <a class="gm-card gm-write" href="#thi-thu"><span class="gm-ic">📝</span>
+      <span><b>Thi thử TOPIK</b><small>Đề Nghe và Đọc có giờ, chấm điểm ngay, giải thích từng câu.</small>${state.exams.cur ? '<em>Có bài đang làm dở</em>' : ''}</span></a>
     <h2>Game</h2>
     <a class="gm-card gm-feature" href="#seoul"><span class="gm-ic">🏙️</span>
       <span><b>Một năm ở Seoul</b><small>Tự đi lại trong một khu phố ở Seoul: chào hàng xóm, vào cửa hàng tìm đồ theo nhãn tiếng Hàn, tự đếm tiền trả, gọi cà phê, kịp giờ xuống ga đi làm.</small><em>${profile().level === 'cap-0' ? 'Bản dễ cho Nhập môn: tìm biển hiệu, chào hỏi, mua đồ' : 'Mỗi ngày thật là một ngày ở Seoul'}</em></span></a>

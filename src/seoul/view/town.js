@@ -11,7 +11,7 @@ import {
   showTimes, marketList, cartMissing, cartVi, EARLY, cartTotal, QTY_MAX, haggle, addCart, cartKo, nextShow, seatOf, timeKo, ramenOrder, RAMEN, LATE,
   wishFilm, SEAT_ROWS, SEAT_COLS, FILM_LEN, weekendStory, meetTimes,
 } from '../lib/weekend.js';
-import { weekPayDue, startDay, markSeen, dayTasks, talkScene, bumpRel, endMorning, relChange, finishScene, scenePoints, replayDay } from '../lib/progress.js';
+import { weekPayDue, startDay, markSeen, dayTasks, talkScene, bumpRel, endMorning, relChange, finishScene, scenePoints, replayDay, keepFirst } from '../lib/progress.js';
 import { nameFills, fillText, fillScene } from '../lib/names.js';
 import { playerDef, PEOPLE } from '../art/people.js';
 import { clockText, present, WORK, slotAt, OFF, MIDNIGHT, WALK, START, COST, LUNCH, BACK, workUntil } from '../lib/clock.js';
@@ -26,12 +26,15 @@ import { thingAt } from '../lib/objects.js';
 import { sino } from '../../lib/korean/numbers.js';
 import { greetFor } from '../lib/greets.js';
 import { talk } from './talk.js';
+import { bookCard, bookHtml, chapterAfter, chapterIntro } from './book.js';
+import { storyNext } from '../lib/story.js';
 import { modeFor } from '../lib/reply.js';
 import { canListen } from '../../ui/listen.js';
 
 // ---- Khu phố (màn game toàn màn hình)
 
 const EMO = { vui: '😊', ngac: '❓', buc: '💢' }; // biểu tượng cạnh đầu người vừa đổi tâm trạng
+const CHAPTER_POINTS = 30;
 const SPEED = 150; // đơn vị bản đồ mỗi giây thật
 // Việc tìm biển hiệu cho người học Nhập môn: mở sau buổi patchim (11), mỗi sáng tìm 2 biển.
 const SIGN_AFTER = 11, SIGN_N = 2;
@@ -44,6 +47,8 @@ const blockedAt = (loc, x, y) => !Number.isFinite(x) || !Number.isFinite(y) || b
 
 export function town() {
   const date = today0(), weekend = isWeekend(date), ctx = Object.assign(worldCtx(), { date, weather: weatherOf(date) });
+  // Chuyện tiếp theo của cốt truyện (mỗi ngày một chuyện), đọc lại mỗi lần vì `seen` đổi trong lúc chơi.
+  Object.defineProperty(ctx, 'story', { enumerable: true, get: () => storyNext(scenes, ctx.seen, date) });
   const season = seasonOf(date), seasonName = SEASON_NAMES[season], weather = ctx.weather, sky = WEATHER[weather];
   // Người học Nhập môn gặp bản rút gọn của cảnh (nếu có), mua món tên từ mượn và có thêm việc tìm biển hiệu.
   const level = Number(String(ctx.level).replace('cap-', '')) || 0;
@@ -73,6 +78,7 @@ export function town() {
   // Buổi sáng đang chơi: sửa tại chỗ rồi ghi bằng save().
   const T = { cho: {}, da: {}, hen: 0, ve: null, ...state.world.today, did: { ...state.world.today.did } };
   if (!MAP[T.loc]) T.loc = 'pho';
+  saveWorld(keepFirst(state.world, 'noi', T.loc, date));
   if (blockedAt(T.loc, T.x, T.y)) [T.x, T.y] = MAP[T.loc].start;
   const save = (w = state.world) => saveWorld({ ...w, today: { ...T, bag: [...T.bag], did: { ...T.did } } });
   const fills = (extra = {}) => ({ ...nameFills(state.world.name, state.world.vi), ...extra });
@@ -89,7 +95,7 @@ export function town() {
     phim: open('mua-ve'), hen: T.hen ? clockText(T.hen) : '',
     // Cảnh một lần vừa chơi hôm nay vẫn hiện (đã xong) dù từ giờ đã đóng.
     scenes: placedIds.map(sceneOf).filter(s => s && sceneToday(s) && (sceneOpen(s, ctx) || T.did[s.alt || s.id]))
-      .map(s => ({ id: s.alt || s.id, task: s.task, slot: s.slot, kind: s.kind, opt: s.opt, errand: s.steps.some(st => st.act === 'in') })),
+      .map(s => ({ id: s.alt || s.id, task: s.chapter ? `📖 ${s.task}` : s.task, slot: s.slot, kind: s.kind, opt: s.opt, errand: s.steps.some(st => st.act === 'in') })),
   }, weekend, goodVi);
 
   view().innerHTML = `<div class="sw-game" id="swGame">
@@ -258,11 +264,15 @@ export function town() {
     if (in3d()) stage.people(npcs.map(s => ({ id: s.id, who: whoOf(s), x: s.pos[0], y: s.pos[1], mood: mood[whoOf(s)] || 'bt' })));
     items = in3d() ? [] : [...props, ...npcs.map(s => ({ y: s.pos[1], svg: walker(whoOf(s), s.pos[0], s.pos[1], { mood: mood[whoOf(s)] || 'bt' }) }))].sort((a, b) => a.y - b.y);
     split = -1;
-    // 💬 trên đầu người còn chuyện để nói lúc này, 📧 ở bàn có việc mới, 📄 khi có tài liệu chờ lấy/đưa, 🔔 khi có đồ chờ lấy.
+    // 💬 trên đầu người còn chuyện để nói lúc này (📖 nếu là cốt truyện), 📧 ở bàn có việc mới, 📄 khi có tài liệu chờ lấy/đưa, 🔔 khi có đồ chờ lấy.
     const part = slotAt(T.t);
     // Vừa vui, không hiểu hay phật ý thì hiện biểu tượng cảm xúc thay cho 💬.
     const feel = s => EMO[mood[whoOf(s)]];
-    const marks = npcs.filter(s => !feel(s) && !s.staff && (s.hen ? !T.did['gap-minji'] || afterFilm() : talkScene(scenes, s.scenes, { ...ctx, weekend }, T.did, part))).map(s => [s.pos[0], s.pos[1] - headY(), '💬']);
+    const now = { ...ctx, weekend };
+    const marks = npcs.filter(s => !feel(s) && !s.staff).flatMap(s => {
+      const sc = s.hen ? (!T.did['gap-minji'] || afterFilm()) && {} : talkScene(scenes, s.scenes, now, T.did, part);
+      return sc ? [[s.pos[0], s.pos[1] - headY(), sc.chapter ? '📖' : '💬']] : [];
+    });
     for (const s of npcs) if (feel(s)) marks.push([s.pos[0] + 16, s.pos[1] - headY() + 6, feel(s)]);
     for (const s of all) {
       if (s.kind === 'train' && weekend && s.lines) marks.push([s.at[0], s.at[1] - 24, '🚇']);
@@ -381,6 +391,7 @@ export function town() {
     // Hiện ngay trên chỗ chạm, không chui dưới thanh trên.
     bubble('vat', wx, Math.max(wy - 12, camXY[1] + vw.top + 72 * scale), `<span class="gm-ko">${esc(t.ko)}</span><small class="sw-bvi">${esc(t.vi)}</small>${state.srs[t.ko] ? '<small class="sw-has">✓ Đã có trong Flashcard</small>' : `<button class="sw-add" type="button" data-ko="${esc(t.ko)}" data-vi="${esc(t.vi)}">＋ Flashcard</button>`}`, { cls: 'thing', ms: 5000 });
     say(t.ko);
+    if (!state.world.tu?.[t.ko]) saveWorld(keepFirst(state.world, 'tu', t.ko, date));
   };
   bubs.addEventListener('click', e => {
     const b = e.target.closest('.sw-add');
@@ -477,11 +488,24 @@ export function town() {
         <ul class="sw-tasks">${list.map(t => `<li class="${[t.done ? 'done' : !t.opt && i < now && !T.end ? 'miss' : '', t.opt ? 'opt' : ''].join(' ').trim()}">${t.done ? '✅' : t.opt ? '☆' : i < now ? '⏭️' : '⬜'} ${esc(t.vi)}${t.opt ? ' <small>(tùy chọn)</small>' : ''}</li>`).join('')}</ul>`;
     }).join('');
   };
+  // Menu bên phải có hai mặt: Việc hôm nay, hoặc Sổ hành trình đang mở ở trang `bookPage`.
+  let bookPage = '';
+  drawer.addEventListener('click', e => {
+    const page = e.target.closest('[data-page]')?.dataset.page;
+    if (page !== undefined || e.target.closest('#swBookBack')) { bookPage = page || ''; drawDrawer(); drawer.scrollTop = 0; }
+  });
   function drawDrawer() {
+    drawer.setAttribute('aria-label', bookPage ? 'Sổ hành trình' : 'Việc hôm nay');
+    if (bookPage) {
+      drawer.innerHTML = bookHtml(bookPage, state.world, ctx, fills());
+      $('#swDClose').onclick = closeDrawer;
+      return;
+    }
     drawer.innerHTML = `<div class="sw-dhead"><h2>📋 Việc hôm nay</h2><button class="sw-x" type="button" id="swDClose" aria-label="Đóng">✕</button></div>
       <p class="sw-dsub">${esc(dayName(date))} · ngày ${state.world.day} ở Seoul · ${seasonName} · ${sky.icon} ${sky.vi.toLowerCase()}</p>
       ${fresh && T.t === START ? `<p class="sw-tip ok">💰 Ngày mới ở Seoul: ví được nạp ${won(cashTotal(DAILY_CASH))}${paid ? `, thêm ${won(cashTotal(WEEK_PAY))} lương tuần vì tuần này bạn có đi làm` : ''}.</p>` : ''}
       ${T.t === START && !T.end ? `<p class="sw-tip ok">${weekend ? `Cuối tuần rồi, muốn đi đâu tùy bạn! Xuống ga 강남, lên tàu 주말 노선 để tới công viên, chợ, rạp phim hoặc sông Hàn (đẹp nhất buổi tối). Muốn thời gian trôi nhanh thì về nhà nghỉ hoặc ngồi ghế.${open('di-dao-minji') ? ' Buổi sáng Minji thường đi dạo ở công viên.' : ''}` : `Chào buổi sáng, ${esc(state.world.vi)}! 9:00 phải có mặt ở công ty: xuống ga 강남 bên kia đường, đi tàu 1 ga tới 역삼.`}</p>` : ''}
+      ${bookCard(ctx)}
       ${tasksHtml()}
       ${bagHtml()}
       ${soonHtml()}
@@ -489,7 +513,7 @@ export function town() {
       <p><a class="btn" href="#huong-dan-seoul">📖 Cách chơi</a></p>`;
     $('#swDClose').onclick = closeDrawer;
   }
-  function openDrawer() { drawDrawer(); drawer.hidden = false; $('#swShade').hidden = false; }
+  function openDrawer() { bookPage = ''; drawDrawer(); drawer.hidden = false; $('#swShade').hidden = false; }
   function closeDrawer() { drawer.hidden = true; $('#swShade').hidden = true; }
   $('#swTasksBtn').onclick = () => (drawer.hidden ? openDrawer() : closeDrawer());
   $('#swShade').onclick = closeDrawer;
@@ -857,7 +881,7 @@ export function town() {
     T.x = x; T.y = y;
     dir = to === 'pho' || to === 'pho-cty' ? 'down' : 'up';
     addTime(0.5);
-    save();
+    save(keepFirst(state.world, 'noi', to, date));
     clearBubbles();
     drawPlace();
     drawMe();
@@ -1048,7 +1072,8 @@ export function town() {
     locked = true; path = []; keys.clear();
     closeDrawer();
     clearBubbles();
-    const filled = fillScene(sc, fills(extra));
+    const intro = chapterIntro(sc);
+    const filled = fillScene(intro ? { ...sc, steps: [{ type: 'note', text: intro }, ...sc.steps] } : sc, fills(extra));
     const npcId = sc.npc;
     addTime(COST.talk);
     openSheet('talk', '<div class="sw-talkbox"></div>');
@@ -1106,9 +1131,10 @@ export function town() {
     const before = state.world.m[sc.id] || 0;
     T.did[sc.alt || sc.id] = true;
     after();
-    save(finishScene(state.world, sc, { first: res.first, total: res.total, rel: { [sc.npc]: d }, easy: res.easy, date }));
+    save(finishScene(state.world, sc, { first: res.first, total: res.total, rel: { [sc.npc]: d }, easy: res.easy, date, picks: res.picks }));
     const after2 = state.world.m[sc.id] || 0;
-    const pts = scenePoints(res, res.easy ? 'chon' : res.mode);
+    const chap = sc.chapter ? chapterAfter(sc, ctx.seen) : null, closed = chap?.state === 'xong';
+    const pts = scenePoints(res, res.easy ? 'chon' : res.mode) + (closed ? CHAPTER_POINTS : 0);
     points(pts);
     refresh();
     const missed = res.missed.filter(Boolean);
@@ -1119,6 +1145,8 @@ export function town() {
       <p><b>${res.first}/${res.total}</b> câu đáp ngay · +${pts} điểm</p>
       <p>${esc(p.name)}: ${d > 0 ? '❤️ thân hơn' : d < 0 ? '💔 hơi phật ý vì cách nói' : 'không đổi'}${after2 > before ? ' · ⭐ Thạo hơn, lần sau khó hơn một bậc' : after2 < before ? ' · lần sau dễ hơn một bậc' : ''}</p>
       ${missed.length ? `<ul class="gm-miss">${missed.map(r => `<li><button class="ko" type="button" data-say="${esc(r.ko)}">${esc(r.ko)}</button> <span>${esc(r.vi)}</span></li>`).join('')}</ul><p class="hint">Câu nên nhớ đã vào Flashcard.</p>` : ''}
+      ${closed ? `<p class="sw-tip ok"><b>📖 Xong chương ${chap.n}: ${esc(chap.name)}</b> (+${CHAPTER_POINTS} điểm)<br>${esc(chap.outro)}</p>` : ''}
+      ${chap ? `<p class="hint">Đã ghi vào 📔 Sổ hành trình.${chap.more ? ' Mai câu chuyện tiếp tục.' : ''}</p>` : ''}
       <div class="acts"><button class="btn pri" type="button" id="swOn">Đi tiếp ›</button></div></div>`);
     $('#swOn').onclick = () => { locked = false; closeSheet(); drawNpcs(); };
   }

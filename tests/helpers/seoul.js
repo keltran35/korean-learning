@@ -11,8 +11,9 @@ import * as objects from '../../src/seoul/lib/objects.js';
 import * as progress from '../../src/seoul/lib/progress.js';
 import * as reply from '../../src/seoul/lib/reply.js';
 import * as scenes from '../../src/seoul/lib/scenes.js';
+import * as story from '../../src/seoul/lib/story.js';
 import * as weekend from '../../src/seoul/lib/weekend.js';
 
-export const W = { ...calendar, ...greets, ...names, ...progress, ...reply, ...scenes };
+export const W = { ...calendar, ...greets, ...names, ...progress, ...reply, ...scenes, ...story };
 export const Town = { ...clock, ...goods, ...map, ...money, ...move, ...objects };
 export const E = weekend;
