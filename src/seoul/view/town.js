@@ -143,7 +143,7 @@ export function town() {
   let scale = 1;
   const t0 = Date.now();
   const timers = new Set();
-  const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); };
+  const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; };
 
   const map = () => MAP[T.loc];
   // Người chỉ có mặt theo giờ (`hours`); người trên phố, ở ga chỉ xuất hiện khi có cảnh đã mở hoặc đã từng nói chuyện (met). Vùng chạm = quanh hình người.
@@ -326,7 +326,7 @@ export function town() {
     const b = { who, el, wx, wy };
     bubbles.add(b);
     placeBubbles();
-    later(() => { if (bubbles.delete(b)) el.remove(); }, ms);
+    b.off = later(() => { if (bubbles.delete(b)) el.remove(); }, ms);
   };
   const clearBubbles = () => { for (const b of bubbles) b.el.remove(); bubbles.clear(); };
   const npcSay = (who, ko, vi = '') => {
@@ -389,7 +389,7 @@ export function town() {
   const nameThing = (t, wx, wy) => {
     named.add(t.kind);
     // Hiện ngay trên chỗ chạm, không chui dưới thanh trên.
-    bubble('vat', wx, Math.max(wy - 12, camXY[1] + vw.top + 72 * scale), `<span class="gm-ko">${esc(t.ko)}</span><small class="sw-bvi">${esc(t.vi)}</small>${state.srs[t.ko] ? '<small class="sw-has">✓ Đã có trong Flashcard</small>' : `<button class="sw-add" type="button" data-ko="${esc(t.ko)}" data-vi="${esc(t.vi)}">＋ Flashcard</button>`}`, { cls: 'thing', ms: 5000 });
+    bubble('vat', wx, Math.max(wy - 12, camXY[1] + vw.top + 72 * scale), `<span class="gm-ko">${esc(t.ko)}</span><small class="sw-bvi">${esc(t.vi)}</small>${state.srs[t.ko] ? '<small class="sw-has">✓ Đã có trong Flashcard</small>' : `<button class="sw-add" type="button" data-ko="${esc(t.ko)}" data-vi="${esc(t.vi)}">＋ Flashcard</button>`}`, { cls: 'thing', ms: 3000 });
     say(t.ko);
     if (!state.world.tu?.[t.ko]) saveWorld(keepFirst(state.world, 'tu', t.ko, date));
   };
@@ -397,7 +397,13 @@ export function town() {
     const b = e.target.closest('.sw-add');
     if (!b) return;
     addToDeck([{ ko: b.dataset.ko, vi: b.dataset.vi }], 'Seoul');
+    const bub = [...bubbles].find(x => x.el.contains(b));
     b.outerHTML = '<small class="sw-has" role="status">✓ Đã thêm vào Flashcard</small>';
+    if (!bub) return;
+    // Thêm xong thì chỉ giữ đủ lâu để đọc lời báo (bỏ hẹn giờ cũ, kẻo bấm muộn thì tắt ngay).
+    clearTimeout(bub.off);
+    timers.delete(bub.off);
+    later(() => { if (bubbles.delete(bub)) bub.el.remove(); }, 900);
   });
   svg.addEventListener('click', e => {
     if (locked) return;
