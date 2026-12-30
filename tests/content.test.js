@@ -11,7 +11,7 @@ import { splitMcq, mcqKeys } from '../src/lib/course/mcq.js';
 import { contentFiles, contentDir, levelDirs, loadDir } from './helpers/content.js';
 import { parseScenes, checkScenes } from '../src/seoul/lib/scenes.js';
 import { parseGreets, checkGreets } from '../src/seoul/lib/greets.js';
-import { parseChapters, storyScenes, storyNext, storyBook } from '../src/seoul/lib/story.js';
+import { parseChapters, seasonNo, storyScenes, storyNext, storyBook } from '../src/seoul/lib/story.js';
 import { parseGoods, checkGoods } from '../src/seoul/lib/goods.js';
 import { MAP, PHONE, WEEKEND_PLACES } from '../src/seoul/lib/map.js';
 import { PEOPLE } from '../src/seoul/art/people.js';
@@ -281,21 +281,27 @@ describe('một năm ở Seoul', () => {
     // Người học Nhập môn cần đủ món tên từ mượn để có danh sách mua.
     expect(goods['tien-loi'].filter(g => g.loan).length).toBeGreaterThanOrEqual(4);
   });
-  it('cốt truyện: 6 chương liền nhau, đi hết được ở cả hai nhánh, buổi học không lùi', () => {
+  it('cốt truyện: các chương liền nhau, đi hết được ở cả hai nhánh, buổi học không lùi', () => {
     const chapters = parseChapters(loadDir('the-gioi')), story = scenes.filter(s => s.chapter);
-    expect(chapters.map(c => c.n)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(chapters.map(c => c.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    // Mùa 1 theo buổi Sơ cấp 1, Mùa 2 từ Sơ cấp 2 trở lên.
+    for (const s of story) expect(s.lv > 1, s.id).toBe(seasonNo(s.chapter) === 2);
     for (const c of chapters) expect(c.intro && c.outro, c.name).toBeTruthy();
     expect(story.map(s => s.chapter)).toEqual([...story.map(s => s.chapter)].sort((a, b) => a - b));
-    expect(story.map(s => s.after)).toEqual([...story.map(s => s.after)].sort((a, b) => a - b));
-    const ends = ['chon-o-lai', 'chon-theo-mo'].map(pick => {
+    const at = story.map(s => s.lv * 1000 + s.after);
+    expect(at).toEqual([...at].sort((a, b) => a - b));
+    // Mỗi lượt đi hết truyện chọn cùng một phía ở mọi ngã rẽ.
+    const forks = story.flatMap(s => s.steps.filter(st => st.picks?.length).map(st => st.picks.map(p => p.code)));
+    expect(forks).toEqual([['chon-o-lai', 'chon-theo-mo'], ['chon-bao-nghi', 'chon-di-lam']]);
+    const ends = [0, 1].map(side => {
       const seen = {}, order = [];
       for (let d = 1; d < 60; d++) {
         const date = `2026-0${1 + Math.floor(d / 28)}-${String(1 + (d % 28)).padStart(2, '0')}`, id = storyNext(scenes, seen, date);
         if (!id) break;
         const s = scenes.find(x => x.id === id);
-        if (s.req?.startsWith('chon-')) expect(s.req).toBe(pick);
+        if (s.req?.startsWith('chon-')) expect(forks.map(f => f[side])).toContain(s.req);
         seen[id] = date; order.push(id);
-        if (s.steps.some(st => st.picks?.length)) seen[pick] = date;
+        for (const st of s.steps) if (st.picks?.length) seen[st.picks[side].code] = date;
         expect(storyNext(scenes, seen, date)).toBe('');
       }
       expect(storyBook(chapters, scenes, seen).every(c => c.state === 'xong')).toBe(true);
@@ -306,11 +312,10 @@ describe('một năm ở Seoul', () => {
     expect(new Set(ends.flat()).size).toBe(story.length);
     expect(storyScenes(scenes, {}).length).toBe(story.length);
   });
-  it('mỗi khung giờ có cảnh, cảnh mở theo buổi Sơ cấp 1 có thật', () => {
+  it('mỗi khung giờ có cảnh, cảnh mở theo buổi có thật của cấp đó', () => {
     for (const slot of ['sang', 'trua', 'chieu', 'toi']) expect(scenes.some(s => s.slot === slot), slot).toBe(true);
-    const days = new Set(parse(loadDir('cap-1-so-cap-1'), 'cap-1').days.map(d => d.n));
-    const days0 = new Set(parse(loadDir('cap-0-nhap-mon'), 'cap-0').days.map(d => d.n));
-    for (const s of scenes) expect((s.lv === 0 ? days0 : days).has(s.after), `${s.id}: Mở sau ${s.after}`).toBe(true);
+    const days = LEVELS.map(l => new Set(parse(loadDir(l.dir), l.id).days.map(d => d.n)));
+    for (const s of scenes) expect(days[s.lv].has(s.after), `${s.id}: Mở sau ${s.after}`).toBe(true);
   });
 });
 

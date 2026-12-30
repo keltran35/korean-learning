@@ -93,6 +93,47 @@ describe('Seoul: cốt truyện và Sổ hành trình', () => {
     expect(W.whenText({ id: 'truyen-bua-toi', slot: 'toi', place: 'pho', days: 'ca' })).toBe('Buổi tối ở Khu phố, ngày thường tới 18:30, cuối tuần tới 21:00');
   });
 
+  it('Mùa 2: mở theo buổi Sơ cấp 2, chơi trước Mùa 1 được mà không mất chỗ đang dở', () => {
+    const md2 = `${md}
+## Chương: 7 – Mùa hai
+Lời.
+Kết: Hết.
+
+## Cảnh: e – E
+Khung: Tối · Nơi: pho · Người: ba-kim · Chương: 7 · Cấp: Sơ cấp 2 · Mở sau: 43 · Ngày: cả tuần · Việc: Chuyện mới
+Nhật ký: E.
+> ba-kim: 네? = Dạ?
++ 네. = Vâng.
+- 아니요. = Không. | sai
+`;
+    const sc2 = W.parseScenes(md2), ch2 = W.parseChapters(md2), e = sc2.find(s => s.id === 'e');
+    expect(W.checkScenes(sc2, known)).toEqual([]);
+    expect(W.checkScenes(W.parseScenes(md2.replace('Cấp: Sơ cấp 2', 'Cấp: Cao cấp')), known).join()).toContain('Cấp chỉ ghi được');
+    const done = id => id === 'cap-2:43', open = (level, isDone2) => W.sceneOpen(e, { level, isDone: isDone2, story: 'e' });
+    expect([open('cap-1', isDone), open('cap-2', () => false), open('cap-2', done), open('cap-3', () => false)]).toEqual([false, false, true, true]);
+    expect(W.sceneLock(e, { level: 'cap-1' })).toContain('học Sơ cấp 2 tới buổi 43');
+    expect(W.sceneLock(e, { level: 'cap-2' })).toBe('Mở sau buổi 43 (Sơ cấp 2).');
+    expect([W.chapterLabel(6), W.chapterLabel(7)]).toEqual(['Chương 6', 'Mùa 2 · Chương 1']);
+    // Mới chơi một cảnh Mùa 1: chỉ được đổi khi đã học tới Mùa 2.
+    const seen = { chao: '2026-07-01', a: '2026-07-01', 'chon-x': '2026-07-01' }, now = '2026-07-02';
+    const swap = o => W.seasonSwitch(sc2, { level: 'cap-2', isDone: done, seen, ...o });
+    expect([swap({ level: 'cap-1' }), swap({ isDone: () => false }), swap({}), swap({ level: 'cap-4' })]).toEqual(['', '', 'mua-2', 'mua-2']);
+    expect(W.storyNext(sc2, seen, now)).toBe('b');
+    const first = { ...seen, 'mua-2': now };
+    // Chuyện kế tiếp của Mùa 2 chưa học tới: vẫn quay lại Mùa 1 được, không kẹt.
+    expect(swap({ seen: first, isDone: () => false })).toBe('mua-1');
+    expect([W.storyNext(sc2, first, now), swap({ seen: first })]).toEqual(['e', 'mua-1']);
+    expect(W.storyBook(ch2, sc2, first).map(c => c.state)).toEqual(['cho', 'khoa', 'dang']);
+    // Xong Mùa 2 thì tự quay về chỗ đang dở của Mùa 1.
+    const over = { ...first, e: now };
+    expect([W.storyNext(sc2, over, '2026-07-03'), swap({ seen: over })]).toEqual(['b', '']);
+    // Người học Sơ cấp 1 đã xong Mùa 1.
+    const all = { ...seen, b: '2026-07-02', d: '2026-07-03' };
+    expect(W.storyHint(sc2, { level: 'cap-1', isDone, seen: all })).toBe('Mùa 2 mở khi bạn học Sơ cấp 2 tới buổi 43.');
+    expect(W.storyHint(sc2, { level: 'cap-2', isDone: () => false, seen: all })).toBe('Chuyện tiếp theo mở sau buổi 43 (Sơ cấp 2).');
+    expect(W.cleanWorld({ seen: first }).seen).toEqual(first);
+  });
+
   it('người quen, nơi đã đến, từ quanh mình; lần đầu không bị ghi đè', () => {
     expect(W.friendsOf(sc, { rel: { minji: 3, 'ba-kim': 1 }, seen: { a: '2026-07-01', chao: '2026-07-01' } }))
       .toEqual([{ who: 'minji', rel: 3, talks: 0 }, { who: 'ba-kim', rel: 1, talks: 2 }]);

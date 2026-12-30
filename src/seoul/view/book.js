@@ -3,7 +3,7 @@ import { esc } from '../../lib/util.js';
 import { PEOPLE, person } from '../art/people.js';
 import { chapters, scenes } from './data.js';
 import { fillText } from '../lib/names.js';
-import { friendsOf, placesOf, storyAhead, storyBook, storyHint, wordsOf, WORDS_TOTAL } from '../lib/story.js';
+import { chapterLabel, friendsOf, placesOf, SEASON_2, seasonNo, seasonSwitch, storyAhead, storyBook, storyHint, wordsOf, WORDS_TOTAL } from '../lib/story.js';
 
 export const PAGES = [['truyen', '📖', 'Truyện'], ['nguoi', '👥', 'Người quen'], ['noi', '🗺️', 'Nơi đã đến'], ['tu', '🔤', 'Từ']];
 const day = d => d.split('-').reverse().map(Number).join('/');
@@ -16,18 +16,21 @@ export const hintOf = ctx => storyHint(scenes, ctx, who => PEOPLE[who]?.vi.split
 export function bookCard(ctx) {
   const book = storyBook(chapters, scenes, ctx.seen), now = book.find(c => c.state === 'dang');
   return `<button class="sw-book" type="button" data-page="truyen"><b>📔 Sổ hành trình</b>
-    <span>${now ? `Chương ${now.n}: ${esc(now.name)} · ${now.done}/${now.total}` : 'Đã xong cả 6 chương 🎉'}</span>
+    <span>${now ? `${chapterLabel(now.n)}: ${esc(now.name)} · ${now.done}/${now.total}` : 'Đã đọc hết các chuyện hiện có 🎉'}</span>
     ${now ? `<small>${esc(hintOf(ctx))}</small>` : ''}</button>`;
 }
 
 function storyPage(ctx, fills) {
-  const f = t => esc(fillText(t, fills));
-  return storyBook(chapters, scenes, ctx.seen).map(c => (c.state === 'khoa'
-    ? `<section class="sw-chap off"><h3>Chương ${c.n}: ${f(c.name)}</h3><p>🔒 Mở khi xong chương trước.</p></section>`
-    : `<section class="sw-chap"><h3>Chương ${c.n}: ${f(c.name)} <small>${c.state === 'xong' ? '✅' : `${c.done}/${c.total}`}</small></h3>
+  const f = t => esc(fillText(t, fills)), first2 = !!ctx.seen['mua-2'], to = seasonSwitch(scenes, ctx);
+  const swap = to ? `<p class="sw-tip ok">${to === 'mua-2' ? 'Bạn đã học tới <b>Mùa 2: Ở lại Seoul</b>. Muốn chơi Mùa 2 ngay cũng được, Mùa 1 giữ nguyên chỗ đang dở.' : 'Bạn đang chơi Mùa 2 trước. Mùa 1 giữ nguyên chỗ đang dở.'}</p>
+    <div class="acts"><button class="btn" type="button" data-mua="${to}">${to === 'mua-2' ? '▶️ Chơi Mùa 2 trước' : '↩️ Chơi tiếp Mùa 1'}</button></div>` : '';
+  const wait = c => (first2 !== (seasonNo(c.n) === 2) && to ? `Chơi tiếp khi xong Mùa ${first2 ? 2 : 1}.` : c.n === SEASON_2 ? 'Mở khi xong Mùa 1.' : 'Mở khi xong chương trước.');
+  return swap + storyBook(chapters, scenes, ctx.seen).map(c => (c.state === 'khoa'
+    ? `<section class="sw-chap off"><h3>${chapterLabel(c.n)}: ${f(c.name)}</h3><p>🔒 ${wait(c)}</p></section>`
+    : `<section class="sw-chap"><h3>${chapterLabel(c.n)}: ${f(c.name)} <small>${c.state === 'xong' ? '✅' : `${c.done}/${c.total}`}</small></h3>
       <p class="sw-chi">${f(c.intro)}</p>
       ${c.lines.map(l => `<p><time>${day(l.date)}</time> ${f(l.text)}</p>`).join('')}
-      ${c.state === 'xong' ? `<p class="sw-tip ok">${f(c.outro)}</p>` : `<p class="sw-tip warn">➡️ ${esc(hintOf(ctx))}</p>`}</section>`)).join('');
+      ${c.state === 'xong' ? `<p class="sw-tip ok">${f(c.outro)}</p>` : c.state === 'cho' ? `<p>⏸️ ${wait(c)}</p>` : `<p class="sw-tip warn">➡️ ${esc(hintOf(ctx))}</p>`}</section>`)).join('');
 }
 
 function peoplePage(world) {
@@ -63,5 +66,5 @@ export const chapterAfter = (sc, seen) => ({ ...storyBook(chapters, scenes, seen
 /** Lời mở chương khi `sc` là cảnh đầu tiên của chương, không thì ''. */
 export const chapterIntro = sc => {
   const c = chapters.find(x => x.n === sc.chapter);
-  return c && scenes.find(s => s.chapter === c.n) === sc ? `📖 Chương ${c.n}: ${c.name}. ${c.intro}` : '';
+  return c && scenes.find(s => s.chapter === c.n) === sc ? `📖 ${chapterLabel(c.n)}: ${c.name}. ${c.intro}` : '';
 };

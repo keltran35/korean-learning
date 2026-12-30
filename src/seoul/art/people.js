@@ -23,6 +23,11 @@ export const PEOPLE = {
   'nv-rap-bap': { name: '매점 직원', vi: 'Nhân viên quầy bắp nước', skin: 1, hair: 'dai', hairColor: '#5b3a22', top: '#fdf6ea', extra: ['tap-de', 'mu'], apron: '#c0392b' },
   'nv-song-han': { name: '편의점 직원', vi: 'Nhân viên quầy mì sông Hàn', skin: 1, hair: 'ngan', hairColor: '#2b2320', top: '#2c6e9b', extra: ['mu', 'tap-de'], apron: '#ffcf33' },
   'nv-quan-an': { name: '사장님', vi: 'Cô chủ quán ăn', skin: 2, hair: 'ngan', hairColor: '#3b2a22', top: '#f0e6d8', extra: ['khan', 'tap-de'], apron: '#c0392b' },
+  'y-ta': { name: '간호사', vi: 'Y tá', skin: 0, hair: 'bui', hairColor: '#3a2a24', top: '#7cc3c9', extra: ['the'], accent: '#e8606b' },
+  'bac-si': { name: '의사 선생님', vi: 'Bác sĩ', skin: 1, hair: 'hoi', hairColor: '#6b6662', top: '#9cc3e6', extra: ['cardigan', 'kinh'], accent: '#fbfcfd' },
+  'duoc-si': { name: '약사', vi: 'Dược sĩ', skin: 1, hair: 'dai', hairColor: '#4a3024', top: '#f7dfa8', extra: ['cardigan', 'the'], accent: '#fbfcfd' },
+  'nv-ngan-hang': { name: '은행원', vi: 'Nhân viên ngân hàng', skin: 0, hair: 'ngan', hairColor: '#26201d', top: '#2e7d4f', extra: ['ca-vat', 'the'], accent: '#ffd23f' },
+  'nv-buu-dien': { name: '우체국 직원', vi: 'Nhân viên bưu điện', skin: 2, hair: 'xoan', hairColor: '#33261f', top: '#d8473d', extra: ['the'], accent: '#ffd23f' },
   'nv-tien-loi': { name: '직원', vi: 'Nhân viên cửa hàng tiện lợi', skin: 0, hair: 'xoan', hairColor: '#7a4b2a', top: '#2a8fbd', extra: ['the'], accent: '#ffd23f' },
 };
 

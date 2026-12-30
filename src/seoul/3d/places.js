@@ -36,16 +36,16 @@ const asphalt = c => {
 
 /** Dãy nhà phía sau phố, lấp phần trên khung hình. */
 function skyline(k, c, snow, W, base = 70) {
-  for (let i = 0; i < 11; i++) {
+  for (let i = 0; i < Math.ceil((W + 116) / 76); i++) {
     const bx = -50 + i * 76, h = base + rnd(i) * 95, by = -128 + rnd(i + 9) * 34;
     k.box(bx, by, 68, 74, h, new Color(c.far).multiplyScalar(0.88 + rnd(i + 3) * 0.18), { r: 3, shade: 0.2 });
     k.box(bx - 1.4, by - 1, 71, 76, 5, snow ? SNOW : '#a9b2ba', { z: h - 1, r: 1.6, shade: 0 });
     for (let r = 0; r * 26 < h - 34; r++) for (let j = 0; j < 3; j++) k.box(bx + 9 + j * 19, by + 74, 12, 1.4, 14, '#b4ccd9', { z: h - 24 - r * 26, r: 0.4, shade: 0, glow: rnd(i * 9 + r * 3 + j) > 0.45 });
   }
 }
-/** Hàng rào cây ở mép dưới; `gap` [từ, tới]: chừa lối đi. */
-function hedge(k, c, snow, y, gap = [0, 0]) {
-  for (let i = 0; i < 40; i++) {
+/** Hàng rào cây ở mép dưới; `gap` [từ, tới]: chừa lối đi; `W`: bề ngang bản đồ. */
+function hedge(k, c, snow, y, gap = [0, 0], W = 720) {
+  for (let i = 0; i < (W + 80) / 20; i++) {
     const r = 13 + rnd(i) * 6, x = -30 + i * 20;
     if (x > gap[0] && x < gap[1]) continue;
     k.put(new IcosahedronGeometry(r, 1), new Color(c.hedge).multiplyScalar(0.9 + rnd(i + 40) * 0.2), x, y + rnd(i + 7) * 8, 7, { shade: 0.25 });
@@ -243,7 +243,7 @@ export const PLACES_3D = {
     // Vỉa hè trước các toà nhà, chừa lỗ cầu thang ga [530..670, 256..305].
     k.floor(-60, -420, W + 120, 676, stone, 80);
     k.floor(-60, 256, 590, 49, stone, 80);
-    k.floor(670, 256, 110, 49, stone, 80);
+    k.floor(670, 256, W - 610, 49, stone, 80);
     k.floor(-60, 305, W + 120, 25, stone, 80);
     k.floor(-60, 328, W + 120, 94, asphalt(c), 64, -2.5);
     k.floor(-60, 420, W + 120, 500, stone, 80);
@@ -253,8 +253,42 @@ export const PLACES_3D = {
     for (const { x, y, side } of DECOR['pho-cty'].filter(t => t.kind === 'lamp')) lamp(k, x, y, side);
     for (const t of DECOR['pho-cty'].filter(v => v.kind === 'car' || v.kind === 'taxi')) car(k, t.x, t.y, t);
     // Bên kia đường: hàng cây và bụi cây.
-    for (let i = 0; i < 7; i++) tree(k, 30 + i * 112, 476 + (i % 2) * 14, o.season);
-    hedge(k, c, snow, 520);
+    for (let i = 0; i < 9; i++) tree(k, 30 + i * 112, 476 + (i % 2) * 14, o.season);
+    hedge(k, c, snow, 520, [0, 0], W);
+  },
+  'ngan-hang'(k, map) {
+    room(k, map, 84, { floor: tiles('#e6e3da', '#dcd8cd', '#cbc6b9'), size: 80, wall: '#f7f5ef', base: '#7d8a95', side: '#a3ada6' });
+    k.box(10, 83.6, 176, 1.2, 4, '#2e7d4f', { z: 58, r: 0.3, shade: 0 }); k.box(254, 83.6, 176, 1.2, 4, '#d8473d', { z: 58, r: 0.3, shade: 0 });
+    label3(k, 112, 85, 70, 18, 38, '예금 · 통장', '#2e7d4f', 10); label3(k, 260, 85, 70, 18, 38, '우편 · 소포', '#d8473d', 10);
+    // Đồng hồ treo giữa hai quầy.
+    k.put(new CylinderGeometry(11, 11, 2.4, 28), '#59656f', 220, 85, 56, { rot: [Math.PI / 2, 0, 0] }); k.put(new CylinderGeometry(9.4, 9.4, 2.8, 28), '#ffffff', 220, 85.2, 56, { rot: [Math.PI / 2, 0, 0] });
+    k.box(219.4, 87, 1.4, 0.8, 7, '#2b3037', { z: 56, r: 0.2, shade: 0 }); k.box(220, 87, 6, 0.8, 1.4, '#2b3037', { z: 55, r: 0.2, shade: 0 });
+    k.panel(352, 85.2, 68, 34, 24, (g, w, h) => {
+      g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); write(g, '국제 우편', w / 2, 7, 7.6, '#d8473d');
+      g.fillStyle = '#3d6fb6'; g.fillRect(6, 14, w - 12, 7); g.fillRect(6, 24, w - 12, 7); write(g, '항공편', w / 2, 17.8, 6, '#fff'); write(g, '배편', w / 2, 27.8, 6, '#fff');
+    }, { res: 6 });
+    k.box(24, 86, 60, 14, 20, '#c3ccd5', { r: 1.4 }); k.box(274, 86, 30, 16, 14, '#d3a56b', { r: 0.8 }); k.box(280, 87, 20, 12, 9, '#e2c090', { z: 14, r: 0.8 });
+    k.decal(188, 380, 64, 24, (g, w, h) => { g.fillStyle = '#7d8a95'; g.beginPath(); g.roundRect(0, 0, w, h, 4); g.fill(); write(g, '은행 · 우체국', w / 2, h / 2 + 0.4, 9, '#fff'); }, 1);
+  },
+  'benh-vien'(k, map) {
+    room(k, map, 84, { floor: tiles('#e2edef', '#d6e4e7', '#c3d5d9'), size: 80, wall: '#f6fbfc', base: '#2a8f9b', side: '#93b4ba' });
+    label3(k, 98, 85, 50, 18, 38, '접수', '#2a8f9b', 11); label3(k, 172, 85, 54, 18, 44, '진료실', '#24476b', 11);
+    // Bảng đo thị lực.
+    k.panel(296, 85.2, 34, 44, 16, (g, w, h) => {
+      g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.strokeStyle = '#b9c3ce'; g.strokeRect(0.5, 0.5, w - 1, h - 1);
+      [['ㄱ', 13], ['3 ㅂ', 9], ['ㅅ 5 ㅎ', 6.6], ['ㅁ 2 ㄷ 7', 4.8]].forEach(([t, s], i) => write(g, t, w / 2, [10, 21, 30, 38][i], s, '#2b3037'));
+    }, { res: 6 });
+    // Kệ thuốc sau quầy nhà thuốc.
+    k.box(390, 84, 114, 9, 58, '#dfeedd', { r: 1, shade: 0 });
+    for (let r = 0; r < 3; r++) {
+      k.box(390, 90, 114, 6, 1.6, '#8fb48a', { z: 13 + r * 15, r: 0.3, shade: 0 });
+      for (let i = 0; i < 10; i++) k.box(393 + i * 11, 91, 7.6, 4, 7 + rnd(i + r * 10) * 4, ['#ffffff', '#f39a3d', '#4c8fd0', '#e8606b', '#f7cf4d'][(i + r * 2) % 5], { z: 14.6 + r * 15, r: 0.6, shade: 0 });
+    }
+    k.box(24, 86, 56, 14, 20, '#c3dade', { r: 1.4 });
+    // Vạch chỉ đường trên sàn: xanh ngọc tới quầy đăng ký, xanh lá tới nhà thuốc.
+    k.box(256, 200, 3, 180, 0.5, '#2a8f9b', { r: 0.1, shade: 0 }); k.box(80, 200, 179, 3, 0.5, '#2a8f9b', { r: 0.1, shade: 0 });
+    k.box(263, 200, 3, 180, 0.5, '#4c9a56', { r: 0.1, shade: 0 }); k.box(263, 200, 184, 3, 0.5, '#4c9a56', { r: 0.1, shade: 0 });
+    k.decal(228, 380, 64, 24, (g, w, h) => { g.fillStyle = '#2a8f9b'; g.beginPath(); g.roundRect(0, 0, w, h, 4); g.fill(); write(g, '병원 · 약국', w / 2, h / 2 + 0.4, 9.4, '#fff'); }, 1);
   },
   'tien-loi'(k, map) {
     room(k, map, 92, { floor: tiles('#dbe4e9', '#cfdae1', '#bccad3'), size: 80, wall: '#f6f9fb', base: '#2a8fbd', side: '#8fb4c6' });
@@ -356,4 +390,4 @@ export const PLACES_3D = {
   },
 };
 /** Nơi trong nhà: đèn sáng cố định, không theo nắng. */
-export const INDOOR = new Set(['tien-loi', 'ca-phe', 'quan-an', 'ga', 'cong-ty', 'rap-phim']);
+export const INDOOR = new Set(['tien-loi', 'ca-phe', 'quan-an', 'ga', 'cong-ty', 'rap-phim', 'ngan-hang', 'benh-vien']);

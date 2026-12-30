@@ -129,9 +129,20 @@ export const BUILD = {
     const [x, y, w] = p.box, h = p.h;
     building(k, p.box, h, {
       wall: '#eef1f2', base: '#2e7d4f', trim: '#ffffff', roof: '#9aa6b0', frame: '#8e9aa5', glass: '#b9d8e2', mat: '#2e7d4f',
-      sign: '은행', signBg: '#2e7d4f', door: 615, closed: true, windows: [[546, 14, 34, 48], [650, 14, 34, 48]],
+      sign: '은행 · 우체국', signBg: '#2e7d4f', door: 570, windows: [[608, 14, 34, 48], [654, 14, 34, 48]],
     }, snow);
     acUnit(k, x + 30, y + 16, h + 1, snow); acUnit(k, x + w - 60, y + 16, h + 1, snow);
+  },
+  hospital(k, p, { snow }) {
+    const [x, y, w, d] = p.box, h = p.h, f = y + d;
+    building(k, p.box, h, {
+      wall: '#f6fafb', base: '#2a8f9b', trim: '#ffffff', roof: '#a3b7c0', frame: '#2a8f9b', glass: '#c3e8ee', mat: '#2a8f9b',
+      sign: '병원 · 약국', signBg: '#2a8f9b', door: 835, windows: [...[746, 786, 858, 898].map(wx => [wx, 72, 28, 26]), [748, 16, 40, 34], [882, 16, 40, 34]],
+    }, snow);
+    // Chữ thập đỏ trên cửa và trên mái.
+    k.box(831, f, 8, 2, 26, '#d8473d', { z: 71, r: 0.8, shade: 0, glow: true }); k.box(822, f, 26, 2, 8, '#d8473d', { z: 80, r: 0.8, shade: 0, glow: true });
+    k.box(x + w / 2 - 22, y + 20, 44, 28, 10, '#dbe5e9', { z: h, r: 2 });
+    acUnit(k, x + 26, y + 18, h + 1, snow); acUnit(k, x + w - 54, y + 18, h + 1, snow);
   },
 
   // ---- Công viên
@@ -299,7 +310,7 @@ export const BUILD = {
     for (const [dx, dy, z, r, c] of [[0, 0, 26, 13, '#4f9a5d'], [-8, 3, 19, 9, '#3f8650'], [8, 3, 20, 9, '#62ad68'], [2, -2, 36, 8, '#62ad68']]) k.put(new IcosahedronGeometry(r, 1), c, cx + dx, cy + dy, z, { shade: 0.2 });
   },
   'wall-bottom'(k, p, { loc }) {
-    const [x, y, w, d] = p.box, c = { 'tien-loi': '#7fa8bd', 'rap-phim': '#3a2f4d' }[loc] || '#7a5038';
+    const [x, y, w, d] = p.box, c = { 'tien-loi': '#7fa8bd', 'rap-phim': '#3a2f4d', 'ngan-hang': '#8a978e', 'benh-vien': '#7fa3aa' }[loc] || '#7a5038';
     const [a, b] = p.gap || [60, 120];
     k.box(x, y, a - x, d, 12, c, { r: 1.6 }); k.box(b, y, w - b, d, 12, c, { r: 1.6 });
     k.box(a + 4, y + 1, b - a - 8, d - 2, 0.8, '#8d5a4a', { r: 0.3 });
@@ -376,6 +387,100 @@ export const BUILD = {
     for (const s of [146, 209]) k.box(s, y, 5, d, 18, '#59656f', { r: 1 });
     k.box(151, y + 2, 58, d - 2, 1, '#9aa7b3', { r: 0.2 });
     k.box(179.4, y + 2, 1.2, d - 2, 1.4, '#59656f', { r: 0 });
+  },
+
+  // ---- Ngân hàng, bưu điện
+  'bank-counter'(k, p) {
+    const [x, y, w, d] = p.box, f = y + d;
+    counterTop(k, p.box, 19, '#2e7d4f', '#eef3ef');
+    label3(k, x + w / 2 - 24, f + 1, 48, 14, 2.4, '은행', '#1f5c3a', 11.5);
+    till(k, x + 10, y + 7, 21);
+    k.box(x + 130, y + 8, 22, 14, 2, '#f7f3e4', { z: 21, r: 0.4 }); k.box(x + 134, y + 10, 14, 9, 1, '#4c8fd0', { z: 23, r: 0.4, shade: 0 });
+    // Vách kính thấp hai đầu quầy.
+    for (const gx of [x + 2, x + w - 6]) k.box(gx, y + 4, 3, d - 6, 16, '#bfe0e6', { z: 20, r: 0.8 });
+  },
+  'post-counter'(k, p) {
+    const [x, y, w, d] = p.box, f = y + d;
+    counterTop(k, p.box, 19, '#d8473d', '#f7ecea');
+    label3(k, x + w / 2 - 26, f + 1, 52, 14, 2.4, '우체국', '#a82f27', 11.5);
+    // Cân bưu kiện và một gói hàng.
+    k.box(x + 128, y + 6, 32, 18, 4, '#aeb8c1', { z: 21, r: 1.2 }); k.box(x + 134, y + 24.4, 20, 1, 4, '#9fe2bf', { z: 21, r: 0.3, shade: 0, glow: true });
+    k.box(x + 134, y + 8, 18, 12, 9, '#d3a56b', { z: 25, r: 0.8 }); k.box(x + 141.4, y + 7.8, 3, 12.6, 9.4, '#f3e6c8', { z: 25, r: 0.2, shade: 0 });
+    for (let i = 0; i < 3; i++) k.box(x + 14 + i * 1.4, y + 8 + i, 22, 13, 1.2, ['#fff', '#f3efe6', '#fff'][i], { z: 21 + i * 1.3, r: 0.2, shade: 0 });
+  },
+  atm(k, p) {
+    const [x, y, w, d] = p.box, f = y + d;
+    k.box(x, y, w, d, 54, '#3d6fb6', { r: 2.4 });
+    k.box(x - 1, y - 1, w + 2, d + 2, 4, '#e6ebf0', { z: 53, r: 1.4 });
+    label3(k, x + 8, f + 0.5, w - 16, 10, 41, 'ATM', '#24476b', 8.5);
+    k.box(x + 9, f, w - 18, 1, 13, '#cfeaf6', { z: 24, r: 0.5, shade: 0, glow: true });
+    k.box(x + 7, f, w - 14, 5, 2.4, '#e6ebf0', { z: 18, r: 0.8 }); k.box(x + 12, f + 0.2, w - 24, 1, 2.4, '#1c2b44', { z: 11, r: 0.2, shade: 0 });
+  },
+  'number-machine'(k, p) {
+    const [x, y, w, d] = p.box, f = y + d;
+    k.box(x + 6, y + 5, w - 12, d - 10, 26, '#aab5be', { r: 1.4 }); k.box(x + 2, y + 2, w - 4, d - 4, 2.4, '#8b97a3', { r: 1 });
+    k.box(x, y + 1, w, d - 2, 16, '#eef2f5', { z: 25, r: 2.2 });
+    label3(k, x + 2, f - 0.6, w - 4, 8, 32, '번호표', '#2b3037', 7, '#ffcf33');
+    k.box(x + 7, f - 1, w - 14, 4, 5, '#ffffff', { z: 25, r: 0.2, shade: 0 });
+  },
+  'form-table'(k, p) {
+    const [x, y, w, d] = p.box;
+    for (const lx of [x + 3, x + w - 7]) for (const ly of [y + 3, y + d - 7]) k.box(lx, ly, 4, 4, 19, '#8f6a3e', { r: 0.8 });
+    k.box(x, y, w, d, 3, '#dcb98a', { z: 18, r: 1.6 });
+    for (let i = 0; i < 3; i++) { k.box(x + 10 + i * 26, y + 10, 17, 14, 0.8, '#ffffff', { z: 21, r: 0.1, shade: 0 }); k.box(x + 29 + i * 26, y + 11, 1.4, 11, 1.2, '#24476b', { z: 21, r: 0.3 }); }
+  },
+  mailbox(k, p) {
+    const [x, y, w, d] = p.box, f = y + d;
+    k.box(x + 4, y + 3, w - 8, d - 6, 8, '#7a2620', { r: 1 });
+    k.box(x, y, w, d, 34, '#d8362f', { z: 7, r: 4 });
+    k.box(x + 6, f - 0.2, w - 12, 1, 2.6, '#4a1411', { z: 32, r: 0.4, shade: 0 });
+    label3(k, x + 4, f + 0.4, w - 8, 10, 16, '우편', '#a3231d', 8);
+  },
+  parcel(k, p) {
+    const [x, y, w, d] = p.box;
+    const pack = (bx, by, bw, bd, z, h, c) => { k.box(bx, by, bw, bd, h, c, { z, r: 1 }); k.box(bx + bw / 2 - 1.8, by - 0.2, 3.6, bd + 0.5, h + 0.3, '#f3e6c8', { z, r: 0.2, shade: 0 }); };
+    pack(x, y + 3, 34, d - 4, 0, 21, '#cfa06a'); pack(x + 35, y + 6, w - 36, d - 8, 0, 15, '#ddb780'); pack(x + 5, y + 7, 23, 16, 21, 12, '#e2c090');
+  },
+  'wait-chairs'(k, p) {
+    const [x, y, w, d] = p.box, n = 4, s = w / n;
+    k.box(x + 2, y + 9, w - 4, 3, 2.4, '#59656f', { z: 6, r: 0.6 });
+    for (const lx of [x + 8, x + w - 12]) k.box(lx, y + 4, 4, d - 8, 7, '#59656f', { r: 0.8 });
+    for (let i = 0; i < n; i++) {
+      k.box(x + i * s + 1.6, y + 4, s - 3.2, d - 6, 3, '#5fa9c9', { z: 9, r: 1.2, shade: 0 });
+      k.box(x + i * s + 1.6, y + 1, s - 3.2, 3.4, 13, '#4c8fb0', { z: 11, r: 1.4, shade: 0 });
+    }
+  },
+
+  // ---- Bệnh viện, nhà thuốc
+  'clinic-desk'(k, p) {
+    const [x, y, w, d] = p.box, f = y + d;
+    counterTop(k, p.box, 19, '#2a8f9b', '#eef8f9');
+    label3(k, x + w / 2 - 22, f + 1, 44, 14, 2.4, '접수', '#1d6b75', 11.5);
+    till(k, x + 10, y + 7, 21);
+    k.put(new CylinderGeometry(3.4, 3.4, 9, 14), '#fbfcfd', x + 122, y + 15, 26); k.put(new CylinderGeometry(1.2, 1.2, 4, 8), '#2a8f9b', x + 122, y + 15, 32);
+  },
+  'pharmacy-counter'(k, p) {
+    const [x, y, w, d] = p.box, f = y + d;
+    counterTop(k, p.box, 19, '#4c9a56', '#eff7ee');
+    label3(k, x + w / 2 - 22, f + 1, 44, 14, 2.4, '약국', '#2f7039', 11.5);
+    [['#ffffff', 10], ['#f39a3d', 24], ['#4c8fd0', 98], ['#e8606b', 110]].forEach(([c, dx]) => { k.box(x + dx, y + 11, 10, 8, 11, c, { z: 21, r: 0.8 }); k.box(x + dx, y + 19, 10, 0.6, 3, '#fdfdfb', { z: 25, r: 0.1, shade: 0 }); });
+  },
+  'doctor-desk'(k, p) {
+    const [x, y, w, d] = p.box, f = y + d;
+    k.box(x, y, w, d, 3, '#e6d2b2', { z: 16, r: 1.4 }); k.box(x + 2, f - 5, w - 4, 2.4, 14, '#cfb48c', { z: 2, r: 0.8 });
+    for (const lx of [x + 2, x + w - 6]) k.box(lx, y + 2, 4, d - 5, 16, '#a88a62', { r: 0.8 });
+    k.box(x + 17, y + 12, 6, 5, 6, '#3a4048', { z: 19, r: 0.6 }); k.box(x + 6, y + 11, 28, 3, 17, '#2b3037', { z: 22, r: 1.4 });
+    k.box(x + w - 26, y + 14, 16, 12, 1, '#ffffff', { z: 19, r: 0.2 }); k.box(x + w - 24, y + 13, 12, 2, 1.6, '#8b97a3', { z: 20, r: 0.4 });
+  },
+  'exam-bed'(k, p) {
+    const [x, y, w, d] = p.box;
+    for (const lx of [x + 4, x + w - 8]) for (const ly of [y + 4, y + d - 8]) k.box(lx, ly, 4, 4, 11, '#aab5be', { r: 0.8 });
+    k.box(x, y, w, d, 4, '#dfe7ea', { z: 10, r: 1.4 }); k.box(x + 1, y + 1, w - 2, d - 2, 4, '#a9d9e0', { z: 13.6, r: 2, shade: 0 });
+    k.box(x + 4, y + 5, 16, d - 10, 4, '#ffffff', { z: 17, r: 2 }); k.box(x + 44, y + 0.6, w - 45, d - 1, 1.6, '#f3f7f8', { z: 17.2, r: 0.8, shade: 0 });
+  },
+  'wall-clinic'(k, p) {
+    const [x, y, w, d] = p.box;
+    k.box(x, y, w, d, p.h - 8, '#cfe2e6', { r: 1.2 }); k.box(x - 1, y, w + 2, d + 1, 2.4, '#2a8f9b', { z: p.h - 8, r: 0.6, shade: 0 });
   },
 
   // ---- Quán ăn

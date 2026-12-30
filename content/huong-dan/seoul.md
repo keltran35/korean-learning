@@ -13,7 +13,7 @@ Thế giới ảo để luyện nói như ngoài đời. Bạn vào vai một ng
 ## Một ngày thường
 
 - **Sáng ở khu phố nhà (từ 7:50):** chào bà Kim hàng xóm trước cửa chung cư; vào cửa hàng tiện lợi mua 2 món trong danh sách (danh sách viết bằng tiếng Việt, hàng trên kệ chỉ có nhãn tiếng Hàn: đọc nhãn để tìm đúng món, chạm món để bỏ vào giỏ, ra quầy 계산대 tính tiền); vào quán cà phê đọc menu, gọi americano đá ở quầy 주문하는 곳, chờ chuông rung rồi ra quầy 픽업 lấy.
-- **Đi tàu:** xuống ga 강남 ở lối 강남역 bên kia đường. Trên sân ga có hai đoàn tàu: đọc biển chiều tàu, lên tàu đi 역삼 (đi nhầm chiều mất thêm 14 phút). Trong ga có người đi đường để hỏi đường. Xuống ga 역삼 là khu công ty: toà 서울무역, quán ăn 엄마손 식당, ngân hàng.
+- **Đi tàu:** xuống ga 강남 ở lối 강남역 bên kia đường. Trên sân ga có hai đoàn tàu: đọc biển chiều tàu, lên tàu đi 역삼 (đi nhầm chiều mất thêm 14 phút). Trong ga có người đi đường để hỏi đường. Xuống ga 역삼 là khu công ty: toà 서울무역, quán ăn 엄마손 식당, ngân hàng 은행 (chung sảnh với bưu điện 우체국), bệnh viện 병원 (có nhà thuốc 약국 bên trong).
 - **Ở công ty:** phải vào tới công ty trước 9:00. Làm quen với Minji bàn bên, hỏi trưởng nhóm Park giờ họp. Ngồi vào **bàn làm việc** (📧 trên bàn) để đọc và trả lời tin nhắn, email: có email nhờ in tài liệu, in xong ra lấy ở máy in 프린터 rồi mang đưa trưởng nhóm (5 điểm). Xong việc thì bấm **⏩ Làm việc tới 12:00** (hoặc tới 18:00 buổi chiều) để tua giờ, mỗi buổi làm được 10 điểm. Tua giờ rồi thì việc của buổi đó coi như lỡ.
 - **Nghỉ trưa (12:00–13:00):** ra quán 엄마손 식당 gọi món, tự trả tiền, nói chuyện với Minji. Không ra quán thì có thể nghỉ ở bàn tới 13:00.
 - **Chiều:** hộp thư có email, tin nhắn mới. Tan làm lúc 18:00. Về trước 18:00 thì trưởng nhóm không vui (−1 thân). Thứ 3 và thứ 5, nếu bạn làm ở bàn tới 18:00, trưởng nhóm nhờ **ở lại thêm 30 phút**: ở lại thì trưởng nhóm thân hơn (+1) và được 10 điểm, về đúng giờ thì không bị trừ gì và kịp gặp bà Kim.
@@ -33,15 +33,17 @@ Thế giới ảo để luyện nói như ngoài đời. Bạn vào vai một ng
 
 ## Cốt truyện và Sổ hành trình
 
-Ngoài các việc hằng ngày, game có một câu chuyện dài **6 chương, 18 chuyện**: từ lúc bạn vừa sang Seoul, lỡ lời với trưởng nhóm, học nấu canh kimchi với bà Kim, tới buổi thuyết trình đầu tiên bằng tiếng Hàn.
+Ngoài các việc hằng ngày, game có một câu chuyện dài chia làm hai mùa. **Mùa 1** (Sơ cấp 1) có **6 chương, 18 chuyện**: từ lúc bạn vừa sang Seoul, lỡ lời với trưởng nhóm, học nấu canh kimchi với bà Kim, tới buổi thuyết trình đầu tiên bằng tiếng Hàn. **Mùa 2: Ở lại Seoul** (Sơ cấp 2) hiện có **2 chương, 12 chuyện**: ốm khi xa nhà, rồi mở tài khoản ngân hàng đầu tiên và gửi quà về cho mẹ. Các chương sau đang được viết tiếp.
 
 - **Tìm chuyện tiếp theo:** ai có dấu **📖** trên đầu thì đang có chuyện. Bấm 📋, thẻ **📔 Sổ hành trình** ở đầu menu ghi rõ gặp ai, ở đâu, buổi nào, hoặc còn thiếu điều kiện gì.
 - **Mỗi ngày một chuyện.** Chơi xong thì mai câu chuyện mới tiếp tục. Không vào game hôm nào cũng không lỡ, truyện chờ bạn.
-- **Mở theo bài đã học (Sơ cấp 1):** chương 1 sau buổi 33, chương 2 sau buổi 51, chương 3 sau buổi 59, 65 và 72, chương 4–6 sau buổi 72. Có chuyện cần thân đủ với người đó (bà Kim ❤️ 2, trưởng nhóm ❤️ 2, Minji ❤️ 3). Người học Sơ cấp 2 trở lên chỉ cần độ thân.
-- **Rẽ nhánh:** ở chương 4, Minji hỏi ý kiến bạn. Câu nào cũng được, không chấm đúng sai, nhưng chuyện sau đó và một cảnh ở chương 6 sẽ khác.
+- **Mùa 1 mở theo bài đã học (Sơ cấp 1):** chương 1 sau buổi 33, chương 2 sau buổi 51, chương 3 sau buổi 59, 65 và 72, chương 4–6 sau buổi 72. Có chuyện cần thân đủ với người đó (bà Kim ❤️ 2, trưởng nhóm ❤️ 2, Minji ❤️ 3). Người học Sơ cấp 2 trở lên chỉ cần độ thân.
+- **Mùa 2 mở theo bài đã học ở Sơ cấp 2:** chương 1 từ buổi 43 tới 72, chương 2 sau buổi 73 và 74. Người học Trung cấp trở lên thì mở hết. Bình thường xong Mùa 1 mới tới Mùa 2; đã học đủ bài mà Mùa 1 còn dở thì trong Sổ hành trình có nút **▶️ Chơi Mùa 2 trước**, bấm lại **↩️ Chơi tiếp Mùa 1** lúc nào cũng được, hai bên đều giữ nguyên chỗ đang dở.
+- **Rẽ nhánh:** ở Mùa 1 chương 4 và Mùa 2 chương 1, Minji hỏi ý kiến bạn. Câu nào cũng được, không chấm đúng sai, nhưng chuyện sau đó sẽ khác.
+- **Ngân hàng, bưu điện, bệnh viện** chỉ mở ngày thường: ngân hàng và bưu điện 9:00–16:00, bệnh viện và nhà thuốc 9:00–18:00. Các chuyện ở đây diễn ra trong giờ nghỉ trưa. Ở ngân hàng phải lấy số ở máy **번호표** giữa sảnh rồi mới tới quầy 은행; quầy 우체국 thì không cần. Thuốc và cước gửi quà trả bằng tiền mặt trong ví. Chưa tới chuyện ở đó thì bạn vẫn vào xem và chạm đồ vật để học từ được.
 - **Xong mỗi chương** được thêm 30 điểm.
 
-**📔 Sổ hành trình** có 4 trang: **Truyện** (nhật ký từng chuyện đã xảy ra), **Người quen** (độ thân ❤️ với từng người), **Nơi đã đến** (11 nơi) và **Từ** (tên đồ vật bạn đã chạm quanh mình, bấm để nghe lại).
+**📔 Sổ hành trình** có 4 trang: **Truyện** (nhật ký từng chuyện đã xảy ra), **Người quen** (độ thân ❤️ với từng người), **Nơi đã đến** (13 nơi) và **Từ** (tên đồ vật bạn đã chạm quanh mình, bấm để nghe lại).
 
 ## Tiền, giờ giấc và điểm
 

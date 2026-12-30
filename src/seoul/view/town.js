@@ -4,7 +4,7 @@ import { blocked, cameraAt, slide, dirOf, stepTo, findPath, spotAt, spotNear } f
 import { MAP, WEEKEND_PLACES, PHONE } from '../lib/map.js';
 import { today0, worldCtx, state, saveWorld, logPlay, gainPoints, reviewWrong, addToDeck } from '../../app/state.js';
 import { isWeekend, weatherOf, seasonOf, SEASON_NAMES, WEATHER, dayName, weekday } from '../lib/calendar.js';
-import { pickScene, onDay, sceneOpen, upcomingScenes, SLOTS, sceneLock, isEvent } from '../lib/scenes.js';
+import { pickScene, onDay, sceneOpen, upcomingScenes, SLOTS, sceneLock, isEvent, levelName } from '../lib/scenes.js';
 import { scenes, goods, art3d, greets } from './data.js';
 import { shoppingList, listKo, checkBag } from '../lib/goods.js';
 import {
@@ -27,7 +27,7 @@ import { sino } from '../../lib/korean/numbers.js';
 import { greetFor } from '../lib/greets.js';
 import { talk } from './talk.js';
 import { bookCard, bookHtml, chapterAfter, chapterIntro } from './book.js';
-import { storyNext } from '../lib/story.js';
+import { chapterLabel, storyNext } from '../lib/story.js';
 import { modeFor } from '../lib/reply.js';
 import { canListen } from '../../ui/listen.js';
 
@@ -148,7 +148,7 @@ export function town() {
   const map = () => MAP[T.loc];
   // Người chỉ có mặt theo giờ (`hours`); người trên phố, ở ga chỉ xuất hiện khi có cảnh đã mở hoặc đã từng nói chuyện (met). Vùng chạm = quanh hình người.
   const met = id => { const sc = sceneOf(id); return !!sc && !!ctx.seen[sc.id]; };
-  const indoorsWork = () => T.loc === 'cong-ty' || T.loc === 'quan-an';
+  const indoorsWork = () => ['cong-ty', 'quan-an', 'ngan-hang', 'benh-vien'].includes(T.loc);
   // Minji ở rạp: chỉ khi có hẹn, tới trước giờ hẹn một chút và đợi bạn; xem phim xong, bạn ra khỏi rạp thì cô ấy cũng về.
   const minjiHere = () => T.hen > 0 && T.t >= T.hen - EARLY && !T.did['minji-ve'];
   const spots = () => map().spots.filter(s => s.kind !== 'npc' || (s.hen ? minjiHere() : (!s.moi || T.did[s.moi]) && present(s, T.t, weekend) && (s.staff || indoorsWork() || (s.scenes || []).some(id => open(id) || met(id)))))
@@ -475,7 +475,7 @@ export function town() {
     ...(level < 1 && !signOn ? [{ lv: 0, after: SIGN_AFTER, task: 'Nghe rồi tìm biển hiệu trên phố' }] : []),
     ...upcomingScenes(scenes, mapScenes, ctx),
   ];
-  const when = s => (!s.after ? (s.lv === 0 ? 'Nhập môn' : 'Khi lên Sơ cấp 1') : `Buổi ${s.after} ${s.lv === 0 ? 'Nhập môn' : 'Sơ cấp 1'}`);
+  const when = s => (s.after ? `Buổi ${s.after} ${levelName(s.lv)}` : s.lv === 0 ? 'Nhập môn' : `Khi lên ${levelName(s.lv)}`);
   const soonHtml = () => {
     const intro = level < 1
       ? '<p class="sw-tip warn">🔤 Bạn đang học <b>Nhập môn</b>: khu phố dùng bản dễ, chỉ cần đọc chữ Hàn và vài câu chào đã học. Chạm vào biển hiệu để nghe đọc. Lên Sơ cấp 1 bạn sẽ nói chuyện đầy đủ hơn.</p>'
@@ -497,6 +497,13 @@ export function town() {
   // Menu bên phải có hai mặt: Việc hôm nay, hoặc Sổ hành trình đang mở ở trang `bookPage`.
   let bookPage = '';
   drawer.addEventListener('click', e => {
+    const mua = e.target.closest('[data-mua]')?.dataset.mua;
+    if (mua) {
+      const { 'mua-2': _, ...seen } = state.world.seen || {};
+      save({ ...state.world, seen: mua === 'mua-2' ? { ...seen, 'mua-2': date } : seen });
+      drawNpcs(); drawDrawer(); drawer.scrollTop = 0;
+      return;
+    }
     const page = e.target.closest('[data-page]')?.dataset.page;
     if (page !== undefined || e.target.closest('#swBookBack')) { bookPage = page || ''; drawDrawer(); drawer.scrollTop = 0; }
   });
@@ -875,6 +882,15 @@ export function town() {
     if (s.kind === 'train') return train(s);
     if (s.kind === 'desk') return deskPanel(s);
     if (s.kind === 'printer') return printer();
+    if (s.kind === 'number') return takeNumber();
+  }
+
+  // Máy lấy số ở ngân hàng: có số mới tới quầy được (mỗi ngày một số).
+  function takeNumber() {
+    const n = 11 + (state.world.day % 20), ko = `${sino(n)} 번`;
+    if (!T.did['lay-so']) { T.did['lay-so'] = true; addTime(COST.wait); save(); }
+    say(ko);
+    toast(`🎫 Số của bạn: ${n}번 (${ko}). Tới quầy 은행 nhé.`);
   }
 
   // Sang nơi khác: đứng ở cửa dẫn về nơi vừa rời (vd. ra phố thì đứng trước cửa hàng vừa ra).
@@ -977,12 +993,15 @@ export function town() {
       return;
     }
     if (s.to === 'tau-ve') return trainHome();
+    if (!present(s, T.t)) return toast(`${s.vi} đóng cửa rồi. Giờ mở cửa: ${s.hours.map(h => h.map(clockText).join('–')).join(', ')}.`);
     if (WEEKEND_PLACES.includes(T.loc)) addTime(COST.ride);
     if (s.scene && !open(s.scene)) return toast(`${s.vi}: ${sceneLock(sceneOf(s.scene), ctx)}`);
     goTo(s.to);
     if (s.to === 'tien-loi') npcSay('nv-tien-loi', '어서 오세요!');
     else if (s.to === 'ca-phe') npcSay('nv-cafe', '어서 오세요. 카페 봄입니다!');
     else if (s.to === 'quan-an') npcSay('nv-quan-an', '어서 오세요!');
+    else if (s.to === 'ngan-hang') npcSay('nv-ngan-hang', '어서 오세요. 번호표를 뽑아 주세요.', 'Xin mời vào. Vui lòng lấy số thứ tự.');
+    else if (s.to === 'benh-vien') npcSay('y-ta', '안녕하세요. 이쪽으로 오세요.', 'Xin chào. Mời đi lối này ạ.');
     else if (s.to === 'cong-ty') arrive();
   }
 
@@ -1042,6 +1061,10 @@ export function town() {
     }
     const part = slotAt(T.t);
     const sc = talkScene(scenes, s.scenes, { ...ctx, weekend }, T.did, part);
+    if (sc && who === 'nv-ngan-hang' && !T.did['lay-so']) {
+      toast('🎫 Lấy số ở máy 번호표 giữa sảnh trước đã.');
+      return npcSay(who, '번호표를 먼저 뽑아 주세요.', 'Vui lòng lấy số thứ tự trước ạ.');
+    }
     if (sc) {
       if (sc.steps.some(st => st.act === 'tra-tien')) {
         const total = (goods[T.loc] || [])[0]?.price || 9000;
@@ -1151,7 +1174,7 @@ export function town() {
       <p><b>${res.first}/${res.total}</b> câu đáp ngay · +${pts} điểm</p>
       <p>${esc(p.name)}: ${d > 0 ? '❤️ thân hơn' : d < 0 ? '💔 hơi phật ý vì cách nói' : 'không đổi'}${after2 > before ? ' · ⭐ Thạo hơn, lần sau khó hơn một bậc' : after2 < before ? ' · lần sau dễ hơn một bậc' : ''}</p>
       ${missed.length ? `<ul class="gm-miss">${missed.map(r => `<li><button class="ko" type="button" data-say="${esc(r.ko)}">${esc(r.ko)}</button> <span>${esc(r.vi)}</span></li>`).join('')}</ul><p class="hint">Câu nên nhớ đã vào Flashcard.</p>` : ''}
-      ${closed ? `<p class="sw-tip ok"><b>📖 Xong chương ${chap.n}: ${esc(chap.name)}</b> (+${CHAPTER_POINTS} điểm)<br>${esc(chap.outro)}</p>` : ''}
+      ${closed ? `<p class="sw-tip ok"><b>📖 Xong ${chapterLabel(chap.n)}: ${esc(chap.name)}</b> (+${CHAPTER_POINTS} điểm)<br>${esc(chap.outro)}</p>` : ''}
       ${chap ? `<p class="hint">Đã ghi vào 📔 Sổ hành trình.${chap.more ? ' Mai câu chuyện tiếp tục.' : ''}</p>` : ''}
       <div class="acts"><button class="btn pri" type="button" id="swOn">Đi tiếp ›</button></div></div>`);
     $('#swOn').onclick = () => { locked = false; closeSheet(); drawNpcs(); };

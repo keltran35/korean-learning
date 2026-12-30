@@ -1,6 +1,14 @@
 // Cảnh hội thoại của Một năm ở Seoul: đọc và kiểm tra cảnh viết trong content/the-gioi/*.md (định dạng: mục
 // "Thế giới ảo" trong CONTRIBUTING.md), điều kiện mở cảnh, cảnh sắp mở. Hàm thuần, ngày truyền vào dạng 'YYYY-MM-DD'.
 import { isRecent } from './calendar.js';
+import { LEVELS } from '../../lib/course/levels.js';
+
+/** Số cấp của mã cấp: 'cap-2' → 2. */
+export const levelNum = level => Number(String(level).replace('cap-', '')) || 0;
+/** Tên cấp theo số: 1 → 'Sơ cấp 1'. */
+export const levelName = n => LEVELS[n]?.name || '';
+/** Người học cấp `n` đã học tới buổi `after` của cấp `lv` chưa (học cấp cao hơn thì coi như đã học hết). */
+export const learned = (lv, after, n, isDone = () => false) => n > lv || (n === lv && (!after || isDone(`cap-${lv}:${after}`)));
 
 /** Khung giờ trong ngày, theo thứ tự. */
 export const SLOTS = [
@@ -39,6 +47,7 @@ export const pair = s => {
  *   (Thời tiết: trời quang, mưa, tuyết (chỉ diễn ra những ngày như vậy) · Mới đây: mã / mã (một trong các sự kiện này xảy ra 1–3 ngày trước, mỗi lần xảy ra chỉ nhắc một lần))
  *   (cảnh truyện: Chương: 2 (tự thành Một lần, Tùy chọn; thứ tự mở theo thứ tự trong file, xem story.js), kèm dòng `Nhật ký: …` ghi vào Sổ hành trình)
  *   (bản rút gọn cho người học Nhập môn thêm: Cấp: Nhập môn · Thay cho: mã cảnh Sơ cấp 1 cùng chỗ; Mở sau tính theo buổi Nhập môn)
+ *   (cảnh cho cấp cao hơn: Cấp: Sơ cấp 2 (tên cấp trong LEVELS); Mở sau tính theo buổi của cấp đó; không ghi là Sơ cấp 1)
  *   > nv-cafe: 어서 오세요. = Xin mời vào.      (nhân vật nói)
  *   * Bạn đưa thẻ.                              (lời dẫn)
  *   ! tra-tien                                  (hành động: mở ví trả tiền, xem ACTS)
@@ -47,7 +56,7 @@ export const pair = s => {
  *   ~ 아메리카노 줘. = … | ghi chú                (hiểu được nhưng chưa hợp, vd. sai mức lịch sự)
  *   - 아메리카노예요. = … | ghi chú                (sai, người kia không hiểu, phải nói lại)
  *   ? chon-a: 이야기하세요. = Hãy nói chuyện.       (rẽ nhánh thay cho + ~ -: câu nào cũng được, mã được ghi vào `seen`)
- * Trả về [{ id, name, slot, place, npc, after (buổi Sơ cấp 1, hoặc Nhập môn nếu lv = 0), lv (0 | 1), alt (cảnh được thay), task, need: { who, n } | null, days: 'thuong'|'cuoi'|'ca',
+ * Trả về [{ id, name, slot, place, npc, after (buổi của cấp lv), lv (số cấp, mặc định 1), alt (cảnh được thay), task, need: { who, n } | null, days: 'thuong'|'cuoi'|'ca',
  *   steps: [{ type: 'say', who, ko, vi, replies: [{ kind: '+'|'~'|'-', ko, vi, note }], accept: [] } | { type: 'note', text }
  *   | { type: 'act', act }] }]. Câu có thể chứa chỗ điền {tên}, {giá}… (FILLS), thay bằng fillScene trước khi chơi.
  */
@@ -76,7 +85,7 @@ export function parseScenes(md) {
         else if (key === 'Người') sc.npc = val;
         else if (key === 'Mở sau') sc.after = Number(val) || 0;
         else if (key === 'Việc') sc.task = val;
-        else if (key === 'Cấp') sc.lv = val === 'Nhập môn' ? 0 : -1;
+        else if (key === 'Cấp') sc.lv = LEVELS.findIndex(l => l.name === val);
         else if (key === 'Thay cho') sc.alt = val;
         else if (key === 'Kiểu') sc.kind = val === 'email' ? 'email' : val === 'tin nhắn' ? 'tin' : '?';
         else if (key === 'Ngày') sc.days = val === 'cuối tuần' ? 'cuoi' : val === 'cả tuần' ? 'ca' : 'thuong';
@@ -132,7 +141,7 @@ export function checkScenes(scenes, known) {
     if (!known.people.has(s.npc)) errs.push(`${at}: chưa có nhân vật "${s.npc}"`);
     if (s.need && !known.people.has(s.need.who)) errs.push(`${at}: Cần thân với người lạ "${s.need.who}"`);
     if (!s.task) errs.push(`${at}: thiếu Việc`);
-    if (s.lv < 0) errs.push(`${at}: Cấp chỉ ghi được "Nhập môn"`);
+    if (s.lv < 0) errs.push(`${at}: Cấp chỉ ghi được ${LEVELS.map(l => `"${l.name}"`).join(', ')}`);
     if (s.kind === '?') errs.push(`${at}: Kiểu chỉ ghi được "email" hoặc "tin nhắn"`);
     if (s.alt && !scenes.some(x => x.id === s.alt && x.lv === 1)) errs.push(`${at}: Thay cho cảnh lạ "${s.alt}"`);
     if (s.req && !CODE_FLAGS.includes(s.req) && !codes.includes(s.req) && !scenes.some(x => x.id === s.req)) errs.push(`${at}: Cần cờ lạ "${s.req}" (phải là mã cảnh hoặc ${CODE_FLAGS.join(', ')})`);
@@ -174,26 +183,22 @@ export function checkScenes(scenes, known) {
 }
 
 /**
- * Cảnh chơi được: đã học tới buổi `after` (Sơ cấp 1; từ Sơ cấp 2 trở lên mở hết), đủ độ thân nếu cảnh cần.
+ * Cảnh chơi được: đã học tới buổi `after` của cấp `lv` (học cấp cao hơn thì mở hết), đủ độ thân nếu cảnh cần.
  * Cảnh `Cần cờ` chỉ mở khi sự kiện đó đã xảy ra, cảnh `Một lần` đóng hẳn sau lần chơi đầu.
  * Cảnh `Thời tiết` chỉ mở đúng thời tiết đó, cảnh `Mới đây` chỉ mở 1–3 ngày sau sự kiện và chưa nhắc lại sự kiện đó.
  * Cảnh truyện (`Chương`) chỉ mở khi là chuyện tiếp theo `story` (storyNext trong story.js).
  * `ctx`: { level ('cap-1'…), isDone(mã buổi), rel: { người: điểm }, seen: sự kiện đã xảy ra (flagsOf), date, weather: hôm nay }.
  */
 export function sceneOpen(s, { level = 'cap-1', isDone = () => false, rel = {}, seen = {}, date = '', weather = '', story = '' } = {}) {
-  const n = Number(String(level).replace('cap-', '')) || 0;
-  // Cảnh Nhập môn: mở theo buổi Nhập môn; người đã lên cấp cao hơn thì coi như đã học.
-  const learned = s.lv === 0 ? n >= 1 || !s.after || isDone(`cap-0:${s.after}`)
-    : n >= 2 || (n === 1 && (!s.after || isDone(`cap-1:${s.after}`)));
-  return learned && (!s.chapter || story === s.id) && (!s.need || (rel[s.need.who] || 0) >= s.need.n) && (!s.req || !!seen[s.req]) && (!s.once || !seen[s.id])
+  return learned(s.lv, s.after, levelNum(level), isDone) && (!s.chapter || story === s.id) && (!s.need || (rel[s.need.who] || 0) >= s.need.n) && (!s.req || !!seen[s.req]) && (!s.once || !seen[s.id])
     && (!s.sky?.length || s.sky.includes(weather)) && (!s.fresh?.length || s.fresh.some(f => isRecent(seen[f], date) && (!seen[s.id] || seen[s.id] === date || seen[f] > seen[s.id])));
 }
 
 /**
  * Sự kiện do code ghi (không phải cảnh), dùng trong `Cần cờ`: giup-nhom (ở lại làm thêm giúp nhóm, dùng được cả trong
- * lời chào), cho-dua (mua đồ ở chợ về cho bà Kim), xem-phim (đã xem phim ở rạp), an-mi (nấu và ăn mì ở sông Hàn), cuoi-tuan (có chơi hôm cuối tuần đó), dung-gio-3 (đi làm đúng giờ 3 ngày liền, tính từ `ontime`).
+ * lời chào), cho-dua (mua đồ ở chợ về cho bà Kim), xem-phim (đã xem phim ở rạp), an-mi (nấu và ăn mì ở sông Hàn), cuoi-tuan (có chơi hôm cuối tuần đó), mua-2 (chọn chơi truyện Mùa 2 trước, xem story.js), dung-gio-3 (đi làm đúng giờ 3 ngày liền, tính từ `ontime`).
  */
-export const CODE_FLAGS = ['giup-nhom', 'dung-gio-3', 'cho-dua', 'xem-phim', 'an-mi', 'cuoi-tuan'];
+export const CODE_FLAGS = ['giup-nhom', 'dung-gio-3', 'cho-dua', 'xem-phim', 'an-mi', 'cuoi-tuan', 'mua-2'];
 
 /** Sự kiện đã xảy ra: { mã cảnh hoặc CODE_FLAGS: ngày gần nhất } (`seen` của kh_world, thêm dung-gio-3 theo `ontime`). */
 export const flagsOf = w => ({ ...(w?.seen || {}), ...((w?.ontime || 0) >= 3 && { 'dung-gio-3': w.date || '' }) });
@@ -204,18 +209,16 @@ export const onDay = (s, weekend) => s.days === 'ca' || (s.days === 'cuoi') === 
 /** Lý do một cảnh còn khoá (để hiện cho người chơi), '' nếu mở. */
 export function sceneLock(s, ctx = {}) {
   if (sceneOpen(s, ctx)) return '';
-  const n = Number(String(ctx.level || 'cap-1').replace('cap-', '')) || 0;
-  if (s.lv === 0 && n < 1 && s.after && !ctx.isDone?.(`cap-0:${s.after}`)) return `Mở sau buổi ${s.after} (Nhập môn).`;
-  if (s.lv !== 0 && n < 1) return `Mở khi bạn ${s.after ? `học Sơ cấp 1 tới buổi ${s.after}` : 'lên Sơ cấp 1'} (bạn đang học Nhập môn).`;
-  if (n === 1 && s.after && !ctx.isDone?.(`cap-1:${s.after}`)) return `Mở sau buổi ${s.after} (Sơ cấp 1).`;
+  const n = levelNum(ctx.level || 'cap-1'), name = levelName(s.lv);
+  if (n < s.lv) return `Mở khi bạn ${s.after ? `học ${name} tới buổi ${s.after}` : `lên ${name}`} (bạn đang học ${levelName(n)}).`;
+  if (!learned(s.lv, s.after, n, ctx.isDone)) return `Mở sau buổi ${s.after} (${name}).`;
   if (s.need && (ctx.rel?.[s.need.who] || 0) < s.need.n) return `Cần thân hơn với ${s.need.who}.`;
   return 'Chưa tới lúc.';
 }
 
 /** Cảnh dùng cho chỗ `id` theo cấp: người học Nhập môn gặp bản rút gọn (Thay cho: id) nếu có. */
 export function pickScene(scenes, id, { level = 'cap-1' } = {}) {
-  const n = Number(String(level).replace('cap-', '')) || 0;
-  return (n < 1 && scenes.find(s => s.alt === id && s.lv === 0)) || scenes.find(s => s.id === id) || null;
+  return (levelNum(level) < 1 && scenes.find(s => s.alt === id && s.lv === 0)) || scenes.find(s => s.id === id) || null;
 }
 
 /** Cảnh sự kiện: chỉ mở nhờ chuyện đã xảy ra, không báo trước cho người chơi. */

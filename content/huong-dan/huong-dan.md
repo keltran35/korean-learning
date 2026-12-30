@@ -117,7 +117,7 @@ Mỗi ngày app chỉ đưa thêm một ít thẻ mới (5 thẻ với 15 phút,
 - Thứ tự chung: trên → dưới, trái → phải.
 - Trong một âm tiết: phụ âm đầu → nguyên âm → patchim.
 
-**🏙️ Một năm ở Seoul:** thế giới ảo để luyện nói như ngoài đời, có cốt truyện 6 chương. Bạn vào vai một người Việt mới sang Seoul đi làm, tự đi lại, mua đồ, gọi món, đi tàu, nói chuyện với hàng xóm và đồng nghiệp; cuối tuần đi chợ, xem phim, ra sông Hàn. Mỗi ngày thật là một ngày ở Seoul, nơi và người mở dần theo bài đã học, người học Nhập môn có bản dễ. Cách chơi đầy đủ: [Hướng dẫn Một năm ở Seoul](seoul.md).
+**🏙️ Một năm ở Seoul:** thế giới ảo để luyện nói như ngoài đời, có cốt truyện hai mùa. Bạn vào vai một người Việt mới sang Seoul đi làm, tự đi lại, mua đồ, gọi món, đi tàu, nói chuyện với hàng xóm và đồng nghiệp; cuối tuần đi chợ, xem phim, ra sông Hàn. Mỗi ngày thật là một ngày ở Seoul, nơi và người mở dần theo bài đã học, người học Nhập môn có bản dễ. Cách chơi đầy đủ: [Hướng dẫn Một năm ở Seoul](seoul.md).
 
 **📝 Thi thử TOPIK:** làm đề Nghe và Đọc có giờ, chấm điểm ngay.
 

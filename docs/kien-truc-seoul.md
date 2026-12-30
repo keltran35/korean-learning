@@ -11,7 +11,7 @@
 | `lib/money.js`, `lib/goods.js` | Ví tiền mặt; hàng và danh sách mua |
 | `lib/scenes.js`, `lib/greets.js`, `lib/names.js` | Cảnh hội thoại và điều kiện mở; lời chào; chỗ điền `{tên}`, `{giá}` |
 | `lib/reply.js`, `lib/progress.js` | Cách đáp và chấm câu; tiến độ `kh_world`, việc trong ngày, độ thân, `cleanWorld` |
-| `lib/story.js` | Cốt truyện 6 chương, dữ liệu 4 trang Sổ hành trình |
+| `lib/story.js` | Cốt truyện hai mùa, dữ liệu 4 trang Sổ hành trình |
 | `lib/weekend.js` | Chợ, rạp phim, hẹn Minji, sông Hàn, chuyện đầu tuần |
 | `art/` | SVG: `people.js` nhân vật, `backdrops.js` nền, `map-art.js` bản đồ phẳng; `weather.js` mưa tuyết |
 | `3d/` | `stage.js` sân khấu, `figure.js` nhân vật, `light.js` ánh sáng, `kit.js` bộ dựng khối, `parts.js` mảnh ghép, `props.js` từng loại đồ vật (`BUILD`), `places.js` từng nơi (`PLACES_3D`) |
@@ -19,7 +19,7 @@
 
 ## Bản đồ và đồ vật
 
-- Bản đồ `MAP` (pho khu nhà, tien-loi, ca-phe, ga 강남, pho-cty khu 역삼, cong-ty, quan-an, cong-vien, cho, rap-phim, song-han (`WEEKEND_PLACES`) chỉ tới được cuối tuần bằng spot train có `lines`; `walls`, `lanes` lối đi vẽ trên mặt đất (test bắt buộc không `props` nào chắn; đổi thì đổi cả hình vẽ ở hai bản), `props` có `box` trên sàn + chiều cao, `spots`: door/npc/shelf/look/pickup/sign/train/desk/printer/hall/rest/cook với chỗ đứng `at`, vùng chạm `hit`, NPC và bàn có danh sách `scenes`, NPC có thể có `hours` [[từ, tới]] phút, `weekend` giờ riêng cuối tuần, `hen` chỉ có mặt khi có hẹn, `moi` chỉ có mặt sau khi hôm nay đã chơi cảnh đó, và `who`), `blocked`/`slide` (va chạm), `findPath` (A* trên lưới 10, có cache), `spotNear`/`spotAt`, `thingAt` (tên đồ vật ở điểm chạm: `THINGS` theo `kind`, `DECOR` đồ trang trí ngoài `props`, đèn/xe/thùng rác của `pho` lấy vị trí từ đây để dựng 3D; thêm `kind` mới thì thêm tên vào `THINGS`), `cameraAt` (khung nhìn `{ w, h, top, bottom }`: phần bị thanh trên/hộp dưới che).
+- Bản đồ `MAP` (pho khu nhà, tien-loi, ca-phe, ga 강남, pho-cty khu 역삼, cong-ty, quan-an, ngan-hang (kèm bưu điện), benh-vien (kèm nhà thuốc), cong-vien, cho, rap-phim, song-han (`WEEKEND_PLACES`) chỉ tới được cuối tuần bằng spot train có `lines`; `walls`, `lanes` lối đi vẽ trên mặt đất (test bắt buộc không `props` nào chắn; đổi thì đổi cả hình vẽ ở hai bản), `props` có `box` trên sàn + chiều cao, `spots`: door/npc/shelf/look/pickup/sign/train/desk/printer/hall/rest/cook/number với chỗ đứng `at`, vùng chạm `hit`, NPC và bàn có danh sách `scenes`, NPC và cửa có thể có `hours` [[từ, tới]] phút (cửa ngoài giờ thì báo đóng, không vào được), `weekend` giờ riêng cuối tuần, `hen` chỉ có mặt khi có hẹn, `moi` chỉ có mặt sau khi hôm nay đã chơi cảnh đó, và `who`), `blocked`/`slide` (va chạm), `findPath` (A* trên lưới 10, có cache), `spotNear`/`spotAt`, `thingAt` (tên đồ vật ở điểm chạm: `THINGS` theo `kind`, `DECOR` đồ trang trí ngoài `props`, đèn/xe/thùng rác của `pho` lấy vị trí từ đây để dựng 3D; thêm `kind` mới thì thêm tên vào `THINGS`), `cameraAt` (khung nhìn `{ w, h, top, bottom }`: phần bị thanh trên/hộp dưới che).
 
 ## Đồng hồ, tiền, hàng
 
@@ -28,11 +28,12 @@
 ## Cảnh hội thoại
 
 - Cảnh viết bằng Markdown (`parseScenes`, định dạng trong CONTRIBUTING.md: `## Cảnh:`, dòng `Khung · Nơi · Người · Mở sau · Việc · Cần thân · Ngày · Kiểu (tin nhắn/email) · Cấp · Thay cho · Tùy chọn · Một lần · Cần cờ · Thời tiết · Mới đây`, `> người: 한국어 = nghĩa`, câu đáp `+`/`~`/`-` + `Chấp nhận:`, hành động `! tra-tien`, `! in`, `! hen` (`ACTS`), chỗ điền `{tên}`, `{tên+이에요}`, `{giá}`… (`FILLS`, thay bằng `fillScene`/`nameFills`)), tải lười thành chunk riêng (`worldMarkdown` trong content.js).
+- Cấp của cảnh: `Cấp` là tên một cấp trong `LEVELS` (mặc định Sơ cấp 1), lưu thành số thứ tự `lv`; `Mở sau` là buổi của cấp đó. `learned(lv, after, n, isDone)` cho biết người học ở cấp thứ `n` đã học tới chưa (cấp cao hơn thì coi như đã học).
 - `checkScenes`/`checkGoods` kiểm tra trong test nội dung.
 
 ## Một ngày
 
-- Ngày thật = ngày game: `startDay` (đếm ngày, nạp tiền, ngày mới `newToday`), `dayTasks` (việc cả ngày nhóm theo `SLOTS`: cảnh, mua, cà phê, in tài liệu, tới công ty trước 9:00, đi ngủ), `talkScene` (cảnh đang mở của một nhân vật/bàn đúng ngày và buổi, `onDay`), `finishScene`, `replayDay`, `bumpRel`, `endMorning` (đi muộn chỉ trừ độ thân lần xong đầu mỗi ngày, ghi `ended`) cập nhật `kh_world` (`today.did`: mã cảnh, `mua`, `cafe`, `vao`/`den` tới công ty/đúng giờ, `in-cho`/`in-cam`/`in` tài liệu, `lam-sang`/`lam-chieu` đã làm buổi, `ve-som`, `bien-i`).
+- Ngày thật = ngày game: `startDay` (đếm ngày, nạp tiền, ngày mới `newToday`), `dayTasks` (việc cả ngày nhóm theo `SLOTS`: cảnh, mua, cà phê, in tài liệu, tới công ty trước 9:00, đi ngủ), `talkScene` (cảnh đang mở của một nhân vật/bàn đúng ngày và buổi, `onDay`), `finishScene`, `replayDay`, `bumpRel`, `endMorning` (đi muộn chỉ trừ độ thân lần xong đầu mỗi ngày, ghi `ended`) cập nhật `kh_world` (`today.did`: mã cảnh, `mua`, `cafe`, `vao`/`den` tới công ty/đúng giờ, `in-cho`/`in-cam`/`in` tài liệu, `lam-sang`/`lam-chieu` đã làm buổi, `ve-som`, `bien-i`, `lay-so` đã lấy số ở ngân hàng).
 - Ngày kéo dài tới khi đi ngủ ở nhà (`finishDay` trong view, quá nửa đêm tự ngủ), ngày sau chờ ngày thật.
 
 ## Cuối tuần
@@ -51,8 +52,9 @@
 
 ## Cốt truyện và Sổ hành trình
 
-- Nội dung ở `content/the-gioi/09-cot-truyen.md`: `## Chương: N – Tên` (`parseChapters`) và các cảnh có dòng `Chương: N` (`scene.chapter`, tự thành một lần + tùy chọn, có `diary`). Thứ tự truyện là thứ tự trong file.
+- Nội dung ở `content/the-gioi/09-cot-truyen.md` (Mùa 1) và `10-mua-2.md` (Mùa 2): `## Chương: N – Tên` (`parseChapters`) và các cảnh có dòng `Chương: N` (`scene.chapter`, tự thành một lần + tùy chọn, có `diary`). Thứ tự truyện là thứ tự trong file.
 - `storyNext(scenes, seen, ngày)` trả mã cảnh truyện duy nhất được mở hôm đó ('' nếu hôm nay đã chơi một cảnh). View đưa vào `ctx.story`, `sceneOpen` chỉ mở cảnh có `chapter` khi `ctx.story === scene.id`; các điều kiện khác (`Mở sau`, `Cần thân`, `Cần cờ`) vẫn xét như cảnh thường. Trong `MAP`, mã cảnh truyện đứng đầu danh sách `scenes` để được nói trước.
+- Mùa: chương đánh số liên tục, từ `SEASON_2` (7) trở đi là Mùa 2, `chapterLabel` hiện thành "Mùa 2 · Chương N". Cờ `seen['mua-2']` (nút trong Sổ hành trình, hiện khi `seasonSwitch` khác rỗng) khiến `storyScenes` xếp Mùa 2 lên trước; bỏ cờ thì về Mùa 1. Chương dở của mùa đang tạm dừng có trạng thái `cho`.
 - Rẽ nhánh: dòng `? mã: 한국어 = nghĩa` thành `step.picks`; `talk()` trả `res.picks`, `finishScene` ghi mã vào `seen` như một cờ. `storyScenes` bỏ các cảnh `Cần cờ` thuộc nhánh không chọn.
 - `kh_world.noi` { mã nơi: ngày đến lần đầu }, `kh_world.tu` { từ đã chạm: ngày } ghi bằng `keepFirst`; người chơi cũ chưa có `noi` thì `placesOf` suy từ cảnh đã chơi. Bốn trang: `storyBook`, `friendsOf`, `placesOf`, `wordsOf`; lời chỉ đường `storyHint`.
 - Xong cảnh cuối chương cộng `CHAPTER_POINTS` (town.js).
